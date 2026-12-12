@@ -198,6 +198,29 @@ DOCS = [
 
 icons_strip = "".join(f'<a href="#{g[0]}" title="{g[1]}"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in GAMES) + '<span class="strip-sep" aria-hidden="true"></span>' + "".join(f'<a href="#{g[0]}" title="{g[1]} · Studio Experiences"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in STUDIO)
 
+import json as _json
+_BASE = "https://yucavalcante.com"
+def _jogo_ld(g):
+    d = {"@type": ["VideoGame", "LearningResource"], "name": g[1], "description": g[13] or g[5],
+         "about": g[5], "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
+         "learningResourceType": "Jogo educacional", "gamePlatform": "Navegador web"}
+    if g[12]:
+        d["url"] = _BASE + g[12]
+    return d
+LD = _json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "WebSite", "@id": _BASE + "/code-fauna/#site", "url": _BASE + "/code-fauna/", "name": "Code Fauna",
+         "description": "Jogos gratuitos, bilíngues e open source para aprender tecnologia jogando.", "inLanguage": ["pt-BR", "en"],
+         "publisher": {"@id": _BASE + "/code-fauna/#org"}},
+        {"@type": "Organization", "@id": _BASE + "/code-fauna/#org", "name": "Code Fauna", "url": _BASE + "/code-fauna/",
+         "logo": _BASE + "/code-fauna/img/logo-marca.svg", "slogan": "Different worlds. Different languages. One journey.",
+         "founder": {"@type": "Person", "name": "Yury Cavalcante", "url": _BASE + "/"},
+         "sameAs": ["https://github.com/YUCAVALCANTE/code-fauna"]},
+        {"@type": "ItemList", "name": "Jogos da Code Fauna",
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": _jogo_ld(g)} for i, g in enumerate(GAMES + STUDIO)]},
+    ]}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
 page = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -210,7 +233,23 @@ page = f'''<!doctype html>
 <meta property="og:description" content="Different worlds. Different languages. One journey. Dez jogos gratuitos e open source para aprender tecnologia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yucavalcante.com/code-fauna/">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Code Fauna: a logo e os painéis dos jogos da coleção">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code Fauna">
+<meta name="twitter:description" content="Jogos gratuitos e open source para aprender tecnologia jogando, em português e inglês.">
+<meta name="twitter:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta name="author" content="Yury Cavalcante">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/">
 <link rel="icon" href="img/logo-marca.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{LD}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
