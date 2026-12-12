@@ -8,6 +8,12 @@
   'use strict';
   var VALIDAR = 'https://yucavalcante.com/code-fauna/validar/';
 
+  // Carga horária de cada curso, em horas (número fixo por curso; não fica no banco).
+  // Estimada pelo conteúdo de cada jogo e arredondada para a hora mais próxima (docs/certificados.md).
+  // Quando o conteúdo de um curso crescer, atualize aqui na mesma entrega.
+  var CARGA = { py: 12, web: 19, lab: 3, rs: 9, ux: 1 };
+  function cargaHoraria(jogo) { return CARGA[jogo] || null; }
+
   function urlValidacao(codigo) { return VALIDAR + '?c=' + encodeURIComponent(codigo); }
 
   // Emite (ou recupera) o certificado da conta logada para o jogo.
@@ -51,5 +57,5 @@
     return svg;
   }
 
-  window.CodeFaunaCertificado = { emitir: emitir, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
+  window.CodeFaunaCertificado = { cargaHoraria: cargaHoraria, CARGA: CARGA, emitir: emitir, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
 })();

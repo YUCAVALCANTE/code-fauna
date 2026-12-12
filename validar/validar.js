@@ -15,13 +15,13 @@
       validando: 'Conferindo…', valido: 'Certificado válido', invalido: 'Código não encontrado',
       invalidoTxt: 'Nenhum certificado da Code Fauna tem esse código. Confira se foi digitado igual ao impresso.',
       erro: 'Não deu para conferir agora', erroTxt: 'Verifique a conexão e tente de novo em instantes.',
-      certifica: 'A Code Fauna certifica que', concluiu: 'concluiu o curso', em: 'Emitido em', codigo: 'Código'
+      certifica: 'A Code Fauna certifica que', concluiu: 'concluiu o curso', em: 'Emitido em', codigo: 'Código', carga: 'Carga horária', horas: function (n) { return n + (n === 1 ? ' hora' : ' horas'); }
     },
     en: {
       validando: 'Checking…', valido: 'Valid certificate', invalido: 'Code not found',
       invalidoTxt: 'No Code Fauna certificate has this code. Check that it was typed exactly as printed.',
       erro: 'Could not check right now', erroTxt: 'Check your connection and try again in a moment.',
-      certifica: 'Code Fauna certifies that', concluiu: 'has completed the course', em: 'Issued on', codigo: 'Code'
+      certifica: 'Code Fauna certifies that', concluiu: 'has completed the course', em: 'Issued on', codigo: 'Code', carga: 'Workload', horas: function (n) { return n + (n === 1 ? ' hour' : ' hours'); }
     }
   };
 
@@ -50,13 +50,15 @@
     if (ultimo.tipo === 'erro') { caixa.innerHTML = '<p class="v-st">' + t.erro + '</p><p>' + t.erroTxt + '</p>'; return; }
     if (ultimo.tipo === 'invalido') { caixa.innerHTML = '<p class="v-st">✕ ' + t.invalido + '</p><p>' + t.invalidoTxt + '</p><p class="v-cod">' + esc(ultimo.codigo) + '</p>'; return; }
     var d = ultimo.dados;
+    var carga = window.CodeFaunaCertificado ? window.CodeFaunaCertificado.cargaHoraria(d.jogo) : null;
     var data = new Date(d.emitido_em).toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
     caixa.innerHTML = '<p class="v-st">✓ ' + t.valido + '</p>' +
       '<p class="v-cert">' + t.certifica + '</p>' +
       '<p class="v-nome">' + esc(d.nome) + '</p>' +
       '<p class="v-cert">' + t.concluiu + '</p>' +
       '<p class="v-curso">' + esc(lang === 'en' ? d.curso_en : d.curso_pt) + '</p>' +
-      '<dl class="v-meta"><div><dt>' + t.em + '</dt><dd>' + esc(data) + '</dd></div>' +
+      '<dl class="v-meta">' + (carga ? '<div><dt>' + t.carga + '</dt><dd>' + esc(t.horas(carga)) + '</dd></div>' : '') +
+      '<div><dt>' + t.em + '</dt><dd>' + esc(data) + '</dd></div>' +
       '<div><dt>' + t.codigo + '</dt><dd class="v-cod">' + esc(d.codigo) + '</dd></div></dl>';
   }
 
