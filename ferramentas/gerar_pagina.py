@@ -94,13 +94,57 @@ TRACKS = [
      [["raven-sh"], ["tern-net"], ["mantis-sec"]], ["hermit-rs"], "Complemento", "Complement"),
 ]
 
+
+SCENES = {
+"floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="fz-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3c8" stop-opacity="0"/><stop offset="1" stop-color="#cfe3c8" stop-opacity=".10"/></linearGradient></defs>
+  <g class="rays"><path d="M760 -20 L840 -20 L620 300 L520 300Z"/><path d="M900 -20 L950 -20 L800 300 L730 300Z"/><path d="M1040 -20 L1070 -20 L980 300 L940 300Z"/></g>
+  <g fill="#1b3324">PINES1</g>
+  <rect y="190" width="1200" height="110" fill="url(#fz-mist)"/>
+  <g fill="#132519">PINES2</g>
+</svg>""",
+"oceano": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g class="caustics" fill="none" stroke="#9fe0f0" stroke-opacity=".10" stroke-width="2"><path d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40"/><path d="M0 80 Q150 55 300 80 T600 80 T900 80 T1200 80"/></g>
+  <g class="waves">
+    <path class="w1" d="M0 200 Q75 185 150 200 T300 200 T450 200 T600 200 T750 200 T900 200 T1050 200 T1200 200 T1350 200 T1500 200 V300 H0Z" fill="#14465c"/>
+    <path class="w2" d="M0 230 Q90 214 180 230 T360 230 T540 230 T720 230 T900 230 T1080 230 T1260 230 T1440 230 V300 H0Z" fill="#103a4f"/>
+    <path class="w3" d="M0 262 Q100 248 200 262 T400 262 T600 262 T800 262 T1000 262 T1200 262 T1400 262 T1600 262 V300 H0Z" fill="#0b2c3d"/>
+  </g>
+  <g fill="#0b2c3d"><path d="M1080 300 q-10 -60 6 -110 q6 40 -2 110z"/><path d="M1110 300 q4 -80 -10 -130 q22 50 18 130z"/><path d="M140 300 q-6 -50 8 -90 q4 40 0 90z"/></g>
+</svg>""",
+"ceu": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe0a0" stop-opacity="0"/><stop offset=".4" stop-color="#6fe0a0" stop-opacity=".22"/><stop offset=".7" stop-color="#b48cff" stop-opacity=".18"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient></defs>
+  <path class="aurora" d="M380 120 C520 40 700 150 860 70 S1120 60 1240 20 L1240 70 C1120 110 1000 120 860 130 S520 110 380 170Z" fill="url(#au)"/>
+  <g class="stars" fill="#fff6dc">STARS</g>
+  <g class="const" stroke="#e3c27a" stroke-opacity=".35" stroke-width="1" fill="#e3c27a"><path d="M930 60 L990 90 L1060 70 L1120 110 M990 90 L1010 140" fill="none"/><circle cx="930" cy="60" r="2"/><circle cx="990" cy="90" r="2.4"/><circle cx="1060" cy="70" r="2"/><circle cx="1120" cy="110" r="2.2"/><circle cx="1010" cy="140" r="1.8"/></g>
+  <path d="M0 300 L0 240 L120 170 L210 225 L330 140 L450 230 L560 180 L680 250 L800 160 L920 230 L1040 150 L1200 240 L1200 300Z" fill="#1a1d38"/>
+  <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
+</svg>""",
+}
+import random as _r
+_r.seed(7)
+def _pines(n, ybase, hmin, hmax, xs):
+    out = []
+    for i in range(n):
+        x = xs[0] + (xs[1] - xs[0]) * i / max(n - 1, 1) + _r.uniform(-18, 18)
+        h = _r.uniform(hmin, hmax); w = h * .36
+        out.append(f'<path d="M{x:.0f} {ybase - h:.0f} L{x + w:.0f} {ybase} L{x - w:.0f} {ybase}Z"/>')
+    return "".join(out)
+SCENES["floresta"] = SCENES["floresta"].replace("PINES1", _pines(22, 300, 90, 170, (420, 1200))).replace("PINES2", _pines(18, 305, 60, 120, (380, 1220)))
+SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.uniform(8, 160):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
+THEME = {"01": ("floresta", "Floresta", "Forest"), "02": ("oceano", "Oceano", "Ocean"), "03": ("ceu", "Céu noturno", "Night sky")}
+
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
     chips = "".join(f'<a class="chip" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
     conj = ("e", "and") if num == "02" else ("ou", "or")
     stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
-    return f'''      <li class="track">
-        <div class="track-head"><span class="tno">{num}</span><div>{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
+    th, tlp, tle = THEME[num]
+    bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
+    motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
+    return f'''      <li class="track theme-{th}">
+        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}</div></div>
+        <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
         <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
         <p class="extra">{T(xpt, xen, "span")}{chips}</p>
       </li>'''

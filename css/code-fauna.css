@@ -175,8 +175,44 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .legend > span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 16px; height: 16px; border-radius: 5px; border: 2px dashed var(--cream); display: inline-block; }
 .legend i.on { border-style: solid; }
+/* identidade de cada trilha: só o fundo muda */
+.track > *:not(.scene) { position: relative; z-index: 1; }
+.scene { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--fade) 0%, var(--fade) 24%, transparent 60%); }
+.scene-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+.theme-tag { display: block; margin-bottom: 4px; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--tag); }
+.particles { position: absolute; inset: 0; }
+.track.theme-floresta { background: linear-gradient(180deg, #1c3526 0%, #142a1d 100%); --fade: rgba(20,40,28,.94); --tag: #b9d7a6; border-color: rgba(185,215,166,.18); }
+.track.theme-oceano { background: linear-gradient(180deg, #123b52 0%, #0d2a3c 100%); --fade: rgba(13,42,60,.94); --tag: #9fe0f0; border-color: rgba(159,224,240,.2); }
+.track.theme-ceu { background: linear-gradient(180deg, #1d1f44 0%, #14152e 100%); --fade: rgba(20,21,46,.94); --tag: #c9b8ff; border-color: rgba(201,184,255,.2); }
+.theme-oceano .ring { background: #0d2a3c; } .theme-ceu .ring { background: #14152e; } .theme-floresta .ring { background: #142a1d; }
+.theme-oceano .door { background: rgba(8,28,40,.55); } .theme-ceu .door { background: rgba(12,12,30,.55); } .theme-floresta .door { background: rgba(12,26,18,.55); }
+/* floresta: raios de luz que respiram e pólen flutuando */
+.rays path { fill: #e8f0c8; opacity: .05; animation: rays 9s ease-in-out infinite; }
+.rays path:nth-child(2) { animation-delay: -3s; } .rays path:nth-child(3) { animation-delay: -6s; }
+@keyframes rays { 0%, 100% { opacity: .03; } 50% { opacity: .1; } }
+.theme-floresta .particles i { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #f3e9a8; box-shadow: 0 0 8px 2px rgba(243,233,168,.5); opacity: 0; animation: drift var(--t) ease-in-out var(--dl) infinite; }
+/* oceano: ondas que balançam, luz na água e bolhas subindo */
+.waves path { animation: sway 10s ease-in-out infinite alternate; }
+.waves .w2 { animation-duration: 13s; animation-delay: -4s; } .waves .w3 { animation-duration: 8s; animation-delay: -2s; }
+@keyframes sway { from { transform: translateX(0); } to { transform: translateX(-150px); } }
+.caustics path { animation: sway 14s ease-in-out infinite alternate; }
+.theme-oceano .particles i { position: absolute; left: var(--x); bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgba(190,236,248,.55); background: rgba(190,236,248,.08); animation: bubble var(--t) ease-in var(--dl) infinite; }
+@keyframes bubble { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .9; } 50% { transform: translate(8px, -120px); } 100% { transform: translate(-6px, -260px); opacity: 0; } }
+/* céu noturno: estrelas piscando, aurora ondulando e uma constelação */
+.stars circle { animation: twinkle var(--tw) ease-in-out var(--td) infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.aurora { animation: aurora 12s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translateX(-30px); opacity: .7; } to { transform: translateX(40px); opacity: 1; } }
+/* vaga-lumes da seção */
+.tracks-sec { position: relative; overflow: hidden; }
+.tracks-sec .wrap { position: relative; z-index: 1; }
+.fireflies { position: absolute; inset: 0; pointer-events: none; }
+.fireflies i { position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%; background: #f3dfae; box-shadow: 0 0 10px 3px rgba(243,223,174,.45); opacity: 0; animation: drift var(--t) ease-in-out var(--dl) infinite; }
+@keyframes drift { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: .8; } 50% { transform: translate(24px, -36px); opacity: .25; } 80% { opacity: .7; } 100% { transform: translate(-12px, -70px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .flow { transform: scaleX(1); }   .route li { opacity: 1; transform: none; }
+  .p-flow { stroke-dashoffset: 0; } .fly, .fireflies, .particles { display: none; }
+  .route li > .pair { opacity: 1; transform: none; } .bob { animation: none; }
   .track.in .stop.live .ring::after { animation: none; }
 }
 
@@ -214,6 +250,8 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .cols, .posters-big, .posters, .engine, .docs { grid-template-columns: 1fr; }
   .engine li:nth-child(2n) { padding-left: 0; border-left: 0; }
   .track { grid-template-columns: 1fr; padding: 22px; }
+  .scene::after { background: linear-gradient(180deg, var(--fade) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 75%, var(--fade) 100%); }
+  .scene::after { background: linear-gradient(180deg, var(--fade) 0%, transparent 45%, transparent 70%, var(--fade) 100%); }
   .track-head { grid-row: auto; }
   .route { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
   .route li, .route li:nth-child(even) { justify-content: flex-start; padding-top: 0; padding-left: 4px; }
