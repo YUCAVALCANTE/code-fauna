@@ -39,17 +39,19 @@ GAMES = [
 ]
 G = {g[0]: g for g in GAMES}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
-ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-teia.svg"}
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-teia.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg"}
+ART_TAM = {"sepia-lab": (510, 270)}
 
-def poster(i, g, big=False):
+def poster(i, g, big=False, wide=False):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
     live = href is not None
     status = T("Jogar agora", "Play now", "span", "pill live") if live else T("Em breve", "Coming soon", "span", "pill")
     desc = T(dpt, den, "p", "desc") if dpt else ""
     cta = (f'<a class="cta" href="{href}">' + T("Jogar", "Play", "span") + ' <span aria-hidden="true">→</span></a>'
            f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else ""
-    cls = "poster big" if big else "poster"
-    art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="400" height="420" loading="lazy">' if big and slug in ART else ""
+    cls = ("poster big wide" if wide else "poster big") if big else "poster"
+    aw, ah = ART_TAM.get(slug, (400, 420))
+    art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if big and slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
@@ -203,7 +205,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=6">
+<link rel="stylesheet" href="css/code-fauna.css?v=7">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -266,9 +268,10 @@ page = f'''<!doctype html>
       <div class="posters-big">
 {poster(1, GAMES[0], True)}
 {poster(2, GAMES[1], True)}
+{poster(3, GAMES[2], True, True)}
       </div>
       <div class="posters">
-{chr(10).join(poster(i + 3, g) for i, g in enumerate(GAMES[2:]))}
+{chr(10).join(poster(i + 4, g) for i, g in enumerate(GAMES[3:]))}
       </div>
     </div>
   </section>
