@@ -5,7 +5,7 @@
 **Different worlds. Different languages. One journey.**
 *Mundos diferentes. Linguagens diferentes. Uma só jornada.*
 
-A Code Fauna é uma iniciativa independente de educação tecnológica: dez universos interativos, gratuitos, bilíngues (PT/EN) e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio universo, mascote e direção artística.
+A Code Fauna é uma iniciativa independente de educação tecnológica: onze universos interativos, gratuitos, bilíngues (PT/EN) e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio universo, mascote e direção artística.
 
 **Site:** https://yucavalcante.com/code-fauna/
 
@@ -25,14 +25,17 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: dez univ
 | **Tern.net** | Redes de computadores | Andorinha-do-mar · Minimalismo geométrico | Em breve | [GDD](docs/gdd/tern-net.md) | — |
 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus · Cyberpunk neon noir | Em breve | [GDD](docs/gdd/mantis-sec.md) | — |
 | **Nautilus.math** | Matemática computacional | Náutilo · Arte generativa | Em breve | [GDD](docs/gdd/nautilus-math.md) | — |
+| **Finch.stat** | Estatística: descrição, probabilidade, inferência e decisão | Tentilhão · Caderno naturalista interativo | Em breve · ementa em construção | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
 
 Os jogos são lançados aos poucos. "Em breve" quer dizer que o jogo tem GDD conceitual e ainda não tem versão jogável. A ordem de lançamento segue as fases do [documento mestre](docs/documento-mestre.md) (seção 17) e pode mudar conforme os testes.
+
+O Finch.stat chegou depois do documento mestre v2.0 e é o 11º jogo da coleção ([decisão 0011](decisoes/0011-finch-stat-decimo-primeiro-jogo.md)).
 
 O Silk.web foi além do recorte inicial do GDD; o que ele já tem e o que ainda falta estão em [decisoes/0004](decisoes/0004-silk-web-alem-do-gdd.md).
 
 ## Studio Experiences
 
-Projetos especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá para jogar antes, durante ou depois dos dez jogos.
+Projetos especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá para jogar antes, durante ou depois dos jogos da coleção.
 
 | Projeto | O que ensina | Mascote e arte | Situação | Documento |
 |---|---|---|---|---|
@@ -45,7 +48,7 @@ A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experie
 Cada jogo é uma porta de entrada independente; as trilhas são sugestões, não pré-requisitos.
 
 - **Desenvolvimento de software:** Coral.py ou Sepia.lab → Silk.web → Hermit.rs → Raven.sh, com Tern.net e Mantis.sec para ampliar.
-- **Dados e inteligência artificial:** Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math em paralelo.
+- **Dados e inteligência artificial:** Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math e Finch.stat em paralelo.
 - **Sistemas e infraestrutura:** Raven.sh → Tern.net → Mantis.sec, complementada por Hermit.rs.
 
 ## O que tem neste repositório
@@ -89,13 +92,13 @@ Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo so
 
 ## English
 
-Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/EN), open-source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics.
+Code Fauna is an independent tech-education initiative: eleven free, bilingual (PT/EN), open-source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics.
 
 - **Coral.py**: Python and data analysis. Published.
 - **Silk.web**: HTML, CSS and JavaScript. In development, playable.
 - **Sepia.lab**: logic, data and AI. Version 1.0: all 18 worlds playable.
 - **Hermit.rs**: Rust and software engineering. Version 1.0: all 12 sectors playable.
-- **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
+- **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity), Nautilus.math (computational mathematics) and Finch.stat (statistics).
 
 - **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Prototype: 4 playable missions.
 
