@@ -1,7 +1,7 @@
 # 0005 · Hermit.rs: como o jogo compila e roda Rust
 
 - **Data:** 12/12/2026
-- **Situação:** aberta, aguardando aprovação
+- **Situação:** aprovada por Yury Cavalcante em 12/12/2026
 - **Produto afetado:** Hermit.rs
 
 ## Contexto
