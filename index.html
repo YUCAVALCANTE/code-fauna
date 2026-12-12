@@ -322,7 +322,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=10">
+<link rel="stylesheet" href="css/code-fauna.css?v=11">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -587,7 +587,7 @@
       <p class="eyebrow" data-pt="Trilhas" data-en="Tracks">Trilhas</p>
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
       <p class="note" data-pt="Cada jogo é uma porta de entrada independente. As trilhas sugerem uma ordem, mas você pode começar por onde quiser." data-en="Each game is an independent way in. Tracks suggest an order, but you can start wherever you like.">Cada jogo é uma porta de entrada independente. As trilhas sugerem uma ordem, mas você pode começar por onde quiser.</p>
-      <p class="legend"><span><i class="on"></i><span data-pt="no ar" data-en="live">no ar</span></span><span><i></i><span data-pt="em breve" data-en="coming soon">em breve</span></span></p>
+      <p class="legend"><span><i class="on"></i><span data-pt="no ar" data-en="live">no ar</span></span><span><i class="ementa"></i><span data-pt="ementa no ar, jogável em breve" data-en="syllabus live, playable soon">ementa no ar, jogável em breve</span></span></p>
       <ol class="tracks">
       <li class="track theme-floresta">
         <div class="scene" aria-hidden="true"><svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -614,7 +614,7 @@
             <span class="bob"><span class="ring"><img src="img/jogos/hermit-rs.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Hermit.rs</span>
             <span class="tip" role="tooltip" id="tip-01-2-0"><span class="tip-h"><img src="img/jogos/hermit-rs.svg" alt="" width="34" height="34"><span><b>Hermit.rs</b><em lang="en">Build. Borrow. Master.</em></span></span><span class="tip-area" data-pt="Rust e engenharia de software" data-en="Rust and software engineering">Rust e engenharia de software</span><span class="tip-st live" data-pt="No ar · clique para ver" data-en="Live · click to see">No ar · clique para ver</span></span>
-          </a></div></li><li style="--i:3"><div class="pair"><a class="stop" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-10.2s" aria-describedby="tip-01-3-0">
+          </a></div></li><li style="--i:3"><div class="pair"><a class="stop ementa" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-10.2s" aria-describedby="tip-01-3-0">
             <span class="bob"><span class="ring"><img src="img/jogos/raven-sh.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Raven.sh</span>
             <span class="tip" role="tooltip" id="tip-01-3-0"><span class="tip-h"><img src="img/jogos/raven-sh.svg" alt="" width="34" height="34"><span><b>Raven.sh</b><em lang="en">Command your world.</em></span></span><span class="tip-area" data-pt="Linux, Git e DevOps" data-en="Linux, Git and DevOps">Linux, Git e DevOps</span><span class="tip-st" data-pt="Ementa no ar · em breve jogável" data-en="Syllabus live · playable soon">Ementa no ar · em breve jogável</span></span>
@@ -644,7 +644,7 @@
             <span class="bob"><span class="ring"><img src="img/jogos/mole-sql.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Mole.sql</span>
             <span class="tip" role="tooltip" id="tip-02-1-0"><span class="tip-h"><img src="img/jogos/mole-sql.svg" alt="" width="34" height="34"><span><b>Mole.sql</b><em lang="en">Dig deeper. Find answers.</em></span></span><span class="tip-area" data-pt="Bancos de dados e SQL" data-en="Databases and SQL">Bancos de dados e SQL</span><span class="tip-st live" data-pt="No ar · clique para ver" data-en="Live · click to see">No ar · clique para ver</span></span>
-          </a></div></li><li style="--i:2"><div class="pair"><a class="stop" href="#beaver-flow" style="--c:#7cc0e6;--bg:#173a4f;--d:-6.8s" aria-describedby="tip-02-2-0">
+          </a></div></li><li style="--i:2"><div class="pair"><a class="stop ementa" href="#beaver-flow" style="--c:#7cc0e6;--bg:#173a4f;--d:-6.8s" aria-describedby="tip-02-2-0">
             <span class="bob"><span class="ring"><img src="img/jogos/beaver-flow.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Beaver.flow</span>
             <span class="tip" role="tooltip" id="tip-02-2-0"><span class="tip-h"><img src="img/jogos/beaver-flow.svg" alt="" width="34" height="34"><span><b>Beaver.flow</b><em lang="en">Build the flow.</em></span></span><span class="tip-area" data-pt="Engenharia de dados" data-en="Data engineering">Engenharia de dados</span><span class="tip-st" data-pt="Ementa no ar · em breve jogável" data-en="Syllabus live · playable soon">Ementa no ar · em breve jogável</span></span>
@@ -661,22 +661,23 @@
   <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
 </svg><div class="particles"></div></div>
         <div class="track-head"><span class="tno">03</span><div><span class="theme-tag" data-pt="Céu noturno" data-en="Night sky">Céu noturno</span><h3 data-pt="Sistemas e infraestrutura" data-en="Systems and infrastructure">Sistemas e infraestrutura</h3><p data-pt="Terminal, redes e proteção: manter tudo funcionando e seguro." data-en="Terminal, networks and protection: keep everything running and safe.">Terminal, redes e proteção: manter tudo funcionando e seguro.</p></div></div>
-        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:3"><li style="--i:0"><div class="pair"><a class="stop" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-0.0s" aria-describedby="tip-03-0-0">
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:3"><li style="--i:0"><div class="pair"><a class="stop ementa" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-0.0s" aria-describedby="tip-03-0-0">
             <span class="bob"><span class="ring"><img src="img/jogos/raven-sh.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Raven.sh</span>
             <span class="tip" role="tooltip" id="tip-03-0-0"><span class="tip-h"><img src="img/jogos/raven-sh.svg" alt="" width="34" height="34"><span><b>Raven.sh</b><em lang="en">Command your world.</em></span></span><span class="tip-area" data-pt="Linux, Git e DevOps" data-en="Linux, Git and DevOps">Linux, Git e DevOps</span><span class="tip-st" data-pt="Ementa no ar · em breve jogável" data-en="Syllabus live · playable soon">Ementa no ar · em breve jogável</span></span>
-          </a></div></li><li style="--i:1"><div class="pair"><a class="stop" href="#tern-net" style="--c:#f2c230;--bg:#1f5fa8;--d:-3.4s" aria-describedby="tip-03-1-0">
+          </a></div></li><li style="--i:1"><div class="pair"><a class="stop ementa" href="#tern-net" style="--c:#f2c230;--bg:#1f5fa8;--d:-3.4s" aria-describedby="tip-03-1-0">
             <span class="bob"><span class="ring"><img src="img/jogos/tern-net.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Tern.net</span>
             <span class="tip" role="tooltip" id="tip-03-1-0"><span class="tip-h"><img src="img/jogos/tern-net.svg" alt="" width="34" height="34"><span><b>Tern.net</b><em lang="en">Everything is connected.</em></span></span><span class="tip-area" data-pt="Redes de computadores" data-en="Computer networks">Redes de computadores</span><span class="tip-st" data-pt="Ementa no ar · em breve jogável" data-en="Syllabus live · playable soon">Ementa no ar · em breve jogável</span></span>
-          </a></div></li><li style="--i:2"><div class="pair"><a class="stop" href="#mantis-sec" style="--c:#6fe0a0;--bg:#15131c;--d:-6.8s" aria-describedby="tip-03-2-0">
+          </a></div></li><li style="--i:2"><div class="pair"><a class="stop ementa" href="#mantis-sec" style="--c:#6fe0a0;--bg:#15131c;--d:-6.8s" aria-describedby="tip-03-2-0">
             <span class="bob"><span class="ring"><img src="img/jogos/mantis-sec.svg" alt="" width="44" height="44"></span></span>
             <span class="name">Mantis.sec</span>
             <span class="tip" role="tooltip" id="tip-03-2-0"><span class="tip-h"><img src="img/jogos/mantis-sec.svg" alt="" width="34" height="34"><span><b>Mantis.sec</b><em lang="en">Protect what matters.</em></span></span><span class="tip-area" data-pt="Segurança cibernética defensiva" data-en="Defensive cybersecurity">Segurança cibernética defensiva</span><span class="tip-st" data-pt="Ementa no ar · em breve jogável" data-en="Syllabus live · playable soon">Ementa no ar · em breve jogável</span></span>
           </a></div></li></ol></div>
-        <p class="extra"><span data-pt="Complemento" data-en="Complement">Complemento</span><a class="chip" href="#hermit-rs" style="--c:#ecc482"><img src="img/jogos/hermit-rs.svg" alt="" width="18" height="18">Hermit.rs</a></p>
+        <p class="extra"><span data-pt="Complemento" data-en="Complement">Complemento</span><a class="chip live" href="#hermit-rs" style="--c:#ecc482"><img src="img/jogos/hermit-rs.svg" alt="" width="18" height="18">Hermit.rs</a></p>
       </li>
       </ol>
+      <p class="extra tracks-studio"><span data-pt="Fora das trilhas, sem pré-requisitos:" data-en="Outside the tracks, no prerequisites:">Fora das trilhas, sem pré-requisitos:</span><a class="chip live" href="#studio" style="--c:#18a6c5"><img src="img/jogos/morpho-ux.svg" alt="" width="18" height="18">Morpho.ux · Studio</a></p>
     </div>
   </section>
 
