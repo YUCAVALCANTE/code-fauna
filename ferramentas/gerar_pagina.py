@@ -14,7 +14,7 @@ GAMES = [
      "Learn Python one step at a time.", "cobra-coral", "coral snake", "Pixel Art 8-bit", "8-bit pixel art", "/coral-py/",
      "Do primeiro print a pandas, gráficos e uma árvore de decisão, com Python de verdade no navegador e dados reais.",
      "From your first print to pandas, charts and a decision tree, with real Python in the browser and real data."),
-    ("silk-web", "Silk.web", "#efe9f7", "#5b4fa3", "#221d3a", "HTML, CSS e JavaScript", "HTML, CSS and JavaScript",
+    ("silk-web", "Silk.web", "#2a2046", "#c9b8f2", "#f3eefb", "HTML, CSS e JavaScript", "HTML, CSS and JavaScript",
      "Learn to weave the web.", "aranha", "spider", "Isométrico vetorial 2.5D", "2.5D isometric vector", "/silk-web/",
      "A cidade de Loom perdeu seus fios. Cada linha de código tece um de volta, e os prédios se erguem conforme você aprende.",
      "The city of Loom lost its threads. Every line of code weaves one back, and buildings rise as you learn."),
@@ -39,7 +39,7 @@ GAMES = [
 ]
 G = {g[0]: g for g in GAMES}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
-ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg"}
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-teia.svg"}
 
 def poster(i, g, big=False):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -49,7 +49,7 @@ def poster(i, g, big=False):
     cta = (f'<a class="cta" href="{href}">' + T("Jogar", "Play", "span") + ' <span aria-hidden="true">→</span></a>'
            f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else ""
     cls = "poster big" if big else "poster"
-    art = f'\n        <img class="art" src="{ART[slug]}" alt="" width="400" height="420" loading="lazy">' if big and slug in ART else ""
+    art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="400" height="420" loading="lazy">' if big and slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
