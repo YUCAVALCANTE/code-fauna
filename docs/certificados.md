@@ -46,6 +46,7 @@ Já cadastrados:
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 76 lições |
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
 | `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 6 missões `concluida = true` |
+| `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 6 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
@@ -127,6 +128,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
+| Nautilus.math (`math`) | 6 missões do MVP (lição, previsão, laboratório e transferência), cerca de 30 min cada | **3 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 
