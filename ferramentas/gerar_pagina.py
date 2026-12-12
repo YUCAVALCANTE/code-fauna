@@ -59,9 +59,20 @@ def poster(i, g, big=False):
         <div class="poster-actions">{cta}</div>
       </article>'''
 
-def stop(slugs):
-    dots = "".join(f'<i style="--c:{G[s][3]}"{" class=\"on\"" if G[s][12] else ""}></i>' for s in slugs)
-    return f'<li><span class="dots">{dots}</span><span class="name">{" / ".join(G[s][1] for s in slugs)}</span></li>'
+def stop(slugs, k, tid, conj=("ou", "or")):
+    items = []
+    for j, sl in enumerate(slugs):
+        g = G[sl]
+        live = g[12] is not None
+        st = T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live else T("Em breve", "Coming soon", "span", "tip-st")
+        tip_id = f"tip-{tid}-{k}-{j}"
+        items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]}" aria-describedby="{tip_id}">
+            <span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span>
+            <span class="name">{g[1]}</span>
+            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="img/jogos/{sl}.svg" alt="" width="34" height="34"><span><b>{g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
+          </a>''')
+    sep = T(conj[0], conj[1], "span", "or") if len(slugs) > 1 else ''
+    return f'<li style="--i:{k}"><div class="pair">{sep.join(items)}</div></li>'
 
 TRACKS = [
     ("01", "Desenvolvimento de software", "Software development",
@@ -80,10 +91,12 @@ TRACKS = [
 
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
-    chips = "".join(f'<span class="chip" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</span>' for s in extra)
+    chips = "".join(f'<a class="chip" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
+    conj = ("e", "and") if num == "02" else ("ou", "or")
+    stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
     return f'''      <li class="track">
         <div class="track-head"><span class="tno">{num}</span><div>{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
-        <ol class="route">{"".join(stop(r) for r in route)}</ol>
+        <div class="route-wrap"><ol class="route" style="--n:{len(route)}"><span class="rail" aria-hidden="true"><span class="flow"></span><span class="spark"></span></span>{stops}</ol></div>
         <p class="extra">{T(xpt, xen, "span")}{chips}</p>
       </li>'''
 
@@ -139,7 +152,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=3">
+<link rel="stylesheet" href="css/code-fauna.css?v=4">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -258,6 +271,11 @@ page = f'''<!doctype html>
     var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
+    var tracks = document.querySelectorAll('.track');
+    if ('IntersectionObserver' in window) {{
+      var io = new IntersectionObserver(function (es) {{ es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: .2 }});
+      tracks.forEach(function (t) {{ io.observe(t); }});
+    }} else {{ tracks.forEach(function (t) {{ t.classList.add('in'); }}); }}
   }})();
 </script>
 </body>
