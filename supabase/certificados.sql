@@ -37,6 +37,8 @@ create table if not exists public.certificado_cursos (
 alter table public.certificado_cursos enable row level security;
 drop policy if exists "ler cursos" on public.certificado_cursos;
 create policy "ler cursos" on public.certificado_cursos for select to anon, authenticated using (true);
+-- Sem este grant a política acima não basta: o projeto não dá permissão automática às tabelas novas.
+grant select on public.certificado_cursos to anon, authenticated;
 
 -- Cursos com certificado hoje. Cada jogo novo acrescenta a sua linha (ver docs/certificados.md).
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values
@@ -62,6 +64,8 @@ create index if not exists certificados_codigo_sem_traco on public.certificados 
 alter table public.certificados enable row level security;
 drop policy if exists "ler os proprios certificados" on public.certificados;
 create policy "ler os proprios certificados" on public.certificados for select to authenticated using (auth.uid() = user_id);
+-- Leitura dos próprios certificados (tela "meus certificados", usada pelo Morpho.ux).
+grant select on public.certificados to authenticated;
 
 -- ---------- Código: CF-SIGLA-XXXX-XXXX (alfabeto sem I, L, O, U para não confundir) ----------
 create or replace function public._codigo_certificado(p_sigla text)
