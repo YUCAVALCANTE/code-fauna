@@ -15,6 +15,14 @@
 | [GDD Mantis.sec](gdd/mantis-sec.md) | Segurança cibernética defensiva · Louva-a-deus · Cyberpunk neon noir |
 | [GDD Nautilus.math](gdd/nautilus-math.md) | Matemática computacional · Náutilo · Arte generativa |
 | [GDD Finch.stat](gdd/finch-stat.md) | Estatística · Tentilhão · Caderno naturalista interativo |
+| [GDD Octopus.alg](gdd/octopus-alg.md) | Algoritmos e estruturas de dados · Polvo · ainda sem desenvolvimento |
+| [GDD Ant.api](gdd/ant-api.md) | Back-end e APIs · Formiga · ainda sem desenvolvimento |
+| [GDD Gecko.test](gdd/gecko-test.md) | Qualidade e testes de software · Lagartixa · ainda sem desenvolvimento |
+| [GDD Orca.ml](gdd/orca-ml.md) | Engenharia de IA, MLOps e LLMOps · Orca · ainda sem desenvolvimento |
+| [GDD Bison.sys](gdd/bison-sys.md) | Arquitetura de computadores · Bisão · ainda sem desenvolvimento |
+| [GDD Falcon.cloud](gdd/falcon-cloud.md) | Cloud e sistemas distribuídos · Falcão · ainda sem desenvolvimento |
+| [GDD Chameleon.product](gdd/chameleon-product.md) | Gestão de produtos digitais · Camaleão · ainda sem desenvolvimento |
+| [GDD Owl.bi](gdd/owl-bi.md) | Business Intelligence · Coruja · ainda sem desenvolvimento |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |
 | [Certificados](certificados.md) | Certificado com código de validação e QR: regras, validador e como integrar cada jogo |
 | [GDD Morpho.ux](gdd/morpho-ux.md) | Studio Experiences · Design de interfaces e experiência (UI/UX) · Borboleta-azul · Ilustração editorial modular |
@@ -24,6 +32,8 @@ Os GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab são a versão 1.0 e não m
 O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mestre: ele é o 11º jogo da coleção ([decisão 0011](../decisoes/0011-finch-stat-decimo-primeiro-jogo.md)).
 
 O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
+
+A coleção está planejada com 31 jogos. Os oito GDDs de Octopus.alg a Owl.bi (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
 
 ## Histórico
 
