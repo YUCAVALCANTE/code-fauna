@@ -139,7 +139,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=2">
+<link rel="stylesheet" href="css/code-fauna.css?v=3">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -236,7 +236,12 @@ page = f'''<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p class="foot-claim" lang="en">Different worlds.<br>Different languages.<br><em>One journey.</em></p>
-    {T("Code Fauna é um projeto independente de Yury Cavalcante. Sem anúncios, sem vidas e sem pressa.", "Code Fauna is an independent project by Yury Cavalcante. No ads, no lives, no rush.", "p", "foot-note")}
+    <ul class="promises">
+      <li>{T("Grátis, sem anúncios", "Free, no ads", "b")}{T("Todos os jogos são gratuitos e nenhum exibe propaganda.", "Every game is free and none shows ads.", "span")}</li>
+      <li>{T("Errar faz parte", "Mistakes are part of it", "b")}{T("Não existem vidas para perder: o erro vira explicação e você tenta de novo.", "There are no lives to lose: a mistake becomes an explanation and you try again.", "span")}</li>
+      <li>{T("No seu ritmo", "At your own pace", "b")}{T("Sem relógio e sem pressa. Você para e volta quando quiser.", "No timer, no rush. Stop and come back whenever you like.", "span")}</li>
+    </ul>
+    {T("Code Fauna é um projeto independente de Yury Cavalcante.", "Code Fauna is an independent project by Yury Cavalcante.", "p", "foot-note")}
   </div>
 </footer>
 

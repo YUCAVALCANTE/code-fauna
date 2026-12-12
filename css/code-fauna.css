@@ -135,7 +135,13 @@ section { padding: 110px 0; }
 .foot { padding: 90px 0 60px; border-top: 1px solid var(--line); }
 .foot-claim { margin: 0 0 26px; font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -.02em; }
 .foot-claim em { color: var(--gold); font-weight: 300; }
+.promises { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.promises li { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--line); }
+.promises li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+.promises b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--gold); margin-bottom: 4px; }
+.promises span { color: var(--cream-2); font-size: .95rem; }
 .foot-note { color: var(--muted); margin: 0; font-size: .92rem; }
+@media (max-width: 760px) { .promises { grid-template-columns: 1fr; } .promises li + li { padding-left: 0; border-left: 0; } }
 
 /* ---------- telas menores ---------- */
 @media (max-width: 1000px) {
