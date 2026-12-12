@@ -3,6 +3,7 @@
 - **Data:** 12/12/2026
 - **Situação:** aprovada por Yury Cavalcante (enviou os GDDs conceituais v1.0 e definiu que, por enquanto, os jogos ganham só o repositório e um cartão pequeno)
 - **Revisão de 12/12/2026:** o total passou de 31 para 33 jogos, conforme o portfólio completo do autor (23 Core Learning Games e 10 Studio Experiences), e chegaram mais 13 GDDs.
+- **Substituída em parte pela [0013](0013-portfolio-oficial-cinco-trilhas.md):** os jogos futuros agora têm número do portfólio e aparecem nas trilhas como "futuro".
 - **Produtos afetados:** os 21 jogos da tabela abaixo (novos); planejamento da coleção
 
 ## Situação anterior
