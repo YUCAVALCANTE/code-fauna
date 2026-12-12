@@ -188,6 +188,10 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .chip { display: inline-flex; align-items: center; gap: 7px; border: 1px dashed var(--c); color: var(--cream); border-radius: 999px; padding: 3px 11px 3px 4px; font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
 .chip:hover, .chip:focus-visible { background: color-mix(in srgb, var(--c) 18%, transparent); transform: translateY(-2px); }
 .chip img { width: 18px; height: 18px; border-radius: 5px; }
+.chip.live { border-style: solid; }
+.tracks-studio { margin-top: 22px; }
+.stop.ementa .ring { border-color: var(--c); }
+.legend i.ementa { border-color: var(--gold); }
 .legend { display: flex; gap: 20px; font-size: .85rem; color: var(--muted); margin: -22px 0 26px; }
 .legend > span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 16px; height: 16px; border-radius: 5px; border: 2px dashed var(--cream); display: inline-block; }
