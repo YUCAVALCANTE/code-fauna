@@ -11,4 +11,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0003](0003-ampliacao-para-dez-jogos.md) | Ampliação da coleção para dez jogos | Aprovada |
 | [0004](0004-silk-web-alem-do-gdd.md) | Silk.web: o que o jogo publicado fez além do GDD | Aprovada |
 | [0005](0005-motor-compartilhado.md) | Motor compartilhado entre os jogos | Aberta |
+| [0006](0006-hermit-rs-execucao-de-rust.md) | Hermit.rs: como o jogo compila e roda Rust | Aprovada |
 | [0007](0007-prototipo-do-sepia-lab.md) | Protótipo do Sepia.lab: cinco missões e arte nova | Proposta |
