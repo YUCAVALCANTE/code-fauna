@@ -101,6 +101,9 @@ section { padding: 110px 0; }
 .poster.big h3 { font-size: clamp(2.8rem, 5vw, 4.2rem); }
 .poster.big::after { width: 360px; height: 360px; right: -90px; bottom: -120px; }
 .poster .art { position: absolute; right: 6px; top: 52px; width: min(42%, 250px); height: auto; z-index: -1; pointer-events: none; }
+.poster.wide { grid-column: 1 / -1; min-height: 380px; }
+.poster.wide > :not(.art):not(.poster-top) { max-width: 46%; }
+.poster.wide .art { width: min(52%, 620px); right: 28px; top: 50%; transform: translateY(-50%); }
 
 /* ---------- trilhas ---------- */
 .tracks-sec { background: var(--moss); }
@@ -264,5 +267,7 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .stop:hover .tip, .stop:focus-visible .tip, .route li:first-child .stop:hover .tip, .route li:last-child .stop:hover .tip { transform: translate(0,0) scale(1); }
   .tip::after, .route li:first-child .tip::after, .route li:last-child .tip::after { left: 21px; right: auto; }
   .poster, .poster.big { min-height: 0; }
+  .poster.wide > :not(.art):not(.poster-top) { max-width: none; }
+  .poster.wide .art { width: 72%; right: -4%; top: 34px; transform: none; opacity: .5; }
   .lede .big { font-size: 1.22rem; }
 }
