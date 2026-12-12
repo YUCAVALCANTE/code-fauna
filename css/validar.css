@@ -26,6 +26,6 @@
 .v-meta dt { opacity: .6; font-size: .78rem; } .v-meta dd { margin: 0; font-weight: 600; }
 .v-cod { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; }
 .v-nota { margin-top: 28px; font-size: .88rem; color: var(--muted); max-width: 60ch; }
-.v-rodape { padding-top: 18px; padding-bottom: 30px; font-size: .9rem; color: var(--muted); }
+.v-rodape { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 18px; padding-bottom: 30px; font-size: .9rem; color: var(--muted); }
 .validar > .wrap { width: 100%; }
 @media (max-width: 520px) { .v-linha button { flex: 1 1 100%; } }
