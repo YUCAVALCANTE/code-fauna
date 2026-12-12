@@ -43,6 +43,7 @@ Já cadastrados:
 | `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
+| `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Silk.web e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
