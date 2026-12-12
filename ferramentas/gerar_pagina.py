@@ -38,8 +38,13 @@ GAMES = [
      "Protect what matters.", "louva-a-deus", "mantis", "Cyberpunk neon noir", "Neon noir cyberpunk", None, "", ""),
     ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
      "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None, "", ""),
+    # 11º jogo, depois do documento mestre v2.0 (decisão 0011)
+    ("finch-stat", "Finch.stat", "#23413a", "#e2b27c", "#f7f4ea", "Estatística", "Statistics",
+     "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", None,
+     "Na Reserva Avelã, você investiga com o tentilhão Finch: observa a variação, simula o acaso, mede a incerteza e defende conclusões diante do conselho. Estatística do zero, sem programar.",
+     "At Avelã Reserve, you investigate alongside Finch the finch: observe variation, simulate chance, measure uncertainty and defend conclusions before the council. Statistics from zero, no coding."),
 ]
-# Studio Experiences: experiências especiais, fora das trilhas e da numeração dos dez jogos (decisão 0008)
+# Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
     ("morpho-ux", "Morpho.ux", "#18304e", "#18a6c5", "#faf9f5", "Design de interfaces e experiência (UI/UX)", "Interface and experience design (UI/UX)",
      "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", "/morpho-ux/",
@@ -52,12 +57,13 @@ ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos
 ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520)}
 # Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
-               "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210)}.items():
+               "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
+               "finch-stat": (322, 168)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("mole-sql", "beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("mole-sql", "beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "finch-stat", "morpho-ux")}
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -115,7 +121,7 @@ TRACKS = [
     ("02", "Dados e inteligência artificial", "Data and AI",
      "Formular perguntas, guardar e mover dados, construir e avaliar modelos.",
      "Ask questions, store and move data, build and evaluate models.",
-     [["coral-py", "sepia-lab"], ["mole-sql"], ["beaver-flow"]], ["nautilus-math"], "Em paralelo", "Alongside"),
+     [["coral-py", "sepia-lab"], ["mole-sql"], ["beaver-flow"]], ["nautilus-math", "finch-stat"], "Em paralelo", "Alongside"),
     ("03", "Sistemas e infraestrutura", "Systems and infrastructure",
      "Terminal, redes e proteção: manter tudo funcionando e seguro.",
      "Terminal, networks and protection: keep everything running and safe.",
@@ -242,10 +248,10 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
-<meta name="description" content="Code Fauna: dez jogos gratuitos, bilíngues e open source para aprender ciência da computação, da lógica à IA, da programação à infraestrutura e à matemática.">
+<meta name="description" content="Code Fauna: onze jogos gratuitos, bilíngues e open source para aprender ciência da computação, da lógica à IA, da programação à infraestrutura e à matemática.">
 <meta name="theme-color" content="#0d1611">
 <meta property="og:title" content="Code Fauna">
-<meta property="og:description" content="Different worlds. Different languages. One journey. Dez jogos gratuitos e open source para aprender tecnologia.">
+<meta property="og:description" content="Different worlds. Different languages. One journey. Onze jogos gratuitos e open source para aprender tecnologia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yucavalcante.com/code-fauna/">
 <meta property="og:site_name" content="Code Fauna">
@@ -288,13 +294,13 @@ page = f'''<!doctype html>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
   </nav>
-  <div class="corner tl">Nº 01 — 10</div>
+  <div class="corner tl">Nº 01 — 11</div>
   <div class="corner tr" data-pt="Edição 2026 · PT / EN" data-en="2026 edition · PT / EN">Edição 2026 · PT / EN</div>
   <div class="hero-in">
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("Dez jogos gratuitos e open source para aprender tecnologia jogando, e uma experiência especial de design. Cada um é um mundo com mascote, arte e história próprios.", "Ten free, open source games to learn tech by playing, plus a special design experience. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("Onze jogos gratuitos e open source para aprender tecnologia jogando, e uma experiência especial de design. Cada um é um mundo com mascote, arte e história próprios.", "Eleven free, open source games to learn tech by playing, plus a special design experience. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#jogos" data-pt="Explorar os mundos" data-en="Explore the worlds">Explorar os mundos</a><a class="btn" href="#manifesto" data-pt="Por que existimos" data-en="Why we exist">Por que existimos</a></div>
   </div>
   <div class="strip" aria-label="Os jogos da coleção">{icons_strip}</div>
@@ -326,7 +332,7 @@ page = f'''<!doctype html>
   <section id="jogos" class="games" aria-labelledby="t-jogos">
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
+      <h2 id="t-jogos" class="display" data-pt="Onze mundos. Onze linguagens." data-en="Eleven worlds. Eleven languages.">Onze mundos. Onze linguagens.</h2>
       {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Quatro já estão no ar; os outros já têm site com a ementa e ficam jogáveis aos poucos.", "Each game has its own name, mascot, art and story. Four are live; the others already have a site with their syllabus and become playable gradually.", "p", "note")}
       <div class="posters-big">
 {chr(10).join(poster(GAMES.index(g) + 1, g, True) for g in GAMES if g[12])}
@@ -338,7 +344,7 @@ page = f'''<!doctype html>
         <div class="studio-head">
           {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Fora das trilhas e sem pré-requisitos: projetos autônomos da Code Fauna que você pode jogar antes, durante ou depois dos dez jogos.", "Outside the tracks and with no prerequisites: standalone Code Fauna projects you can play before, during or after the ten games.", "p", "note")}
+          {T("Fora das trilhas e sem pré-requisitos: projetos autônomos da Code Fauna que você pode jogar antes, durante ou depois dos onze jogos.", "Outside the tracks and with no prerequisites: standalone Code Fauna projects you can play before, during or after the eleven games.", "p", "note")}
         </div>
 {chr(10).join(poster(0, g, True, True, no="Studio · 01") for g in STUDIO)}
       </div>

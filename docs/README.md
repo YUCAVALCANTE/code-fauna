@@ -2,7 +2,7 @@
 
 | Documento | Conteúdo |
 |---|---|
-| [Documento mestre v2.0](documento-mestre.md) | Visão, marca, filosofia, os dez jogos, trilhas, governança, roadmap e decisões em aberto |
+| [Documento mestre v2.0](documento-mestre.md) | Visão, marca, filosofia, os jogos (adendo do 11º, Finch.stat, na seção 13-A), trilhas, governança, roadmap e decisões em aberto |
 | [Project Overview](project-overview.md) | Resumo institucional da coleção (v1, com os quatro jogos originais) |
 | [GDD Coral.py](gdd/coral-py.md) | Python e análise de dados · Cobra-coral · Pixel Art 8-bit |
 | [GDD Silk.web](gdd/silk-web.md) | HTML, CSS e JavaScript · Aranha · Isométrico vetorial 2.5D |
@@ -14,13 +14,16 @@
 | [GDD Tern.net](gdd/tern-net.md) | Redes de computadores · Andorinha-do-mar · Minimalismo geométrico |
 | [GDD Mantis.sec](gdd/mantis-sec.md) | Segurança cibernética defensiva · Louva-a-deus · Cyberpunk neon noir |
 | [GDD Nautilus.math](gdd/nautilus-math.md) | Matemática computacional · Náutilo · Arte generativa |
+| [GDD Finch.stat](gdd/finch-stat.md) | Estatística · Tentilhão · Caderno naturalista interativo |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |
 | [Certificados](certificados.md) | Certificado com código de validação e QR: regras, validador e como integrar cada jogo |
 | [GDD Morpho.ux](gdd/morpho-ux.md) | Studio Experiences · Design de interfaces e experiência (UI/UX) · Borboleta-azul · Ilustração editorial modular |
 
 Os GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab são a versão 1.0 e não mudaram na v2.0 do mestre. Os seis GDDs novos são a versão 1.0 de cada jogo, de dezembro de 2026.
 
-O Morpho.ux não é um dos dez jogos: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
+O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mestre: ele é o 11º jogo da coleção ([decisão 0011](../decisoes/0011-finch-stat-decimo-primeiro-jogo.md)).
+
+O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
 ## Histórico
 

@@ -18,6 +18,8 @@ Dez universos interativos para aprender ciência da computação, da lógica à 
 
 Documento de visão institucional e expansão do portfólio. Coral.py é publicado; os outros nove jogos são propostas conceituais a validar.
 
+> **Adendo de 12/12/2026 ([decisão 0011](../decisoes/0011-finch-stat-decimo-primeiro-jogo.md)):** o Finch.stat (estatística) entrou depois desta versão como 11º jogo da coleção. Ele está na seção 13-A, na tabela da seção 02 e na trilha de dados. Onde o texto original diz "dez jogos", leia junto com este adendo.
+
 **00 / CODE FAUNA**
 
 # Guia de leitura
@@ -30,6 +32,7 @@ Este documento consolida o programa Code Fauna sem substituir os GDDs individuai
 | 04–07     | Coral.py, Silk.web, Hermit.rs e Sepia.lab          |
 | 08–10     | Mole.sql, Beaver.flow e Mantis.sec                 |
 | 11–13     | Tern.net, Raven.sh e Nautilus.math                 |
+| 13-A      | Finch.stat (adendo, decisão 0011)                  |
 | 14        | Trilhas integradas e projetos transversais         |
 | 15        | Experiência, acessibilidade e comunidade           |
 | 16        | Governança e conhecimento aberto                   |
@@ -81,6 +84,7 @@ Code remete à programação, aos algoritmos e à construção de soluções; Fa
 | Tern.net      | Andorinha-do-mar · Geometria      | Redes de computadores         |
 | Raven.sh      | Corvo · Retrocomputação CRT       | Linux, Git e DevOps           |
 | Nautilus.math | Náutilo · Arte generativa         | Matemática computacional      |
+| Finch.stat    | Tentilhão · Caderno naturalista   | Estatística (adendo 0011)     |
 
 ## Uma marca, dez experiências
 
@@ -398,6 +402,34 @@ Representar problemas em linguagem matemática, calcular e interpretar resultado
 
 MVP: conjuntos, vetores e transformações em 2D. Introduzir formalização após manipulação visual; não confundir aproximação gráfica com demonstração matemática.
 
+**13-A / CODE FAUNA · ADENDO (DECISÃO 0011)**
+
+# Finch.stat
+
+Observe. Question. Infer. \| Projeto conceitual
+
+Tentilhão · Caderno naturalista interativo · Estatística. Na Reserva Avelã, um conselho científico precisa decidir sobre conservação, mas os levantamentos divergem entre regiões, estações e instrumentos. O tentilhão Finch acompanha o jogador, um pesquisador aprendiz, na reconstrução da confiança nas evidências. Não há vilão: os obstáculos são ruído, vieses, recursos limitados e conclusões precipitadas; uma conclusão inconclusiva bem fundamentada é uma vitória legítima.
+
+## Arte e mecânica
+
+Pranchas de campo, ilustração botânica editorial, mapas topográficos e gráficos animados, na paleta verde floresta, marfim, grafite, ocre e azul ardósia. O ciclo de cada investigação tem seis etapas: perguntar, coletar, explorar, inferir, comunicar e revisar. Simulações permitem repetir experiências e distinguir um resultado particular de um comportamento de longo prazo. Gráficos sempre têm título, unidades, legenda e alternativa em texto ou tabela.
+
+## Currículo proposto · 16 mundos
+
+Observe: 01 Field Notes — pergunta, população e variáveis; 02 Survey — amostragem e vieses; 03 Shape — centro, dispersão e distribuições; 04 Relations — associação, correlação e confundimento. Experiment: 05 Chance — probabilidade; 06 Models — distribuições; 07 Repetition — Monte Carlo e lei dos grandes números; 08 Sampling Lab — distribuições amostrais e TCL. Infer: 09 Estimate — intervalos de confiança; 10 Resample — bootstrap e permutação; 11 Hypotheses — testes, p-valor e poder; 12 Compare — comparação de grupos. Advise: 13 Regression; 14 Experiment Design; 15 Bayes; 16 Evidence — síntese e relatório.
+
+## Missão de referência
+
+O levantamento desigual: a reserva tem 100 locais, 80 no bosque e 20 no campo, e um observador só visita os locais perto da trilha. Com orçamento de 20 visitas, o jogador compara estratégias de amostragem, percebe o risco de subcobertura e explicita população, seleção aleatória e limites de generalização.
+
+## Resultado educacional e projeto final
+
+Descrever dados, modelar incerteza, estimar e testar com critérios definidos antes de olhar os resultados, e comunicar conclusões proporcionais à evidência. Projeto final: "O estado da Reserva Avelã", relatório avaliado por rubrica (pergunta e desenho, exploração, inferência, interpretação, comunicação), que separa associação de efeito causal.
+
+## Recorte inicial e critérios de validação
+
+MVP: mundos 01–04, diário de campo, mapa e bancada de gráficos. Revisão por especialista em estatística antes de ampliar. Não confundir XP ou tempo de sessão com aprendizagem; todos os números das missões são cenários simulados e rotulados como tal.
+
 **14 / CODE FAUNA**
 
 # Trilhas integradas da coleção
@@ -410,7 +442,7 @@ Coral.py ou Sepia.lab → Silk.web → Hermit.rs → Raven.sh. A progressão con
 
 ## Trilha de dados e inteligência artificial
 
-Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math em paralelo. A sequência integra análise, estatística, armazenamento, pipelines e fundamentos matemáticos de modelos. O objetivo é formular perguntas, preparar dados, construir modelos e avaliar resultados.
+Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math e Finch.stat em paralelo (Finch.stat como aprofundamento de estatística, adendo 0011). A sequência integra análise, estatística, armazenamento, pipelines e fundamentos matemáticos de modelos. O objetivo é formular perguntas, preparar dados, construir modelos e avaliar resultados.
 
 ## Trilha de sistemas e infraestrutura
 
