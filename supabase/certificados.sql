@@ -46,7 +46,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('lab', 'SPL', 'Sepia.lab · Lógica, dados e IA',            'Sepia.lab · Logic, data and AI',            'progresso_sepia', 'missoes', 'concluida', 20),
   ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript',         'Silk.web · HTML, CSS and JavaScript',       'progresso_web',   'done',    null,        76),
   ('py',  'CPY', 'Coral.py · Python e dados',                 'Coral.py · Python and data',                'progresso',       'done',    null,        48),
-  ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 4)
+  ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 4),
+  ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL',          'Mole.sql · Databases and SQL',              'progresso_sql',   'missoes', 'concluida', 6)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

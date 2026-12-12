@@ -45,12 +45,13 @@ Já cadastrados:
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 76 lições |
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
+| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 6 missões `concluida = true` |
 
-Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Mole.sql e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
+Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
 ```sql
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL', 'Mole.sql · Databases and SQL', 'progresso_sql', '<chave>', null, <minimo>)
+values ('flow', 'BFL', 'Beaver.flow · Engenharia de dados', 'Beaver.flow · Data engineering', 'progresso_flow', '<chave>', null, <minimo>)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 ```
@@ -125,6 +126,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
 | Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
+| Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 
