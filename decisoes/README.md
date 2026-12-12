@@ -15,3 +15,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0007](0007-prototipo-do-sepia-lab.md) | Protótipo do Sepia.lab: cinco missões e arte nova | Proposta |
 | [0008](0008-morpho-ux-studio-experiences.md) | Morpho.ux e a categoria Studio Experiences | Aprovada |
 | [0009](0009-licencas-da-colecao.md) | Licenças da coleção: AGPL-3.0, CC BY-NC-SA 4.0 e política de marca | Aprovada |
+| [0010](0010-tern-net-antecipado.md) | Tern.net: início antecipado com a página da ementa | Aprovada |
