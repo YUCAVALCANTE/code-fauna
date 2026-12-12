@@ -23,6 +23,19 @@
 | [GDD Falcon.cloud](gdd/falcon-cloud.md) | Cloud e sistemas distribuídos · Falcão · ainda sem desenvolvimento |
 | [GDD Chameleon.product](gdd/chameleon-product.md) | Gestão de produtos digitais · Camaleão · ainda sem desenvolvimento |
 | [GDD Owl.bi](gdd/owl-bi.md) | Business Intelligence · Coruja · ainda sem desenvolvimento |
+| [GDD Axolotl.dl](gdd/axolotl-dl.md) | Deep learning · Axolote · ainda sem desenvolvimento |
+| [GDD Raccoon.ml](gdd/raccoon-ml.md) | Machine learning clássico · Guaxinim · ainda sem desenvolvimento |
+| [GDD Elephant.gov](gdd/elephant-gov.md) | Governança de dados · Elefante · ainda sem desenvolvimento |
+| [GDD Firefly.ino](gdd/firefly-ino.md) | Arduino, eletrônica e IoT · Vagalume · ainda sem desenvolvimento |
+| [GDD Heron.arch](gdd/heron-arch.md) | Arquitetura de software · Garça · ainda sem desenvolvimento |
+| [GDD Koala.app](gdd/koala-app.md) | Desenvolvimento mobile · Coala · ainda sem desenvolvimento |
+| [GDD Capybara.digital](gdd/capybara-digital.md) | Letramento digital · Capivara · ainda sem desenvolvimento |
+| [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha · ainda sem desenvolvimento |
+| [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · ainda sem desenvolvimento |
+| [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · ainda sem desenvolvimento |
+| [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · ainda sem desenvolvimento |
+| [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · ainda sem desenvolvimento |
+| [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |
 | [Certificados](certificados.md) | Certificado com código de validação e QR: regras, validador e como integrar cada jogo |
 | [GDD Morpho.ux](gdd/morpho-ux.md) | Studio Experiences · Design de interfaces e experiência (UI/UX) · Borboleta-azul · Ilustração editorial modular |
@@ -33,7 +46,7 @@ O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mes
 
 O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
-A coleção está planejada com 31 jogos. Os oito GDDs de Octopus.alg a Owl.bi (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
+A coleção está planejada com 33 jogos (23 Core Learning Games e 10 Studio Experiences). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
 
 ## Histórico
 

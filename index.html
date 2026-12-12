@@ -322,7 +322,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=12">
+<link rel="stylesheet" href="css/code-fauna.css?v=13">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -582,10 +582,11 @@
         <div class="futuros-head">
           <p class="eyebrow" data-pt="O que vem aí" data-en="What&#x27;s coming">O que vem aí</p>
           <h3 class="studio-title" data-pt="Próximos mundos" data-en="Next worlds">Próximos mundos</h3>
-          <p class="note" data-pt="A coleção está planejada com 31 jogos. Estes já têm o roteiro escrito e entram na fila aos poucos, ainda sem data e sem página." data-en="The collection is planned at 31 games. These already have their design written and join the queue gradually, with no date or page yet.">A coleção está planejada com 31 jogos. Estes já têm o roteiro escrito e entram na fila aos poucos, ainda sem data e sem página.</p>
+          <p class="note" data-pt="A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página." data-en="The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.">A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.</p>
         </div>
+        <h4 class="futuros-grupo" data-pt="Jogos principais" data-en="Core games">Jogos principais</h4>
         <ul class="futuros-lista">
-        <li class="futuro" style="--bg:#3a1f4a;--acc:#f08fb0;--ink:#fbeef3">
+        <li class="futuro" id="octopus-alg" style="--bg:#3a1f4a;--acc:#f08fb0;--ink:#fbeef3">
           <img src="img/jogos/futuros/octopus-alg.svg" alt="" title="polvo" width="48" height="48" loading="lazy">
           <div>
             <h4>Octopus.alg</h4>
@@ -594,7 +595,7 @@
             <p class="tags" data-pt="Algoritmos e estruturas de dados" data-en="Algorithms and data structures">Algoritmos e estruturas de dados</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#2e2a1c;--acc:#e7b04a;--ink:#f6eedb">
+        <li class="futuro" id="ant-api" style="--bg:#2e2a1c;--acc:#e7b04a;--ink:#f6eedb">
           <img src="img/jogos/futuros/ant-api.svg" alt="" title="formiga" width="48" height="48" loading="lazy">
           <div>
             <h4>Ant.api</h4>
@@ -603,7 +604,7 @@
             <p class="tags" data-pt="Back-end e APIs" data-en="Back-end and APIs">Back-end e APIs</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#163a2e;--acc:#8fe08a;--ink:#ecf8ea">
+        <li class="futuro" id="gecko-test" style="--bg:#163a2e;--acc:#8fe08a;--ink:#ecf8ea">
           <img src="img/jogos/futuros/gecko-test.svg" alt="" title="lagartixa" width="48" height="48" loading="lazy">
           <div>
             <h4>Gecko.test</h4>
@@ -612,7 +613,7 @@
             <p class="tags" data-pt="Qualidade e testes de software" data-en="Software quality and testing">Qualidade e testes de software</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#0f2a3d;--acc:#7fd0e8;--ink:#e9f5fa">
+        <li class="futuro" id="orca-ml" style="--bg:#0f2a3d;--acc:#7fd0e8;--ink:#e9f5fa">
           <img src="img/jogos/futuros/orca-ml.svg" alt="" title="orca" width="48" height="48" loading="lazy">
           <div>
             <h4>Orca.ml</h4>
@@ -621,7 +622,7 @@
             <p class="tags" data-pt="Engenharia de IA, MLOps e LLMOps" data-en="AI engineering, MLOps and LLMOps">Engenharia de IA, MLOps e LLMOps</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#3b2416;--acc:#d9a066;--ink:#f6ebdc">
+        <li class="futuro" id="bison-sys" style="--bg:#3b2416;--acc:#d9a066;--ink:#f6ebdc">
           <img src="img/jogos/futuros/bison-sys.svg" alt="" title="bisão" width="48" height="48" loading="lazy">
           <div>
             <h4>Bison.sys</h4>
@@ -630,7 +631,7 @@
             <p class="tags" data-pt="Arquitetura de computadores" data-en="Computer architecture">Arquitetura de computadores</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#1d3557;--acc:#f2b44a;--ink:#edf3fa">
+        <li class="futuro" id="falcon-cloud" style="--bg:#1d3557;--acc:#f2b44a;--ink:#edf3fa">
           <img src="img/jogos/futuros/falcon-cloud.svg" alt="" title="falcão" width="48" height="48" loading="lazy">
           <div>
             <h4>Falcon.cloud</h4>
@@ -639,7 +640,64 @@
             <p class="tags" data-pt="Cloud e sistemas distribuídos" data-en="Cloud and distributed systems">Cloud e sistemas distribuídos</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#24204a;--acc:#7ad0b8;--ink:#f4f1ff">
+        <li class="futuro" id="axolotl-dl" style="--bg:#231a45;--acc:#5fe0e6;--ink:#efeafd">
+          <img src="img/jogos/futuros/axolotl-dl.svg" alt="" title="axolote" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Axolotl.dl</h4>
+            <p class="slogan" lang="en">Build networks. Understand learning.</p>
+            <p class="resumo" data-pt="De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo." data-en="From tensors and gradients to CNNs, attention and transformers, restoring a neural network module by module.">De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.</p>
+            <p class="tags" data-pt="Deep learning" data-en="Deep learning">Deep learning</p>
+          </div>
+        </li>
+        <li class="futuro" id="raccoon-ml" style="--bg:#1e1f4a;--acc:#f0b44c;--ink:#f1efe6">
+          <img src="img/jogos/futuros/raccoon-ml.svg" alt="" title="guaxinim" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Raccoon.ml</h4>
+            <p class="slogan" lang="en">Learn patterns. Test predictions.</p>
+            <p class="resumo" data-pt="Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso." data-en="Regression, trees, validation and metrics, telling useful patterns from the ones that appear by chance.">Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso.</p>
+            <p class="tags" data-pt="Machine learning clássico" data-en="Classical machine learning">Machine learning clássico</p>
+          </div>
+        </li>
+        <li class="futuro" id="elephant-gov" style="--bg:#16352a;--acc:#d6a443;--ink:#f1ecdc">
+          <img src="img/jogos/futuros/elephant-gov.svg" alt="" title="elefante" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Elephant.gov</h4>
+            <p class="slogan" lang="en">Build trust in information.</p>
+            <p class="resumo" data-pt="Catálogo, qualidade, linhagem, privacidade e governança de modelos, para confiar no que os dados dizem." data-en="Catalog, quality, lineage, privacy and model governance, so you can trust what the data says.">Catálogo, qualidade, linhagem, privacidade e governança de modelos, para confiar no que os dados dizem.</p>
+            <p class="tags" data-pt="Governança de dados" data-en="Data governance">Governança de dados</p>
+          </div>
+        </li>
+        <li class="futuro" id="firefly-ino" style="--bg:#102a1c;--acc:#e8f060;--ink:#eef7e6">
+          <img src="img/jogos/futuros/firefly-ino.svg" alt="" title="vagalume" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Firefly.ino</h4>
+            <p class="slogan" lang="en">Code the physical world.</p>
+            <p class="resumo" data-pt="Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados." data-en="From the first LED to sensors, motors, ESP32 and MQTT, relighting the forest with simulated circuits.">Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.</p>
+            <p class="tags" data-pt="Arduino, eletrônica e IoT" data-en="Arduino, electronics and IoT">Arduino, eletrônica e IoT</p>
+          </div>
+        </li>
+        <li class="futuro" id="heron-arch" style="--bg:#123c44;--acc:#f1e6c8;--ink:#eef5f4">
+          <img src="img/jogos/futuros/heron-arch.svg" alt="" title="garça" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Heron.arch</h4>
+            <p class="slogan" lang="en">Design systems that last.</p>
+            <p class="resumo" data-pt="Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce." data-en="Modularity, patterns, DDD, services and ADRs, weighing the cost of each choice in a growing city.">Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.</p>
+            <p class="tags" data-pt="Arquitetura de software" data-en="Software architecture">Arquitetura de software</p>
+          </div>
+        </li>
+        <li class="futuro" id="koala-app" style="--bg:#17305a;--acc:#ff8a6b;--ink:#eef3fb">
+          <img src="img/jogos/futuros/koala-app.svg" alt="" title="coala" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Koala.app</h4>
+            <p class="slogan" lang="en">Create for a mobile world.</p>
+            <p class="resumo" data-pt="De uma tela estática a um app com estado, navegação, dados e acessibilidade, com Flutter e Dart." data-en="From a static screen to an app with state, navigation, data and accessibility, using Flutter and Dart.">De uma tela estática a um app com estado, navegação, dados e acessibilidade, com Flutter e Dart.</p>
+            <p class="tags" data-pt="Desenvolvimento mobile" data-en="Mobile development">Desenvolvimento mobile</p>
+          </div>
+        </li>
+        </ul>
+        <h4 class="futuros-grupo" data-pt="Studio Experiences" data-en="Studio Experiences">Studio Experiences</h4>
+        <ul class="futuros-lista">
+        <li class="futuro" id="chameleon-product" style="--bg:#24204a;--acc:#7ad0b8;--ink:#f4f1ff">
           <img src="img/jogos/futuros/chameleon-product.svg" alt="" title="camaleão" width="48" height="48" loading="lazy">
           <div>
             <h4>Chameleon.product</h4>
@@ -648,13 +706,76 @@
             <p class="tags" data-pt="Gestão de produtos digitais" data-en="Digital product management">Gestão de produtos digitais</p>
           </div>
         </li>
-        <li class="futuro" style="--bg:#1a2033;--acc:#e6b347;--ink:#f4ead6">
+        <li class="futuro" id="owl-bi" style="--bg:#1a2033;--acc:#e6b347;--ink:#f4ead6">
           <img src="img/jogos/futuros/owl-bi.svg" alt="" title="coruja" width="48" height="48" loading="lazy">
           <div>
             <h4>Owl.bi</h4>
             <p class="slogan" lang="en">See beyond the numbers.</p>
             <p class="resumo" data-pt="Modelagem, medidas, painéis e narrativa com dados, trocando métricas de vaidade por decisões de negócio." data-en="Modeling, measures, dashboards and data storytelling, trading vanity metrics for business decisions.">Modelagem, medidas, painéis e narrativa com dados, trocando métricas de vaidade por decisões de negócio.</p>
             <p class="tags" data-pt="Business Intelligence" data-en="Business Intelligence">Business Intelligence</p>
+          </div>
+        </li>
+        <li class="futuro" id="capybara-digital" style="--bg:#2f3a2e;--acc:#e08a5f;--ink:#f3efe4">
+          <img src="img/jogos/futuros/capybara-digital.svg" alt="" title="capivara" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Capybara.digital</h4>
+            <p class="slogan" lang="en">Everyone belongs in the digital world.</p>
+            <p class="resumo" data-pt="Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia." data-en="Files, email, public services, scams and everyday AI, for people just getting started with technology.">Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia.</p>
+            <p class="tags" data-pt="Letramento digital" data-en="Digital literacy">Letramento digital</p>
+          </div>
+        </li>
+        <li class="futuro" id="honeybee-auto" style="--bg:#2a2622;--acc:#f2b233;--ink:#f7efdf">
+          <img src="img/jogos/futuros/honeybee-auto.svg" alt="" title="abelha" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Honeybee.auto</h4>
+            <p class="slogan" lang="en">Work smarter, together.</p>
+            <p class="resumo" data-pt="Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho." data-en="Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain.">Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.</p>
+            <p class="tags" data-pt="Automação de processos" data-en="Process automation">Automação de processos</p>
+          </div>
+        </li>
+        <li class="futuro" id="lynx-ai" style="--bg:#1a1d3d;--acc:#c3a6f2;--ink:#f1edfb">
+          <img src="img/jogos/futuros/lynx-ai.svg" alt="" title="lince" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Lynx.ai</h4>
+            <p class="slogan" lang="en">Think with AI. Decide for yourself.</p>
+            <p class="resumo" data-pt="Briefing, prompt, contexto, verificação e privacidade, usando IA no trabalho sem abrir mão do julgamento." data-en="Briefs, prompts, context, verification and privacy, using AI at work without giving up your own judgment.">Briefing, prompt, contexto, verificação e privacidade, usando IA no trabalho sem abrir mão do julgamento.</p>
+            <p class="tags" data-pt="Uso crítico de IA" data-en="Critical use of AI">Uso crítico de IA</p>
+          </div>
+        </li>
+        <li class="futuro" id="otter-ops" style="--bg:#163a5c;--acc:#f5c842;--ink:#eef4fa">
+          <img src="img/jogos/futuros/otter-ops.svg" alt="" title="lontra" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Otter.ops</h4>
+            <p class="slogan" lang="en">Plan. Improve. Deliver.</p>
+            <p class="resumo" data-pt="Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos." data-en="Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks.">Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.</p>
+            <p class="tags" data-pt="Gestão de projetos e operações" data-en="Project and operations management">Gestão de projetos e operações</p>
+          </div>
+        </li>
+        <li class="futuro" id="penguin-money" style="--bg:#173248;--acc:#f0b45a;--ink:#eef5fa">
+          <img src="img/jogos/futuros/penguin-money.svg" alt="" title="pinguim" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Penguin.money</h4>
+            <p class="slogan" lang="en">Understand money. Build your future.</p>
+            <p class="resumo" data-pt="Orçamento, juros, crédito, investimentos e aposentadoria, tomando decisões ao longo das etapas da vida." data-en="Budgeting, interest, credit, investing and retirement, making decisions through the stages of life.">Orçamento, juros, crédito, investimentos e aposentadoria, tomando decisões ao longo das etapas da vida.</p>
+            <p class="tags" data-pt="Educação financeira" data-en="Financial literacy">Educação financeira</p>
+          </div>
+        </li>
+        <li class="futuro" id="squirrel-sheet" style="--bg:#24352a;--acc:#e6cf95;--ink:#f4f0e2">
+          <img src="img/jogos/futuros/squirrel-sheet.svg" alt="" title="esquilo" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Squirrel.sheet</h4>
+            <p class="slogan" lang="en">Organize. Calculate. Discover.</p>
+            <p class="resumo" data-pt="Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais." data-en="Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems.">Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.</p>
+            <p class="tags" data-pt="Planilhas" data-en="Spreadsheets">Planilhas</p>
+          </div>
+        </li>
+        <li class="futuro" id="fox-fin" style="--bg:#2a1f1a;--acc:#e67e3a;--ink:#f7efe4">
+          <img src="img/jogos/futuros/fox-fin.svg" alt="" title="raposa" width="48" height="48" loading="lazy">
+          <div>
+            <h4>Fox.fin</h4>
+            <p class="slogan" lang="en">Model. Forecast. Decide.</p>
+            <p class="resumo" data-pt="Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê." data-en="Assumptions, statements, cash flow, DCF and scenarios, defending a financial model before a committee.">Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê.</p>
+            <p class="tags" data-pt="Modelagem financeira e valuation" data-en="Financial modeling and valuation">Modelagem financeira e valuation</p>
           </div>
         </li>
         </ul>
