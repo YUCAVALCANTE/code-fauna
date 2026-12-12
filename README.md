@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/logo-escura.svg"><img src="img/logo.svg" alt="Code Fauna" width="360"></picture></p>
+
 # Code Fauna
 
 **Different worlds. Different languages. One journey.**
