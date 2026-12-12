@@ -5,7 +5,7 @@ Qualquer pessoa confere o código em **[yucavalcante.com/code-fauna/validar/](ht
 
 - Só emite quem está **logado** na conta Code Fauna e **concluiu o curso**. Jogos sem login precisam ganhar login para emitir.
 - Quem decide se o curso foi concluído é o **banco**, lendo o progresso salvo na conta. O navegador não consegue gravar um certificado direto.
-- O validador mostra só **nome, curso e data**. Nada de e-mail ou outros dados da conta.
+- O validador mostra só **nome, curso, carga horária e data**. Nada de e-mail ou outros dados da conta.
 - Uma conta tem **um certificado por curso**. Emitir de novo devolve o mesmo código. Se o nome mudou, o nome é corrigido e o código continua o mesmo.
 - Quem apaga a conta apaga também os certificados. Depois disso, o código deixa de validar.
 
@@ -96,6 +96,8 @@ O que mostrar em cada caso:
 
 ### 4. O que vai no certificado impresso
 
+- A **carga horária** do curso (`C.cargaHoraria(jogo)`; veja a seção Carga horária).
+
 - O **código** em fonte monoespaçada.
 - O **QR code** (`C.qrSvg(codigo)`), que leva a `yucavalcante.com/code-fauna/validar/?c=CODIGO`. Deixe pelo menos 2,5 cm no papel para a câmera ler.
 - A linha: "Confira a autenticidade em yucavalcante.com/code-fauna/validar/" (EN: "Verify at yucavalcante.com/code-fauna/validar/").
@@ -109,6 +111,30 @@ Sem login ou sem curso completo, o jogo ainda pode mostrar o certificado local q
 3. Emita de novo: o código é o mesmo.
 4. Com outra conta, sem concluir: recebe `curso_incompleto`.
 5. Deslogado: recebe `precisa_entrar`.
+
+## Carga horária
+
+A carga horária é um número fixo por curso, guardado em `js/certificado.js` (`CodeFaunaCertificado.cargaHoraria(jogo)`). Ela não fica no banco, então mudar a carga não exige rodar SQL. O validador mostra a carga, e cada jogo deve imprimi-la no certificado ("Carga horária: 12 horas" / "Workload: 12 hours").
+
+A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxima:
+
+| Curso | Base da estimativa | Carga |
+| --- | --- | --- |
+| Coral.py (`py`) | 48 lições: 2 min por lição + 1 min por cartão (101) + 2 min por exercício (263) ≈ 12,0 h | **12 horas** |
+| Silk.web (`web`) | 76 lições: 2 min por lição + 1 min por cartão (234) + 2 min por exercício (380) ≈ 19,1 h | **19 horas** |
+| Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
+| Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
+| Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
+
+A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
+
+No certificado impresso:
+
+```js
+const h = C.cargaHoraria('py'); // 12
+// PT: 'Carga horária: ' + h + (h === 1 ? ' hora' : ' horas')
+// EN: 'Workload: ' + h + (h === 1 ? ' hour' : ' hours')
+```
 
 ## Limite honesto
 
