@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://mssudkzjvzbbdnlwnxso.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Validar certificado · Code Fauna</title>
+<meta name="description" content="Confira se um certificado da Code Fauna é verdadeiro: digite o código impresso no certificado ou leia o QR code.">
+<meta name="theme-color" content="#0d1611">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/validar/">
+<link rel="icon" href="../img/logo-marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/code-fauna.css?v=9">
+<link rel="stylesheet" href="../css/validar.css?v=1">
+</head>
+<body class="validar">
+<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="v-topo wrap">
+  <a class="v-marca" href="../"><img src="../img/logo-marca.svg" alt="" width="34" height="34"><span>Code Fauna</span></a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main id="conteudo" class="wrap v-main">
+  <p class="v-sobre" data-pt="Validador de certificados" data-en="Certificate validator">Validador de certificados</p>
+  <h1 class="v-titulo" data-pt="Este certificado é verdadeiro?" data-en="Is this certificate real?">Este certificado é verdadeiro?</h1>
+  <p class="v-lead" data-pt="Digite o código impresso no certificado (por exemplo, CF-HRS-7K3Q-92XM) ou leia o QR code dele com a câmera." data-en="Type the code printed on the certificate (for example, CF-HRS-7K3Q-92XM) or scan its QR code with your camera.">Digite o código impresso no certificado (por exemplo, CF-HRS-7K3Q-92XM) ou leia o QR code dele com a câmera.</p>
+  <form class="v-form" id="form" action="./" method="get" autocomplete="off">
+    <label for="c" data-pt="Código do certificado" data-en="Certificate code">Código do certificado</label>
+    <div class="v-linha">
+      <input id="c" name="c" type="text" inputmode="text" spellcheck="false" autocapitalize="characters" maxlength="24" placeholder="CF-XXX-XXXX-XXXX" required>
+      <button type="submit" data-pt="Validar" data-en="Validate">Validar</button>
+    </div>
+  </form>
+  <section class="v-resultado" id="resultado" aria-live="polite" hidden></section>
+  <p class="v-nota" data-pt="O validador mostra só o nome, o curso e a data de emissão. Os certificados são emitidos pela própria conta Code Fauna de quem concluiu o curso, e cada código é único." data-en="The validator shows only the name, the course and the issue date. Certificates are issued from the Code Fauna account of the person who finished the course, and every code is unique.">O validador mostra só o nome, o curso e a data de emissão. Os certificados são emitidos pela própria conta Code Fauna de quem concluiu o curso, e cada código é único.</p>
+</main>
+<footer class="wrap v-rodape"><a href="../" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a></footer>
+<script src="validar.js?v=1"></script>
+</body>
+</html>
