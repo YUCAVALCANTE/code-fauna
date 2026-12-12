@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
-<meta name="description" content="Code Fauna: coleção independente de jogos gratuitos, bilíngues e open source para aprender programação, web, engenharia de software, dados e IA.">
+<meta name="description" content="Code Fauna: dez jogos gratuitos, bilíngues e open source para aprender ciência da computação, da lógica à IA, da programação à infraestrutura e à matemática.">
 <meta property="og:title" content="Code Fauna">
 <meta property="og:description" content="Different worlds. Different languages. One journey. Jogos gratuitos e open source para aprender tecnologia.">
 <meta property="og:type" content="website">
@@ -21,12 +21,14 @@
     --bg: #f1ede4; --panel: #f7f4ed; --ink: #151515; --muted: #5f5c55;
     --line: rgba(21,21,21,.14); --on-ink: #f7f4ed;
     --coral: #b3240f; --silk: #5b4fa3; --sepia: #7a5a2a; --hermit: #2f6a6a;
+    --mole: #8a5a1c; --beaver: #2c6c8f; --mantis: #2f7a4a; --tern: #1f5fa8; --raven: #4b5a2a; --nautilus: #6a4a1a;
     --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #161513; --panel: #1f1e1b; --ink: #f1ede4; --muted: #a8a397;
       --line: rgba(241,237,228,.16); --on-ink: #161513;
-      --coral: #f07a63; --silk: #b4a9f0; --sepia: #d9b27a; --hermit: #7fc4c0; }
+      --coral: #f07a63; --silk: #b4a9f0; --sepia: #d9b27a; --hermit: #7fc4c0;
+      --mole: #e0a95a; --beaver: #7cc0e6; --mantis: #6fe0a0; --tern: #8fbaf0; --raven: #c5e08a; --nautilus: #e8c46a; }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -63,6 +65,18 @@
   .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
   .btn { text-decoration: none; font-weight: 600; font-size: .92rem; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
   .btn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 28px; }
+  .soon { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .soon h4 { margin: 0; font-size: 1.1rem; }
+  .soon .tag { font-style: italic; color: var(--muted); font-size: .9rem; margin: 0; }
+  .soon .meta { margin: 0; font-size: .86rem; color: var(--muted); }
+  .soon .status { margin-top: 4px; }
+  h3.sub { font-size: 1.15rem; margin: 40px 0 0; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .tracks li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tracks b { display: block; margin-bottom: 6px; }
+  .tracks .path { font-weight: 600; font-size: .95rem; margin: 0 0 6px; }
+  .tracks span { color: var(--muted); font-size: .92rem; }
   .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
   .principles li { border-top: 2px solid var(--ink); padding-top: 10px; }
   .principles b { display: block; margin-bottom: 4px; }
@@ -90,12 +104,12 @@
     <p class="kicker" data-pt="Iniciativa educacional independente" data-en="Independent education initiative">Iniciativa educacional independente</p>
     <h1>Code Fauna</h1>
     <p class="slogan" data-pt="Mundos diferentes. Linguagens diferentes. Uma só jornada." data-en="Different worlds. Different languages. One journey.">Mundos diferentes. Linguagens diferentes. Uma só jornada.</p>
-    <p class="lead" data-pt="Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências de aprendizagem interativas. Cada jogo apresenta um universo próprio, um mascote e uma direção artística vinculados às competências que pretende desenvolver. Do primeiro programa em Python à construção de interfaces, à engenharia de sistemas e à investigação com dados e inteligência artificial, a coleção propõe aprender por meio da prática, da curiosidade e da descoberta." data-en="Code Fauna is an independent tech-education initiative that turns computing concepts into interactive learning experiences. Each game has its own world, mascot and art direction, tied to the skills it sets out to build. From a first Python program to building interfaces, engineering systems and investigating with data and AI, the collection invites you to learn through practice, curiosity and discovery.">Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências de aprendizagem interativas. Cada jogo apresenta um universo próprio, um mascote e uma direção artística vinculados às competências que pretende desenvolver. Do primeiro programa em Python à construção de interfaces, à engenharia de sistemas e à investigação com dados e inteligência artificial, a coleção propõe aprender por meio da prática, da curiosidade e da descoberta.</p>
+    <p class="lead" data-pt="Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências interativas. São dez universos, cada um com mascote e linguagem artística próprios, para aprender programação, desenvolvimento web, engenharia de software, ciência de dados, inteligência artificial, bancos de dados, engenharia de dados, segurança, redes, infraestrutura e matemática computacional." data-en="Code Fauna is an independent tech-education initiative that turns computing concepts into interactive experiences. Ten worlds, each with its own mascot and art style, to learn programming, web development, software engineering, data science, AI, databases, data engineering, security, networks, infrastructure and computational mathematics.">Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências interativas. São dez universos, cada um com mascote e linguagem artística próprios, para aprender programação, desenvolvimento web, engenharia de software, ciência de dados, inteligência artificial, bancos de dados, engenharia de dados, segurança, redes, infraestrutura e matemática computacional.</p>
   </div>
 
   <section id="jogos" aria-labelledby="t-jogos">
-    <h2 id="t-jogos"><small data-pt="A coleção" data-en="The collection">A coleção</small><span data-pt="Quatro jogos, quatro mundos" data-en="Four games, four worlds">Quatro jogos, quatro mundos</span></h2>
-    <p class="intro" data-pt="Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos e formas de aprender. Cada jogo mantém nome, arte e narrativa próprios." data-en="Free, accessible, bilingual and open, respecting different paces and ways of learning. Each game keeps its own name, art and story.">Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos e formas de aprender. Cada jogo mantém nome, arte e narrativa próprios.</p>
+    <h2 id="t-jogos"><small data-pt="A coleção" data-en="The collection">A coleção</small><span data-pt="Dez jogos, dez mundos" data-en="Ten games, ten worlds">Dez jogos, dez mundos</span></h2>
+    <p class="intro" data-pt="Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos de aprendizagem. Os jogos chegam aos poucos: dois já estão no ar e os outros oito vêm em seguida." data-en="Free, accessible, bilingual and open, respecting different learning paces. The games arrive gradually: two are live and the other eight are on the way.">Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos de aprendizagem. Os jogos chegam aos poucos: dois já estão no ar e os outros oito vêm em seguida.</p>
     <div class="grid">
       <article class="game" style="--c: var(--coral)">
         <figure><img class="pixel" src="img/coral-py-capa.svg" width="1600" height="670" alt="Pixel art: uma cobra-coral ao lado de uma janela de código, num céu noturno de videogame" data-alt-en="Pixel art: a coral snake next to a code window under a video-game night sky"></figure>
@@ -123,27 +137,68 @@
           </div>
         </div>
       </article>
-      <article class="game" style="--c: var(--sepia)">
-        <figure><img src="img/sepia-lab-estudo.png" width="1500" height="720" loading="lazy" alt="Estudo visual de Sepia.lab: módulos da estação Nereida no fundo do oceano e a sépia" data-alt-en="Sepia.lab visual study: modules of the Nereida station on the ocean floor and the cuttlefish"></figure>
-        <div class="body">
-          <span class="status" data-pt="Em concepção" data-en="Concept">Em concepção</span>
-          <h3>Sepia.lab</h3>
-          <p class="meta" data-pt="Lógica, dados e IA · Retrofuturismo científico · sépia" data-en="Logic, data and AI · Retro-futuristic science · cuttlefish">Lógica, dados e IA · Retrofuturismo científico · sépia</p>
-          <p data-pt="Observar, formular, experimentar, interpretar e revisar: da lógica de programação à avaliação de modelos de inteligência artificial." data-en="Observe, hypothesise, experiment, interpret and revise: from programming logic to evaluating AI models.">Observar, formular, experimentar, interpretar e revisar: da lógica de programação à avaliação de modelos de inteligência artificial.</p>
-          <p class="note" data-pt="Imagem: estudo conceitual, não uma tela do jogo." data-en="Image: concept study, not a game screen.">Imagem: estudo conceitual, não uma tela do jogo.</p>
-        </div>
-      </article>
-      <article class="game" style="--c: var(--hermit)">
-        <figure><img src="img/hermit-rs-estudo.png" width="1500" height="780" loading="lazy" alt="Estudo conceitual de Hermit.rs: o caranguejo-eremita com uma concha low-poly na Estação Nacre" data-alt-en="Hermit.rs concept study: the hermit crab with a low-poly shell at Nacre Station"></figure>
-        <div class="body">
-          <span class="status" data-pt="Em concepção" data-en="Concept">Em concepção</span>
-          <h3>Hermit.rs</h3>
-          <p class="meta" data-pt="Rust e engenharia de software · Low-poly 3D industrial · caranguejo-eremita" data-en="Rust and software engineering · Industrial low-poly 3D · hermit crab">Rust e engenharia de software · Low-poly 3D industrial · caranguejo-eremita</p>
-          <p data-pt="Construir e explicar programas Rust organizados, capazes de lidar com estados, erros e recursos de forma segura." data-en="Build and explain well-organised Rust programs that handle state, errors and resources safely.">Construir e explicar programas Rust organizados, capazes de lidar com estados, erros e recursos de forma segura.</p>
-          <p class="note" data-pt="Imagem: estudo conceitual, não uma tela do jogo." data-en="Image: concept study, not a game screen.">Imagem: estudo conceitual, não uma tela do jogo.</p>
-        </div>
-      </article>
     </div>
+    <h3 class="sub" data-pt="Em breve" data-en="Coming soon">Em breve</h3>
+    <div class="soon-grid">
+        <article class="soon" style="--c: var(--sepia)">
+          <h4>Sepia.lab</h4>
+          <p class="tag" lang="en">Think. Discover. Learn.</p>
+          <p class="meta" data-pt="Lógica, dados e IA · sépia · retrofuturismo científico" data-en="Logic, data and AI · cuttlefish · retro-futuristic science">Lógica, dados e IA · sépia · retrofuturismo científico</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--mole)">
+          <h4>Mole.sql</h4>
+          <p class="tag" lang="en">Dig deeper. Find answers.</p>
+          <p class="meta" data-pt="Bancos de dados e SQL · toupeira · ilustração lateral 2D" data-en="Databases and SQL · mole · 2D side view">Bancos de dados e SQL · toupeira · ilustração lateral 2D</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--beaver)">
+          <h4>Beaver.flow</h4>
+          <p class="tag" lang="en">Build the flow.</p>
+          <p class="meta" data-pt="Engenharia de dados · castor · diorama 3D" data-en="Data engineering · beaver · 3D diorama">Engenharia de dados · castor · diorama 3D</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--hermit)">
+          <h4>Hermit.rs</h4>
+          <p class="tag" lang="en">Build. Borrow. Master.</p>
+          <p class="meta" data-pt="Rust e engenharia de software · caranguejo-eremita · low-poly 3D" data-en="Rust and software engineering · hermit crab · low-poly 3D">Rust e engenharia de software · caranguejo-eremita · low-poly 3D</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--raven)">
+          <h4>Raven.sh</h4>
+          <p class="tag" lang="en">Command your world.</p>
+          <p class="meta" data-pt="Linux, Git e DevOps · corvo · retrocomputação CRT" data-en="Linux, Git and DevOps · raven · CRT retro computing">Linux, Git e DevOps · corvo · retrocomputação CRT</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--tern)">
+          <h4>Tern.net</h4>
+          <p class="tag" lang="en">Everything is connected.</p>
+          <p class="meta" data-pt="Redes de computadores · andorinha-do-mar · geometria" data-en="Computer networks · tern · geometric minimalism">Redes de computadores · andorinha-do-mar · geometria</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--mantis)">
+          <h4>Mantis.sec</h4>
+          <p class="tag" lang="en">Protect what matters.</p>
+          <p class="meta" data-pt="Segurança cibernética defensiva · louva-a-deus · cyberpunk" data-en="Defensive cybersecurity · mantis · cyberpunk">Segurança cibernética defensiva · louva-a-deus · cyberpunk</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+        <article class="soon" style="--c: var(--nautilus)">
+          <h4>Nautilus.math</h4>
+          <p class="tag" lang="en">Discover the patterns of nature.</p>
+          <p class="meta" data-pt="Matemática computacional · náutilo · arte generativa" data-en="Computational mathematics · nautilus · generative art">Matemática computacional · náutilo · arte generativa</p>
+          <span class="status" data-pt="Em breve" data-en="Coming soon">Em breve</span>
+        </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-trilhas">
+    <h2 id="t-trilhas"><small data-pt="Trilhas" data-en="Tracks">Trilhas</small><span data-pt="Por onde seguir" data-en="Where to go next">Por onde seguir</span></h2>
+    <p class="intro" data-pt="Cada jogo é uma porta de entrada independente. As trilhas são sugestões de percurso, não pré-requisitos." data-en="Each game is an independent way in. Tracks are suggested routes, not prerequisites.">Cada jogo é uma porta de entrada independente. As trilhas são sugestões de percurso, não pré-requisitos.</p>
+    <ul class="tracks">
+      <li><b data-pt="Desenvolvimento de software" data-en="Software development">Desenvolvimento de software</b><p class="path">Coral.py / Sepia.lab → Silk.web → Hermit.rs → Raven.sh</p><span data-pt="Lógica, aplicações, segurança de recursos e entrega de software." data-en="Logic, applications, resource safety and shipping software.">Lógica, aplicações, segurança de recursos e entrega de software.</span></li>
+      <li><b data-pt="Dados e inteligência artificial" data-en="Data and AI">Dados e inteligência artificial</b><p class="path">Coral.py + Sepia.lab → Mole.sql → Beaver.flow</p><span data-pt="Análise, armazenamento e pipelines, com Nautilus.math em paralelo." data-en="Analysis, storage and pipelines, with Nautilus.math alongside.">Análise, armazenamento e pipelines, com Nautilus.math em paralelo.</span></li>
+      <li><b data-pt="Sistemas e infraestrutura" data-en="Systems and infrastructure">Sistemas e infraestrutura</b><p class="path">Raven.sh → Tern.net → Mantis.sec</p><span data-pt="Ambiente, redes, proteção e confiabilidade, complementada por Hermit.rs." data-en="Environment, networks, protection and reliability, with Hermit.rs alongside.">Ambiente, redes, proteção e confiabilidade, complementada por Hermit.rs.</span></li>
+    </ul>
   </section>
 
   <section aria-labelledby="t-filosofia">

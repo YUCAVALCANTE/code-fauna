@@ -3,7 +3,7 @@
 **Different worlds. Different languages. One journey.**
 *Mundos diferentes. Linguagens diferentes. Uma só jornada.*
 
-A Code Fauna é uma iniciativa independente de educação tecnológica: uma coleção de jogos gratuitos, bilíngues (PT/EN) e open source para aprender programação, desenvolvimento web, engenharia de software, ciência de dados e inteligência artificial. Cada jogo tem seu próprio universo, mascote e direção artística.
+A Code Fauna é uma iniciativa independente de educação tecnológica: dez universos interativos, gratuitos, bilíngues (PT/EN) e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio universo, mascote e direção artística.
 
 **Site:** https://yucavalcante.com/code-fauna/
 
@@ -11,27 +11,44 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: uma cole
 
 ## A coleção
 
-| Jogo | O que ensina | Linguagem artística | Situação | Repositório |
-|---|---|---|---|---|
-| **Coral.py** | Python, do `print` a dados | Pixel Art 8-bit | Publicado · [jogar](https://yucavalcante.com/coral-py/) | [coral-py](https://github.com/YUCAVALCANTE/coral-py) |
-| **Silk.web** | HTML, CSS e JavaScript | Isométrico vetorial 2.5D | Em desenvolvimento, já jogável · [jogar](https://yucavalcante.com/silk-web/) | [silk-web](https://github.com/YUCAVALCANTE/silk-web) |
-| **Sepia.lab** | Lógica, dados e IA | Ilustração científica retrofuturista | Conceito | ainda não criado |
-| **Hermit.rs** | Rust e engenharia de software | Low-poly 3D industrial | Conceito | ainda não criado |
+| Jogo | O que ensina | Mascote e arte | Situação | Documento | Repositório |
+|---|---|---|---|---|---|
+| **Coral.py** | Python e análise de dados | Cobra-coral · Pixel Art 8-bit | Publicado · [jogar](https://yucavalcante.com/coral-py/) | [GDD](docs/gdd/coral-py.md) | [coral-py](https://github.com/YUCAVALCANTE/coral-py) |
+| **Silk.web** | HTML, CSS e JavaScript | Aranha · Isométrico vetorial 2.5D | Em desenvolvimento, já jogável · [jogar](https://yucavalcante.com/silk-web/) | [GDD](docs/gdd/silk-web.md) | [silk-web](https://github.com/YUCAVALCANTE/silk-web) |
+| **Sepia.lab** | Lógica, dados e IA | Sépia · Retrofuturismo científico | Em breve | [GDD](docs/gdd/sepia-lab.md) | — |
+| **Mole.sql** | Bancos de dados e SQL | Toupeira · Ilustração lateral 2D | Em breve | [GDD](docs/gdd/mole-sql.md) | — |
+| **Beaver.flow** | Engenharia de dados | Castor · Diorama 3D | Em breve | [GDD](docs/gdd/beaver-flow.md) | — |
+| **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita · Low-poly 3D industrial | Em breve | [GDD](docs/gdd/hermit-rs.md) | — |
+| **Raven.sh** | Linux, Git e DevOps | Corvo · Retrocomputação CRT | Em breve | [GDD](docs/gdd/raven-sh.md) | — |
+| **Tern.net** | Redes de computadores | Andorinha-do-mar · Minimalismo geométrico | Em breve | [GDD](docs/gdd/tern-net.md) | — |
+| **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus · Cyberpunk neon noir | Em breve | [GDD](docs/gdd/mantis-sec.md) | — |
+| **Nautilus.math** | Matemática computacional | Náutilo · Arte generativa | Em breve | [GDD](docs/gdd/nautilus-math.md) | — |
 
-A situação do Silk.web diverge do documento mestre v1.0, que o trata como conceito. Veja [decisoes/0002](decisoes/0002-situacao-do-silk-web.md).
+Os jogos são lançados aos poucos. "Em breve" quer dizer que o jogo tem GDD conceitual e ainda não tem versão jogável. A ordem de lançamento segue as fases do [documento mestre](docs/documento-mestre.md) (seção 17) e pode mudar conforme os testes.
+
+A situação do Silk.web diverge do documento mestre, que o trata como conceito. Veja [decisoes/0002](decisoes/0002-situacao-do-silk-web.md).
+
+## Trilhas sugeridas
+
+Cada jogo é uma porta de entrada independente; as trilhas são sugestões, não pré-requisitos.
+
+- **Desenvolvimento de software:** Coral.py ou Sepia.lab → Silk.web → Hermit.rs → Raven.sh, com Tern.net e Mantis.sec para ampliar.
+- **Dados e inteligência artificial:** Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math em paralelo.
+- **Sistemas e infraestrutura:** Raven.sh → Tern.net → Mantis.sec, complementada por Hermit.rs.
 
 ## O que tem neste repositório
 
 ```
 docs/
-  documento-mestre.md     visão, marca, filosofia, governança e roadmap (referência oficial)
-  project-overview.md     resumo institucional
+  documento-mestre.md     visão, marca, filosofia, trilhas, governança e roadmap (v2.0, referência oficial)
+  project-overview.md     resumo institucional (v1)
   gdd/                    um GDD conceitual por jogo
+  historico/              versões anteriores dos documentos
 decisoes/                 registro de decisões: o que mudou, por quê e o que afeta
 index.html, img/          a página yucavalcante.com/code-fauna/
 ```
 
-Os documentos foram convertidos dos originais em Word (versão 1.0, dezembro de 2026) sem mudança de conteúdo.
+Os documentos foram convertidos dos originais em Word sem mudança de conteúdo.
 
 ### Hierarquia dos documentos
 
@@ -47,17 +64,16 @@ Correções, traduções, sugestões de exercícios e relatos de problemas são 
 
 ## Licenças
 
-Os jogos publicados usam MIT para o código e CC BY 4.0 para o conteúdo das lições. A licença dos documentos deste repositório e dos jogos novos ainda está em aberto (veja o documento mestre, seção 09).
+Os jogos publicados usam MIT para o código e CC BY 4.0 para o conteúdo das lições. A licença dos documentos deste repositório e dos jogos novos ainda está em aberto (documento mestre, seção 16).
 
 ---
 
 ## English
 
-Code Fauna is an independent tech-education initiative: a collection of free, bilingual (PT/EN), open-source games to learn programming, web development, software engineering, data science and AI. Each game has its own world, mascot and art direction.
+Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/EN), open-source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics.
 
-- **Coral.py**: Python, 8-bit pixel art. Published.
-- **Silk.web**: HTML, CSS and JavaScript, 2.5D isometric vector. In development, playable.
-- **Sepia.lab**: logic, data and AI, retro-futuristic scientific illustration. Concept.
-- **Hermit.rs**: Rust and software engineering, industrial low-poly 3D. Concept.
+- **Coral.py**: Python and data analysis. Published.
+- **Silk.web**: HTML, CSS and JavaScript. In development, playable.
+- **Coming soon:** Sepia.lab (logic, data and AI), Mole.sql (databases and SQL), Beaver.flow (data engineering), Hermit.rs (Rust and software engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
 
-This repository holds the master document, the game design documents (in Portuguese for now) and the decision log. Licensing for these documents and for the new games is still open.
+Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Licensing for these documents and for the new games is still open.

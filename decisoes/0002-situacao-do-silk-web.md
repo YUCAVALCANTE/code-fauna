@@ -10,6 +10,8 @@ O documento mestre v1.0 e o GDD do Silk.web tratam o jogo como conceito e dizem 
 
 O repositório `silk-web`, porém, já está publicado em https://yucavalcante.com/silk-web/ com mundos jogáveis, guias (Silk, Milo, Luma, Nia), licenças MIT e CC BY 4.0, e substituiu o antigo Coral Web.
 
+A versão 2.0 do documento mestre (seção 18) mantém a mesma divergência: diz que apenas `/coral-py/` está confirmado.
+
 ## Proposta
 
 Atualizar o documento mestre para registrar o Silk.web como "em desenvolvimento, já jogável" e conferir o GDD contra o que foi publicado. Até a aprovação, o README e a página da coleção descrevem o estado real e apontam para esta decisão.

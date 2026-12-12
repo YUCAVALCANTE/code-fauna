@@ -2,11 +2,21 @@
 
 | Documento | Conteúdo |
 |---|---|
-| [Documento mestre](documento-mestre.md) | Visão, marca, filosofia educacional, governança, roadmap e decisões em aberto |
-| [Project Overview](project-overview.md) | Resumo institucional da coleção |
-| [GDD Coral.py](gdd/coral-py.md) | Python · Pixel Art 8-bit |
-| [GDD Silk.web](gdd/silk-web.md) | HTML, CSS e JavaScript · Isométrico vetorial 2.5D |
-| [GDD Hermit.rs](gdd/hermit-rs.md) | Rust e engenharia de software · Low-poly 3D industrial |
-| [GDD Sepia.lab](gdd/sepia-lab.md) | Lógica, dados e IA · Retrofuturismo científico |
+| [Documento mestre v2.0](documento-mestre.md) | Visão, marca, filosofia, os dez jogos, trilhas, governança, roadmap e decisões em aberto |
+| [Project Overview](project-overview.md) | Resumo institucional da coleção (v1, com os quatro jogos originais) |
+| [GDD Coral.py](gdd/coral-py.md) | Python e análise de dados · Cobra-coral · Pixel Art 8-bit |
+| [GDD Silk.web](gdd/silk-web.md) | HTML, CSS e JavaScript · Aranha · Isométrico vetorial 2.5D |
+| [GDD Sepia.lab](gdd/sepia-lab.md) | Lógica, dados e IA · Sépia · Retrofuturismo científico |
+| [GDD Mole.sql](gdd/mole-sql.md) | Bancos de dados e SQL · Toupeira · Ilustração lateral 2D |
+| [GDD Beaver.flow](gdd/beaver-flow.md) | Engenharia de dados · Castor · Diorama 3D |
+| [GDD Hermit.rs](gdd/hermit-rs.md) | Rust e engenharia de software · Caranguejo-eremita · Low-poly 3D industrial |
+| [GDD Raven.sh](gdd/raven-sh.md) | Linux, Git e DevOps · Corvo · Retrocomputação CRT |
+| [GDD Tern.net](gdd/tern-net.md) | Redes de computadores · Andorinha-do-mar · Minimalismo geométrico |
+| [GDD Mantis.sec](gdd/mantis-sec.md) | Segurança cibernética defensiva · Louva-a-deus · Cyberpunk neon noir |
+| [GDD Nautilus.math](gdd/nautilus-math.md) | Matemática computacional · Náutilo · Arte generativa |
 
-Versão 1.0, dezembro de 2026, convertida dos originais em Word sem mudança de conteúdo.
+Os GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab são a versão 1.0 e não mudaram na v2.0 do mestre. Os seis GDDs novos são a versão 1.0 de cada jogo, de dezembro de 2026.
+
+## Histórico
+
+- [Documento mestre v1.0](historico/documento-mestre-v1.md): quatro jogos. Substituído pela v2.0 (veja a [decisão 0003](../decisoes/0003-ampliacao-para-dez-jogos.md)).

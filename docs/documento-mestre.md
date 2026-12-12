@@ -4,19 +4,19 @@ INICIATIVA EDUCACIONAL INDEPENDENTE / DOCUMENTO MESTRE
 
 *Different worlds. Different languages. One journey.*
 
-Uma coleção de experiências interativas para aprender programação, desenvolvimento web, engenharia de software, ciência de dados e inteligência artificial.
+Dez universos interativos para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática.
 
-**Coral.py / Python · Pixel Art 8-bit**
+**Coral.py / Silk.web / Hermit.rs**
 
-**Silk.web / Web · Isométrico vetorial 2.5D**
+**Sepia.lab / Mole.sql / Beaver.flow**
 
-**Hermit.rs / Rust · Low-poly 3D industrial**
+**Mantis.sec / Tern.net / Raven.sh**
 
-**Sepia.lab / Dados e IA · Retrofuturismo científico**
+**Nautilus.math / Dez universos, uma coleção**
 
-**Yury Cavalcante \| Versão 1.0 \| Dezembro de 2026**
+**Yury Cavalcante \| Versão 2.0 \| Dezembro de 2026**
 
-Documento de visão institucional, concepção de produto e planejamento. Coral.py é publicado; os demais jogos são propostas conceituais a validar.
+Documento de visão institucional e expansão do portfólio. Coral.py é publicado; os outros nove jogos são propostas conceituais a validar.
 
 **00 / CODE FAUNA**
 
@@ -24,29 +24,27 @@ Documento de visão institucional, concepção de produto e planejamento. Coral.
 
 Este documento consolida o programa Code Fauna sem substituir os GDDs individuais. Serve como referência para planejamento, comunicação pública e coordenação dos produtos.
 
-| **Seção** | **Conteúdo**                             |
-|-----------|------------------------------------------|
-| 01        | Visão institucional e origem             |
-| 02        | Marca e arquitetura do portfólio         |
-| 03        | Filosofia educacional                    |
-| 04        | Coral.py — produto existente             |
-| 05        | Silk.web — conceito                      |
-| 06        | Hermit.rs — conceito                     |
-| 07        | Sepia.lab — conceito                     |
-| 08        | Experiência, acessibilidade e comunidade |
-| 09        | Governança e conhecimento aberto         |
-| 10        | Roadmap, qualidade e indicadores         |
-| 11        | Publicação no site e decisões em aberto  |
+| **Seção** | **Conteúdo**                                       |
+|-----------|----------------------------------------------------|
+| 01–03     | Visão institucional, marca e filosofia educacional |
+| 04–07     | Coral.py, Silk.web, Hermit.rs e Sepia.lab          |
+| 08–10     | Mole.sql, Beaver.flow e Mantis.sec                 |
+| 11–13     | Tern.net, Raven.sh e Nautilus.math                 |
+| 14        | Trilhas integradas e projetos transversais         |
+| 15        | Experiência, acessibilidade e comunidade           |
+| 16        | Governança e conhecimento aberto                   |
+| 17        | Roadmap, qualidade e indicadores                   |
+| 18        | Publicação no site e decisões em aberto            |
 
 ## Hierarquia documental
 
-O documento mestre define a identidade e os princípios comuns. Os quatro GDDs detalham cada experiência. O repositório publicado do Coral.py é a referência para o que de fato existe no produto; especificações futuras devem ter sua própria versão e aprovação. Em caso de divergência, registrar a decisão em vez de modificar silenciosamente o escopo.
+O documento mestre define a identidade e os princípios comuns. Os quatro GDDs existentes detalham Coral.py, Silk.web, Hermit.rs e Sepia.lab; os seis novos conceitos são especificados neste documento e poderão originar GDDs próprios. O repositório do Coral.py prevalece para o estado publicado. Mudanças de escopo devem ser registradas e aprovadas.
 
 **01 / CODE FAUNA**
 
 # Visão institucional e origem
 
-A Code Fauna é uma iniciativa independente que explora a relação entre educação tecnológica, design de jogos e experiência humana. A coleção nasceu a partir do Coral.py, jogo gratuito e open source de aprendizagem de Python, e da possibilidade de estender a experiência para outros domínios da computação sem transformar todos os jogos em cópias de uma mesma interface.
+A Code Fauna é uma iniciativa independente que explora a relação entre educação tecnológica, design de jogos e experiência humana. A coleção nasceu a partir do Coral.py, jogo gratuito e open source de aprendizagem de Python, e da possibilidade de estender a experiência para outros domínios da computação sem transformar todos os jogos em cópias de uma mesma interface. A visão ampliada contempla dez áreas complementares, incluindo bancos de dados, engenharia de dados, segurança, redes, infraestrutura e matemática computacional.
 
 ## Problema e oportunidade
 
@@ -63,7 +61,7 @@ O primeiro contato com tecnologia frequentemente exige compreender sintaxe, ferr
 
 ## Público e limites
 
-O público inclui iniciantes absolutos, estudantes, profissionais em transição e pessoas que desejam revisar fundamentos. Os jogos não exigem uma sequência obrigatória entre si. A coleção complementa cursos, livros e projetos reais; não pretende substituir formação acadêmica, garantir emprego ou equivaler a uma certificação profissional.
+O público inclui iniciantes absolutos, estudantes, profissionais em transição e pessoas que desejam revisar fundamentos. Os jogos não exigem uma sequência obrigatória entre si. A coleção complementa cursos, livros e projetos reais; não pretende substituir formação acadêmica, garantir emprego ou equivaler a uma certificação profissional. A expressão universidade gamificada descreve uma ambição educacional, não uma instituição de ensino credenciada.
 
 **02 / CODE FAUNA**
 
@@ -71,20 +69,26 @@ O público inclui iniciantes absolutos, estudantes, profissionais em transição
 
 Code remete à programação, aos algoritmos e à construção de soluções; Fauna representa diversidade, adaptação e exploração. Cada mascote estabelece uma ligação simbólica com o conhecimento ensinado. Essas metáforas ajudam a introduzir conceitos, mas não substituem suas definições formais.
 
-| **Produto** | **Mascote e linguagem artística**            | **Competência central**                     |
-|-------------|----------------------------------------------|---------------------------------------------|
-| Coral.py    | Cobra-coral · Pixel Art 8-bit                | Escrever e executar Python; analisar dados. |
-| Silk.web    | Aranha · Isométrico vetorial 2.5D            | Construir interfaces e aplicações web.      |
-| Hermit.rs   | Caranguejo-eremita · Low-poly 3D industrial  | Construir sistemas confiáveis com Rust.     |
-| Sepia.lab   | Sépia · Ilustração científica retrofuturista | Investigar, raciocinar e avaliar modelos.   |
+| **Produto**   | **Mascote e linguagem artística** | **Competência central**       |
+|---------------|-----------------------------------|-------------------------------|
+| Coral.py      | Cobra-coral · 8-bit               | Python e análise de dados     |
+| Silk.web      | Aranha · Isométrico 2.5D          | Desenvolvimento web           |
+| Hermit.rs     | Caranguejo-eremita · Low-poly     | Rust e engenharia de software |
+| Sepia.lab     | Sépia · Retrofuturismo            | Lógica, dados e IA            |
+| Mole.sql      | Toupeira · Corte lateral 2D       | Bancos de dados               |
+| Beaver.flow   | Castor · Diorama 3D               | Engenharia de dados           |
+| Mantis.sec    | Louva-a-deus · Cyberpunk          | Segurança cibernética         |
+| Tern.net      | Andorinha-do-mar · Geometria      | Redes de computadores         |
+| Raven.sh      | Corvo · Retrocomputação CRT       | Linux, Git e DevOps           |
+| Nautilus.math | Náutilo · Arte generativa         | Matemática computacional      |
 
-## Uma marca, quatro experiências
+## Uma marca, dez experiências
 
-A marca principal deve funcionar como ponto de entrada institucional. As marcas dos jogos mantêm nomes, slogans, paletas e narrativas próprias. A unidade vem da qualidade pedagógica, da linguagem acessível, das convenções de navegação e do compromisso com o aprendizado aberto, não da uniformização da arte.
+A marca principal é o ponto de entrada. Cada jogo tem nome, slogan, paleta e narrativa próprios. A unidade vem da qualidade pedagógica, da acessibilidade e do compromisso com conhecimento aberto.
 
 ## Posicionamento editorial
 
-Personalidade: curiosa, científica, criativa e acolhedora. A comunicação deve explicar o que a pessoa aprenderá e como poderá praticar, sem prometer resultados que não foram avaliados. O inglês e o português devem preservar a mesma intenção pedagógica, respeitando as convenções técnicas de cada idioma.
+Personalidade: curiosa, científica, criativa e acolhedora. Comunicar competências e status reais, com equivalência pedagógica entre português e inglês.
 
 ## Slogan institucional
 
@@ -222,6 +226,200 @@ No laboratório de regressão, o jogador altera inclinação e intercepto de uma
 
 **08 / CODE FAUNA**
 
+# Mole.sql
+
+Dig deeper. Find answers. \| Projeto conceitual
+
+Toupeira · Ilustração lateral 2D · Bancos de dados. Uma comunidade subterrânea conserva registros em câmaras conectadas. A toupeira Mole ajuda o jogador a recuperar informações perdidas, estruturar acervos e construir relações confiáveis entre registros. A exploração do subsolo torna observáveis operações que normalmente aparecem como linhas de SQL.
+
+## Arte e mecânica
+
+Tons de terra, ocre, verde musgo e luz âmbar; mapas em corte lateral, túneis e depósitos. Câmaras representam tabelas; conexões representam relações entre chaves; a consulta é um pedido de informação, não uma escavação física obrigatória. Uma oficina exibe tabelas e resultados reais, evitando confundir a metáfora com a implementação.
+
+## Currículo proposto · 10 mundos
+
+01 Archive — dados, registros e tipos; 02 Chambers — tabelas e chaves; 03 Search — SELECT, filtros e ordenação; 04 Relations — JOINs e cardinalidade; 05 Aggregate — agrupamentos e funções; 06 Deep Query — subqueries, CTEs e janelas; 07 Blueprint — modelagem e normalização; 08 Integrity — transações e ACID; 09 Index — índices e planos de consulta; 10 Beyond SQL — modelos não relacionais e busca vetorial.
+
+## Missão de referência
+
+O mapa perdido: identificar clientes com pedidos registrados sem duplicar valores ao combinar tabelas. O jogador prevê a cardinalidade, escolhe o JOIN, confere os totais e explica a diferença entre ausência de correspondência e ausência de dados.
+
+## Resultado educacional e projeto final
+
+Projetar um acervo relacional, executar consultas e justificar restrições e escolhas de modelagem. O projeto final inclui esquema, consultas, validação e breve comparação com modelos não relacionais.
+
+## Recorte inicial e critérios de validação
+
+MVP: tabelas, filtros e JOINs com dados controlados. Avançar somente após validar se os jogadores conseguem transferir a habilidade a tabelas inéditas. A parte vetorial é introdutória; não confundir similaridade com igualdade.
+
+**09 / CODE FAUNA**
+
+# Beaver.flow
+
+Build the flow. \| Projeto conceitual
+
+Castor · Diorama 3D · Engenharia de dados. Uma comunidade ribeirinha depende de um sistema de canais, reservatórios e estações de tratamento. O castor Beaver orienta a construção de uma infraestrutura que precisa levar informações confiáveis aos habitantes, mesmo quando o fluxo cresce ou uma estação falha.
+
+## Arte e mecânica
+
+Dioramas, vegetação, madeira, água azul e estruturas modulares. Fluxos simbolizam dados; reservatórios, armazenamento; filtros, transformações; estações de controle, orquestração e observabilidade. Vazão e capacidade são analogias úteis, mas não equivalem literalmente a throughput e recursos computacionais.
+
+## Currículo proposto · 10 mundos
+
+01 Source — origens e ingestão; 02 Flow — ETL e ELT; 03 Reservoir — warehouse, lake e lakehouse; 04 Layers — Bronze, Silver e Gold; 05 Quality — contratos, nulos e duplicidade; 06 Schedule — dependências e orquestração; 07 Rapids — batch e streaming; 08 Scale — partição e processamento distribuído; 09 Trace — lineage e observabilidade; 10 Cloud — capacidade, custo e governança.
+
+## Missão de referência
+
+A cheia de registros: um lote chega duas vezes e contamina os indicadores. O jogador investiga a origem, ajusta uma regra de deduplicação, reprocessa a camada afetada e compara os totais. Deve justificar a chave e demonstrar que registros legítimos não foram descartados.
+
+## Resultado educacional e projeto final
+
+Desenhar e operar um pipeline que transforma dados de origem em indicadores rastreáveis, com validações e recuperação de falhas. O projeto final exige fluxos, dependências, controles de qualidade e explicação de trade-offs.
+
+## Recorte inicial e critérios de validação
+
+MVP: ingestão, transformação e validação de um pipeline pequeno. Priorizar compreensão e rastreabilidade antes de simulações distribuídas ou infraestrutura de nuvem.
+
+**10 / CODE FAUNA**
+
+# Mantis.sec
+
+Protect what matters. \| Projeto conceitual
+
+Louva-a-deus · Cyberpunk neon noir · Segurança cibernética. Em uma cidade digital, serviços essenciais começam a apresentar sinais de comprometimento. Mantis conduz a investigação de incidentes, a proteção de ativos e a recuperação de operações. O desafio é preservar confidencialidade, integridade e disponibilidade, não atacar pessoas ou sistemas reais.
+
+## Arte e mecânica
+
+Ambientes noturnos, neon verde, violeta e grafite; painéis de eventos e mapas de confiança. Portas representam controles de acesso, credenciais representam identidade, alertas representam evidências. Todas as atividades ocorrem em cenários autorizados e isolados.
+
+## Currículo proposto · 10 mundos
+
+01 Assets — ativos, ameaças e riscos; 02 Identity — autenticação e autorização; 03 Keys — criptografia e senhas; 04 Trust — menor privilégio e segmentação; 05 Signals — logs e anomalias; 06 Deception — phishing e engenharia social; 07 Shields — segurança de aplicações; 08 Privacy — dados pessoais e minimização; 09 Response — triagem, contenção e recuperação; 10 Resilience — plano defensivo.
+
+## Missão de referência
+
+Credencial suspeita: comparar alertas simulados, distinguir um acesso incomum de evidência conclusiva, restringir a sessão comprometida e registrar ações. O sucesso inclui reduzir impacto sem interromper serviços legítimos nem expor dados pessoais.
+
+## Resultado educacional e projeto final
+
+Analisar riscos, justificar controles e produzir um relatório de resposta a incidentes com prioridades, evidências e medidas de recuperação. Não atribuir culpa sem evidência.
+
+## Recorte inicial e critérios de validação
+
+MVP: identidade, phishing e análise de logs sintéticos. Validar que as mecânicas ensinam defesa e autorização; não oferecer alvos reais, credenciais reais ou instruções de abuso.
+
+**11 / CODE FAUNA**
+
+# Tern.net
+
+Everything is connected. \| Projeto conceitual
+
+Andorinha-do-mar · Minimalismo geométrico · Redes. Um arquipélago de ilhas depende da circulação de mensagens. A andorinha-do-mar Tern ajuda a conectar comunidades, escolher caminhos e restabelecer comunicação quando enlaces se tornam indisponíveis. O jogador observa a relação entre topologia, protocolos e desempenho.
+
+## Arte e mecânica
+
+Mapas aéreos, azul oceânico, branco, amarelo e formas geométricas. Ilhas são nós; rotas representam enlaces; mensagens representam tráfego. O mapa é uma abstração e o laboratório mostra endereços, protocolos e métricas para distinguir camadas e responsabilidades.
+
+## Currículo proposto · 10 mundos
+
+01 Nodes — topologia e cliente-servidor; 02 Layers — OSI e TCP/IP; 03 Address — IP e sub-redes; 04 Names — DNS; 05 Routes — roteamento; 06 Transport — TCP e UDP; 07 Web — HTTP e HTTPS; 08 Traffic — latência, vazão e congestionamento; 09 Balance — distribuição de carga e redundância; 10 Network — projeto de rede.
+
+## Missão de referência
+
+A ilha isolada: a aplicação não responde. O jogador verifica conectividade, resolução DNS e resposta do serviço, comparando caminhos e identificando a camada da falha antes de alterar configurações. Deve demonstrar a recuperação com evidências.
+
+## Resultado educacional e projeto final
+
+Construir uma topologia simples, explicar o percurso de uma requisição, diagnosticar falhas e justificar escolhas de redundância e desempenho.
+
+## Recorte inicial e critérios de validação
+
+MVP: mapa de nós e enlaces com diagnóstico de DNS e latência. Não tratar a simulação como medição de uma rede real; os parâmetros e simplificações devem ser explícitos.
+
+**12 / CODE FAUNA**
+
+# Raven.sh
+
+Command your world. \| Projeto conceitual
+
+Corvo · Retrocomputação CRT · Linux, Git e DevOps. Um centro de computação antigo guarda projetos que precisam ser reorganizados e colocados novamente em operação. Raven guia o jogador na recuperação de arquivos, automação de tarefas, colaboração em código e implantação de serviços confiáveis.
+
+## Arte e mecânica
+
+Terminais monocromáticos, verde e âmbar, grafite, tipografia legível e controles de contraste. A estética CRT é opcional, sem cintilação obrigatória. Diretórios, processos e versões aparecem em representações visuais conectadas a comandos em um ambiente isolado.
+
+## Currículo proposto · 10 mundos
+
+01 Terminal — shell e navegação; 02 Files — arquivos e permissões; 03 Processes — processos e sinais; 04 Scripts — automação; 05 History — Git, commits e diffs; 06 Branches — merges e conflitos; 07 Build — testes e CI; 08 Release — CD e rollback; 09 Containers — Docker e imagens; 10 Operations — Kubernetes introdutório e infraestrutura como código.
+
+## Missão de referência
+
+A entrega interrompida: duas alterações conflitantes chegam ao projeto. O jogador inspeciona o diff, resolve o conflito preservando ambas as regras válidas, executa testes e simula uma implantação com possibilidade de rollback.
+
+## Resultado educacional e projeto final
+
+Criar um fluxo de trabalho reproduzível, versionado e testado, explicando permissões, dependências e recuperação de falhas. O projeto final é um pequeno serviço com histórico de alterações e pipeline de entrega simulado.
+
+## Recorte inicial e critérios de validação
+
+MVP: terminal isolado, arquivos e Git. Não executar comandos em recursos reais do usuário; exigir confirmação para ações destrutivas dentro da simulação e oferecer reset.
+
+**13 / CODE FAUNA**
+
+# Nautilus.math
+
+Discover the patterns of nature. \| Projeto conceitual
+
+Náutilo · Arte generativa · Matemática computacional. Um mundo abstrato muda de forma conforme relações matemáticas são descobertas. Nautilus acompanha o jogador em ambientes que respondem a transformações, medidas e regras. A geometria não é cenário passivo: representa o objeto de investigação.
+
+## Arte e mecânica
+
+Espirais, padrões, fractais, grafos, formas vetoriais e paleta azul profunda, dourado e marfim. O náutilo inspira a exploração de padrões; não se pressupõe que sua concha siga exatamente a proporção áurea. As animações possuem alternativas estáticas e descrições.
+
+## Currículo proposto · 10 mundos
+
+01 Sets — conjuntos e relações; 02 Logic — proposições e combinatória; 03 Vectors — vetores e produtos; 04 Matrices — matrizes e transformações; 05 Spaces — bases, dimensão e métricas; 06 Geometry — geometria computacional; 07 Graphs — teoria dos grafos; 08 Change — derivadas e gradientes; 09 Optimize — funções objetivo e restrições; 10 Approximate — métodos numéricos e erros.
+
+## Missão de referência
+
+O mapa de similaridades: comparar distâncias euclidianas e similaridade de cosseno em vetores simples. O jogador modifica magnitudes e direções, observa mudanças de vizinhança e explica por que a escolha da medida depende do problema.
+
+## Resultado educacional e projeto final
+
+Representar problemas em linguagem matemática, calcular e interpretar resultados, reconhecer hipóteses e limitações de métodos. O projeto final integra geometria, grafos ou otimização a um problema computacional.
+
+## Recorte inicial e critérios de validação
+
+MVP: conjuntos, vetores e transformações em 2D. Introduzir formalização após manipulação visual; não confundir aproximação gráfica com demonstração matemática.
+
+**14 / CODE FAUNA**
+
+# Trilhas integradas da coleção
+
+Cada jogo é uma porta de entrada independente. As trilhas são sugestões de percurso, não pré-requisitos obrigatórios.
+
+## Trilha de desenvolvimento de software
+
+Coral.py ou Sepia.lab → Silk.web → Hermit.rs → Raven.sh. A progressão conecta lógica, aplicações, segurança de recursos e entrega de software. Tern.net e Mantis.sec ampliam a compreensão de comunicação e proteção.
+
+## Trilha de dados e inteligência artificial
+
+Coral.py e Sepia.lab → Mole.sql → Beaver.flow, com Nautilus.math em paralelo. A sequência integra análise, estatística, armazenamento, pipelines e fundamentos matemáticos de modelos. O objetivo é formular perguntas, preparar dados, construir modelos e avaliar resultados.
+
+## Trilha de sistemas e infraestrutura
+
+Raven.sh → Tern.net → Mantis.sec, complementada por Hermit.rs. Trabalhar ambiente, redes, proteção e confiabilidade; manter todos os laboratórios em contextos autorizados e controlados.
+
+## Projeto transversal: Observatório conectado
+
+Uma missão opcional futura pode conectar os universos: Nautilus define uma medida de similaridade; Sepia analisa observações; Mole organiza consultas; Beaver entrega dados validados; Coral explora indicadores; Silk apresenta resultados; Hermit trata recursos; Raven automatiza testes; Tern conecta serviços; Mantis avalia riscos. Cada etapa gera um artefato verificável. O projeto não depende de conta única nem de conclusão dos dez jogos.
+
+## Fronteiras entre competências
+
+Coral.py ensina implementação; Sepia.lab, investigação; Nautilus.math, formalização. Mole.sql trata persistência; Beaver.flow, transformação; Raven.sh, operação; Tern.net, comunicação; Mantis.sec, proteção; Hermit.rs, confiabilidade; Silk.web, interação.
+
+**15 / CODE FAUNA**
+
 # Experiência, acessibilidade e comunidade
 
 A coleção deve oferecer uma jornada reconhecível, sem impedir que cada produto adapte suas próprias mecânicas. A página institucional apresenta os jogos e seus estados de desenvolvimento. Dentro de cada jogo, o estudante identifica o objetivo, escolhe um mundo, realiza atividades, acompanha sua aprendizagem e retoma a jornada quando desejar.
@@ -242,7 +440,7 @@ A comunidade poderá contribuir com correções, traduções, sugestões de exer
 
 Uma conta ou painel compartilhado, se aprovado, poderá agregar conquistas e progresso. Essa integração é uma possibilidade, não dependência para iniciar os novos jogos. A autonomia de cada produto deve ser preservada, inclusive em caso de indisponibilidade de serviços comuns.
 
-**09 / CODE FAUNA**
+**16 / CODE FAUNA**
 
 # Governança e conhecimento aberto
 
@@ -265,20 +463,20 @@ O autor do programa é responsável pela visão e pela aprovação de mudanças 
 
 Coral.py declara licença MIT para código e CC BY 4.0 para conteúdo. A adoção dessas licenças pelos demais jogos é uma proposta a formalizar separadamente. Bases de dados, fontes, imagens e bibliotecas precisam de verificação de permissões e créditos. A coleta de informações deve ser limitada ao necessário, com transparência e possibilidade de exclusão quando aplicável. Não se presume conformidade jurídica sem avaliação específica.
 
-**10 / CODE FAUNA**
+**17 / CODE FAUNA**
 
 # Roadmap, qualidade e indicadores
 
-O planejamento é organizado por marcos de maturidade, sem datas ou estimativas de esforço ainda não aprovadas. O desenvolvimento simultâneo dos quatro produtos não é uma obrigação; a sequência deve considerar aprendizado obtido, capacidade de manutenção e complexidade.
+O roadmap está organizado em cinco fases propostas, sem datas ou estimativas de esforço. A manutenção do Coral.py é contínua. A ordem pode mudar conforme evidências pedagógicas, dependências e capacidade de manutenção; desenvolver dez jogos ao mesmo tempo não é uma obrigação.
 
-| **Marco**                   | **Entrega e condição de avanço**                                                                  |
-|-----------------------------|---------------------------------------------------------------------------------------------------|
-| A · Consolidar a coleção    | Aprovar identidade, documentos, site institucional e estado real dos jogos.                       |
-| B · Sustentar Coral.py      | Revisar conteúdo, experiência, erros e documentação; preservar continuidade do produto.           |
-| C · Prototipar Silk.web     | Validar a relação entre código, oficina e transformação da cidade.                                |
-| D · Prototipar Sepia.lab    | Validar uma sequência lógica, uma experiência de dados e uma avaliação de modelo.                 |
-| E · Prototipar Hermit.rs    | Validar ownership e borrowing visualmente antes de expandir a campanha.                           |
-| F · Expandir com evidências | Priorizar mundos completos e eventuais componentes compartilhados conforme resultados dos testes. |
+| **Fase**          | **Produtos, entrega e condição de avanço**                                                                     |
+|-------------------|----------------------------------------------------------------------------------------------------------------|
+| I · Foundations   | Coral.py: sustentar produto; Silk.web e Sepia.lab: validar protótipos de lógica, web e dados.                  |
+| II · Data         | Mole.sql e Beaver.flow: validar consultas, cardinalidade, fluxo e qualidade antes de ampliar currículo.        |
+| III · Engineering | Hermit.rs e Raven.sh: validar segurança de recursos, terminal isolado e fluxo versionado.                      |
+| IV · Systems      | Tern.net e Mantis.sec: validar diagnóstico de redes e segurança defensiva em simulação.                        |
+| V · Mathematics   | Nautilus.math: validar visualização, formalização e transferência. Pode ser antecipado como apoio transversal. |
+| Expansão contínua | Avançar de protótipo a piloto e publicação conforme testes, revisão, acessibilidade e manutenção.              |
 
 ## Critérios de qualidade
 
@@ -288,19 +486,19 @@ Cada atividade deve possuir objetivo, pré-requisitos, resposta ou critérios de
 
 Acompanhar conclusão por mundo, erros recorrentes, desempenho em atividades de transferência, retorno à revisão, abandono e dificuldades de acessibilidade. Os indicadores devem orientar melhorias, não incentivar permanência artificial. Metas quantitativas dependem de uma linha de base e de validação com usuários; não há projeções de impacto ou de receita neste documento.
 
-**11 / CODE FAUNA**
+**18 / CODE FAUNA**
 
 # Publicação e decisões em aberto
 
 ## Texto institucional para o site
 
-Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências de aprendizagem interativas. Cada jogo apresenta um universo próprio, um mascote e uma direção artística vinculados às competências que pretende desenvolver. Do primeiro programa em Python à construção de interfaces, à engenharia de sistemas e à investigação com dados e inteligência artificial, a coleção propõe aprender por meio da prática, da curiosidade e da descoberta.
+Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências interativas. Cada jogo apresenta um universo, um mascote e uma linguagem artística vinculados ao conhecimento ensinado. A coleção explora programação, desenvolvimento web, engenharia de software, ciência de dados, inteligência artificial, bancos de dados, engenharia de dados, segurança, redes, infraestrutura e matemática computacional.
 
-O Coral.py é o primeiro jogo disponível. Silk.web, Hermit.rs e Sepia.lab ampliam a visão da coleção e encontram-se em fase conceitual. A iniciativa busca oferecer experiências gratuitas, acessíveis, bilíngues e abertas, respeitando diferentes ritmos e formas de aprender.
+Coral.py é o primeiro jogo publicado. Silk.web, Hermit.rs e Sepia.lab integram a visão original; Mole.sql, Beaver.flow, Mantis.sec, Tern.net, Raven.sh e Nautilus.math representam a expansão conceitual. A iniciativa busca oferecer experiências gratuitas, acessíveis, bilíngues e abertas, respeitando diferentes ritmos de aprendizagem.
 
 ## Organização proposta do site
 
-Página principal em /code-fauna/ com apresentação, filosofia, cartões dos quatro jogos, status, links disponíveis, documentação e contribuição. O endereço /coral-py/ já consta na documentação do produto; /silk-web/, /hermit-rs/ e /sepia-lab/ são caminhos propostos, não links publicados confirmados. Usar ilustrações identificadas como estudos conceituais até existirem capturas reais.
+Página principal proposta: /code-fauna/, com apresentação, filosofia, dez cartões de produtos, status, links, documentação e contribuição. Apenas /coral-py/ é confirmado pela documentação existente. Os demais caminhos devem ser publicados somente quando disponíveis. Identificar estudos artísticos como conceitos, não screenshots reais.
 
 ## Decisões pendentes de aprovação
 
@@ -308,4 +506,4 @@ Validar a disponibilidade dos nomes e marcas; estabelecer ordem de desenvolvimen
 
 ## Documentação de referência
 
-GDDs conceituais Coral.py, Silk.web, Hermit.rs e Sepia.lab (versão 1.0); Code Fauna Project Overview; README e índice curricular do repositório Coral.py. Este documento é uma síntese das definições existentes, complementada por propostas de governança e roadmap.
+Documento mestre v1.0 e GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab (v1.0); Code Fauna Project Overview; README e índice curricular do Coral.py. Os seis novos jogos, seus 60 mundos propostos e a trilha transversal são especificações conceituais desta versão, não produtos implementados. Não houve validação de marca, currículo ou viabilidade técnica.
