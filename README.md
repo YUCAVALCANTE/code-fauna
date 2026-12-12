@@ -30,6 +30,16 @@ Os jogos são lançados aos poucos. "Em breve" quer dizer que o jogo tem GDD con
 
 O Silk.web foi além do recorte inicial do GDD; o que ele já tem e o que ainda falta estão em [decisoes/0004](decisoes/0004-silk-web-alem-do-gdd.md).
 
+## Studio Experiences
+
+Projetos especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá para jogar antes, durante ou depois dos dez jogos.
+
+| Projeto | O que ensina | Mascote e arte | Situação | Documento |
+|---|---|---|---|---|
+| **Morpho.ux** | Design de interfaces e experiência (UI/UX), sem exigir código | Borboleta-azul · Ilustração editorial modular | Em breve | [GDD](docs/gdd/morpho-ux.md) |
+
+A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experiences.md).
+
 ## Trilhas sugeridas
 
 Cada jogo é uma porta de entrada independente; as trilhas são sugestões, não pré-requisitos.
@@ -79,5 +89,7 @@ Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/
 - **Silk.web**: HTML, CSS and JavaScript. In development, playable.
 - **Sepia.lab**: logic, data and AI. Playable prototype (5 missions).
 - **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Hermit.rs (Rust and software engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
+
+- **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Coming soon.
 
 Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Licensing for these documents and for the new games is still open.

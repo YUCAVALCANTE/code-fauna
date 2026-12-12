@@ -14,8 +14,11 @@
 | [GDD Tern.net](gdd/tern-net.md) | Redes de computadores · Andorinha-do-mar · Minimalismo geométrico |
 | [GDD Mantis.sec](gdd/mantis-sec.md) | Segurança cibernética defensiva · Louva-a-deus · Cyberpunk neon noir |
 | [GDD Nautilus.math](gdd/nautilus-math.md) | Matemática computacional · Náutilo · Arte generativa |
+| [GDD Morpho.ux](gdd/morpho-ux.md) | Studio Experiences · Design de interfaces e experiência (UI/UX) · Borboleta-azul · Ilustração editorial modular |
 
 Os GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab são a versão 1.0 e não mudaram na v2.0 do mestre. Os seis GDDs novos são a versão 1.0 de cada jogo, de dezembro de 2026.
+
+O Morpho.ux não é um dos dez jogos: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
 ## Histórico
 

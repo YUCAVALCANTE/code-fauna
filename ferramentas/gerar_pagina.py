@@ -37,12 +37,19 @@ GAMES = [
     ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
      "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None, "", ""),
 ]
-G = {g[0]: g for g in GAMES}
+# Studio Experiences: experiências especiais, fora das trilhas e da numeração dos dez jogos (decisão 0008)
+STUDIO = [
+    ("morpho-ux", "Morpho.ux", "#18304e", "#18a6c5", "#faf9f5", "Design de interfaces e experiência (UI/UX)", "Interface and experience design (UI/UX)",
+     "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", None,
+     "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
+     "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
+]
+G = {g[0]: g for g in GAMES + STUDIO}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg"}
 ART_TAM = {"sepia-lab": (510, 270)}
 
-def poster(i, g, big=False, wide=False):
+def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
     live = href is not None
     status = T("Jogar agora", "Play now", "span", "pill live") if live else T("Em breve", "Coming soon", "span", "pill")
@@ -53,7 +60,7 @@ def poster(i, g, big=False, wide=False):
     aw, ah = ART_TAM.get(slug, (400, 420))
     art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if big and slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
-        <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>{art}
+        <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
         <h3>{name}</h3>
         <p class="slogan" lang="en">{slogan}</p>
@@ -187,7 +194,7 @@ DOCS = [
     ("https://github.com/YUCAVALCANTE/code-fauna/issues", "Sugerir ou relatar", "Suggest or report", "Issues da coleção no GitHub", "Collection issues on GitHub"),
 ]
 
-icons_strip = "".join(f'<a href="#{g[0]}" title="{g[1]}"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in GAMES)
+icons_strip = "".join(f'<a href="#{g[0]}" title="{g[1]}"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in GAMES) + '<span class="strip-sep" aria-hidden="true"></span>' + "".join(f'<a href="#{g[0]}" title="{g[1]} · Studio Experiences"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in STUDIO)
 
 page = f'''<!doctype html>
 <html lang="pt-BR">
@@ -205,7 +212,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=7">
+<link rel="stylesheet" href="css/code-fauna.css?v=8">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -231,10 +238,10 @@ page = f'''<!doctype html>
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("Dez jogos gratuitos e open source para aprender tecnologia jogando. Cada um é um mundo com mascote, arte e história próprios.", "Ten free, open source games to learn tech by playing. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("Dez jogos gratuitos e open source para aprender tecnologia jogando, e uma experiência especial de design. Cada um é um mundo com mascote, arte e história próprios.", "Ten free, open source games to learn tech by playing, plus a special design experience. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#jogos" data-pt="Explorar os mundos" data-en="Explore the worlds">Explorar os mundos</a><a class="btn" href="#manifesto" data-pt="Por que existimos" data-en="Why we exist">Por que existimos</a></div>
   </div>
-  <div class="strip" aria-label="Os dez jogos">{icons_strip}</div>
+  <div class="strip" aria-label="Os jogos da coleção">{icons_strip}</div>
 </header>
 
 <main>
@@ -272,6 +279,14 @@ page = f'''<!doctype html>
       </div>
       <div class="posters">
 {chr(10).join(poster(i + 4, g) for i, g in enumerate(GAMES[3:]))}
+      </div>
+      <div class="studio" id="studio">
+        <div class="studio-head">
+          {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
+          {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
+          {T("Fora das trilhas e sem pré-requisitos: projetos autônomos da Code Fauna que você pode jogar antes, durante ou depois dos dez jogos.", "Outside the tracks and with no prerequisites: standalone Code Fauna projects you can play before, during or after the ten games.", "p", "note")}
+        </div>
+{chr(10).join(poster(0, g, True, True, no="Studio · 01") for g in STUDIO)}
       </div>
     </div>
   </section>
