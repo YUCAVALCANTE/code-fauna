@@ -48,8 +48,8 @@ STUDIO = [
 ]
 G = {g[0]: g for g in GAMES + STUDIO}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
-ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg"}
-ART_TAM = {"sepia-lab": (510, 270)}
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg"}
+ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300)}
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -273,14 +273,12 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Três já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Three are live; the others arrive gradually.", "p", "note")}
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Quatro já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Four are live; the others arrive gradually.", "p", "note")}
       <div class="posters-big">
-{poster(1, GAMES[0], True)}
-{poster(2, GAMES[1], True)}
-{poster(3, GAMES[2], True, True)}
+{chr(10).join(poster(GAMES.index(g) + 1, g, True) for g in GAMES if g[12])}
       </div>
       <div class="posters">
-{chr(10).join(poster(i + 4, g) for i, g in enumerate(GAMES[3:]))}
+{chr(10).join(poster(GAMES.index(g) + 1, g) for g in GAMES if not g[12])}
       </div>
       <div class="studio" id="studio">
         <div class="studio-head">
