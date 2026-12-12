@@ -1,0 +1,77 @@
+# SEO dos jogos
+
+Ninguém pesquisa "Code Fauna". As pessoas pesquisam o assunto: "curso de Python grátis", "aprender Rust", "curso de UI UX gratuito". Por isso **cada jogo precisa ser encontrado sozinho**, pela busca do assunto dele. Este documento é o padrão que todo jogo segue antes e depois de ir ao ar.
+
+## O que esperar
+
+- Buscas genéricas como "curso de Python grátis" são muito disputadas (Curso em Vídeo, Alura, FGV, Udemy, Coursera). Subir nelas leva meses e depende de links de outros sites.
+- O caminho é começar pelas buscas em que o jogo é diferente ("jogo para aprender Python", "aprender Rust jogando") e ir subindo.
+- O Google mostra o que consegue ler. Uma página que só aparece depois do JavaScript rodar é quase vazia para ele.
+
+## Situação em dezembro de 2026
+
+Todos os jogos têm título, descrição e (quase todos) canonical e imagem de compartilhamento. O problema comum: o `index.html` de cada jogo tem cerca de 2 KB, **sem nenhum `<h1>` e sem texto visível**, porque o jogo inteiro é montado por JavaScript. Nenhum jogo usa o dado estruturado `Course`.
+
+## Checklist de cada jogo
+
+1. **Título com a busca principal**, até cerca de 60 caracteres, com o nome do jogo no fim. Ex.: `Curso de Python grátis e jogando, do zero · Coral.py`.
+2. **Descrição** de até cerca de 155 caracteres, com "grátis", "do zero" e o que a pessoa vai conseguir fazer.
+3. **Texto de verdade no HTML**, antes do JavaScript: um `<h1>` com a busca principal, um parágrafo do que o jogo ensina, a lista dos mundos (`<h2>` ou lista) e para quem é. O jogo pode substituir esse bloco quando carregar, mas ele precisa estar no arquivo.
+4. **Dados estruturados `Course`** (modelo abaixo), com preço zero, idioma, nível e lista de módulos.
+5. **Canonical** `https://yucavalcante.com/<repo>/`, **og:image** 1200x630 e **twitter:card** `summary_large_image`.
+6. **Uma página por mundo** (opcional, mas é o que mais traz busca de cauda longa): `/<repo>/mundos/listas/` com título "Listas em Python: aula grátis com exercícios", texto do conceito e um botão "Jogar este mundo".
+7. **Sitemap**: ao lançar o jogo (e cada página de mundo), acrescentar as URLs em `sitemap.xml` do repositório `yucavalcante.github.io`. É o único sitemap do domínio.
+8. **Search Console**: depois do lançamento, pedir a indexação da URL do jogo em "Inspeção de URL".
+9. **Links de fora**: post de lançamento no LinkedIn e no Medium, pedir inclusão em listas de cursos grátis e divulgar nas comunidades do assunto.
+
+## Buscas-alvo e título sugerido
+
+| Jogo | Busca principal | Buscas de apoio | Título sugerido |
+|---|---|---|---|
+| Coral.py | curso de Python grátis | aprender Python jogando, Python do zero, jogo para aprender Python, pandas grátis | Curso de Python grátis e jogando, do zero · Coral.py |
+| Silk.web | curso de HTML e CSS grátis | aprender JavaScript do zero, jogo para aprender HTML, curso de front-end grátis | Curso de HTML, CSS e JavaScript grátis, jogando · Silk.web |
+| Sepia.lab | curso de lógica de programação grátis | introdução à ciência de dados grátis, aprender inteligência artificial do zero | Lógica de programação, dados e IA grátis, jogando · Sepia.lab |
+| Hermit.rs | curso de Rust grátis | aprender Rust do zero, Rust em português, jogo para aprender Rust | Curso de Rust grátis em português, jogando · Hermit.rs |
+| Morpho.ux | curso de UI UX grátis | aprender UX do zero, curso de design de interface gratuito, UX sem programar | Curso de UI e UX grátis, sem programar · Morpho.ux |
+| Mole.sql | curso de SQL grátis | aprender SQL do zero, banco de dados para iniciantes, jogo para aprender SQL | Curso de SQL grátis e jogando, do zero · Mole.sql |
+| Beaver.flow | curso de engenharia de dados grátis | pipeline de dados para iniciantes, ETL do zero | Engenharia de dados grátis, do zero · Beaver.flow |
+| Raven.sh | curso de Linux grátis | aprender Git do zero, terminal Linux para iniciantes, DevOps grátis | Curso de Linux e Git grátis, jogando · Raven.sh |
+| Tern.net | curso de redes de computadores grátis | aprender redes do zero, TCP/IP para iniciantes | Curso de redes de computadores grátis · Tern.net |
+| Mantis.sec | curso de segurança da informação grátis | cibersegurança para iniciantes, segurança defensiva do zero | Curso de cibersegurança grátis, do zero · Mantis.sec |
+| Nautilus.math | matemática para programação grátis | matemática computacional, álgebra linear para programadores | Matemática para programação grátis · Nautilus.math |
+
+Os títulos em inglês seguem a mesma ideia ("Free Python course, learn by playing · Coral.py") na versão EN, quando houver URL própria para ela.
+
+## Modelo de dados estruturados `Course`
+
+Cole no `<head>` do jogo, trocando os valores. Use os mesmos textos que aparecem na página: o Google penaliza dados que não batem com o conteúdo.
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Curso de Python grátis e jogando · Coral.py",
+  "description": "Aprenda Python do zero jogando: 16 mundos, do print a pandas, gráficos e árvore de decisão, com Python de verdade no navegador.",
+  "url": "https://yucavalcante.com/coral-py/",
+  "inLanguage": ["pt-BR", "en"],
+  "isAccessibleForFree": true,
+  "educationalLevel": "Iniciante",
+  "teaches": ["Python", "pandas", "análise de dados"],
+  "image": "https://yucavalcante.com/coral-py/img/og.png",
+  "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
+  "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
+  "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT20H"},
+  "syllabusSections": [
+    {"@type": "Syllabus", "name": "Mundo 1: primeiros passos", "description": "print, variáveis e tipos"}
+  ]
+}
+</script>
+```
+
+Teste depois de publicar no [Rich Results Test](https://search.google.com/test/rich-results).
+
+## Como saber se está funcionando
+
+No Search Console, em **Desempenho**, filtre pela página do jogo e veja as consultas que trazem gente. Em geral, as primeiras impressões aparecem em algumas semanas; posições boas em buscas disputadas levam meses.
