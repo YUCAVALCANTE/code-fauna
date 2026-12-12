@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Fauna · Different worlds. Different languages. One journey.</title>
+<meta name="description" content="Code Fauna: coleção independente de jogos gratuitos, bilíngues e open source para aprender programação, web, engenharia de software, dados e IA.">
+<meta property="og:title" content="Code Fauna">
+<meta property="og:description" content="Different worlds. Different languages. One journey. Jogos gratuitos e open source para aprender tecnologia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151515'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='15' fill='%23f1ede4'%3ECF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* A marca Code Fauna é a porta de entrada: tons neutros e editoriais.
+     A cor e a arte de cada jogo aparecem só no cartão dele (documento mestre, seção 02). */
+  :root {
+    color-scheme: light dark;
+    --bg: #f1ede4; --panel: #f7f4ed; --ink: #151515; --muted: #5f5c55;
+    --line: rgba(21,21,21,.14); --on-ink: #f7f4ed;
+    --coral: #b3240f; --silk: #5b4fa3; --sepia: #7a5a2a; --hermit: #2f6a6a;
+    --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --panel: #1f1e1b; --ink: #f1ede4; --muted: #a8a397;
+      --line: rgba(241,237,228,.16); --on-ink: #161513;
+      --coral: #f07a63; --silk: #b4a9f0; --sepia: #d9b27a; --hermit: #7fc4c0; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--panel); padding: 8px 12px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; gap: 16px; }
+  header.top a.home { text-decoration: none; font-weight: 600; }
+  .lang { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang button { font: 600 .85rem var(--font); background: none; color: var(--ink); border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+  .kicker { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; margin: 0 0 16px; letter-spacing: -.02em; }
+  .slogan { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 500; margin: 0 0 20px; }
+  .lead { max-width: 64ch; color: var(--muted); margin: 0; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 small { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .intro { max-width: 64ch; color: var(--muted); margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .game { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; border-top: 4px solid var(--c); }
+  .game figure { margin: 0; aspect-ratio: 16 / 7; background: #0f0f0f; }
+  .game img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .game img.pixel { image-rendering: pixelated; }
+  .game .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .game h3 { margin: 0; font-size: 1.35rem; }
+  .game .meta { margin: 0; font-size: .9rem; color: var(--muted); }
+  .game p { margin: 0; }
+  .status { align-self: flex-start; font-size: .78rem; font-weight: 600; border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 2px 10px; }
+  .note { font-size: .8rem; color: var(--muted); font-style: italic; }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+  .btn { text-decoration: none; font-weight: 600; font-size: .92rem; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+  .btn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .principles li { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .principles b { display: block; margin-bottom: 4px; }
+  .principles span { color: var(--muted); font-size: .95rem; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .links a { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .links a b { display: block; } .links a span { color: var(--muted); font-size: .92rem; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: .9rem; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { .btn, .links a { transition: transform .15s; } .btn:hover, .links a:hover { transform: translateY(-1px); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="/">← yucavalcante.com</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <p class="kicker" data-pt="Iniciativa educacional independente" data-en="Independent education initiative">Iniciativa educacional independente</p>
+    <h1>Code Fauna</h1>
+    <p class="slogan" data-pt="Mundos diferentes. Linguagens diferentes. Uma só jornada." data-en="Different worlds. Different languages. One journey.">Mundos diferentes. Linguagens diferentes. Uma só jornada.</p>
+    <p class="lead" data-pt="Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências de aprendizagem interativas. Cada jogo apresenta um universo próprio, um mascote e uma direção artística vinculados às competências que pretende desenvolver. Do primeiro programa em Python à construção de interfaces, à engenharia de sistemas e à investigação com dados e inteligência artificial, a coleção propõe aprender por meio da prática, da curiosidade e da descoberta." data-en="Code Fauna is an independent tech-education initiative that turns computing concepts into interactive learning experiences. Each game has its own world, mascot and art direction, tied to the skills it sets out to build. From a first Python program to building interfaces, engineering systems and investigating with data and AI, the collection invites you to learn through practice, curiosity and discovery.">Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências de aprendizagem interativas. Cada jogo apresenta um universo próprio, um mascote e uma direção artística vinculados às competências que pretende desenvolver. Do primeiro programa em Python à construção de interfaces, à engenharia de sistemas e à investigação com dados e inteligência artificial, a coleção propõe aprender por meio da prática, da curiosidade e da descoberta.</p>
+  </div>
+
+  <section id="jogos" aria-labelledby="t-jogos">
+    <h2 id="t-jogos"><small data-pt="A coleção" data-en="The collection">A coleção</small><span data-pt="Quatro jogos, quatro mundos" data-en="Four games, four worlds">Quatro jogos, quatro mundos</span></h2>
+    <p class="intro" data-pt="Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos e formas de aprender. Cada jogo mantém nome, arte e narrativa próprios." data-en="Free, accessible, bilingual and open, respecting different paces and ways of learning. Each game keeps its own name, art and story.">Gratuitos, acessíveis, bilíngues e abertos, respeitando diferentes ritmos e formas de aprender. Cada jogo mantém nome, arte e narrativa próprios.</p>
+    <div class="grid">
+      <article class="game" style="--c: var(--coral)">
+        <figure><img class="pixel" src="img/coral-py-capa.svg" width="1600" height="670" alt="Pixel art: uma cobra-coral ao lado de uma janela de código, num céu noturno de videogame" data-alt-en="Pixel art: a coral snake next to a code window under a video-game night sky"></figure>
+        <div class="body">
+          <span class="status" data-pt="Disponível" data-en="Available">Disponível</span>
+          <h3>Coral.py</h3>
+          <p class="meta" data-pt="Python · Pixel Art 8-bit · cobra-coral" data-en="Python · 8-bit pixel art · coral snake">Python · Pixel Art 8-bit · cobra-coral</p>
+          <p data-pt="Lições curtas do primeiro print a pandas, gráficos e uma árvore de decisão, com Python de verdade rodando no navegador e dados reais." data-en="Short lessons from your first print to pandas, charts and a decision tree, with real Python running in the browser and real data.">Lições curtas do primeiro print a pandas, gráficos e uma árvore de decisão, com Python de verdade rodando no navegador e dados reais.</p>
+          <div class="actions">
+            <a class="btn primary" href="/coral-py/" data-pt="Jogar" data-en="Play">Jogar</a>
+            <a class="btn" href="https://github.com/YUCAVALCANTE/coral-py">GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="game" style="--c: var(--silk)">
+        <figure><img src="img/silk-web-capa.png" width="1600" height="670" loading="lazy" alt="A aranha Silk numa praça da cidade isométrica de Loom, com prédios em lavanda, turquesa, pêssego e sálvia" data-alt-en="Silk the spider in a square of the isometric city of Loom, with lavender, turquoise, peach and sage buildings"></figure>
+        <div class="body">
+          <span class="status" data-pt="Em desenvolvimento · jogável" data-en="In development · playable">Em desenvolvimento · jogável</span>
+          <h3>Silk.web</h3>
+          <p class="meta" data-pt="HTML, CSS e JavaScript · Isométrico vetorial 2.5D · aranha" data-en="HTML, CSS and JavaScript · 2.5D isometric vector · spider">HTML, CSS e JavaScript · Isométrico vetorial 2.5D · aranha</p>
+          <p data-pt="A cidade de Loom perdeu seus fios. Cada linha de código que você escreve tece um de volta, e os prédios se erguem conforme você aprende." data-en="The city of Loom lost its threads. Every line of code you write weaves one back, and buildings rise as you learn.">A cidade de Loom perdeu seus fios. Cada linha de código que você escreve tece um de volta, e os prédios se erguem conforme você aprende.</p>
+          <div class="actions">
+            <a class="btn primary" href="/silk-web/" data-pt="Jogar" data-en="Play">Jogar</a>
+            <a class="btn" href="https://github.com/YUCAVALCANTE/silk-web">GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="game" style="--c: var(--sepia)">
+        <figure><img src="img/sepia-lab-estudo.png" width="1500" height="720" loading="lazy" alt="Estudo visual de Sepia.lab: módulos da estação Nereida no fundo do oceano e a sépia" data-alt-en="Sepia.lab visual study: modules of the Nereida station on the ocean floor and the cuttlefish"></figure>
+        <div class="body">
+          <span class="status" data-pt="Em concepção" data-en="Concept">Em concepção</span>
+          <h3>Sepia.lab</h3>
+          <p class="meta" data-pt="Lógica, dados e IA · Retrofuturismo científico · sépia" data-en="Logic, data and AI · Retro-futuristic science · cuttlefish">Lógica, dados e IA · Retrofuturismo científico · sépia</p>
+          <p data-pt="Observar, formular, experimentar, interpretar e revisar: da lógica de programação à avaliação de modelos de inteligência artificial." data-en="Observe, hypothesise, experiment, interpret and revise: from programming logic to evaluating AI models.">Observar, formular, experimentar, interpretar e revisar: da lógica de programação à avaliação de modelos de inteligência artificial.</p>
+          <p class="note" data-pt="Imagem: estudo conceitual, não uma tela do jogo." data-en="Image: concept study, not a game screen.">Imagem: estudo conceitual, não uma tela do jogo.</p>
+        </div>
+      </article>
+      <article class="game" style="--c: var(--hermit)">
+        <figure><img src="img/hermit-rs-estudo.png" width="1500" height="780" loading="lazy" alt="Estudo conceitual de Hermit.rs: o caranguejo-eremita com uma concha low-poly na Estação Nacre" data-alt-en="Hermit.rs concept study: the hermit crab with a low-poly shell at Nacre Station"></figure>
+        <div class="body">
+          <span class="status" data-pt="Em concepção" data-en="Concept">Em concepção</span>
+          <h3>Hermit.rs</h3>
+          <p class="meta" data-pt="Rust e engenharia de software · Low-poly 3D industrial · caranguejo-eremita" data-en="Rust and software engineering · Industrial low-poly 3D · hermit crab">Rust e engenharia de software · Low-poly 3D industrial · caranguejo-eremita</p>
+          <p data-pt="Construir e explicar programas Rust organizados, capazes de lidar com estados, erros e recursos de forma segura." data-en="Build and explain well-organised Rust programs that handle state, errors and resources safely.">Construir e explicar programas Rust organizados, capazes de lidar com estados, erros e recursos de forma segura.</p>
+          <p class="note" data-pt="Imagem: estudo conceitual, não uma tela do jogo." data-en="Image: concept study, not a game screen.">Imagem: estudo conceitual, não uma tela do jogo.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-filosofia">
+    <h2 id="t-filosofia"><small data-pt="Filosofia" data-en="Philosophy">Filosofia</small><span data-pt="Aprender é conseguir aplicar" data-en="Learning means being able to apply it">Aprender é conseguir aplicar</span></h2>
+    <p class="intro" data-pt="O objetivo não é acumular pontos nem repetir sintaxe. A progressão acompanha a capacidade de interpretar, resolver, explicar e aplicar conceitos em situações novas." data-en="The goal isn't to pile up points or repeat syntax. Progress follows your ability to interpret, solve, explain and apply concepts in new situations.">O objetivo não é acumular pontos nem repetir sintaxe. A progressão acompanha a capacidade de interpretar, resolver, explicar e aplicar conceitos em situações novas.</p>
+    <ul class="principles">
+      <li><b data-pt="Aprender fazendo" data-en="Learn by doing">Aprender fazendo</b><span data-pt="Cada ação gera um resultado que dá para ver." data-en="Every action produces a result you can see.">Cada ação gera um resultado que dá para ver.</span></li>
+      <li><b data-pt="Progressão em camadas" data-en="Layered progression">Progressão em camadas</b><span data-pt="Pré-requisitos claros e complexidade aos poucos." data-en="Clear prerequisites, complexity added gradually.">Pré-requisitos claros e complexidade aos poucos.</span></li>
+      <li><b data-pt="Feedback que explica" data-en="Feedback that explains">Feedback que explica</b><span data-pt="O erro vira explicação, nova tentativa e pistas graduais." data-en="Mistakes become explanations, retries and graded hints.">O erro vira explicação, nova tentativa e pistas graduais.</span></li>
+      <li><b data-pt="Transferência e revisão" data-en="Transfer and review">Transferência e revisão</b><span data-pt="Resolver problemas novos e revisitar o que já foi visto." data-en="Solve new problems and revisit what you've seen.">Resolver problemas novos e revisitar o que já foi visto.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-aberto">
+    <h2 id="t-aberto"><small data-pt="Aberto" data-en="Open">Aberto</small><span data-pt="Documentação e contribuição" data-en="Docs and contributing">Documentação e contribuição</span></h2>
+    <p class="intro" data-pt="Os documentos de concepção, os GDDs e o registro de decisões ficam públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos." data-en="The design documents, GDDs and decision log are public. Fixes, translations, exercise ideas and bug reports are welcome.">Os documentos de concepção, os GDDs e o registro de decisões ficam públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos.</p>
+    <div class="links">
+      <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/documento-mestre.md"><b data-pt="Documento mestre" data-en="Master document">Documento mestre</b><span data-pt="Visão, marca, filosofia e roadmap" data-en="Vision, brand, philosophy and roadmap">Visão, marca, filosofia e roadmap</span></a>
+      <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd"><b>Game Design Documents</b><span data-pt="Um por jogo" data-en="One per game">Um por jogo</span></a>
+      <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/decisoes"><b data-pt="Registro de decisões" data-en="Decision log">Registro de decisões</b><span data-pt="O que mudou e por quê" data-en="What changed and why">O que mudou e por quê</span></a>
+      <a href="https://github.com/YUCAVALCANTE/code-fauna/issues"><b data-pt="Sugerir ou relatar" data-en="Suggest or report">Sugerir ou relatar</b><span data-pt="Issues da coleção no GitHub" data-en="Collection issues on GitHub">Issues da coleção no GitHub</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p data-pt="Code Fauna é um projeto independente de Yury Cavalcante. Sem anúncios, sem vidas e sem pressa." data-en="Code Fauna is an independent project by Yury Cavalcante. No ads, no lives, no rush.">Code Fauna é um projeto independente de Yury Cavalcante. Sem anúncios, sem vidas e sem pressa.</p>
+  </footer>
+</div>
+<script>
+  // Troca PT/EN sem recarregar; lembra a escolha e respeita o idioma do navegador na primeira visita.
+  (function () {
+    var KEY = 'code-fauna-idioma';
+    function set(lang) {
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+      document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+      document.querySelectorAll('img[data-alt-en]').forEach(function (img) {
+        if (!img.dataset.altPt) img.dataset.altPt = img.alt;
+        img.alt = lang === 'en' ? img.dataset.altEn : img.dataset.altPt;
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    }
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.setLang); }); });
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+    if (lang !== 'pt') set(lang);
+  })();
+</script>
+</body>
+</html>
