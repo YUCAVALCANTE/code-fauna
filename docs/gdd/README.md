@@ -25,4 +25,4 @@ Mudanças de escopo, arquitetura ou identidade que uma versão nova trouxer tamb
 
 ## Jogos com GDD e ainda sem desenvolvimento
 
-Octopus.alg, Ant.api, Gecko.test, Orca.ml, Bison.sys, Falcon.cloud, Chameleon.product e Owl.bi têm só o GDD conceitual e um repositório privado reservado. Ainda não têm página nem entram na página da coleção (veja a [decisão 0012](../../decisoes/0012-colecao-planejada-com-31-jogos.md)).
+Octopus.alg, Ant.api, Gecko.test, Orca.ml, Bison.sys, Falcon.cloud, Chameleon.product e Owl.bi têm só o GDD conceitual e um repositório privado reservado. Ainda não têm página própria: na página da coleção aparecem só como cartões pequenos em "O que vem aí", sem link (veja a [decisão 0012](../../decisoes/0012-colecao-planejada-com-31-jogos.md)).

@@ -63,6 +63,55 @@ STUDIO = [
      "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
      "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
 ]
+# Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
+# slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
+FUTUROS = [
+    ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
+     "Many paths. Better solutions.", "polvo", "octopus",
+     "Do custo de cada passo a grafos e programação dinâmica, encontrando rotas melhores num labirinto submerso.",
+     "From the cost of each step to graphs and dynamic programming, finding better routes in a sunken maze."),
+    ("ant-api", "Ant.api", "#2e2a1c", "#e7b04a", "#f6eedb", "Back-end e APIs", "Back-end and APIs",
+     "Small requests. Powerful systems.", "formiga", "ant",
+     "Requisições, contratos, validação, autenticação e filas, levando cada pedido da colônia até uma resposta confiável.",
+     "Requests, contracts, validation, authentication and queues, taking every colony order to a reliable response."),
+    ("gecko-test", "Gecko.test", "#163a2e", "#8fe08a", "#ecf8ea", "Qualidade e testes de software", "Software quality and testing",
+     "Find it. Fix it. Prove it.", "lagartixa", "gecko",
+     "Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.",
+     "Reproduce the bug, write the right test and prove the fix works, from edge cases to automation."),
+    ("orca-ml", "Orca.ml", "#0f2a3d", "#7fd0e8", "#e9f5fa", "Engenharia de IA, MLOps e LLMOps", "AI engineering, MLOps and LLMOps",
+     "From models to production.", "orca", "orca",
+     "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
+     "Data, experiments, versions and monitoring, to take models and LLMs to production without losing trust."),
+    ("bison-sys", "Bison.sys", "#3b2416", "#d9a066", "#f6ebdc", "Arquitetura de computadores", "Computer architecture",
+     "Understand the machine.", "bisão", "bison",
+     "Dos bits e portas lógicas até uma CPU didática que executa instruções, remontando a máquina peça por peça.",
+     "From bits and logic gates to a teaching CPU that runs instructions, rebuilding the machine piece by piece."),
+    ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
+     "Think beyond one machine.", "falcão", "falcon",
+     "Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.",
+     "Compute, storage, networking and resilience, to keep services running across islands with failures and a tight budget."),
+    ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
+     "Discover. Build. Adapt.", "camaleão", "chameleon",
+     "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
+     "Discovery, market, prioritization and experiments, to decide what to build before building it."),
+    ("owl-bi", "Owl.bi", "#1a2033", "#e6b347", "#f4ead6", "Business Intelligence", "Business Intelligence",
+     "See beyond the numbers.", "coruja", "owl",
+     "Modelagem, medidas, painéis e narrativa com dados, trocando métricas de vaidade por decisões de negócio.",
+     "Modeling, measures, dashboards and data storytelling, trading vanity metrics for business decisions."),
+]
+
+def futuro(g):
+    slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
+    return f'''        <li class="futuro" style="--bg:{bg};--acc:{acc};--ink:{ink}">
+          <img src="img/jogos/futuros/{slug}.svg" alt="" title="{html.escape(mpt)}" width="48" height="48" loading="lazy">
+          <div>
+            <h4>{name}</h4>
+            <p class="slogan" lang="en">{slogan}</p>
+            {T(rpt, ren, "p", "resumo")}
+            {T(apt, aen, "p", "tags")}
+          </div>
+        </li>'''
+
 G = {g[0]: g for g in GAMES + STUDIO}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg"}
@@ -288,7 +337,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=11">
+<link rel="stylesheet" href="css/code-fauna.css?v=12">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -361,6 +410,16 @@ page = f'''<!doctype html>
           {T("Fora das trilhas e sem pré-requisitos: projetos autônomos da Code Fauna que você pode jogar antes, durante ou depois dos onze jogos.", "Outside the tracks and with no prerequisites: standalone Code Fauna projects you can play before, during or after the eleven games.", "p", "note")}
         </div>
 {chr(10).join(poster(0, g, True, True, no="Studio · 01") for g in STUDIO)}
+      </div>
+      <div class="futuros" id="o-que-vem">
+        <div class="futuros-head">
+          {T("O que vem aí", "What's coming", "p", "eyebrow")}
+          {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
+          {T("A coleção está planejada com 31 jogos. Estes já têm o roteiro escrito e entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 31 games. These already have their design written and join the queue gradually, with no date or page yet.", "p", "note")}
+        </div>
+        <ul class="futuros-lista">
+{chr(10).join(futuro(g) for g in FUTUROS)}
+        </ul>
       </div>
     </div>
   </section>
