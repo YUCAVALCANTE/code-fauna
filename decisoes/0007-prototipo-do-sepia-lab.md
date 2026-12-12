@@ -1,4 +1,4 @@
-# 0004 · Protótipo do Sepia.lab: cinco missões e arte nova
+# 0007 · Protótipo do Sepia.lab: cinco missões e arte nova
 
 - **Data:** 12/12/2026
 - **Situação:** proposta, aguardando aprovação de Yury Cavalcante
