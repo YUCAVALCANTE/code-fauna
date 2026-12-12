@@ -1,0 +1,27 @@
+/* Code Fauna · páginas de privacidade e termos (usa as variáveis de code-fauna.css e o topo de validar.css) */
+.legal { min-height: 100svh; display: flex; flex-direction: column;
+  background: radial-gradient(50% 40% at 80% 0%, rgba(227,194,122,.10) 0%, rgba(227,194,122,0) 100%), var(--night); }
+.legal > .wrap { width: 100%; }
+.l-main { flex: 1; max-width: 760px; padding-top: 5vh; padding-bottom: 56px; }
+.l-main article + article { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line); }
+.js .l-main article[hidden] { display: none; }
+.js .l-main article + article { margin-top: 0; padding-top: 0; border-top: 0; }
+.l-sobre { margin: 0 0 10px; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.l-titulo { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -.02em; }
+.l-data { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+.l-resumo { margin: 28px 0 8px; padding: 22px 24px; border-radius: 20px; background: var(--moss); border: 1px solid var(--line); }
+.l-resumo h2 { margin: 0 0 10px !important; font-size: 1.15rem !important; }
+.l-resumo ul { margin: 0; padding-left: 1.1em; }
+.l-main h2 { margin: 44px 0 10px; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; color: var(--cream); }
+.l-main h3 { margin: 22px 0 6px; font-size: 1rem; color: var(--gold); }
+.l-main p, .l-main li { color: var(--cream-2); line-height: 1.65; }
+.l-main li + li { margin-top: 6px; }
+.l-main strong { color: var(--cream); font-weight: 600; }
+.l-main a { color: var(--gold); text-underline-offset: 3px; }
+.l-main a:focus-visible, .l-rodape a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.l-tabela { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .92rem; }
+.l-tabela th, .l-tabela td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); color: var(--cream-2); }
+.l-tabela th { color: var(--cream); font-weight: 600; }
+.l-tabela-wrap { overflow-x: auto; }
+.l-rodape { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 18px; padding-bottom: 30px; font-size: .9rem; color: var(--muted); }
+.l-rodape a { color: var(--cream-2); }

@@ -288,7 +288,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=10">
+<link rel="stylesheet" href="css/code-fauna.css?v=11">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -399,7 +399,7 @@ page = f'''<!doctype html>
       <li>{T("Errar faz parte", "Mistakes are part of it", "b")}{T("Não existem vidas para perder: o erro vira explicação e você tenta de novo.", "There are no lives to lose: a mistake becomes an explanation and you try again.", "span")}</li>
       <li>{T("No seu ritmo", "At your own pace", "b")}{T("Sem relógio e sem pressa. Você para e volta quando quiser.", "No timer, no rush. Stop and come back whenever you like.", "span")}</li>
     </ul>
-    <p class="foot-note"><a href="validar/">{T("Validar um certificado", "Validate a certificate", "span")}</a></p>
+    <p class="foot-note foot-links"><a href="validar/">{T("Validar um certificado", "Validate a certificate", "span")}</a><a href="privacidade/">{T("Privacidade", "Privacy", "span")}</a><a href="termos/">{T("Termos de uso", "Terms of use", "span")}</a></p>
     {T("Code Fauna é um projeto independente de Yury Cavalcante.", "Code Fauna is an independent project by Yury Cavalcante.", "p", "foot-note")}
   </div>
 </footer>

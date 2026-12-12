@@ -254,6 +254,7 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .promises b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--gold); margin-bottom: 4px; }
 .promises span { color: var(--cream-2); font-size: .95rem; }
 .foot-note { color: var(--muted); margin: 0; font-size: .92rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 @media (max-width: 760px) { .promises { grid-template-columns: 1fr; } .promises li + li { padding-left: 0; border-left: 0; } }
 
 /* ---------- telas menores ---------- */
