@@ -36,7 +36,7 @@ Projetos especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá pa
 
 | Projeto | O que ensina | Mascote e arte | Situação | Documento |
 |---|---|---|---|---|
-| **Morpho.ux** | Design de interfaces e experiência (UI/UX), sem exigir código | Borboleta-azul · Ilustração editorial modular | Em breve | [GDD](docs/gdd/morpho-ux.md) |
+| **Morpho.ux** | Design de interfaces e experiência (UI/UX), sem exigir código | Borboleta-azul · Ilustração editorial modular | Protótipo: 4 missões · [jogar](https://yucavalcante.com/morpho-ux/) | [GDD](docs/gdd/morpho-ux.md) · [morpho-ux](https://github.com/YUCAVALCANTE/morpho-ux) |
 
 A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experiences.md).
 
@@ -97,6 +97,6 @@ Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/
 - **Hermit.rs**: Rust and software engineering. Version 1.0: all 12 sectors playable.
 - **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
 
-- **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Coming soon.
+- **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Prototype: 4 playable missions.
 
 Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Code is AGPL-3.0, content is CC BY-NC-SA 4.0 (no commercial use), and the names and logos are protected by the [trademark policy](MARCA.md).
