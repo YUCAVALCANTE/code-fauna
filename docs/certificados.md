@@ -1,0 +1,113 @@
+# Certificados com código de validação
+
+Todo curso da Code Fauna pode emitir um certificado com **código único** e **QR code**.
+Qualquer pessoa confere o código em **[yucavalcante.com/code-fauna/validar/](https://yucavalcante.com/code-fauna/validar/)**.
+
+- Só emite quem está **logado** na conta Code Fauna e **concluiu o curso**. Jogos sem login precisam ganhar login para emitir.
+- Quem decide se o curso foi concluído é o **banco**, lendo o progresso salvo na conta. O navegador não consegue gravar um certificado direto.
+- O validador mostra só **nome, curso e data**. Nada de e-mail ou outros dados da conta.
+- Uma conta tem **um certificado por curso**. Emitir de novo devolve o mesmo código. Se o nome mudou, o nome é corrigido e o código continua o mesmo.
+- Quem apaga a conta apaga também os certificados. Depois disso, o código deixa de validar.
+
+Formato do código: `CF-<SIGLA>-XXXX-XXXX` (ex.: `CF-HRS-7K3Q-92XM`). O alfabeto não tem I, L, O nem U, para ninguém confundir 1/I, 0/O. O validador aceita o código com ou sem traços, em maiúsculas ou minúsculas.
+
+## Peças compartilhadas (já ficam no hub)
+
+| Peça | Onde |
+| --- | --- |
+| Tabelas `certificado_cursos` e `certificados`, funções `emitir_certificado` e `validar_certificado` | `supabase/certificados.sql` (também no fim do `code-fauna-tudo.sql`) |
+| Página do validador | `validar/` → yucavalcante.com/code-fauna/validar/?c=CODIGO |
+| Ajudante para os jogos | `js/certificado.js` |
+| Gerador de QR code (MIT, Kazuhiko Arase) | `js/vendor/qrcode.js` |
+
+## Integração em cada jogo
+
+### 1. Cadastrar o curso no banco
+
+Cada curso tem uma linha em `certificado_cursos`. Ela diz onde está o progresso e quantos itens fecham o curso:
+
+| Coluna | O que é |
+| --- | --- |
+| `jogo` | código do jogo (o mesmo das métricas): `py`, `web`, `lab`, `rs`, `sql`, `flow`, `sec`, `net`, `sh`, `math`, `ux` |
+| `sigla` | 2 a 4 letras que aparecem no código (ex.: `HRS`) |
+| `curso_pt`, `curso_en` | nome do curso como sai no validador |
+| `tabela` | tabela de progresso do jogo (ex.: `progresso_rs`) |
+| `chave` | campo do JSON `dados` com os itens concluídos, como um objeto `{ id: {...} }` |
+| `campo_ok` | se preenchido, só conta itens com esse campo `true` (ex.: `concluida`); vazio conta todas as chaves |
+| `minimo` | quantos itens fecham o curso |
+
+Já cadastrados:
+
+| jogo | sigla | regra |
+| --- | --- | --- |
+| `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
+| `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
+| `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
+
+Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Silk.web e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
+
+```sql
+insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
+values ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript', 'Silk.web · HTML, CSS and JavaScript', 'progresso_web', '<chave>', null, <minimo>)
+on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
+  tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
+```
+
+Se o progresso do jogo não guarda os itens como um objeto `{ id: {...} }`, ajuste o jogo para guardar assim, ou abra uma decisão no hub para estender a regra. Não crie outra forma de emitir.
+
+Quando o jogo tiver tabela de progresso nova, ela também precisa estar na lista permitida da coluna `tabela`, em `supabase/certificados.sql`.
+
+Quando o número de missões mudar, atualize `minimo` na mesma entrega.
+
+### 2. Carregar o ajudante
+
+No HTML do jogo, depois do Supabase:
+
+```html
+<script src="/code-fauna/js/vendor/qrcode.js"></script>
+<script src="/code-fauna/js/certificado.js"></script>
+```
+
+Os arquivos ficam na mesma origem (yucavalcante.com), então um CSP com `script-src 'self'` já deixa carregar. O `connect-src` precisa ter `https://mssudkzjvzbbdnlwnxso.supabase.co`, como já têm os jogos com login.
+
+### 3. Emitir na tela do certificado
+
+```js
+const C = window.CodeFaunaCertificado;
+try {
+  const cert = await C.emitir(sb, 'rs', nomeDigitado); // sb = cliente Supabase já logado
+  // cert.codigo, cert.url, cert.nome, cert.curso_pt, cert.curso_en, cert.emitido_em
+  el.querySelector('.cert-codigo').textContent = cert.codigo;
+  el.querySelector('.cert-qr').innerHTML = C.qrSvg(cert.codigo);
+  el.querySelector('.cert-link').href = cert.url;
+} catch (e) {
+  // e.motivo: precisa_entrar | curso_incompleto (e.feitos, e.minimo) | nome_invalido | curso_sem_certificado | rede
+}
+```
+
+O que mostrar em cada caso:
+
+- `precisa_entrar`: "Entre com a sua conta Code Fauna para emitir o certificado com código de validação." e o botão de login.
+- `curso_incompleto`: quanto falta (`e.minimo - e.feitos`). Lembre que o banco lê o progresso **salvo na conta**: espere o envio do progresso terminar antes de emitir.
+- `nome_invalido`: o nome precisa ter de 2 a 80 caracteres.
+- `rede` ou `curso_sem_certificado`: "Não deu para emitir agora. Tente de novo em instantes."
+
+### 4. O que vai no certificado impresso
+
+- O **código** em fonte monoespaçada.
+- O **QR code** (`C.qrSvg(codigo)`), que leva a `yucavalcante.com/code-fauna/validar/?c=CODIGO`. Deixe pelo menos 2,5 cm no papel para a câmera ler.
+- A linha: "Confira a autenticidade em yucavalcante.com/code-fauna/validar/" (EN: "Verify at yucavalcante.com/code-fauna/validar/").
+
+Sem login ou sem curso completo, o jogo ainda pode mostrar o certificado local que já existe, mas **sem código e sem QR**, com um aviso de que só o certificado emitido pela conta é validável.
+
+### 5. Testar antes do PR
+
+1. Com uma conta de teste, conclua o curso (ou preencha o progresso dela no banco de teste).
+2. Emita: o código aparece e o QR abre o validador com "Certificado válido".
+3. Emita de novo: o código é o mesmo.
+4. Com outra conta, sem concluir: recebe `curso_incompleto`.
+5. Deslogado: recebe `precisa_entrar`.
+
+## Limite honesto
+
+O progresso de cada jogo é salvo pelo próprio navegador da pessoa, na conta dela. O banco confere esse progresso, e ninguém consegue gravar um certificado ou um código falso. Mas alguém com conhecimento técnico ainda pode editar o próprio progresso antes de emitir. O código garante que **aquele certificado foi emitido pela Code Fauna para aquela conta e não foi alterado**. Não é uma prova presencial. Para fechar essa porta, cada jogo teria que corrigir as respostas no servidor, o que fica para uma decisão futura.

@@ -1,0 +1,31 @@
+/* Code Fauna · página do validador de certificados (usa as variáveis de code-fauna.css) */
+.validar { min-height: 100svh; display: flex; flex-direction: column;
+  background: radial-gradient(50% 40% at 80% 0%, rgba(227,194,122,.12) 0%, rgba(227,194,122,0) 100%), var(--night); }
+.v-topo { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+.v-marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.25rem; }
+.v-main { flex: 1; max-width: 760px; padding-top: 6vh; padding-bottom: 48px; }
+.v-sobre { margin: 0 0 10px; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.v-titulo { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; }
+.v-lead { margin: 16px 0 28px; color: var(--cream-2); max-width: 56ch; }
+.v-form label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 8px; }
+.v-linha { display: flex; gap: 10px; flex-wrap: wrap; }
+.v-linha input { flex: 1 1 260px; min-width: 0; font: 600 1.15rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--cream); background: var(--moss); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
+.v-linha input::placeholder { color: var(--muted); opacity: .6; }
+.v-linha button { font: 600 1rem var(--sans); background: var(--gold); color: var(--night); border: 0; border-radius: 999px; padding: 0 26px; min-height: 52px; cursor: pointer; }
+.v-resultado { margin-top: 30px; border-radius: 22px; padding: 26px 28px; background: var(--moss); border: 1px solid var(--line); }
+.v-resultado p { margin: 0; }
+.v-resultado .v-st { font-weight: 600; margin-bottom: 8px; }
+.v-resultado.valido { background: var(--cream); color: var(--night); border-color: transparent; text-align: center; padding: 34px 28px; }
+.v-resultado.valido .v-st { color: #2f6b3f; letter-spacing: .04em; margin-bottom: 18px; }
+.v-resultado.invalido .v-st { color: #f0a08c; }
+.v-cert { font-family: var(--serif); font-style: italic; opacity: .75; }
+.v-nome { font-family: var(--serif); font-size: clamp(1.8rem, 4.6vw, 2.6rem); line-height: 1.1; margin: 6px 0 !important; overflow-wrap: anywhere; }
+.v-curso { font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 1.5rem); margin-top: 6px !important; }
+.v-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 36px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid rgba(13,22,17,.18); font-size: .9rem; }
+.v-meta dt { opacity: .6; font-size: .78rem; } .v-meta dd { margin: 0; font-weight: 600; }
+.v-cod { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; }
+.v-nota { margin-top: 28px; font-size: .88rem; color: var(--muted); max-width: 60ch; }
+.v-rodape { padding-top: 18px; padding-bottom: 30px; font-size: .9rem; color: var(--muted); }
+.validar > .wrap { width: 100%; }
+@media (max-width: 520px) { .v-linha button { flex: 1 1 100%; } }
