@@ -101,7 +101,7 @@ section { padding: 110px 0; }
 .poster.big h3 { font-size: clamp(2.8rem, 5vw, 4.2rem); }
 .poster.big::after { width: 360px; height: 360px; right: -90px; bottom: -120px; }
 .poster .art { position: absolute; right: 6px; top: 52px; width: min(42%, 250px); height: auto; z-index: -1; pointer-events: none; }
-.poster .art-silk-web { right: -14px; top: 64px; width: min(50%, 300px); }
+.poster .art-silk-web { right: 0; top: 40px; width: min(44%, 260px); }
 
 /* ---------- trilhas ---------- */
 .tracks-sec { background: var(--moss); }
