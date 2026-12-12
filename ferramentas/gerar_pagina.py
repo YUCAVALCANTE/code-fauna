@@ -19,7 +19,9 @@ GAMES = [
      "A cidade de Loom perdeu seus fios. Cada linha de código tece um de volta, e os prédios se erguem conforme você aprende.",
      "The city of Loom lost its threads. Every line of code weaves one back, and buildings rise as you learn."),
     ("sepia-lab", "Sepia.lab", "#13233a", "#e9c98f", "#f3ead6", "Lógica, dados e IA", "Logic, data and AI",
-     "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", None, "", ""),
+     "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", "/sepia-lab/",
+     "No Observatório Nereida, você investiga com a sépia Sepia: formula hipóteses, testa regras, lê dados e questiona uma IA que erra.",
+     "At the Nereida Observatory, you investigate alongside Sepia the cuttlefish: form hypotheses, test rules, read data and question an AI that makes mistakes."),
     ("mole-sql", "Mole.sql", "#2b1d10", "#e0a95a", "#f3e6cf", "Bancos de dados e SQL", "Databases and SQL",
      "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", None, "", ""),
     ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
@@ -260,7 +262,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Dois já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Two are live; the others arrive gradually.", "p", "note")}
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Três já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Three are live; the others arrive gradually.", "p", "note")}
       <div class="posters-big">
 {poster(1, GAMES[0], True)}
 {poster(2, GAMES[1], True)}
