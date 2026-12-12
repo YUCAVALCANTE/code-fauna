@@ -42,12 +42,13 @@ Já cadastrados:
 | --- | --- | --- |
 | `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
+| `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 
-Para um jogo novo, rode no SQL Editor (exemplo do Coral.py; ajuste a chave e o mínimo ao formato real do progresso do jogo):
+Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Silk.web e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
 ```sql
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('py', 'CPY', 'Coral.py · Python e dados', 'Coral.py · Python and data', 'progresso', 'feitos', null, 120)
+values ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript', 'Silk.web · HTML, CSS and JavaScript', 'progresso_web', '<chave>', null, <minimo>)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 ```
