@@ -115,31 +115,35 @@ section { padding: 110px 0; }
 .track h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
 .track-head p { margin: 0; color: var(--muted); font-size: .93rem; }
 .route-wrap { position: relative; }
-.route { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; }
-.route li { display: flex; justify-content: center; position: relative; z-index: 1; }
-.pair { display: flex; align-items: flex-start; gap: 4px; }
-.or { font-family: var(--serif); font-style: italic; font-size: .8rem; color: var(--muted); margin-top: 18px; }
-/* trilho: base pontilhada, fluxo dourado que se desenha e uma luz que corre */
-.rail { position: absolute; z-index: 0; top: 29px; height: 2px; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2);
-  background: repeating-linear-gradient(90deg, rgba(239,232,216,.22) 0 6px, transparent 6px 11px); }
-.flow { position: absolute; inset: 0; background: linear-gradient(90deg, var(--gold), #f3dfae); transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.65,0,.35,1) .1s; box-shadow: 0 0 10px rgba(227,194,122,.5); }
-.spark { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 12px 4px rgba(243,223,174,.75); opacity: 0; }
-.track.in .flow { transform: scaleX(1); }
-.track.in .spark { animation: run 3.6s ease-in-out 1.6s infinite; }
-@keyframes run { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+.route { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; z-index: 1; min-height: 170px; align-items: start; }
+.route li { display: flex; justify-content: center; position: relative; padding-top: 26px; }
+.route li:nth-child(even) { padding-top: 62px; }
+.pair { display: flex; align-items: flex-start; gap: 6px; position: relative; }
+.door { padding: 8px 8px 6px; border: 1px solid rgba(227,194,122,.28); border-radius: 22px; background: rgba(13,22,17,.35); margin-top: -8px; }
+.door-label { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+/* caminho sinuoso desenhado por script; vaga-lume percorre o caminho */
+svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.p-base { fill: none; stroke: rgba(239,232,216,.2); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.p-flow { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(227,194,122,.55)); transition: stroke-dashoffset 2.6s cubic-bezier(.45,.05,.2,1) .2s; }
+.track.in .p-flow { stroke-dashoffset: 0; }
+.fly { fill: #fff3cf; filter: drop-shadow(0 0 6px #f3dfae) drop-shadow(0 0 14px rgba(243,223,174,.7)); offset-path: var(--path); offset-rotate: 0deg; opacity: 0; }
+.track.in .fly { animation: wander 7s cubic-bezier(.45,.05,.55,.95) 2.8s infinite; }
+@keyframes wander { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 50% { opacity: .55; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 /* paradas */
 .stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; outline-offset: 6px; }
-.ring { width: 56px; height: 56px; border-radius: 18px; padding: 4px; background: var(--leaf); border: 2px dashed color-mix(in srgb, var(--c) 70%, transparent); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s; }
+.ring { display: block; width: 56px; height: 56px; border-radius: 18px; padding: 4px; background: var(--leaf); border: 2px dashed color-mix(in srgb, var(--c) 70%, transparent); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s; }
 .stop.live .ring { border: 2px solid var(--c); }
 .ring img { width: 44px; height: 44px; border-radius: 12px; }
 .stop .name { font-weight: 600; font-size: .88rem; white-space: nowrap; }
-.route li { opacity: 0; transform: translateY(12px) scale(.9); transition: opacity .5s, transform .6s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.25s + var(--i) * .28s); }
-.track.in .route li { opacity: 1; transform: none; }
+.route li > .pair { opacity: 0; transform: translateY(14px) scale(.92); transition: opacity .9s ease-out, transform 1.1s cubic-bezier(.22,1.2,.36,1); transition-delay: calc(.35s + var(--i) * .5s); }
+.track.in .route li > .pair { opacity: 1; transform: none; }
+.bob { display: block; animation: bob 6s ease-in-out var(--d, 0s) infinite; }
+@keyframes bob { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 30% { transform: translate(1.5px, -5px) rotate(-1.5deg); } 65% { transform: translate(-1.5px, -2px) rotate(1deg); } }
 .stop.live .ring::after { content: ""; position: absolute; inset: -2px; border-radius: 18px; border: 2px solid var(--c); opacity: 0; }
 .ring { position: relative; }
 .track.in .stop.live .ring::after { animation: pulse 2.8s ease-out 2s infinite; }
 @keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.45); opacity: 0; } }
-.stop:hover .ring, .stop:focus-visible .ring { transform: translateY(-6px) scale(1.12) rotate(-3deg); box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 45%, transparent); border-style: solid; }
+.stop:hover .ring, .stop:focus-visible .ring { transform: translateY(-6px) scale(1.14) rotate(-4deg); box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 45%, transparent); border-style: solid; }
 /* cartão do jogo (mouse e teclado) */
 .tip { position: absolute; bottom: calc(100% + 14px); left: 50%; width: 240px; padding: 14px 16px; border-radius: 14px; background: var(--bg); color: #f6f1e6; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
   box-shadow: 0 18px 40px rgba(0,0,0,.45); text-align: left; display: grid; gap: 8px; pointer-events: none; z-index: 5;
@@ -171,8 +175,7 @@ section { padding: 110px 0; }
 .legend i { width: 16px; height: 16px; border-radius: 5px; border: 2px dashed var(--cream); display: inline-block; }
 .legend i.on { border-style: solid; }
 @media (prefers-reduced-motion: reduce) {
-  .flow { transform: scaleX(1); } .spark { display: none; }
-  .route li { opacity: 1; transform: none; }
+  .flow { transform: scaleX(1); }   .route li { opacity: 1; transform: none; }
   .track.in .stop.live .ring::after { animation: none; }
 }
 
@@ -211,17 +214,13 @@ section { padding: 110px 0; }
   .engine li:nth-child(2n) { padding-left: 0; border-left: 0; }
   .track { grid-template-columns: 1fr; padding: 22px; }
   .track-head { grid-row: auto; }
-  .route { grid-template-columns: 1fr; gap: 14px; }
-  .route li { justify-content: flex-start; }
-  .rail { top: 28px; bottom: 28px; left: 28px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgba(239,232,216,.22) 0 6px, transparent 6px 11px); }
-  .flow { transform-origin: top; transform: scaleY(0); background: linear-gradient(180deg, var(--gold), #f3dfae); }
-  .track.in .flow { transform: scaleY(1); }
-  .spark { left: -4px; top: 0; }
-  @keyframes run { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
-  .track.in .spark { animation-name: run; }
+  .route { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  .route li, .route li:nth-child(even) { justify-content: flex-start; padding-top: 0; padding-left: 4px; }
+  .route li:nth-child(even) { padding-left: 46px; }
+  .door { margin-top: 22px; }
+  .door-label { left: 10px; transform: none; }
   .stop { flex-direction: row; gap: 12px; }
   .pair { flex-direction: column; gap: 10px; }
-  .or { margin: -4px 0 -4px 20px; }
   .tip, .route li:first-child .tip, .route li:last-child .tip { left: 0; right: auto; bottom: calc(100% + 10px); transform: translate(0, 8px) scale(.96); transform-origin: bottom left; }
   .stop:hover .tip, .stop:focus-visible .tip, .route li:first-child .stop:hover .tip, .route li:last-child .stop:hover .tip { transform: translate(0,0) scale(1); }
   .tip::after, .route li:first-child .tip::after, .route li:last-child .tip::after { left: 21px; right: auto; }

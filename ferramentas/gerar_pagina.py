@@ -66,13 +66,15 @@ def stop(slugs, k, tid, conj=("ou", "or")):
         live = g[12] is not None
         st = T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live else T("Em breve", "Coming soon", "span", "tip-st")
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]}" aria-describedby="{tip_id}">
-            <span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span>
+        items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+            <span class="bob"><span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span></span>
             <span class="name">{g[1]}</span>
             <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="img/jogos/{sl}.svg" alt="" width="34" height="34"><span><b>{g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
           </a>''')
-    sep = T(conj[0], conj[1], "span", "or") if len(slugs) > 1 else ''
-    return f'<li style="--i:{k}"><div class="pair">{sep.join(items)}</div></li>'
+    if len(slugs) > 1:
+        lab = T("Comece por um", "Start with either", "span", "door-label") if conj[0] == "ou" else T("Comece pelos dois", "Start with both", "span", "door-label")
+        return f'<li style="--i:{k}"><div class="pair door">{lab}{"".join(items)}</div></li>'
+    return f'<li style="--i:{k}"><div class="pair">{"".join(items)}</div></li>'
 
 TRACKS = [
     ("01", "Desenvolvimento de software", "Software development",
@@ -96,7 +98,7 @@ def track(t):
     stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
     return f'''      <li class="track">
         <div class="track-head"><span class="tno">{num}</span><div>{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
-        <div class="route-wrap"><ol class="route" style="--n:{len(route)}"><span class="rail" aria-hidden="true"><span class="flow"></span><span class="spark"></span></span>{stops}</ol></div>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
         <p class="extra">{T(xpt, xen, "span")}{chips}</p>
       </li>'''
 
@@ -152,7 +154,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=4">
+<link rel="stylesheet" href="css/code-fauna.css?v=5">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -223,6 +225,7 @@ page = f'''<!doctype html>
   </section>
 
   <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
@@ -271,6 +274,35 @@ page = f'''<!doctype html>
     var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function centers(route) {{
+      var r = route.getBoundingClientRect();
+      return Array.prototype.map.call(route.children, function (li) {{
+        var rings = li.querySelectorAll('.ring'), x = 0, y = 0;
+        rings.forEach(function (g) {{ var b = g.getBoundingClientRect(); x += b.left + b.width / 2 - r.left; y += b.top + b.height / 2 - r.top; }});
+        return [x / rings.length, y / rings.length];
+      }});
+    }}
+    function draw() {{
+      document.querySelectorAll('.route-wrap').forEach(function (w) {{
+        var route = w.querySelector('.route'), svg = w.querySelector('svg.path');
+        var pts = centers(route); if (pts.length < 2) return;
+        var W = route.offsetWidth, H = route.offsetHeight;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+        var vertical = Math.abs(pts[pts.length - 1][0] - pts[0][0]) < Math.abs(pts[pts.length - 1][1] - pts[0][1]);
+        var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+        for (var i = 1; i < pts.length; i++) {{
+          var a = pts[i - 1], b = pts[i], sway = (i % 2 ? 1 : -1) * 26;
+          if (vertical) {{ var dy = (b[1] - a[1]) / 2; d += ' C' + (a[0] + sway) + ' ' + (a[1] + dy) + ' ' + (b[0] + sway) + ' ' + (b[1] - dy) + ' ' + b[0] + ' ' + b[1]; }}
+          else {{ var dx = (b[0] - a[0]) / 2; d += ' C' + (a[0] + dx) + ' ' + (a[1] + sway) + ' ' + (b[0] - dx) + ' ' + (b[1] + sway) + ' ' + b[0] + ' ' + b[1]; }}
+        }}
+        svg.querySelector('.p-base').setAttribute('d', d);
+        svg.querySelector('.p-flow').setAttribute('d', d);
+        svg.style.setProperty('--path', 'path("' + d + '")');
+      }});
+    }}
+    draw(); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     var tracks = document.querySelectorAll('.track');
     if ('IntersectionObserver' in window) {{
       var io = new IntersectionObserver(function (es) {{ es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: .2 }});
