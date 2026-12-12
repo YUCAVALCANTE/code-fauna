@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gera as gravuras pequenas dos seis jogos que já têm ementa no ar (Mole.sql, Beaver.flow, Raven.sh,
-Tern.net, Mantis.sec e Nautilus.math), no mesmo espírito das gravuras de história natural do Coral.py,
+"""Gera as gravuras pequenas dos jogos que já têm ementa no ar (Mole.sql, Beaver.flow, Raven.sh,
+Tern.net, Mantis.sec, Nautilus.math e Finch.stat), no mesmo espírito das gravuras de história natural do Coral.py,
 do Silk.web, do Sepia.lab e do Hermit.rs: contorno a traço, hachura no lado da sombra, pontilhado e
 um chão ou galho gravado em creme. Cada bicho usa a paleta do próprio jogo.
 Desenhos originais, feitos por código para serem reproduzíveis.
@@ -301,7 +301,42 @@ def nautilus():
     return v.svg("40 20 250 210")
 
 
-ARTES = {"mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "nautilus-math": nautilus}
+def finch():
+    random.seed(1835); P = "#f7f4ea"; v = Gravura(P)
+    def S(pts): return [(x * .6 + 40, y * .6 + 20) for x, y in pts]
+    # galho de aveleira, folhas serrilhadas e uma avelã
+    v.forma([(12, 214), (150, 207), (294, 196), (295, 204), (150, 215), (12, 221)], "#6b543f", ang=0, sombra=.5, pont=30, traco=1.1)
+    v.traco([(236, 202), (256, 186), (282, 178)], 3, "#6b543f"); v.traco([(236, 202), (256, 186), (282, 178)], .6, INK, .9)
+    for base, ang, cor in [((58, 212), 2.9, "#4f8069"), ((270, 182), -.5, "#386c59"), ((286, 200), .35, "#6c9678")]:
+        ca, sa = math.cos(ang), math.sin(ang)
+        R = lambda x, y: (base[0] + x * ca - y * sa, base[1] + x * sa + y * ca)
+        folha = [R(0, 0), R(10, -9), R(24, -12), R(38, -8), R(46, 0), R(36, 7), R(22, 9), R(9, 6)]
+        v.forma(folha, cor, ang=-30, sombra=.5, pont=14, traco=1)
+        v.traco([R(1, 0), R(44, 0)], .6, P, .8, suave=False)
+        for k in (12, 22, 32): v.traco([R(k, 0), R(k + 6, -7)], .45, P, .7, suave=False); v.traco([R(k, 0), R(k + 6, 6)], .45, P, .7, suave=False)
+    v.forma(elipse((244, 207), 6, 7, .3), "#a8743d", sombra=.4, pont=10, traco=1)
+    v.forma([(237, 203), (244, 198), (252, 201), (248, 205), (240, 206)], "#7a9a6a", traco=.9, pont=4)
+    # cauda, patas, corpo, peito, asa, barrete e bico
+    v.forma(S([(296, 256), (350, 290), (394, 318), (380, 340), (330, 312), (288, 284)]), "#33463f", ang=30, sombra=.3, pont=30, traco=1.1)
+    for a, b in [((166, 194), (162, 211)), ((180, 196), (179, 212))]:
+        v.traco([a, b], 2.2, "#6b543f", 1, suave=False); v.traco([(b[0] - 4, b[1] + 1), (b[0] + 4, b[1] + 1)], 1.2, "#6b543f", 1, suave=False)
+    corpo = v.forma(S([(128, 150), (140, 105), (184, 90), (236, 104), (276, 156), (314, 238), (300, 286), (236, 298), (166, 274), (132, 210)]), "#8ea586", ang=-30, sombra=.5, pont=110)
+    v.forma(S([(131, 166), (150, 240), (206, 284), (286, 288), (222, 236), (204, 196), (168, 152)]), "#cc915a", ang=-35, sombra=.45, pont=70, traco=0)
+    for _ in range(40):  # penugem do peito
+        q = (random.uniform(122, 205), random.uniform(118, 190))
+        if dentro(q, corpo) and q[0] < 150 + (q[1] - 110) * .8: v.traco([q, (q[0] + 3, q[1] + 1.5)], .45, "#85562a", .6, suave=False)
+    v.forma(S([(194, 168), (260, 170), (302, 214), (318, 260), (314, 286), (252, 248), (210, 206)]), "#2f4a42", ang=40, sombra=.4, pont=30, traco=1.1)
+    v.traco(S([(212, 186), (248, 186), (284, 222)]), 3.4, P, .95)
+    v.traco(S([(236, 216), (264, 228), (292, 258)]), 2, P, .9)
+    v.forma(S([(134, 134), (146, 100), (188, 89), (230, 100), (249, 125), (200, 124), (160, 139)]), "#557d9b", ang=-20, sombra=.55, pont=30, traco=1.1)
+    v.forma(elipse((136, 111), 14, 9, .1), "#ddaa78", traco=0, hach=0, pont=8)
+    v.forma([(120, 99), (110, 102), (98, 107.5), (110, 112), (120, 116), (122, 107)], "#9a6a37", sombra=.5, pont=6, traco=1.1)
+    v.traco([(120, 107.5), (101, 107.5)], .6, INK, 1, suave=False)
+    v.ponto((130, 99), 3.4, INK); v.ponto((131.2, 97.8), 1, P)
+    return v.svg("8 64 322 168")
+
+
+ARTES = {"mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "nautilus-math": nautilus, "finch-stat": finch}
 
 if __name__ == "__main__":
     for slug, f in ARTES.items():

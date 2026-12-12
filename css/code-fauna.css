@@ -108,6 +108,9 @@ section { padding: 110px 0; }
 .poster.wide { grid-column: 1 / -1; min-height: 380px; }
 .poster.wide > :not(.art):not(.poster-top) { max-width: 46%; }
 .poster.wide .art { width: min(52%, 620px); right: 28px; top: 50%; transform: translateY(-50%); }
+/* pôster que sobra sozinho na última linha da grade ocupa a linha inteira, como um pôster largo */
+@media (min-width: 1001px) { .posters > .poster:last-child:nth-child(3n+1) { grid-column: 1 / -1; min-height: 320px; } .posters > .poster:last-child:nth-child(3n+1) > :not(.art):not(.poster-top) { max-width: 46%; } .posters > .poster:last-child:nth-child(3n+1) .art { height: 210px; max-width: 50%; right: 44px; top: 50%; transform: translateY(-50%); } }
+@media (min-width: 761px) and (max-width: 1000px) { .posters > .poster:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 320px; } .posters > .poster:last-child:nth-child(odd) > :not(.art):not(.poster-top) { max-width: 46%; } .posters > .poster:last-child:nth-child(odd) .art { height: 210px; max-width: 50%; right: 44px; top: 50%; transform: translateY(-50%); } }
 
 /* ---------- Studio Experiences ---------- */
 .studio { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(240px, .8fr) 2fr; gap: 28px; align-items: center; }
