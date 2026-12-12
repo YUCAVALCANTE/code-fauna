@@ -47,7 +47,7 @@ GAMES = [
      "Com o louva-a-deus Mantis, você investiga alertas em casos simulados: separa suspeita de evidência, protege acessos e dados e recupera o serviço depois de um incidente.",
      "With Mantis the mantis, you investigate alerts in simulated cases: tell suspicion from evidence, protect access and data, and restore the service after an incident."),
     ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
-     "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None,
+     "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", "/nautilus-math/jogar/",
      "Com o náutilo Nautilus, você prevê, calcula e justifica: conjuntos, vetores, grafos e otimização, a matemática por trás dos dados e da IA, sem decorar fórmulas.",
      "With Nautilus the nautilus, you predict, calculate and justify: sets, vectors, graphs and optimization, the math behind data and AI, without memorizing formulas."),
     # depois do documento mestre v2.0 (decisão 0011); nº 03 no portfólio oficial (decisão 0013)
@@ -197,7 +197,7 @@ for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (2
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "finch-stat", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-sec", "finch-stat", "morpho-ux")}
 
 LIVE = [g for g in GAMES if g[12]]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
@@ -512,7 +512,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
-      {T("23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Cinco já estão no ar, seis já têm site com a ementa e os demais estão em “O que vem aí”.", "23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. Five are live, six already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
+      {T("23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Seis já estão no ar, cinco já têm site com a ementa e os demais estão em “O que vem aí”.", "23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. Six are live, five already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
       <div class="posters-big">
 {chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
       </div>
