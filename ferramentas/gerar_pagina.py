@@ -117,7 +117,7 @@ def stop(slugs, k, tid, conj=("ou", "or")):
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
               else T("Em breve", "Coming soon", "span", "tip-st"))
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+        items.append(f'''<a class="stop{' live' if live else (' ementa' if sl in EMENTA else '')}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
             <span class="bob"><span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span></span>
             <span class="name">{g[1]}</span>
             <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="img/jogos/{sl}.svg" alt="" width="34" height="34"><span><b>{g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
@@ -184,7 +184,7 @@ THEME = {"01": ("floresta", "Floresta", "Forest"), "02": ("oceano", "Oceano", "O
 
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
-    chips = "".join(f'<a class="chip" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
+    chips = "".join(f'<a class="chip{" live" if G[s][12] else ""}" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
     conj = ("e", "and") if num == "02" else ("ou", "or")
     stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
     th, tlp, tle = THEME[num]
@@ -288,7 +288,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=9">
+<link rel="stylesheet" href="css/code-fauna.css?v=10">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -371,10 +371,11 @@ page = f'''<!doctype html>
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
       {T("Cada jogo é uma porta de entrada independente. As trilhas sugerem uma ordem, mas você pode começar por onde quiser.", "Each game is an independent way in. Tracks suggest an order, but you can start wherever you like.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i></i>{T("em breve", "coming soon", "span")}</span></p>
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
       </ol>
+      <p class="extra tracks-studio">{T("Fora das trilhas, sem pré-requisitos:", "Outside the tracks, no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if g[12] else ""}" href="#studio" style="--c:{g[3]}"><img src="img/jogos/{g[0]}.svg" alt="" width="18" height="18">{g[1]} · Studio</a>' for g in STUDIO)}</p>
     </div>
   </section>
 
