@@ -150,7 +150,7 @@ Código: MIT. Conteúdo educacional: CC BY 4.0, conforme README consultado.
 
 # Silk.web
 
-Learn to weave the web. \| Projeto conceitual
+Learn to weave the web. \| Em desenvolvimento, já jogável
 
 Silk.web é um jogo de construção e exploração ambientado em Loom, uma cidade que perdeu as conexões entre seus habitantes, edifícios e serviços. A aranha Silk guia o estudante na reconstrução do ambiente, tornando visível o resultado da aprendizagem de desenvolvimento web.
 
@@ -172,7 +172,13 @@ Na Praça dos Encontros, o jogador organiza os espaços da cidade com Flexbox e 
 
 ## Resultado educacional pretendido
 
-Construir uma aplicação web simples, semântica, responsiva e interativa, com atenção à acessibilidade. A campanha de dez mundos e a narrativa são propostas de design, não funcionalidades disponíveis.
+Construir uma aplicação web simples, semântica, responsiva e interativa, com atenção à acessibilidade, e saber ler um relatório em HTML. A campanha de dez mundos e a narrativa já estão publicadas; o que o jogo fez além do GDD e o que ainda falta estão na decisão 0004.
+
+## Referências do produto
+
+Jogar: https://yucavalcante.com/silk-web/  
+Repositório: https://github.com/YUCAVALCANTE/silk-web  
+Código: MIT. Conteúdo educacional: CC BY 4.0.
 
 **06 / CODE FAUNA**
 
@@ -471,7 +477,7 @@ O roadmap está organizado em cinco fases propostas, sem datas ou estimativas de
 
 | **Fase**          | **Produtos, entrega e condição de avanço**                                                                     |
 |-------------------|----------------------------------------------------------------------------------------------------------------|
-| I · Foundations   | Coral.py: sustentar produto; Silk.web e Sepia.lab: validar protótipos de lógica, web e dados.                  |
+| I · Foundations   | Coral.py: sustentar produto; Silk.web: validar com jogadores a versão completa (decisão 0004); Sepia.lab: validar protótipo de lógica e dados.                  |
 | II · Data         | Mole.sql e Beaver.flow: validar consultas, cardinalidade, fluxo e qualidade antes de ampliar currículo.        |
 | III · Engineering | Hermit.rs e Raven.sh: validar segurança de recursos, terminal isolado e fluxo versionado.                      |
 | IV · Systems      | Tern.net e Mantis.sec: validar diagnóstico de redes e segurança defensiva em simulação.                        |
@@ -494,11 +500,11 @@ Acompanhar conclusão por mundo, erros recorrentes, desempenho em atividades de 
 
 Code Fauna é uma iniciativa independente de educação tecnológica que transforma conceitos computacionais em experiências interativas. Cada jogo apresenta um universo, um mascote e uma linguagem artística vinculados ao conhecimento ensinado. A coleção explora programação, desenvolvimento web, engenharia de software, ciência de dados, inteligência artificial, bancos de dados, engenharia de dados, segurança, redes, infraestrutura e matemática computacional.
 
-Coral.py é o primeiro jogo publicado. Silk.web, Hermit.rs e Sepia.lab integram a visão original; Mole.sql, Beaver.flow, Mantis.sec, Tern.net, Raven.sh e Nautilus.math representam a expansão conceitual. A iniciativa busca oferecer experiências gratuitas, acessíveis, bilíngues e abertas, respeitando diferentes ritmos de aprendizagem.
+Coral.py é o primeiro jogo publicado e Silk.web, o segundo, já jogável. Hermit.rs e Sepia.lab integram a visão original; Mole.sql, Beaver.flow, Mantis.sec, Tern.net, Raven.sh e Nautilus.math representam a expansão conceitual. A iniciativa busca oferecer experiências gratuitas, acessíveis, bilíngues e abertas, respeitando diferentes ritmos de aprendizagem.
 
 ## Organização proposta do site
 
-Página principal proposta: /code-fauna/, com apresentação, filosofia, dez cartões de produtos, status, links, documentação e contribuição. Apenas /coral-py/ é confirmado pela documentação existente. Os demais caminhos devem ser publicados somente quando disponíveis. Identificar estudos artísticos como conceitos, não screenshots reais.
+Página principal proposta: /code-fauna/, com apresentação, filosofia, dez cartões de produtos, status, links, documentação e contribuição. /coral-py/ e /silk-web/ estão publicados (decisões 0002 e 0004). Os demais caminhos devem ser publicados somente quando disponíveis. Identificar estudos artísticos como conceitos, não screenshots reais.
 
 ## Decisões pendentes de aprovação
 

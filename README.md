@@ -28,7 +28,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: dez univ
 
 Os jogos são lançados aos poucos. "Em breve" quer dizer que o jogo tem GDD conceitual e ainda não tem versão jogável. A ordem de lançamento segue as fases do [documento mestre](docs/documento-mestre.md) (seção 17) e pode mudar conforme os testes.
 
-A situação do Silk.web diverge do documento mestre, que o trata como conceito. Veja [decisoes/0002](decisoes/0002-situacao-do-silk-web.md).
+O Silk.web foi além do recorte inicial do GDD; o que ele já tem e o que ainda falta estão em [decisoes/0004](decisoes/0004-silk-web-alem-do-gdd.md).
 
 ## Trilhas sugeridas
 
