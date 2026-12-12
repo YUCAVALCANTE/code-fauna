@@ -189,6 +189,10 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .chip:hover, .chip:focus-visible { background: color-mix(in srgb, var(--c) 18%, transparent); transform: translateY(-2px); }
 .chip img { width: 18px; height: 18px; border-radius: 5px; }
 .chip.live { border-style: solid; }
+.chip.por-vir { border-style: dotted; color: color-mix(in srgb, var(--cream) 80%, transparent); }
+.stop.por-vir .ring { border: 2px dotted color-mix(in srgb, var(--c) 55%, transparent); }
+.stop.por-vir .ring img { opacity: .85; }
+.legend i.por-vir { border-style: dotted; border-color: var(--muted); }
 .tracks-studio { margin-top: 22px; }
 .stop.ementa .ring { border-color: var(--c); }
 .legend i.ementa { border-color: var(--gold); }
@@ -205,6 +209,14 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .particles { position: absolute; inset: 0; }
 .track.theme-floresta { background: linear-gradient(180deg, #1c3526 0%, #142a1d 100%); --fade: rgba(20,40,28,.94); --tag: #b9d7a6; border-color: rgba(185,215,166,.18); }
 .track.theme-oceano { background: linear-gradient(180deg, #123b52 0%, #0d2a3c 100%); --fade: rgba(13,42,60,.94); --tag: #9fe0f0; border-color: rgba(159,224,240,.2); }
+.track.theme-campo { background: linear-gradient(180deg, #4a2a4a 0%, #6b3a4c 55%, #8a4e4a 100%); --fade: rgba(58,32,56,.94); --tag: #ffcf95; border-color: rgba(255,207,149,.22); }
+.theme-campo .ring { background: #3a2038; } .theme-campo .door { background: rgba(40,20,38,.55); }
+.sun-glow { transform-origin: 1110px 200px; animation: glow 7s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.birds path { animation: fly 9s ease-in-out var(--bd) infinite alternate; }
+@keyframes fly { from { transform: translate(0, 0); } to { transform: translate(-60px, -10px); } }
+.grass path { transform-box: fill-box; transform-origin: bottom; animation: grass 4s ease-in-out var(--gd) infinite alternate; }
+@keyframes grass { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .track.theme-ceu { background: linear-gradient(180deg, #1d1f44 0%, #14152e 100%); --fade: rgba(20,21,46,.94); --tag: #c9b8ff; border-color: rgba(201,184,255,.2); }
 .theme-oceano .ring { background: #0d2a3c; } .theme-ceu .ring { background: #14152e; } .theme-floresta .ring { background: #142a1d; }
 .theme-oceano .door { background: rgba(8,28,40,.55); } .theme-ceu .door { background: rgba(12,12,30,.55); } .theme-floresta .door { background: rgba(12,26,18,.55); }
@@ -225,6 +237,13 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 .aurora { animation: aurora 12s ease-in-out infinite alternate; }
 @keyframes aurora { from { transform: translateX(-30px); opacity: .7; } to { transform: translateX(40px); opacity: 1; } }
+/* clareira de Lúmen (eletrônica): trilhas de circuito com pulsos de luz e vaga-lumes */
+.track.theme-circuito { background: radial-gradient(70% 90% at 82% 30%, #1f4a2a 0%, #12281a 55%, #0b1a10 100%); --fade: rgba(11,26,16,.94); --tag: #e8ff7a; border-color: rgba(232,255,122,.2); }
+.theme-circuito .ring { background: #0f2416; } .theme-circuito .door { background: rgba(10,24,14,.55); }
+.lumen-glow { transform-origin: 980px 120px; animation: glow 6s ease-in-out infinite; }
+.pulses path { stroke-dasharray: .08 .92; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px #e8ff7a); animation: pulse 4.5s linear var(--pd) infinite; }
+@keyframes pulse { to { stroke-dashoffset: 0; } }
+.theme-circuito .particles b { position: absolute; left: var(--x); top: var(--y); width: 5px; height: 5px; border-radius: 50%; background: #efff9a; box-shadow: 0 0 12px 4px rgba(232,255,122,.55); opacity: 0; animation: drift var(--t) ease-in-out var(--dl) infinite; }
 /* vaga-lumes da seção */
 .tracks-sec { position: relative; overflow: hidden; }
 .tracks-sec .wrap { position: relative; z-index: 1; }
@@ -234,6 +253,7 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 @media (prefers-reduced-motion: reduce) {
   .p-flow { stroke-dashoffset: 0; } .fly, .fireflies, .particles { display: none; }
   .route li > .pair { opacity: 1; transform: none; } .bob { animation: none; }
+  .pulses { display: none; }
   .track.in .stop.live .ring::after { animation: none; }
 }
 

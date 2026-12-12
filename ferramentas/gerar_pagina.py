@@ -50,7 +50,7 @@ GAMES = [
      "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None,
      "Com o náutilo Nautilus, você prevê, calcula e justifica: conjuntos, vetores, grafos e otimização, a matemática por trás dos dados e da IA, sem decorar fórmulas.",
      "With Nautilus the nautilus, you predict, calculate and justify: sets, vectors, graphs and optimization, the math behind data and AI, without memorizing formulas."),
-    # 11º jogo, depois do documento mestre v2.0 (decisão 0011)
+    # depois do documento mestre v2.0 (decisão 0011); nº 03 no portfólio oficial (decisão 0013)
     ("finch-stat", "Finch.stat", "#23413a", "#e2b27c", "#f7f4ea", "Estatística", "Statistics",
      "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", None,
      "Na Reserva Avelã, você investiga com o tentilhão Finch: observa a variação, simula o acaso, mede a incerteza e defende conclusões diante do conselho. Estatística do zero, sem programar.",
@@ -168,6 +168,24 @@ def futuro(g):
         </li>'''
 
 G = {g[0]: g for g in GAMES + STUDIO}
+# Jogos futuros nas trilhas: mesmo formato das tuplas dos jogos, sem link (só o GDD por enquanto)
+FUT = {f[0] for f in FUTUROS}
+for f in FUTUROS:
+    G[f[0]] = (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9], "", "", None, f[10], f[11])
+# Portfólio oficial (decisão 0013): 33 jogos = 23 Core Learning Games em 5 trilhas (01–23) + 10 Studio Experiences (24–33)
+PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
+             "coral-py", "silk-web", "hermit-rs", "ant-api", "gecko-test", "heron-arch", "koala-app",
+             "sepia-lab", "mole-sql", "beaver-flow", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
+             "raven-sh", "tern-net", "mantis-sec", "falcon-cloud",
+             "firefly-ino",
+             "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"]
+NUM = {sl: k + 1 for k, sl in enumerate(PORTFOLIO)}
+N_CORE, N_STUDIO = 23, 10
+STUDIO_ALL = PORTFOLIO[N_CORE:]
+STUDIO_FUT = {sl for sl in STUDIO_ALL if sl not in {g[0] for g in STUDIO}}
+GAMES.sort(key=lambda g: NUM[g[0]])
+def icone(sl):
+    return f"img/jogos/futuros/{sl}.svg" if sl in FUT else f"img/jogos/{sl}.svg"
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg"}
 ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520)}
@@ -219,12 +237,13 @@ def stop(slugs, k, tid, conj=("ou", "or")):
         live = g[12] is not None
         st = (T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
-              else T("Em breve", "Coming soon", "span", "tip-st"))
+              else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
+        cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{' live' if live else (' ementa' if sl in EMENTA else '')}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
-            <span class="bob"><span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span></span>
+        items.append(f'''<a class="stop{cls}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+            <span class="bob"><span class="ring"><img src="{icone(sl)}" alt="" width="44" height="44"></span></span>
             <span class="name">{g[1]}</span>
-            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="img/jogos/{sl}.svg" alt="" width="34" height="34"><span><b>{g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
+            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b><small>Nº {NUM[sl]:02d}</small> {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
           </a>''')
     if len(slugs) > 1:
         lab = T("Comece por um", "Start with either", "span", "door-label") if conj[0] == "ou" else T("Comece pelos dois", "Start with both", "span", "door-label")
@@ -232,18 +251,26 @@ def stop(slugs, k, tid, conj=("ou", "or")):
     return f'<li style="--i:{k}"><div class="pair">{"".join(items)}</div></li>'
 
 TRACKS = [
-    ("01", "Desenvolvimento de software", "Software development",
-     "Da lógica à entrega: aplicações, segurança de recursos e software no ar.",
-     "From logic to shipping: applications, resource safety and software in production.",
-     [["coral-py", "sepia-lab"], ["silk-web"], ["hermit-rs"], ["raven-sh"]], ["tern-net", "mantis-sec"], "Para ampliar", "To go further"),
-    ("02", "Dados e inteligência artificial", "Data and AI",
-     "Formular perguntas, guardar e mover dados, construir e avaliar modelos.",
-     "Ask questions, store and move data, build and evaluate models.",
-     [["coral-py", "sepia-lab"], ["mole-sql"], ["beaver-flow"]], ["nautilus-math", "finch-stat"], "Em paralelo", "Alongside"),
-    ("03", "Sistemas e infraestrutura", "Systems and infrastructure",
-     "Terminal, redes e proteção: manter tudo funcionando e seguro.",
-     "Terminal, networks and protection: keep everything running and safe.",
-     [["raven-sh"], ["tern-net"], ["mantis-sec"]], ["hermit-rs"], "Complemento", "Complement"),
+    ("01", "Fundamentos computacionais", "Computational foundations",
+     "A base de tudo: algoritmos, matemática, estatística e como a máquina funciona por dentro.",
+     "The ground under everything: algorithms, math, statistics and how the machine works inside.",
+     [["octopus-alg"], ["nautilus-math"], ["finch-stat"], ["bison-sys"]], [], "", ""),
+    ("02", "Engenharia de software", "Software engineering",
+     "Da primeira linha ao produto: linguagens, web, APIs, testes, arquitetura e apps.",
+     "From the first line to the product: languages, web, APIs, tests, architecture and apps.",
+     [["coral-py"], ["silk-web"], ["hermit-rs"], ["ant-api"], ["gecko-test"], ["heron-arch"], ["koala-app"]], [], "", ""),
+    ("03", "Dados e inteligência artificial", "Data and AI",
+     "Perguntar, guardar, mover e modelar dados, até levar a IA à produção com governança.",
+     "Ask, store, move and model data, all the way to AI in production with governance.",
+     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["elephant-gov"]], [], "", ""),
+    ("04", "Infraestrutura e segurança", "Infrastructure and security",
+     "Do terminal à nuvem: sistemas, redes, defesa e serviços que continuam de pé.",
+     "From the terminal to the cloud: systems, networks, defense and services that stay up.",
+     [["raven-sh"], ["tern-net"], ["mantis-sec"], ["falcon-cloud"]], [], "", ""),
+    ("05", "Eletrônica e sistemas embarcados", "Electronics and embedded systems",
+     "Código que acende, mede e move: circuitos, sensores, Arduino e Internet das Coisas.",
+     "Code that lights up, measures and moves: circuits, sensors, Arduino and the Internet of Things.",
+     [["firefly-ino"]], ["coral-py", "bison-sys", "tern-net"], "Combina com", "Pairs with"),
 ]
 
 
@@ -273,6 +300,27 @@ SCENES = {
   <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
 </svg>""",
 }
+SCENES["campo"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd58a" stop-opacity=".95"/><stop offset=".45" stop-color="#f4a86a" stop-opacity=".45"/><stop offset="1" stop-color="#f4a86a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle class="sun-glow" cx="1110" cy="200" r="150" fill="url(#sol)"/>
+  <circle cx="1110" cy="200" r="40" fill="#ffd9a0" opacity=".9"/>
+  <g class="birds" fill="none" stroke="#3a2340" stroke-width="2" stroke-linecap="round">BIRDS</g>
+  <path d="M0 300 L0 215 C150 180 300 205 450 190 S760 160 900 200 S1100 205 1200 185 L1200 300Z" fill="#5a3550"/>
+  <path d="M0 300 L0 245 C180 225 360 250 560 232 S900 215 1060 240 S1160 236 1200 230 L1200 300Z" fill="#3f2540"/>
+  <g class="grass" stroke="#2b1a2e" stroke-width="2" stroke-linecap="round" fill="none">GRASS</g>
+  <path d="M0 300 L0 272 C200 262 420 280 640 268 S1000 262 1200 270 L1200 300Z" fill="#2b1a2e"/>
+</svg>"""
+SCENES["circuito"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="lumen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8ff7a" stop-opacity=".35"/><stop offset="1" stop-color="#e8ff7a" stop-opacity="0"/></radialGradient></defs>
+  <circle class="lumen-glow" cx="980" cy="120" r="200" fill="url(#lumen)"/>
+  <g class="traces" fill="none" stroke="#3f7a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">TRACES</g>
+  <g class="pulses" fill="none" stroke="#e8ff7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">PULSES</g>
+  <g fill="#0f2416" stroke="#3f7a4a" stroke-width="2">PADS</g>
+  <path d="M0 300 L0 250 C120 235 210 255 330 242 S560 228 700 246 S980 232 1200 244 L1200 300Z" fill="#0d1f13"/>
+  <g fill="#0a1a10">FERNS</g>
+</svg>"""
 import random as _r
 _r.seed(7)
 def _pines(n, ybase, hmin, hmax, xs):
@@ -283,22 +331,35 @@ def _pines(n, ybase, hmin, hmax, xs):
         out.append(f'<path d="M{x:.0f} {ybase - h:.0f} L{x + w:.0f} {ybase} L{x - w:.0f} {ybase}Z"/>')
     return "".join(out)
 SCENES["floresta"] = SCENES["floresta"].replace("PINES1", _pines(22, 300, 90, 170, (420, 1200))).replace("PINES2", _pines(18, 305, 60, 120, (380, 1220)))
+SCENES["campo"] = SCENES["campo"].replace("BIRDS", "".join(f'<path d="M{x} {y} q{w/2:.0f} -{w/3:.0f} {w} 0 q{w/2:.0f} -{w/3:.0f} {w} 0" style="--bd:{-k * 1.3:.1f}s"/>' for k, (x, y, w) in enumerate([(700, 70, 9), (735, 58, 7), (760, 80, 6), (1010, 95, 8), (1040, 84, 6)]))).replace("GRASS", "".join(f'<path d="M{x:.0f} 280 q{_r.uniform(-6, 6):.1f} -{h / 2:.0f} {_r.uniform(-10, 10):.1f} -{h:.0f}" style="--gd:{-_r.uniform(0, 4):.1f}s"/>' for x, h in [(_r.uniform(380, 1200), _r.uniform(14, 34)) for _ in range(60)]))
 SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.uniform(8, 160):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
-THEME = {"01": ("floresta", "Floresta", "Forest"), "02": ("oceano", "Oceano", "Ocean"), "03": ("ceu", "Céu noturno", "Night sky")}
+_tr = []
+for _k in range(9):
+    _x = 420 + _k * 92 + _r.uniform(-20, 20); _y = 250
+    _d = f"M{_x:.0f} {_y} V{_y - _r.uniform(40, 110):.0f}"
+    _h = _r.choice([-1, 1]) * _r.uniform(30, 70); _y2 = _r.uniform(40, 120)
+    _d += f" l{_h:.0f} {-abs(_h):.0f} V{_y2:.0f} h{_r.choice([-1, 1]) * _r.uniform(20, 60):.0f}"
+    _tr.append(_d)
+SCENES["circuito"] = (SCENES["circuito"]
+    .replace("TRACES", "".join(f'<path d="{d}"/>' for d in _tr))
+    .replace("PULSES", "".join(f'<path d="{d}" pathLength="1" style="--pd:{-k * .9:.1f}s"/>' for k, d in enumerate(_tr)))
+    .replace("PADS", "".join(f'<circle cx="{d.split()[0][1:]}" cy="250" r="4"/>' for d in _tr))
+    .replace("FERNS", "".join(f'<path d="M{x} 300 q-14 -40 -2 -78 q6 36 4 78z"/><path d="M{x + 10} 300 q10 -34 28 -56 q-12 30 -18 56z"/>' for x in (40, 130, 260, 1120, 1170))))
+THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("oceano", "Oceano", "Ocean"), "04": ("campo", "Campo ao entardecer", "Meadow at dusk"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade")}
 
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
-    chips = "".join(f'<a class="chip{" live" if G[s][12] else ""}" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
-    conj = ("e", "and") if num == "02" else ("ou", "or")
-    stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
+    chips = "".join(f'<a class="chip{" live" if G[s][12] else (" por-vir" if s in FUT else "")}" href="#{s}" style="--c:{G[s][3]}"><img src="{icone(s)}" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
+    stops = "".join(stop(r, k, num) for k, r in enumerate(route))
     th, tlp, tle = THEME[num]
     bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
     motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
+    flies = "".join(f'<b style="--x:{(k * 23 + 5) % 100}%;--y:{(k * 41) % 70 + 12}%;--t:{5 + (k * 3) % 5}s;--dl:{-(k * 1.1):.1f}s"></b>' for k in range(16)) if th == "circuito" else ""
     return f'''      <li class="track theme-{th}">
-        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}</div></div>
+        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}</div></div>
         <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
         <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
-        <p class="extra">{T(xpt, xen, "span")}{chips}</p>
+        {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
 
 MARK = '''<svg class="mark" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-6 0-8 3-8 8v8c0 4-2 6-5 8 3 2 5 4 5 8v8c0 5 2 8 8 8"/><path d="M47 8c6 0 8 3 8 8v8c0 4 2 6 5 8-3 2-5 4-5 8v8c0 5-2 8-8 8"/></g><path d="M32 34c-5.5 0-10 5.5-10 10 0 3.6 2.6 5.5 5.4 5.5 1.9 0 3-.9 4.6-.9s2.7.9 4.6.9c2.8 0 5.4-1.9 5.4-5.5 0-4.5-4.5-10-10-10z" fill="currentColor"/><ellipse cx="21.5" cy="28" rx="3.4" ry="4.4" transform="rotate(-25 21.5 28)" fill="#ff5a3c"/><ellipse cx="28" cy="20.5" rx="3.4" ry="4.6" transform="rotate(-8 28 20.5)" fill="#b4a9f0"/><ellipse cx="36" cy="20.5" rx="3.4" ry="4.6" transform="rotate(8 36 20.5)" fill="#7fc4c0"/><ellipse cx="42.5" cy="28" rx="3.4" ry="4.4" transform="rotate(25 42.5 28)" fill="#e8c46a"/></svg>'''
@@ -366,10 +427,10 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
-<meta name="description" content="Code Fauna: onze jogos gratuitos, bilíngues e open source para aprender ciência da computação, da lógica à IA, da programação à infraestrutura e à matemática.">
+<meta name="description" content="Code Fauna: 33 jogos gratuitos, bilíngues e open source para aprender tecnologia, dos fundamentos à IA, da programação à infraestrutura e à eletrônica.">
 <meta name="theme-color" content="#0d1611">
 <meta property="og:title" content="Code Fauna">
-<meta property="og:description" content="Different worlds. Different languages. One journey. Onze jogos gratuitos e open source para aprender tecnologia.">
+<meta property="og:description" content="Different worlds. Different languages. One journey. 33 jogos gratuitos e open source para aprender tecnologia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yucavalcante.com/code-fauna/">
 <meta property="og:site_name" content="Code Fauna">
@@ -392,7 +453,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=13">
+<link rel="stylesheet" href="css/code-fauna.css?v=14">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -412,13 +473,13 @@ page = f'''<!doctype html>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
   </nav>
-  <div class="corner tl">Nº 01 — 11</div>
+  <div class="corner tl">Nº 01 — 33</div>
   <div class="corner tr" data-pt="Edição 2026 · PT / EN" data-en="2026 edition · PT / EN">Edição 2026 · PT / EN</div>
   <div class="hero-in">
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("Onze jogos gratuitos e open source para aprender tecnologia jogando, e uma experiência especial de design. Cada um é um mundo com mascote, arte e história próprios.", "Eleven free, open source games to learn tech by playing, plus a special design experience. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("33 jogos gratuitos e open source para aprender tecnologia jogando: 23 em cinco trilhas e 10 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "33 free, open source games to learn tech by playing: 23 across five tracks and 10 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#jogos" data-pt="Explorar os mundos" data-en="Explore the worlds">Explorar os mundos</a><a class="btn" href="#manifesto" data-pt="Por que existimos" data-en="Why we exist">Por que existimos</a></div>
   </div>
   <div class="strip" aria-label="Os jogos da coleção">{icons_strip}</div>
@@ -450,21 +511,21 @@ page = f'''<!doctype html>
   <section id="jogos" class="games" aria-labelledby="t-jogos">
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="Onze mundos. Onze linguagens." data-en="Eleven worlds. Eleven languages.">Onze mundos. Onze linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Cinco já estão no ar; os outros já têm site com a ementa e ficam jogáveis aos poucos.", "Each game has its own name, mascot, art and story. Five are live; the others already have a site with their syllabus and become playable gradually.", "p", "note")}
+      <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
+      {T("23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Cinco já estão no ar, seis já têm site com a ementa e os demais estão em “O que vem aí”.", "23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. Five are live, six already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
       <div class="posters-big">
-{chr(10).join(poster(GAMES.index(g) + 1, g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
+{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
       </div>
       <div class="posters">
-{chr(10).join(poster(GAMES.index(g) + 1, g) for g in GAMES if not g[12])}
+{chr(10).join(poster(NUM[g[0]], g) for g in GAMES if not g[12])}
       </div>
       <div class="studio" id="studio">
         <div class="studio-head">
           {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Fora das trilhas e sem pré-requisitos: projetos autônomos da Code Fauna que você pode jogar antes, durante ou depois dos onze jogos.", "Outside the tracks and with no prerequisites: standalone Code Fauna projects you can play before, during or after the eleven games.", "p", "note")}
+          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
         </div>
-{chr(10).join(poster(0, g, True, True, no="Studio · 01") for g in STUDIO)}
+{chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
       </div>
       <div class="futuros" id="o-que-vem">
         <div class="futuros-head">
@@ -474,11 +535,11 @@ page = f'''<!doctype html>
         </div>
         {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
         <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in FUTUROS if g[0] not in FUTUROS_STUDIO)}
+{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] not in FUTUROS_STUDIO)}
         </ul>
         {T("Studio Experiences", "Studio Experiences", "h4", "futuros-grupo")}
         <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in FUTUROS if g[0] in FUTUROS_STUDIO)}
+{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] in FUTUROS_STUDIO)}
         </ul>
       </div>
     </div>
@@ -489,12 +550,12 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Cada jogo é uma porta de entrada independente. As trilhas sugerem uma ordem, mas você pode começar por onde quiser.", "Each game is an independent way in. Tracks suggest an order, but you can start wherever you like.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span></p>
+      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
       </ol>
-      <p class="extra tracks-studio">{T("Fora das trilhas, sem pré-requisitos:", "Outside the tracks, no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if g[12] else ""}" href="#studio" style="--c:{g[3]}"><img src="img/jogos/{g[0]}.svg" alt="" width="18" height="18">{g[1]} · Studio</a>' for g in STUDIO)}</p>
+      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
     </div>
   </section>
 

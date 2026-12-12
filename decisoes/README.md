@@ -18,3 +18,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0010](0010-tern-net-antecipado.md) | Tern.net: início antecipado com a página da ementa | Aprovada |
 | [0011](0011-finch-stat-decimo-primeiro-jogo.md) | Finch.stat: décimo primeiro jogo da coleção | Aprovada |
 | [0012](0012-colecao-planejada-com-31-jogos.md) | Coleção planejada com 33 jogos; GDDs guardados sem desenvolvimento | Aprovada |
+| [0013](0013-portfolio-oficial-cinco-trilhas.md) | Portfólio oficial: 33 jogos numerados, cinco trilhas e dez Studio Experiences | Aprovada |
