@@ -99,7 +99,7 @@ svg.append(f'<g stroke="{INK}" stroke-width="1" opacity=".55">{"".join(sombra)}<
 art = []
 
 # ---- concha de búzio: espira para trás e para cima, abertura virada para a direita
-EIXO = [(196, 270), (146, 238), (116, 217), (98, 204), (88, 197)]   # do corpo à ponta
+EIXO = [(214, 246), (164, 214), (134, 193), (116, 180), (106, 173)]   # do corpo à ponta
 RAIOS = [(76, 62), (46, 40), (29, 26), (17, 15), (9, 8)]
 ROT = math.atan2(EIXO[-1][1] - EIXO[0][1], EIXO[-1][0] - EIXO[0][0])
 voltas = []
@@ -158,7 +158,7 @@ for i in range(4):
              c[1] + rx * rr * math.cos(t) * math.sin(ROT) + ry * rr * math.sin(t) * math.cos(ROT)) for t in [-1.9 + k * .07 for k in range(16 - i * 3)]]
     art.append(f'<path d="{line(arco)}" stroke="{PAPER}" stroke-width="{1.2 - i * .2:.2f}" fill="none" opacity=".75"/>')
 # abertura: escura, com lábio espesso
-AB = (258, 292)
+AB = (272, 266)
 abertura = elipse(AB, 24, 40, -.35, 60)
 art.append(f'<path d="{poly(elipse(AB, 29, 46, -.35, 60))}" fill="{CONCHA_D}" stroke="{INK}" stroke-width="1.6"/>')
 art.append(f'<path d="{poly(abertura)}" fill="{INK}"/>')
