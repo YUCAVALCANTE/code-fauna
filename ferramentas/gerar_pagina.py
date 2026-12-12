@@ -23,7 +23,9 @@ GAMES = [
      "No Observatório Nereida, você investiga com a sépia Sepia: formula hipóteses, testa regras, lê dados e questiona uma IA que erra.",
      "At the Nereida Observatory, you investigate alongside Sepia the cuttlefish: form hypotheses, test rules, read data and question an AI that makes mistakes."),
     ("mole-sql", "Mole.sql", "#2b1d10", "#e0a95a", "#f3e6cf", "Bancos de dados e SQL", "Databases and SQL",
-     "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", None, "", ""),
+     "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", "/mole-sql/jogar/",
+     "Numa comunidade subterrânea de câmaras conectadas, você e a toupeira Mole recuperam registros perdidos com SQL de verdade, rodando no navegador.",
+     "In an underground community of connected chambers, you and Mole the mole recover lost records with real SQL, running in the browser."),
     ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
      "Build the flow.", "castor", "beaver", "Diorama 3D", "3D diorama", None, "", ""),
     ("hermit-rs", "Hermit.rs", "#212833", "#ecc482", "#f5efe6", "Rust e engenharia de software", "Rust and software engineering",
@@ -63,7 +65,9 @@ for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (2
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("mole-sql", "beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "finch-stat", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "finch-stat", "morpho-ux")}
+
+LIVE = [g for g in GAMES if g[12]]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -333,9 +337,9 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="Onze mundos. Onze linguagens." data-en="Eleven worlds. Eleven languages.">Onze mundos. Onze linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Quatro já estão no ar; os outros já têm site com a ementa e ficam jogáveis aos poucos.", "Each game has its own name, mascot, art and story. Four are live; the others already have a site with their syllabus and become playable gradually.", "p", "note")}
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Cinco já estão no ar; os outros já têm site com a ementa e ficam jogáveis aos poucos.", "Each game has its own name, mascot, art and story. Five are live; the others already have a site with their syllabus and become playable gradually.", "p", "note")}
       <div class="posters-big">
-{chr(10).join(poster(GAMES.index(g) + 1, g, True) for g in GAMES if g[12])}
+{chr(10).join(poster(GAMES.index(g) + 1, g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
       </div>
       <div class="posters">
 {chr(10).join(poster(GAMES.index(g) + 1, g) for g in GAMES if not g[12])}
