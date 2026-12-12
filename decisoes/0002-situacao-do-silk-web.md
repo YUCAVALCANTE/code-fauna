@@ -1,7 +1,7 @@
 # 0002 · Situação do Silk.web: conceito ou publicado
 
 - **Data:** 12/12/2026
-- **Situação:** aberta, aguardando aprovação
+- **Situação:** aprovada por Yury Cavalcante em 12/12/2026
 - **Produto afetado:** Silk.web
 
 ## Divergência
@@ -19,3 +19,7 @@ Atualizar o documento mestre para registrar o Silk.web como "em desenvolvimento,
 ## Validação
 
 Revisar o conteúdo publicado do `silk-web` contra o GDD e listar o que já cumpre o marco C.
+
+## Resultado
+
+Aprovada. O documento mestre passa a tratar o Silk.web como "em desenvolvimento, já jogável" (seções 05 e 18) e o caminho `/silk-web/` como publicado. A conferência do jogo contra o GDD virou a [decisão 0004](0004-silk-web-alem-do-gdd.md), que registra o que o jogo já fez além do GDD e o que ainda falta.
