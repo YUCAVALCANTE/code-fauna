@@ -39,7 +39,7 @@ GAMES = [
 ]
 G = {g[0]: g for g in GAMES}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
-ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-teia.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg"}
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg"}
 ART_TAM = {"sepia-lab": (510, 270)}
 
 def poster(i, g, big=False, wide=False):

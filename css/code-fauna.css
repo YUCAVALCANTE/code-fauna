@@ -104,7 +104,6 @@ section { padding: 110px 0; }
 .poster.wide { grid-column: 1 / -1; min-height: 380px; }
 .poster.wide > :not(.art):not(.poster-top) { max-width: 46%; }
 .poster.wide .art { width: min(52%, 620px); right: 28px; top: 50%; transform: translateY(-50%); }
-.poster .art-silk-web { right: 0; top: 40px; width: min(44%, 260px); }
 
 /* ---------- trilhas ---------- */
 .tracks-sec { background: var(--moss); }
