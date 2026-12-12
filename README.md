@@ -77,7 +77,13 @@ Correções, traduções, sugestões de exercícios e relatos de problemas são 
 
 ## Licenças
 
-Os jogos publicados usam MIT para o código e CC BY 4.0 para o conteúdo das lições. A licença dos documentos deste repositório e dos jogos novos ainda está em aberto (documento mestre, seção 16).
+A Code Fauna é open source e gratuita, e quer continuar assim. As licenças foram escolhidas para que ninguém feche ou venda o trabalho ([decisão 0009](decisoes/0009-licencas-da-colecao.md)):
+
+- **Código** (jogos, página e ferramentas): [AGPL-3.0](LICENSE). Quem copiar ou modificar, mesmo só hospedando num site, precisa manter o código aberto sob a mesma licença.
+- **Conteúdo** (lições, missões, textos, arte e estes documentos): [CC BY-NC-SA 4.0](LICENSE-CONTEUDO). Pode usar em aulas e projetos sem fins lucrativos, citando a fonte; não pode vender.
+- **Nomes e logos**: não são abertos. Veja a [política de marca](MARCA.md).
+
+Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo sob essas licenças.
 
 ---
 
@@ -92,4 +98,4 @@ Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/
 
 - **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Coming soon.
 
-Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Licensing for these documents and for the new games is still open.
+Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Code is AGPL-3.0, content is CC BY-NC-SA 4.0 (no commercial use), and the names and logos are protected by the [trademark policy](MARCA.md).
