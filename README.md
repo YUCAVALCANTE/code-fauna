@@ -20,7 +20,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: dez univ
 | **Sepia.lab** | Lógica, dados e IA | Sépia · Retrofuturismo científico | Versão 1.0: 18 mundos · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
 | **Mole.sql** | Bancos de dados e SQL | Toupeira · Ilustração lateral 2D | Em breve | [GDD](docs/gdd/mole-sql.md) | — |
 | **Beaver.flow** | Engenharia de dados | Castor · Diorama 3D | Em breve | [GDD](docs/gdd/beaver-flow.md) | — |
-| **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita · Low-poly 3D industrial | Em breve | [GDD](docs/gdd/hermit-rs.md) | — |
+| **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita · Low-poly 3D industrial | Versão 1.0: 12 setores · [jogar](https://yucavalcante.com/hermit-rs/) | [GDD](docs/gdd/hermit-rs.md) | [hermit-rs](https://github.com/YUCAVALCANTE/hermit-rs) |
 | **Raven.sh** | Linux, Git e DevOps | Corvo · Retrocomputação CRT | Em breve | [GDD](docs/gdd/raven-sh.md) | — |
 | **Tern.net** | Redes de computadores | Andorinha-do-mar · Minimalismo geométrico | Em breve | [GDD](docs/gdd/tern-net.md) | — |
 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus · Cyberpunk neon noir | Em breve | [GDD](docs/gdd/mantis-sec.md) | — |
@@ -94,7 +94,8 @@ Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/
 - **Coral.py**: Python and data analysis. Published.
 - **Silk.web**: HTML, CSS and JavaScript. In development, playable.
 - **Sepia.lab**: logic, data and AI. Version 1.0: all 18 worlds playable.
-- **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Hermit.rs (Rust and software engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
+- **Hermit.rs**: Rust and software engineering. Version 1.0: all 12 sectors playable.
+- **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
 
 - **Studio Experiences** (special projects outside the tracks): Morpho.ux (interface and experience design, no code required). Coming soon.
 
