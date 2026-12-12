@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=4">
+<link rel="stylesheet" href="css/code-fauna.css?v=6">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -230,6 +230,7 @@
   </section>
 
   <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="fireflies" aria-hidden="true"><i style="--x:0%;--y:0%;--t:9s;--dl:-0.0s"></i><i style="--x:37%;--y:53%;--t:16s;--dl:-1.9s"></i><i style="--x:74%;--y:6%;--t:15s;--dl:-3.8s"></i><i style="--x:11%;--y:59%;--t:14s;--dl:-5.7s"></i><i style="--x:48%;--y:12%;--t:13s;--dl:-7.6s"></i><i style="--x:85%;--y:65%;--t:12s;--dl:-9.5s"></i><i style="--x:22%;--y:18%;--t:11s;--dl:-11.4s"></i><i style="--x:59%;--y:71%;--t:10s;--dl:-13.3s"></i><i style="--x:96%;--y:24%;--t:9s;--dl:-15.2s"></i><i style="--x:33%;--y:77%;--t:16s;--dl:-17.1s"></i><i style="--x:70%;--y:30%;--t:15s;--dl:-19.0s"></i><i style="--x:7%;--y:83%;--t:14s;--dl:-20.9s"></i><i style="--x:44%;--y:36%;--t:13s;--dl:-22.8s"></i><i style="--x:81%;--y:89%;--t:12s;--dl:-24.7s"></i><i style="--x:18%;--y:42%;--t:11s;--dl:-26.6s"></i><i style="--x:55%;--y:95%;--t:10s;--dl:-28.5s"></i></div>
     <div class="wrap">
       <p class="eyebrow" data-pt="Trilhas" data-en="Tracks">Trilhas</p>
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
@@ -238,18 +239,66 @@
       <ol class="tracks">
       <li class="track">
         <div class="track-head"><span class="tno">01</span><div><h3 data-pt="Desenvolvimento de software" data-en="Software development">Desenvolvimento de software</h3><p data-pt="Da lógica à entrega: aplicações, segurança de recursos e software no ar." data-en="From logic to shipping: applications, resource safety and software in production.">Da lógica à entrega: aplicações, segurança de recursos e software no ar.</p></div></div>
-        <ol class="route"><li><span class="dots"><i style="--c:#ff5a3c" class="on"></i><i style="--c:#e9c98f"></i></span><span class="name">Coral.py / Sepia.lab</span></li><li><span class="dots"><i style="--c:#5b4fa3" class="on"></i></span><span class="name">Silk.web</span></li><li><span class="dots"><i style="--c:#ecc482"></i></span><span class="name">Hermit.rs</span></li><li><span class="dots"><i style="--c:#a6e07a"></i></span><span class="name">Raven.sh</span></li></ol>
-        <p class="extra"><span data-pt="Para ampliar" data-en="To go further">Para ampliar</span><span class="chip" style="--c:#f2c230"><img src="img/jogos/tern-net.svg" alt="" width="18" height="18">Tern.net</span><span class="chip" style="--c:#6fe0a0"><img src="img/jogos/mantis-sec.svg" alt="" width="18" height="18">Mantis.sec</span></p>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:4"><li style="--i:0"><div class="pair door"><span class="door-label" data-pt="Comece por um" data-en="Start with either">Comece por um</span><a class="stop live" href="#coral-py" style="--c:#ff5a3c;--bg:#140c28;--d:-0.0s" aria-describedby="tip-01-0-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/coral-py.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Coral.py</span>
+            <span class="tip" role="tooltip" id="tip-01-0-0"><span class="tip-h"><img src="img/jogos/coral-py.svg" alt="" width="34" height="34"><span><b>Coral.py</b><em lang="en">Learn Python one step at a time.</em></span></span><span class="tip-area" data-pt="Python e análise de dados" data-en="Python and data analysis">Python e análise de dados</span><span class="tip-st live" data-pt="No ar · clique para ver" data-en="Live · click to see">No ar · clique para ver</span></span>
+          </a><a class="stop" href="#sepia-lab" style="--c:#e9c98f;--bg:#13233a;--d:-1.7s" aria-describedby="tip-01-0-1">
+            <span class="bob"><span class="ring"><img src="img/jogos/sepia-lab.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Sepia.lab</span>
+            <span class="tip" role="tooltip" id="tip-01-0-1"><span class="tip-h"><img src="img/jogos/sepia-lab.svg" alt="" width="34" height="34"><span><b>Sepia.lab</b><em lang="en">Think. Discover. Learn.</em></span></span><span class="tip-area" data-pt="Lógica, dados e IA" data-en="Logic, data and AI">Lógica, dados e IA</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:1"><div class="pair"><a class="stop live" href="#silk-web" style="--c:#5b4fa3;--bg:#efe9f7;--d:-3.4s" aria-describedby="tip-01-1-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/silk-web.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Silk.web</span>
+            <span class="tip" role="tooltip" id="tip-01-1-0"><span class="tip-h"><img src="img/jogos/silk-web.svg" alt="" width="34" height="34"><span><b>Silk.web</b><em lang="en">Learn to weave the web.</em></span></span><span class="tip-area" data-pt="HTML, CSS e JavaScript" data-en="HTML, CSS and JavaScript">HTML, CSS e JavaScript</span><span class="tip-st live" data-pt="No ar · clique para ver" data-en="Live · click to see">No ar · clique para ver</span></span>
+          </a></div></li><li style="--i:2"><div class="pair"><a class="stop" href="#hermit-rs" style="--c:#ecc482;--bg:#212833;--d:-6.8s" aria-describedby="tip-01-2-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/hermit-rs.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Hermit.rs</span>
+            <span class="tip" role="tooltip" id="tip-01-2-0"><span class="tip-h"><img src="img/jogos/hermit-rs.svg" alt="" width="34" height="34"><span><b>Hermit.rs</b><em lang="en">Build. Borrow. Master.</em></span></span><span class="tip-area" data-pt="Rust e engenharia de software" data-en="Rust and software engineering">Rust e engenharia de software</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:3"><div class="pair"><a class="stop" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-10.2s" aria-describedby="tip-01-3-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/raven-sh.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Raven.sh</span>
+            <span class="tip" role="tooltip" id="tip-01-3-0"><span class="tip-h"><img src="img/jogos/raven-sh.svg" alt="" width="34" height="34"><span><b>Raven.sh</b><em lang="en">Command your world.</em></span></span><span class="tip-area" data-pt="Linux, Git e DevOps" data-en="Linux, Git and DevOps">Linux, Git e DevOps</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li></ol></div>
+        <p class="extra"><span data-pt="Para ampliar" data-en="To go further">Para ampliar</span><a class="chip" href="#tern-net" style="--c:#f2c230"><img src="img/jogos/tern-net.svg" alt="" width="18" height="18">Tern.net</a><a class="chip" href="#mantis-sec" style="--c:#6fe0a0"><img src="img/jogos/mantis-sec.svg" alt="" width="18" height="18">Mantis.sec</a></p>
       </li>
       <li class="track">
         <div class="track-head"><span class="tno">02</span><div><h3 data-pt="Dados e inteligência artificial" data-en="Data and AI">Dados e inteligência artificial</h3><p data-pt="Formular perguntas, guardar e mover dados, construir e avaliar modelos." data-en="Ask questions, store and move data, build and evaluate models.">Formular perguntas, guardar e mover dados, construir e avaliar modelos.</p></div></div>
-        <ol class="route"><li><span class="dots"><i style="--c:#ff5a3c" class="on"></i><i style="--c:#e9c98f"></i></span><span class="name">Coral.py / Sepia.lab</span></li><li><span class="dots"><i style="--c:#e0a95a"></i></span><span class="name">Mole.sql</span></li><li><span class="dots"><i style="--c:#7cc0e6"></i></span><span class="name">Beaver.flow</span></li></ol>
-        <p class="extra"><span data-pt="Em paralelo" data-en="Alongside">Em paralelo</span><span class="chip" style="--c:#e8c46a"><img src="img/jogos/nautilus-math.svg" alt="" width="18" height="18">Nautilus.math</span></p>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:3"><li style="--i:0"><div class="pair door"><span class="door-label" data-pt="Comece pelos dois" data-en="Start with both">Comece pelos dois</span><a class="stop live" href="#coral-py" style="--c:#ff5a3c;--bg:#140c28;--d:-0.0s" aria-describedby="tip-02-0-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/coral-py.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Coral.py</span>
+            <span class="tip" role="tooltip" id="tip-02-0-0"><span class="tip-h"><img src="img/jogos/coral-py.svg" alt="" width="34" height="34"><span><b>Coral.py</b><em lang="en">Learn Python one step at a time.</em></span></span><span class="tip-area" data-pt="Python e análise de dados" data-en="Python and data analysis">Python e análise de dados</span><span class="tip-st live" data-pt="No ar · clique para ver" data-en="Live · click to see">No ar · clique para ver</span></span>
+          </a><a class="stop" href="#sepia-lab" style="--c:#e9c98f;--bg:#13233a;--d:-1.7s" aria-describedby="tip-02-0-1">
+            <span class="bob"><span class="ring"><img src="img/jogos/sepia-lab.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Sepia.lab</span>
+            <span class="tip" role="tooltip" id="tip-02-0-1"><span class="tip-h"><img src="img/jogos/sepia-lab.svg" alt="" width="34" height="34"><span><b>Sepia.lab</b><em lang="en">Think. Discover. Learn.</em></span></span><span class="tip-area" data-pt="Lógica, dados e IA" data-en="Logic, data and AI">Lógica, dados e IA</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:1"><div class="pair"><a class="stop" href="#mole-sql" style="--c:#e0a95a;--bg:#2b1d10;--d:-3.4s" aria-describedby="tip-02-1-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/mole-sql.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Mole.sql</span>
+            <span class="tip" role="tooltip" id="tip-02-1-0"><span class="tip-h"><img src="img/jogos/mole-sql.svg" alt="" width="34" height="34"><span><b>Mole.sql</b><em lang="en">Dig deeper. Find answers.</em></span></span><span class="tip-area" data-pt="Bancos de dados e SQL" data-en="Databases and SQL">Bancos de dados e SQL</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:2"><div class="pair"><a class="stop" href="#beaver-flow" style="--c:#7cc0e6;--bg:#173a4f;--d:-6.8s" aria-describedby="tip-02-2-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/beaver-flow.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Beaver.flow</span>
+            <span class="tip" role="tooltip" id="tip-02-2-0"><span class="tip-h"><img src="img/jogos/beaver-flow.svg" alt="" width="34" height="34"><span><b>Beaver.flow</b><em lang="en">Build the flow.</em></span></span><span class="tip-area" data-pt="Engenharia de dados" data-en="Data engineering">Engenharia de dados</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li></ol></div>
+        <p class="extra"><span data-pt="Em paralelo" data-en="Alongside">Em paralelo</span><a class="chip" href="#nautilus-math" style="--c:#e8c46a"><img src="img/jogos/nautilus-math.svg" alt="" width="18" height="18">Nautilus.math</a></p>
       </li>
       <li class="track">
         <div class="track-head"><span class="tno">03</span><div><h3 data-pt="Sistemas e infraestrutura" data-en="Systems and infrastructure">Sistemas e infraestrutura</h3><p data-pt="Terminal, redes e proteção: manter tudo funcionando e seguro." data-en="Terminal, networks and protection: keep everything running and safe.">Terminal, redes e proteção: manter tudo funcionando e seguro.</p></div></div>
-        <ol class="route"><li><span class="dots"><i style="--c:#a6e07a"></i></span><span class="name">Raven.sh</span></li><li><span class="dots"><i style="--c:#f2c230"></i></span><span class="name">Tern.net</span></li><li><span class="dots"><i style="--c:#6fe0a0"></i></span><span class="name">Mantis.sec</span></li></ol>
-        <p class="extra"><span data-pt="Complemento" data-en="Complement">Complemento</span><span class="chip" style="--c:#ecc482"><img src="img/jogos/hermit-rs.svg" alt="" width="18" height="18">Hermit.rs</span></p>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:3"><li style="--i:0"><div class="pair"><a class="stop" href="#raven-sh" style="--c:#a6e07a;--bg:#0c120a;--d:-0.0s" aria-describedby="tip-03-0-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/raven-sh.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Raven.sh</span>
+            <span class="tip" role="tooltip" id="tip-03-0-0"><span class="tip-h"><img src="img/jogos/raven-sh.svg" alt="" width="34" height="34"><span><b>Raven.sh</b><em lang="en">Command your world.</em></span></span><span class="tip-area" data-pt="Linux, Git e DevOps" data-en="Linux, Git and DevOps">Linux, Git e DevOps</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:1"><div class="pair"><a class="stop" href="#tern-net" style="--c:#f2c230;--bg:#1f5fa8;--d:-3.4s" aria-describedby="tip-03-1-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/tern-net.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Tern.net</span>
+            <span class="tip" role="tooltip" id="tip-03-1-0"><span class="tip-h"><img src="img/jogos/tern-net.svg" alt="" width="34" height="34"><span><b>Tern.net</b><em lang="en">Everything is connected.</em></span></span><span class="tip-area" data-pt="Redes de computadores" data-en="Computer networks">Redes de computadores</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li><li style="--i:2"><div class="pair"><a class="stop" href="#mantis-sec" style="--c:#6fe0a0;--bg:#15131c;--d:-6.8s" aria-describedby="tip-03-2-0">
+            <span class="bob"><span class="ring"><img src="img/jogos/mantis-sec.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">Mantis.sec</span>
+            <span class="tip" role="tooltip" id="tip-03-2-0"><span class="tip-h"><img src="img/jogos/mantis-sec.svg" alt="" width="34" height="34"><span><b>Mantis.sec</b><em lang="en">Protect what matters.</em></span></span><span class="tip-area" data-pt="Segurança cibernética defensiva" data-en="Defensive cybersecurity">Segurança cibernética defensiva</span><span class="tip-st" data-pt="Em breve" data-en="Coming soon">Em breve</span></span>
+          </a></div></li></ol></div>
+        <p class="extra"><span data-pt="Complemento" data-en="Complement">Complemento</span><a class="chip" href="#hermit-rs" style="--c:#ecc482"><img src="img/jogos/hermit-rs.svg" alt="" width="18" height="18">Hermit.rs</a></p>
       </li>
       </ol>
     </div>
@@ -295,6 +344,40 @@
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function centers(route) {
+      var r = route.getBoundingClientRect();
+      return Array.prototype.map.call(route.children, function (li) {
+        var rings = li.querySelectorAll('.ring'), x = 0, y = 0;
+        rings.forEach(function (g) { var b = g.getBoundingClientRect(); x += b.left + b.width / 2 - r.left; y += b.top + b.height / 2 - r.top; });
+        return [x / rings.length, y / rings.length];
+      });
+    }
+    function draw() {
+      document.querySelectorAll('.route-wrap').forEach(function (w) {
+        var route = w.querySelector('.route'), svg = w.querySelector('svg.path');
+        var pts = centers(route); if (pts.length < 2) return;
+        var W = route.offsetWidth, H = route.offsetHeight;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+        var vertical = Math.abs(pts[pts.length - 1][0] - pts[0][0]) < Math.abs(pts[pts.length - 1][1] - pts[0][1]);
+        var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+        for (var i = 1; i < pts.length; i++) {
+          var a = pts[i - 1], b = pts[i], sway = (i % 2 ? 1 : -1) * 26;
+          if (vertical) { var dy = (b[1] - a[1]) / 2; d += ' C' + (a[0] + sway) + ' ' + (a[1] + dy) + ' ' + (b[0] + sway) + ' ' + (b[1] - dy) + ' ' + b[0] + ' ' + b[1]; }
+          else { var dx = (b[0] - a[0]) / 2; d += ' C' + (a[0] + dx) + ' ' + (a[1] + sway) + ' ' + (b[0] - dx) + ' ' + (b[1] + sway) + ' ' + b[0] + ' ' + b[1]; }
+        }
+        svg.querySelector('.p-base').setAttribute('d', d);
+        svg.querySelector('.p-flow').setAttribute('d', d);
+        svg.style.setProperty('--path', 'path("' + d + '")');
+      });
+    }
+    draw(); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    var tracks = document.querySelectorAll('.track');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
+      tracks.forEach(function (t) { io.observe(t); });
+    } else { tracks.forEach(function (t) { t.classList.add('in'); }); }
   })();
 </script>
 </body>
