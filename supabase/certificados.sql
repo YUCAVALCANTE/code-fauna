@@ -41,7 +41,7 @@ create policy "ler cursos" on public.certificado_cursos for select to anon, auth
 -- Cursos com certificado hoje. Cada jogo novo acrescenta a sua linha (ver docs/certificados.md).
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values
   ('rs',  'HRS', 'Hermit.rs · Rust e engenharia de software', 'Hermit.rs · Rust and software engineering', 'progresso_rs',    'feitas',  null,        71),
-  ('lab', 'SPL', 'Sepia.lab · Lógica, dados e IA',            'Sepia.lab · Logic, data and AI',            'progresso_sepia', 'missoes', 'concluida', 6)
+  ('lab', 'SPL', 'Sepia.lab · Lógica, dados e IA',            'Sepia.lab · Logic, data and AI',            'progresso_sepia', 'missoes', 'concluida', 20)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

@@ -41,7 +41,7 @@ Já cadastrados:
 | jogo | sigla | regra |
 | --- | --- | --- |
 | `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
-| `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 6 missões `concluida = true` |
+| `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 
 Para um jogo novo, rode no SQL Editor (exemplo do Coral.py; ajuste a chave e o mínimo ao formato real do progresso do jogo):
 
