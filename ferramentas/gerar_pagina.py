@@ -50,17 +50,30 @@ G = {g[0]: g for g in GAMES + STUDIO}
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg"}
 ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520)}
+# Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
+for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
+               "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210)}.items():
+    ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
+    ART_TAM[_s] = _t
+
+# Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
+EMENTA = {s: f"/{s}/" for s in ("mole-sql", "beaver-flow", "raven-sh", "tern-net", "mantis-sec", "nautilus-math", "morpho-ux")}
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
     live = href is not None
-    status = T("Jogar agora", "Play now", "span", "pill live") if live else T("Em breve", "Coming soon", "span", "pill")
+    site = EMENTA.get(slug) if not live else None
+    status = (T("Jogar agora", "Play now", "span", "pill live") if live
+              else T("Ementa no ar", "Syllabus live", "span", "pill ementa") if site
+              else T("Em breve", "Coming soon", "span", "pill"))
     desc = T(dpt, den, "p", "desc") if dpt else ""
     cta = (f'<a class="cta" href="{href}">' + T("Jogar", "Play", "span") + ' <span aria-hidden="true">→</span></a>'
-           f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else ""
+           f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else (
+           (f'<a class="cta" href="{site}">' + T("Ver ementa", "See syllabus", "span") + ' <span aria-hidden="true">→</span></a>'
+            f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if site else "")
     cls = ("poster big wide" if wide else "poster big") if big else "poster"
     aw, ah = ART_TAM.get(slug, (400, 420))
-    art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if big and slug in ART else ""
+    art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
@@ -80,7 +93,9 @@ def stop(slugs, k, tid, conj=("ou", "or")):
     for j, sl in enumerate(slugs):
         g = G[sl]
         live = g[12] is not None
-        st = T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live else T("Em breve", "Coming soon", "span", "tip-st")
+        st = (T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live
+              else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
+              else T("Em breve", "Coming soon", "span", "tip-st"))
         tip_id = f"tip-{tid}-{k}-{j}"
         items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
             <span class="bob"><span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span></span>
@@ -204,8 +219,8 @@ def _jogo_ld(g):
     d = {"@type": ["VideoGame", "LearningResource"], "name": g[1], "description": g[13] or g[5],
          "about": g[5], "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
          "learningResourceType": "Jogo educacional", "gamePlatform": "Navegador web"}
-    if g[12]:
-        d["url"] = _BASE + g[12]
+    if g[12] or g[0] in EMENTA:
+        d["url"] = _BASE + (g[12] or EMENTA[g[0]])
     return d
 LD = _json.dumps({
     "@context": "https://schema.org",
@@ -253,7 +268,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=8">
+<link rel="stylesheet" href="css/code-fauna.css?v=9">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -312,7 +327,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Quatro já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Four are live; the others arrive gradually.", "p", "note")}
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Quatro já estão no ar; os outros já têm site com a ementa e ficam jogáveis aos poucos.", "Each game has its own name, mascot, art and story. Four are live; the others already have a site with their syllabus and become playable gradually.", "p", "note")}
       <div class="posters-big">
 {chr(10).join(poster(GAMES.index(g) + 1, g, True) for g in GAMES if g[12])}
       </div>
