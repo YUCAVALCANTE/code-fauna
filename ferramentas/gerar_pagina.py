@@ -98,11 +98,66 @@ FUTUROS = [
      "See beyond the numbers.", "coruja", "owl",
      "Modelagem, medidas, painéis e narrativa com dados, trocando métricas de vaidade por decisões de negócio.",
      "Modeling, measures, dashboards and data storytelling, trading vanity metrics for business decisions."),
+    ("axolotl-dl", "Axolotl.dl", "#231a45", "#5fe0e6", "#efeafd", "Deep learning", "Deep learning",
+     "Build networks. Understand learning.", "axolote", "axolotl",
+     "De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.",
+     "From tensors and gradients to CNNs, attention and transformers, restoring a neural network module by module."),
+    ("raccoon-ml", "Raccoon.ml", "#1e1f4a", "#f0b44c", "#f1efe6", "Machine learning clássico", "Classical machine learning",
+     "Learn patterns. Test predictions.", "guaxinim", "raccoon",
+     "Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso.",
+     "Regression, trees, validation and metrics, telling useful patterns from the ones that appear by chance."),
+    ("elephant-gov", "Elephant.gov", "#16352a", "#d6a443", "#f1ecdc", "Governança de dados", "Data governance",
+     "Build trust in information.", "elefante", "elephant",
+     "Catálogo, qualidade, linhagem, privacidade e governança de modelos, para confiar no que os dados dizem.",
+     "Catalog, quality, lineage, privacy and model governance, so you can trust what the data says."),
+    ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Arduino, eletrônica e IoT", "Arduino, electronics and IoT",
+     "Code the physical world.", "vagalume", "firefly",
+     "Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.",
+     "From the first LED to sensors, motors, ESP32 and MQTT, relighting the forest with simulated circuits."),
+    ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
+     "Design systems that last.", "garça", "heron",
+     "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.",
+     "Modularity, patterns, DDD, services and ADRs, weighing the cost of each choice in a growing city."),
+    ("koala-app", "Koala.app", "#17305a", "#ff8a6b", "#eef3fb", "Desenvolvimento mobile", "Mobile development",
+     "Create for a mobile world.", "coala", "koala",
+     "De uma tela estática a um app com estado, navegação, dados e acessibilidade, com Flutter e Dart.",
+     "From a static screen to an app with state, navigation, data and accessibility, using Flutter and Dart."),
+    ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Letramento digital", "Digital literacy",
+     "Everyone belongs in the digital world.", "capivara", "capybara",
+     "Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia.",
+     "Files, email, public services, scams and everyday AI, for people just getting started with technology."),
+    ("honeybee-auto", "Honeybee.auto", "#2a2622", "#f2b233", "#f7efdf", "Automação de processos", "Process automation",
+     "Work smarter, together.", "abelha", "bee",
+     "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
+     "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
+    ("lynx-ai", "Lynx.ai", "#1a1d3d", "#c3a6f2", "#f1edfb", "Uso crítico de IA", "Critical use of AI",
+     "Think with AI. Decide for yourself.", "lince", "lynx",
+     "Briefing, prompt, contexto, verificação e privacidade, usando IA no trabalho sem abrir mão do julgamento.",
+     "Briefs, prompts, context, verification and privacy, using AI at work without giving up your own judgment."),
+    ("otter-ops", "Otter.ops", "#163a5c", "#f5c842", "#eef4fa", "Gestão de projetos e operações", "Project and operations management",
+     "Plan. Improve. Deliver.", "lontra", "otter",
+     "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
+     "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
+    ("penguin-money", "Penguin.money", "#173248", "#f0b45a", "#eef5fa", "Educação financeira", "Financial literacy",
+     "Understand money. Build your future.", "pinguim", "penguin",
+     "Orçamento, juros, crédito, investimentos e aposentadoria, tomando decisões ao longo das etapas da vida.",
+     "Budgeting, interest, credit, investing and retirement, making decisions through the stages of life."),
+    ("squirrel-sheet", "Squirrel.sheet", "#24352a", "#e6cf95", "#f4f0e2", "Planilhas", "Spreadsheets",
+     "Organize. Calculate. Discover.", "esquilo", "squirrel",
+     "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
+     "Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems."),
+    ("fox-fin", "Fox.fin", "#2a1f1a", "#e67e3a", "#f7efe4", "Modelagem financeira e valuation", "Financial modeling and valuation",
+     "Model. Forecast. Decide.", "raposa", "fox",
+     "Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê.",
+     "Assumptions, statements, cash flow, DCF and scenarios, defending a financial model before a committee."),
 ]
+
+# Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
+FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
 def futuro(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
-    return f'''        <li class="futuro" style="--bg:{bg};--acc:{acc};--ink:{ink}">
+    return f'''        <li class="futuro" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
           <img src="img/jogos/futuros/{slug}.svg" alt="" title="{html.escape(mpt)}" width="48" height="48" loading="lazy">
           <div>
             <h4>{name}</h4>
@@ -337,7 +392,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=12">
+<link rel="stylesheet" href="css/code-fauna.css?v=13">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -415,10 +470,15 @@ page = f'''<!doctype html>
         <div class="futuros-head">
           {T("O que vem aí", "What's coming", "p", "eyebrow")}
           {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
-          {T("A coleção está planejada com 31 jogos. Estes já têm o roteiro escrito e entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 31 games. These already have their design written and join the queue gradually, with no date or page yet.", "p", "note")}
+          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.", "p", "note")}
         </div>
+        {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
         <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in FUTUROS)}
+{chr(10).join(futuro(g) for g in FUTUROS if g[0] not in FUTUROS_STUDIO)}
+        </ul>
+        {T("Studio Experiences", "Studio Experiences", "h4", "futuros-grupo")}
+        <ul class="futuros-lista">
+{chr(10).join(futuro(g) for g in FUTUROS if g[0] in FUTUROS_STUDIO)}
         </ul>
       </div>
     </div>
