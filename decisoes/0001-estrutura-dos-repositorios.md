@@ -29,3 +29,9 @@ O documento mestre (seção 11) já propõe a página da coleção em `/code-fau
 - O site pessoal passa a apontar para `/code-fauna/` em vez de um card por jogo.
 - O motor `js/jogo.js` está copiado e já divergiu entre Coral.py e Silk.web. Extrair um componente compartilhado fica para o marco F, como prevê o roadmap.
 - Uma transferência futura para a organização exige decisão própria, com plano de migração do progresso.
+
+## Execução
+
+- 12/12/2026: repositório `code-fauna` criado, tornado público e publicado em https://yucavalcante.com/code-fauna/.
+- 12/12/2026: site pessoal passa a apresentar a Code Fauna como coleção, num bloco único.
+- 12/12/2026: organização [code-fauna](https://github.com/code-fauna) criada para reservar o nome. Ela continua vazia; nenhum repositório foi transferido.
