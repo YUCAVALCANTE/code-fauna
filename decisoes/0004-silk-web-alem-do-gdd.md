@@ -40,7 +40,7 @@ Estes pontos continuam sendo o compromisso do jogo e serão feitos no repositór
 ## Impactos
 
 - O roadmap da fase I muda para o Silk.web: em vez de "validar protótipo", o jogo passa a "validar com jogadores a versão completa".
-- O motor (`js/jogo.js`) é uma cópia que já diverge do Coral.py. Mudanças no Coral.py não chegam ao Silk.web sozinhas. A decisão sobre um motor compartilhado continua em aberto (seção 18 do mestre: "decidir se haverá conta e componentes compartilhados").
+- O motor (`js/jogo.js`) é uma cópia que já diverge do Coral.py. Mudanças no Coral.py não chegam ao Silk.web sozinhas. A proposta de um motor compartilhado está na [decisão 0005](0005-motor-compartilhado.md), ainda aberta.
 
 ## Validação
 
