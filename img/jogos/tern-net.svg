@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-tern-net"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-tern-net)"><rect width="64" height="64" rx="14" fill="#1f5fa8"/>
+<g stroke="#ffffff" stroke-opacity=".35" stroke-width="1"><path d="M10 50L26 54 46 48 56 52"/></g>
+<g fill="#ffffff" fill-opacity=".9"><circle cx="10" cy="50" r="2.2"/><circle cx="26" cy="54" r="2.2"/><circle cx="46" cy="48" r="2.2"/><circle cx="56" cy="52" r="2.2"/></g>
+<path d="M32 30L6 16l18 18z" fill="#f4f7fb"/><path d="M32 30l26-14-18 18z" fill="#dfe8f3"/>
+<path d="M24 34l8-4 8 4-8 6z" fill="#ffffff"/><path d="M32 40l-3 7 3-2 3 2z" fill="#dfe8f3"/>
+<path d="M28 30l4-6 4 6z" fill="#1b1f24"/><path d="M32 24l2-5 1 5z" fill="#f2c230"/></g></svg>

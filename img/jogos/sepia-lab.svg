@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-sepia-lab"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-sepia-lab)"><rect width="64" height="64" rx="14" fill="#13233a"/>
+<circle cx="32" cy="32" r="24" fill="none" stroke="#d9b27a" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+<path d="M32 12c9 0 15 7 15 17 0 6-3 10-7 12H24c-4-2-7-6-7-12 0-10 6-17 15-17z" fill="#e9c98f"/>
+<path d="M19 30q-4 1-6 4M45 30q4 1 6 4" stroke="#e9c98f" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g stroke="#e9c98f" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M25 41q-2 7-6 10"/><path d="M29 41q-1 8-3 12"/><path d="M35 41q1 8 3 12"/><path d="M39 41q2 7 6 10"/></g>
+<ellipse cx="32" cy="31" rx="7" ry="5" fill="#13233a"/><ellipse cx="32" cy="31" rx="4" ry="2" fill="#e9c98f"/>
+<path d="M24 20q8-4 16 0" stroke="#b5874a" stroke-width="1.5" fill="none"/></g></svg>

@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Gera a página /code-fauna/ (index.html) do hub Code Fauna."""
+import html, sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "index.html"  # uso: python3 ferramentas/gerar_pagina.py
+
+def T(pt, en, tag="p", cls="", attrs=""):
+    c = f' class="{cls}"' if cls else ""
+    return f'<{tag}{c}{attrs} data-pt="{html.escape(pt)}" data-en="{html.escape(en)}">{html.escape(pt)}</{tag}>'
+
+# jogo: slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, arte pt/en, link
+GAMES = [
+    ("coral-py", "Coral.py", "#140c28", "#ff5a3c", "#f6efe4", "Python e análise de dados", "Python and data analysis",
+     "Learn Python one step at a time.", "cobra-coral", "coral snake", "Pixel Art 8-bit", "8-bit pixel art", "/coral-py/",
+     "Do primeiro print a pandas, gráficos e uma árvore de decisão, com Python de verdade no navegador e dados reais.",
+     "From your first print to pandas, charts and a decision tree, with real Python in the browser and real data."),
+    ("silk-web", "Silk.web", "#efe9f7", "#5b4fa3", "#221d3a", "HTML, CSS e JavaScript", "HTML, CSS and JavaScript",
+     "Learn to weave the web.", "aranha", "spider", "Isométrico vetorial 2.5D", "2.5D isometric vector", "/silk-web/",
+     "A cidade de Loom perdeu seus fios. Cada linha de código tece um de volta, e os prédios se erguem conforme você aprende.",
+     "The city of Loom lost its threads. Every line of code weaves one back, and buildings rise as you learn."),
+    ("sepia-lab", "Sepia.lab", "#13233a", "#e9c98f", "#f3ead6", "Lógica, dados e IA", "Logic, data and AI",
+     "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", None, "", ""),
+    ("mole-sql", "Mole.sql", "#2b1d10", "#e0a95a", "#f3e6cf", "Bancos de dados e SQL", "Databases and SQL",
+     "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", None, "", ""),
+    ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
+     "Build the flow.", "castor", "beaver", "Diorama 3D", "3D diorama", None, "", ""),
+    ("hermit-rs", "Hermit.rs", "#212833", "#ecc482", "#f5efe6", "Rust e engenharia de software", "Rust and software engineering",
+     "Build. Borrow. Master.", "caranguejo-eremita", "hermit crab", "Low-poly 3D industrial", "Industrial low-poly 3D", None, "", ""),
+    ("raven-sh", "Raven.sh", "#0c120a", "#a6e07a", "#e3f2d6", "Linux, Git e DevOps", "Linux, Git and DevOps",
+     "Command your world.", "corvo", "raven", "Retrocomputação CRT", "CRT retro computing", None, "", ""),
+    ("tern-net", "Tern.net", "#1f5fa8", "#f2c230", "#ffffff", "Redes de computadores", "Computer networks",
+     "Everything is connected.", "andorinha-do-mar", "tern", "Minimalismo geométrico", "Geometric minimalism", None, "", ""),
+    ("mantis-sec", "Mantis.sec", "#15131c", "#6fe0a0", "#ece8f5", "Segurança cibernética defensiva", "Defensive cybersecurity",
+     "Protect what matters.", "louva-a-deus", "mantis", "Cyberpunk neon noir", "Neon noir cyberpunk", None, "", ""),
+    ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
+     "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None, "", ""),
+]
+G = {g[0]: g for g in GAMES}
+
+def poster(i, g, big=False):
+    slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
+    live = href is not None
+    status = T("Jogar agora", "Play now", "span", "pill live") if live else T("Em breve", "Coming soon", "span", "pill")
+    desc = T(dpt, den, "p", "desc") if dpt else ""
+    cta = (f'<a class="cta" href="{href}">' + T("Jogar", "Play", "span") + ' <span aria-hidden="true">→</span></a>'
+           f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else ""
+    cls = "poster big" if big else "poster"
+    return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
+        <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>
+        <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
+        <h3>{name}</h3>
+        <p class="slogan" lang="en">{slogan}</p>
+        {desc}
+        <dl class="meta">
+          <div>{T("Aprende", "Learn", "dt")}{T(apt, aen, "dd")}</div>
+          <div>{T("Mascote", "Mascot", "dt")}{T(mpt, men, "dd")}</div>
+          <div>{T("Arte", "Art", "dt")}{T(artpt, arten, "dd")}</div>
+        </dl>
+        <div class="poster-actions">{cta}</div>
+      </article>'''
+
+def stop(slugs):
+    dots = "".join(f'<i style="--c:{G[s][3]}"{" class=\"on\"" if G[s][12] else ""}></i>' for s in slugs)
+    return f'<li><span class="dots">{dots}</span><span class="name">{" / ".join(G[s][1] for s in slugs)}</span></li>'
+
+TRACKS = [
+    ("01", "Desenvolvimento de software", "Software development",
+     "Da lógica à entrega: aplicações, segurança de recursos e software no ar.",
+     "From logic to shipping: applications, resource safety and software in production.",
+     [["coral-py", "sepia-lab"], ["silk-web"], ["hermit-rs"], ["raven-sh"]], ["tern-net", "mantis-sec"], "Para ampliar", "To go further"),
+    ("02", "Dados e inteligência artificial", "Data and AI",
+     "Formular perguntas, guardar e mover dados, construir e avaliar modelos.",
+     "Ask questions, store and move data, build and evaluate models.",
+     [["coral-py", "sepia-lab"], ["mole-sql"], ["beaver-flow"]], ["nautilus-math"], "Em paralelo", "Alongside"),
+    ("03", "Sistemas e infraestrutura", "Systems and infrastructure",
+     "Terminal, redes e proteção: manter tudo funcionando e seguro.",
+     "Terminal, networks and protection: keep everything running and safe.",
+     [["raven-sh"], ["tern-net"], ["mantis-sec"]], ["hermit-rs"], "Complemento", "Complement"),
+]
+
+def track(t):
+    num, tpt, ten, dpt, den, route, extra, xpt, xen = t
+    chips = "".join(f'<span class="chip" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</span>' for s in extra)
+    return f'''      <li class="track">
+        <div class="track-head"><span class="tno">{num}</span><div>{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
+        <ol class="route">{"".join(stop(r) for r in route)}</ol>
+        <p class="extra">{T(xpt, xen, "span")}{chips}</p>
+      </li>'''
+
+MARK = '''<svg class="mark" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-6 0-8 3-8 8v8c0 4-2 6-5 8 3 2 5 4 5 8v8c0 5 2 8 8 8"/><path d="M47 8c6 0 8 3 8 8v8c0 4 2 6 5 8-3 2-5 4-5 8v8c0 5-2 8-8 8"/></g><path d="M32 34c-5.5 0-10 5.5-10 10 0 3.6 2.6 5.5 5.4 5.5 1.9 0 3-.9 4.6-.9s2.7.9 4.6.9c2.8 0 5.4-1.9 5.4-5.5 0-4.5-4.5-10-10-10z" fill="currentColor"/><ellipse cx="21.5" cy="28" rx="3.4" ry="4.4" transform="rotate(-25 21.5 28)" fill="#ff5a3c"/><ellipse cx="28" cy="20.5" rx="3.4" ry="4.6" transform="rotate(-8 28 20.5)" fill="#b4a9f0"/><ellipse cx="36" cy="20.5" rx="3.4" ry="4.6" transform="rotate(8 36 20.5)" fill="#7fc4c0"/><ellipse cx="42.5" cy="28" rx="3.4" ry="4.4" transform="rotate(25 42.5 28)" fill="#e8c46a"/></svg>'''
+
+HILLS = '''<svg class="hills" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1611" stop-opacity="0"/><stop offset="1" stop-color="#0d1611"/></linearGradient>
+  </defs>
+  <path d="M0 250C180 190 340 230 520 200S860 120 1040 170 1380 150 1600 120V520H0Z" fill="#1d3326"/>
+  <path d="M0 320C220 270 420 300 640 270S1020 230 1240 260 1480 240 1600 230V520H0Z" fill="#244231"/>
+  <path d="M0 390C260 350 500 380 760 350S1200 330 1600 340V520H0Z" fill="#2e5339"/>
+  <path d="M0 450C300 420 640 445 960 425S1400 410 1600 420V520H0Z" fill="#3a6644"/>
+  <g fill="#14231a"><path d="M1232 262l10-46 10 46z"/><path d="M1252 268l13-62 13 62z"/><path d="M1282 266l9-38 9 38z"/><path d="M262 330l11-52 11 52z"/><path d="M286 334l8-34 8 34z"/></g>
+  <rect width="1600" height="520" fill="url(#mist)"/>
+</svg>'''
+
+ENGINE = [
+    ("Código de verdade", "Real code", "Python e JavaScript rodam no próprio navegador, sem instalar nada.", "Python and JavaScript run right in your browser, nothing to install."),
+    ("Erro vira explicação", "Mistakes become lessons", "Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio.", "Three levels of hints and feedback that shows why, with no lives and no timer."),
+    ("Revisão no momento certo", "Review at the right time", "Revisão espaçada traz de volta o que você já viu, antes de esquecer.", "Spaced review brings back what you've seen before you forget it."),
+    ("Seu ritmo, seu progresso", "Your pace, your progress", "Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline.", "Play without an account or sign in to save to the cloud, with one account across the games. Works offline."),
+    ("Conteúdo testado", "Tested content", "Cada resposta dos exercícios é conferida automaticamente a cada mudança.", "Every exercise answer is checked automatically on every change."),
+    ("Aberto de ponta a ponta", "Open end to end", "Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar.", "Code, lessons and design documents are public for anyone to read or help with."),
+]
+MVV = [
+    ("Missão", "Mission", "Ampliar o acesso ao conhecimento tecnológico por meio de experiências interativas e progressivas.", "Widen access to tech knowledge through interactive, step-by-step experiences."),
+    ("Visão", "Vision", "Um ecossistema independente, gratuito, bilíngue e aberto de aprendizagem computacional.", "An independent, free, bilingual and open ecosystem for learning computing."),
+    ("Valores", "Values", "Curiosidade, rigor, acessibilidade, autonomia, colaboração e transparência.", "Curiosity, rigour, accessibility, autonomy, collaboration and transparency."),
+]
+DOCS = [
+    ("https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/documento-mestre.md", "Documento mestre", "Master document", "Visão, marca, filosofia e roadmap", "Vision, brand, philosophy and roadmap"),
+    ("https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd", "Game Design Documents", "Game Design Documents", "Um por jogo", "One per game"),
+    ("https://github.com/YUCAVALCANTE/code-fauna/tree/main/decisoes", "Registro de decisões", "Decision log", "O que mudou e por quê", "What changed and why"),
+    ("https://github.com/YUCAVALCANTE/code-fauna/issues", "Sugerir ou relatar", "Suggest or report", "Issues da coleção no GitHub", "Collection issues on GitHub"),
+]
+
+icons_strip = "".join(f'<a href="#{g[0]}" title="{g[1]}"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in GAMES)
+
+page = f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Fauna · Different worlds. Different languages. One journey.</title>
+<meta name="description" content="Code Fauna: dez jogos gratuitos, bilíngues e open source para aprender ciência da computação, da lógica à IA, da programação à infraestrutura e à matemática.">
+<meta name="theme-color" content="#0d1611">
+<meta property="og:title" content="Code Fauna">
+<meta property="og:description" content="Different worlds. Different languages. One journey. Dez jogos gratuitos e open source para aprender tecnologia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/">
+<link rel="icon" href="img/logo-marca.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/code-fauna.css?v=2">
+</head>
+<body>
+<a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
+
+<header class="hero">
+  {HILLS}
+  <nav class="top" aria-label="Code Fauna">
+    <a class="back" href="/">← yucavalcante.com</a>
+    <div class="links">
+      <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
+      <a href="#jogos" data-pt="Jogos" data-en="Games">Jogos</a>
+      <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
+      <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+  <div class="corner tl">Nº 01 — 10</div>
+  <div class="corner tr" data-pt="Edição 2026 · PT / EN" data-en="2026 edition · PT / EN">Edição 2026 · PT / EN</div>
+  <div class="hero-in">
+    {MARK}
+    <h1><span>Code</span> <em>Fauna</em></h1>
+    <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
+    {T("Dez jogos gratuitos e open source para aprender tecnologia jogando. Cada um é um mundo com mascote, arte e história próprios.", "Ten free, open source games to learn tech by playing. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    <div class="hero-actions"><a class="btn primary" href="#jogos" data-pt="Explorar os mundos" data-en="Explore the worlds">Explorar os mundos</a><a class="btn" href="#manifesto" data-pt="Por que existimos" data-en="Why we exist">Por que existimos</a></div>
+  </div>
+  <div class="strip" aria-label="Os dez jogos">{icons_strip}</div>
+</header>
+
+<main>
+  <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
+    <div class="wrap">
+      {T("Manifesto", "Manifesto", "p", "eyebrow")}
+      <h2 id="t-manifesto" class="display" data-pt="Tecnologia não é bicho de sete cabeças." data-en="Tech doesn't have to be scary.">Tecnologia não é bicho de sete cabeças.</h2>
+      <div class="cols">
+        <div class="lede">
+          {T("Muita gente desiste antes de começar. Basta ouvir “Python”, “SQL” ou “terminal” para a tecnologia parecer um bicho de sete cabeças. No primeiro contato, a pessoa precisa entender sintaxe, ferramentas e conceitos abstratos ao mesmo tempo, e a sensação é de que aquilo não é para ela.", "Many people give up before they start. Just hearing “Python”, “SQL” or “terminal” makes tech feel scary. On first contact you have to grasp syntax, tools and abstract ideas all at once, and it feels like it isn't for you.", "p", "big")}
+          {T("A Code Fauna nasceu para mudar isso. Não é mais um curso: é uma coleção de jogos feita para ajudar pessoas de verdade a aprender. Cada conceito chega em pequenas etapas, dentro de um mundo com personagens, e cada desafio mostra na hora o efeito do que você fez.", "Code Fauna was born to change that. It isn't just another course: it's a collection of games built to help real people learn. Each concept arrives in small steps, inside a world with characters, and every challenge shows the effect of what you did right away.")}
+          {T("É para quem está começando do zero, para estudantes, para quem está mudando de carreira e para quem quer revisar o básico. Os jogos complementam cursos, livros e projetos reais.", "It's for complete beginners, students, career changers and anyone who wants to revisit the basics. The games complement courses, books and real projects.")}
+        </div>
+        <ol class="mvv">
+{chr(10).join(f'          <li><span class="n">0{k+1}</span>{T(a, b, "b")}{T(c, d, "span")}</li>' for k, (a, b, c, d) in enumerate(MVV))}
+        </ol>
+      </div>
+      {T("O que tem por trás", "Under the hood", "h3", "sub-h")}
+      {T("Cada jogo tem um motor próprio e um back-end pensado para que aprender seja leve, e não para prender você na tela.", "Every game has its own engine and a back end designed to make learning feel light, not to keep you glued to the screen.", "p", "note")}
+      <ul class="engine">
+{chr(10).join(f'        <li>{T(a, b, "b")}{T(c, d, "span")}</li>' for a, b, c, d in ENGINE)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="jogos" class="games" aria-labelledby="t-jogos">
+    <div class="wrap">
+      {T("A coleção", "The collection", "p", "eyebrow")}
+      <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Dois já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Two are live; the others arrive gradually.", "p", "note")}
+      <div class="posters-big">
+{poster(1, GAMES[0], True)}
+{poster(2, GAMES[1], True)}
+      </div>
+      <div class="posters">
+{chr(10).join(poster(i + 3, g) for i, g in enumerate(GAMES[2:]))}
+      </div>
+    </div>
+  </section>
+
+  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="wrap">
+      {T("Trilhas", "Tracks", "p", "eyebrow")}
+      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
+      {T("Cada jogo é uma porta de entrada independente. As trilhas sugerem uma ordem, mas você pode começar por onde quiser.", "Each game is an independent way in. Tracks suggest an order, but you can start wherever you like.", "p", "note")}
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i></i>{T("em breve", "coming soon", "span")}</span></p>
+      <ol class="tracks">
+{chr(10).join(track(t) for t in TRACKS)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="aberto" class="open" aria-labelledby="t-aberto">
+    <div class="wrap">
+      {T("Aberto", "Open", "p", "eyebrow")}
+      <h2 id="t-aberto" class="display" data-pt="Feito às claras." data-en="Built in the open.">Feito às claras.</h2>
+      {T("Os documentos de concepção, os GDDs e o registro de decisões são públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos.", "The design documents, GDDs and decision log are public. Fixes, translations, exercise ideas and bug reports are welcome.", "p", "note")}
+      <div class="docs">
+{chr(10).join(f'        <a href="{u}">{T(a, b, "b")}{T(c, d, "span")}<span class="arrow" aria-hidden="true">↗</span></a>' for u, a, b, c, d in DOCS)}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-claim" lang="en">Different worlds.<br>Different languages.<br><em>One journey.</em></p>
+    {T("Code Fauna é um projeto independente de Yury Cavalcante. Sem anúncios, sem vidas e sem pressa.", "Code Fauna is an independent project by Yury Cavalcante. No ads, no lives, no rush.", "p", "foot-note")}
+  </div>
+</footer>
+
+<script>
+  (function () {{
+    var KEY = 'code-fauna-idioma';
+    function set(lang) {{
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+      document.querySelectorAll('[data-pt]').forEach(function (el) {{ el.textContent = el.getAttribute('data-' + lang); }});
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {{ b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); }});
+      try {{ localStorage.setItem(KEY, lang); }} catch (e) {{}}
+    }}
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {{ b.addEventListener('click', function () {{ set(b.dataset.setLang); }}); }});
+    var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
+    var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+    if (lang !== 'pt') set(lang);
+  }})();
+</script>
+</body>
+</html>
+'''
+open(OUT, "w").write(page)

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-hermit-rs"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-hermit-rs)"><rect width="64" height="64" rx="14" fill="#212833"/>
+<path d="M36 10l14 8v15l-14 8-14-8V18z" fill="#d6844c"/><path d="M36 10l14 8-14 8-14-8z" fill="#ecc482"/><path d="M36 26v15l14-8V18z" fill="#a85f38"/>
+<path d="M30 21l4-3 2 4-3 3z" fill="none" stroke="#7a4a2c" stroke-width="1.4"/>
+<ellipse cx="27" cy="43" rx="12" ry="7" fill="#d6844c"/>
+<g stroke="#d6844c" stroke-width="2.6" stroke-linecap="round"><path d="M17 45l-7 6M20 48l-5 7M34 48l5 7M37 45l7 6"/></g>
+<path d="M14 38l-6-6 3-4 5 5z" fill="#d6844c"/>
+<circle cx="23" cy="35" r="3" fill="#f5f0e6"/><circle cx="31" cy="35" r="3" fill="#f5f0e6"/><circle cx="23.5" cy="35.5" r="1.4" fill="#212833"/><circle cx="31.5" cy="35.5" r="1.4" fill="#212833"/>
+<path d="M8 58h48" stroke="#7fc4c0" stroke-width="1" opacity=".5"/></g></svg>

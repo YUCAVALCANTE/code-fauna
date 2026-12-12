@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-mantis-sec"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-mantis-sec)"><rect width="64" height="64" rx="14" fill="#15131c"/>
+<path d="M32 14L16 26l16 24 16-24z" fill="#1d2a22" stroke="#6fe0a0" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M16 26l-4-3M48 26l4-3" stroke="#6fe0a0" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M24 10q4 2 6 6M40 10q-4 2-6 6" stroke="#b48cff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="23" cy="27" rx="5" ry="3.6" fill="#6fe0a0"/><ellipse cx="41" cy="27" rx="5" ry="3.6" fill="#6fe0a0"/>
+<circle cx="24" cy="27" r="1.4" fill="#15131c"/><circle cx="40" cy="27" r="1.4" fill="#15131c"/>
+<path d="M28 40h8M29.5 44h5" stroke="#b48cff" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M32 50v6M26 56h12" stroke="#6fe0a0" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></g></svg>

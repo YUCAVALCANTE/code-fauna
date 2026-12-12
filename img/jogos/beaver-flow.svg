@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-beaver-flow"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-beaver-flow)"><rect width="64" height="64" rx="14" fill="#173a4f"/>
+<path d="M0 44q8-3 16 0t16 0 16 0 16 0v20H0z" fill="#3d8fc0"/><path d="M0 52q8-3 16 0t16 0 16 0 16 0v12H0z" fill="#7cc0e6"/>
+<ellipse cx="46" cy="42" rx="10" ry="4" fill="#5a3a22" transform="rotate(-15 46 42)"/>
+<path d="M40 42l11-3" stroke="#3b2414" stroke-width="1"/>
+<circle cx="28" cy="30" r="13" fill="#8a5a33"/><circle cx="18" cy="19" r="4" fill="#8a5a33"/><circle cx="38" cy="19" r="4" fill="#8a5a33"/>
+<ellipse cx="28" cy="35" rx="7" ry="5" fill="#c99a6a"/><ellipse cx="28" cy="31.5" rx="3" ry="2" fill="#2a1a10"/>
+<rect x="25.6" y="36" width="2.2" height="4" fill="#f5f0e6"/><rect x="28.2" y="36" width="2.2" height="4" fill="#f5f0e6"/>
+<circle cx="23" cy="26" r="1.8" fill="#1a1008"/><circle cx="33" cy="26" r="1.8" fill="#1a1008"/></g></svg>

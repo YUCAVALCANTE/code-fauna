@@ -47,7 +47,8 @@ docs/
   gdd/                    um GDD conceitual por jogo
   historico/              versões anteriores dos documentos
 decisoes/                 registro de decisões: o que mudou, por quê e o que afeta
-index.html, img/          a página yucavalcante.com/code-fauna/
+index.html, css/, img/    a página yucavalcante.com/code-fauna/ (img/jogos/ tem o ícone de cada jogo)
+ferramentas/              gerar_pagina.py gera o index.html; para lançar um jogo, preencha o link dele e rode de novo
 ```
 
 Os documentos foram convertidos dos originais em Word sem mudança de conteúdo.
