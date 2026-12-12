@@ -19,7 +19,9 @@ GAMES = [
      "A cidade de Loom perdeu seus fios. Cada linha de código tece um de volta, e os prédios se erguem conforme você aprende.",
      "The city of Loom lost its threads. Every line of code weaves one back, and buildings rise as you learn."),
     ("sepia-lab", "Sepia.lab", "#13233a", "#e9c98f", "#f3ead6", "Lógica, dados e IA", "Logic, data and AI",
-     "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", None, "", ""),
+     "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", "/sepia-lab/",
+     "No Observatório Nereida, você investiga com a sépia Sepia: formula hipóteses, testa regras, lê dados e questiona uma IA que erra.",
+     "At the Nereida Observatory, you investigate alongside Sepia the cuttlefish: form hypotheses, test rules, read data and question an AI that makes mistakes."),
     ("mole-sql", "Mole.sql", "#2b1d10", "#e0a95a", "#f3e6cf", "Bancos de dados e SQL", "Databases and SQL",
      "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", None, "", ""),
     ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
@@ -36,6 +38,8 @@ GAMES = [
      "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", None, "", ""),
 ]
 G = {g[0]: g for g in GAMES}
+# ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg"}
 
 def poster(i, g, big=False):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -45,8 +49,9 @@ def poster(i, g, big=False):
     cta = (f'<a class="cta" href="{href}">' + T("Jogar", "Play", "span") + ' <span aria-hidden="true">→</span></a>'
            f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else ""
     cls = "poster big" if big else "poster"
+    art = f'\n        <img class="art" src="{ART[slug]}" alt="" width="400" height="420" loading="lazy">' if big and slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
-        <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>
+        <div class="poster-top"><span class="no">Nº {i:02d}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
         <h3>{name}</h3>
         <p class="slogan" lang="en">{slogan}</p>
@@ -59,9 +64,22 @@ def poster(i, g, big=False):
         <div class="poster-actions">{cta}</div>
       </article>'''
 
-def stop(slugs):
-    dots = "".join(f'<i style="--c:{G[s][3]}"{" class=\"on\"" if G[s][12] else ""}></i>' for s in slugs)
-    return f'<li><span class="dots">{dots}</span><span class="name">{" / ".join(G[s][1] for s in slugs)}</span></li>'
+def stop(slugs, k, tid, conj=("ou", "or")):
+    items = []
+    for j, sl in enumerate(slugs):
+        g = G[sl]
+        live = g[12] is not None
+        st = T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live else T("Em breve", "Coming soon", "span", "tip-st")
+        tip_id = f"tip-{tid}-{k}-{j}"
+        items.append(f'''<a class="stop{' live' if live else ''}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+            <span class="bob"><span class="ring"><img src="img/jogos/{sl}.svg" alt="" width="44" height="44"></span></span>
+            <span class="name">{g[1]}</span>
+            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="img/jogos/{sl}.svg" alt="" width="34" height="34"><span><b>{g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
+          </a>''')
+    if len(slugs) > 1:
+        lab = T("Comece por um", "Start with either", "span", "door-label") if conj[0] == "ou" else T("Comece pelos dois", "Start with both", "span", "door-label")
+        return f'<li style="--i:{k}"><div class="pair door">{lab}{"".join(items)}</div></li>'
+    return f'<li style="--i:{k}"><div class="pair">{"".join(items)}</div></li>'
 
 TRACKS = [
     ("01", "Desenvolvimento de software", "Software development",
@@ -78,12 +96,58 @@ TRACKS = [
      [["raven-sh"], ["tern-net"], ["mantis-sec"]], ["hermit-rs"], "Complemento", "Complement"),
 ]
 
+
+SCENES = {
+"floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="fz-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3c8" stop-opacity="0"/><stop offset="1" stop-color="#cfe3c8" stop-opacity=".10"/></linearGradient></defs>
+  <g class="rays"><path d="M760 -20 L840 -20 L620 300 L520 300Z"/><path d="M900 -20 L950 -20 L800 300 L730 300Z"/><path d="M1040 -20 L1070 -20 L980 300 L940 300Z"/></g>
+  <g fill="#1b3324">PINES1</g>
+  <rect y="190" width="1200" height="110" fill="url(#fz-mist)"/>
+  <g fill="#132519">PINES2</g>
+</svg>""",
+"oceano": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g class="caustics" fill="none" stroke="#9fe0f0" stroke-opacity=".10" stroke-width="2"><path d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40"/><path d="M0 80 Q150 55 300 80 T600 80 T900 80 T1200 80"/></g>
+  <g class="waves">
+    <path class="w1" d="M0 200 Q75 185 150 200 T300 200 T450 200 T600 200 T750 200 T900 200 T1050 200 T1200 200 T1350 200 T1500 200 V300 H0Z" fill="#14465c"/>
+    <path class="w2" d="M0 230 Q90 214 180 230 T360 230 T540 230 T720 230 T900 230 T1080 230 T1260 230 T1440 230 V300 H0Z" fill="#103a4f"/>
+    <path class="w3" d="M0 262 Q100 248 200 262 T400 262 T600 262 T800 262 T1000 262 T1200 262 T1400 262 T1600 262 V300 H0Z" fill="#0b2c3d"/>
+  </g>
+  <g fill="#0b2c3d"><path d="M1080 300 q-10 -60 6 -110 q6 40 -2 110z"/><path d="M1110 300 q4 -80 -10 -130 q22 50 18 130z"/><path d="M140 300 q-6 -50 8 -90 q4 40 0 90z"/></g>
+</svg>""",
+"ceu": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe0a0" stop-opacity="0"/><stop offset=".4" stop-color="#6fe0a0" stop-opacity=".22"/><stop offset=".7" stop-color="#b48cff" stop-opacity=".18"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient></defs>
+  <path class="aurora" d="M380 120 C520 40 700 150 860 70 S1120 60 1240 20 L1240 70 C1120 110 1000 120 860 130 S520 110 380 170Z" fill="url(#au)"/>
+  <g class="stars" fill="#fff6dc">STARS</g>
+  <g class="const" stroke="#e3c27a" stroke-opacity=".35" stroke-width="1" fill="#e3c27a"><path d="M930 60 L990 90 L1060 70 L1120 110 M990 90 L1010 140" fill="none"/><circle cx="930" cy="60" r="2"/><circle cx="990" cy="90" r="2.4"/><circle cx="1060" cy="70" r="2"/><circle cx="1120" cy="110" r="2.2"/><circle cx="1010" cy="140" r="1.8"/></g>
+  <path d="M0 300 L0 240 L120 170 L210 225 L330 140 L450 230 L560 180 L680 250 L800 160 L920 230 L1040 150 L1200 240 L1200 300Z" fill="#1a1d38"/>
+  <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
+</svg>""",
+}
+import random as _r
+_r.seed(7)
+def _pines(n, ybase, hmin, hmax, xs):
+    out = []
+    for i in range(n):
+        x = xs[0] + (xs[1] - xs[0]) * i / max(n - 1, 1) + _r.uniform(-18, 18)
+        h = _r.uniform(hmin, hmax); w = h * .36
+        out.append(f'<path d="M{x:.0f} {ybase - h:.0f} L{x + w:.0f} {ybase} L{x - w:.0f} {ybase}Z"/>')
+    return "".join(out)
+SCENES["floresta"] = SCENES["floresta"].replace("PINES1", _pines(22, 300, 90, 170, (420, 1200))).replace("PINES2", _pines(18, 305, 60, 120, (380, 1220)))
+SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.uniform(8, 160):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
+THEME = {"01": ("floresta", "Floresta", "Forest"), "02": ("oceano", "Oceano", "Ocean"), "03": ("ceu", "Céu noturno", "Night sky")}
+
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
-    chips = "".join(f'<span class="chip" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</span>' for s in extra)
-    return f'''      <li class="track">
-        <div class="track-head"><span class="tno">{num}</span><div>{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
-        <ol class="route">{"".join(stop(r) for r in route)}</ol>
+    chips = "".join(f'<a class="chip" href="#{s}" style="--c:{G[s][3]}"><img src="img/jogos/{s}.svg" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
+    conj = ("e", "and") if num == "02" else ("ou", "or")
+    stops = "".join(stop(r, k, num, conj) for k, r in enumerate(route))
+    th, tlp, tle = THEME[num]
+    bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
+    motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
+    return f'''      <li class="track theme-{th}">
+        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}</div></div>
+        <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
         <p class="extra">{T(xpt, xen, "span")}{chips}</p>
       </li>'''
 
@@ -139,7 +203,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=3">
+<link rel="stylesheet" href="css/code-fauna.css?v=6">
 </head>
 <body>
 <a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
@@ -198,7 +262,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="Dez mundos. Dez linguagens." data-en="Ten worlds. Ten languages.">Dez mundos. Dez linguagens.</h2>
-      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Dois já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Two are live; the others arrive gradually.", "p", "note")}
+      {T("Cada jogo tem nome, mascote, arte e narrativa próprios. Três já estão no ar; os outros chegam aos poucos.", "Each game has its own name, mascot, art and story. Three are live; the others arrive gradually.", "p", "note")}
       <div class="posters-big">
 {poster(1, GAMES[0], True)}
 {poster(2, GAMES[1], True)}
@@ -210,6 +274,7 @@ page = f'''<!doctype html>
   </section>
 
   <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
@@ -258,6 +323,40 @@ page = f'''<!doctype html>
     var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function centers(route) {{
+      var r = route.getBoundingClientRect();
+      return Array.prototype.map.call(route.children, function (li) {{
+        var rings = li.querySelectorAll('.ring'), x = 0, y = 0;
+        rings.forEach(function (g) {{ var b = g.getBoundingClientRect(); x += b.left + b.width / 2 - r.left; y += b.top + b.height / 2 - r.top; }});
+        return [x / rings.length, y / rings.length];
+      }});
+    }}
+    function draw() {{
+      document.querySelectorAll('.route-wrap').forEach(function (w) {{
+        var route = w.querySelector('.route'), svg = w.querySelector('svg.path');
+        var pts = centers(route); if (pts.length < 2) return;
+        var W = route.offsetWidth, H = route.offsetHeight;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+        var vertical = Math.abs(pts[pts.length - 1][0] - pts[0][0]) < Math.abs(pts[pts.length - 1][1] - pts[0][1]);
+        var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+        for (var i = 1; i < pts.length; i++) {{
+          var a = pts[i - 1], b = pts[i], sway = (i % 2 ? 1 : -1) * 26;
+          if (vertical) {{ var dy = (b[1] - a[1]) / 2; d += ' C' + (a[0] + sway) + ' ' + (a[1] + dy) + ' ' + (b[0] + sway) + ' ' + (b[1] - dy) + ' ' + b[0] + ' ' + b[1]; }}
+          else {{ var dx = (b[0] - a[0]) / 2; d += ' C' + (a[0] + dx) + ' ' + (a[1] + sway) + ' ' + (b[0] - dx) + ' ' + (b[1] + sway) + ' ' + b[0] + ' ' + b[1]; }}
+        }}
+        svg.querySelector('.p-base').setAttribute('d', d);
+        svg.querySelector('.p-flow').setAttribute('d', d);
+        svg.style.setProperty('--path', 'path("' + d + '")');
+      }});
+    }}
+    draw(); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    var tracks = document.querySelectorAll('.track');
+    if ('IntersectionObserver' in window) {{
+      var io = new IntersectionObserver(function (es) {{ es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: .2 }});
+      tracks.forEach(function (t) {{ io.observe(t); }});
+    }} else {{ tracks.forEach(function (t) {{ t.classList.add('in'); }}); }}
   }})();
 </script>
 </body>

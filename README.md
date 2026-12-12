@@ -17,7 +17,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: dez univ
 |---|---|---|---|---|---|
 | **Coral.py** | Python e análise de dados | Cobra-coral · Pixel Art 8-bit | Publicado · [jogar](https://yucavalcante.com/coral-py/) | [GDD](docs/gdd/coral-py.md) | [coral-py](https://github.com/YUCAVALCANTE/coral-py) |
 | **Silk.web** | HTML, CSS e JavaScript | Aranha · Isométrico vetorial 2.5D | Em desenvolvimento, já jogável · [jogar](https://yucavalcante.com/silk-web/) | [GDD](docs/gdd/silk-web.md) | [silk-web](https://github.com/YUCAVALCANTE/silk-web) |
-| **Sepia.lab** | Lógica, dados e IA | Sépia · Retrofuturismo científico | Em breve | [GDD](docs/gdd/sepia-lab.md) | — |
+| **Sepia.lab** | Lógica, dados e IA | Sépia · Retrofuturismo científico | Protótipo jogável (5 missões) · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
 | **Mole.sql** | Bancos de dados e SQL | Toupeira · Ilustração lateral 2D | Em breve | [GDD](docs/gdd/mole-sql.md) | — |
 | **Beaver.flow** | Engenharia de dados | Castor · Diorama 3D | Em breve | [GDD](docs/gdd/beaver-flow.md) | — |
 | **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita · Low-poly 3D industrial | Em breve | [GDD](docs/gdd/hermit-rs.md) | — |
@@ -77,6 +77,7 @@ Code Fauna is an independent tech-education initiative: ten free, bilingual (PT/
 
 - **Coral.py**: Python and data analysis. Published.
 - **Silk.web**: HTML, CSS and JavaScript. In development, playable.
-- **Coming soon:** Sepia.lab (logic, data and AI), Mole.sql (databases and SQL), Beaver.flow (data engineering), Hermit.rs (Rust and software engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
+- **Sepia.lab**: logic, data and AI. Playable prototype (5 missions).
+- **Coming soon:** Mole.sql (databases and SQL), Beaver.flow (data engineering), Hermit.rs (Rust and software engineering), Raven.sh (Linux, Git and DevOps), Tern.net (computer networks), Mantis.sec (defensive cybersecurity) and Nautilus.math (computational mathematics).
 
 Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Licensing for these documents and for the new games is still open.
