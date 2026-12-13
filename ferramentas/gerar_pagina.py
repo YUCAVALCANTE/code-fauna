@@ -199,7 +199,8 @@ for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (2
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
 EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-sec", "morpho-ux")}
 
-LIVE = [g for g in GAMES if g[12]]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
+LIVE = [g for g in GAMES if g[12]]
+EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -235,14 +236,14 @@ def stop(slugs, k, tid, conj=("ou", "or")):
     for j, sl in enumerate(slugs):
         g = G[sl]
         live = g[12] is not None
-        st = (T("No ar · clique para ver", "Live · click to see", "span", "tip-st live") if live
+        st = (T("No ar · clique para jogar", "Live · click to play", "span", "tip-st live") if live
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
               else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
         cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{cls}" href="#{sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+        items.append(f'''<a class="stop{cls}" href="{g[12] if live else "#" + sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
             <span class="bob"><span class="ring"><img src="{icone(sl)}" alt="" width="44" height="44"></span></span>
-            <span class="name">{g[1]}</span>
+            <span class="name">{g[1]}</span>{T("jogar", "play", "span", "jogar") if live else ""}
             <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b><small>Nº {NUM[sl]:02d}</small> {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
           </a>''')
     if len(slugs) > 1:
@@ -273,6 +274,31 @@ TRACKS = [
      [["firefly-ino"]], ["coral-py", "bison-sys", "tern-net"], "Combina com", "Pairs with"),
 ]
 
+
+RESUMO = {
+    "01": ("Pensar em passos e no custo de cada um, a matemática por trás de dados e IA (conjuntos, vetores, matrizes, grafos), estatística para lidar com a incerteza e como bits viram um processador.",
+           "Thinking in steps and what each one costs, the math behind data and AI (sets, vectors, matrices, graphs), statistics to handle uncertainty and how bits become a processor.",
+           "A uma base que serve a todas as outras trilhas: entender por que o código funciona, e não só que funciona.",
+           "A foundation for every other track: understanding why code works, not just that it does."),
+    "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, Rust e segurança de memória, APIs, testes, arquitetura e apps para celular.",
+           "Programming in Python, building pages with HTML, CSS and JavaScript, Rust and memory safety, APIs, testing, architecture and mobile apps.",
+           "A criar, testar e entregar um software completo, do primeiro script a um app no celular.",
+           "Building, testing and shipping complete software, from your first script to a phone app."),
+    "03": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, treinar modelos de machine learning e redes neurais, levá-los à produção e governar os dados.",
+           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, training machine learning models and neural networks, taking them to production and governing the data.",
+           "A transformar dados brutos em decisões e em IA confiável rodando em produção.",
+           "Turning raw data into decisions and trustworthy AI running in production."),
+    "04": ("Terminal Linux e Git, como as redes levam cada mensagem, defesa contra ataques e resposta a incidentes, nuvem e sistemas distribuídos.",
+           "The Linux terminal and Git, how networks carry every message, defending against attacks and responding to incidents, cloud and distributed systems.",
+           "A manter serviços no ar, seguros e resilientes, da sua máquina até a nuvem.",
+           "Keeping services up, secure and resilient, from your own machine to the cloud."),
+    "05": ("Circuitos básicos, sensores e atuadores, programação de Arduino e ESP32 e conexão com a internet usando MQTT.",
+           "Basic circuits, sensors and actuators, programming Arduino and ESP32, and connecting to the internet with MQTT.",
+           "A tirar o código da tela e criar objetos que medem, acendem, se movem e conversam entre si.",
+           "Taking code off the screen to build objects that measure, light up, move and talk to each other."),
+}
+NUM_PT = {1: "Um", 2: "Dois", 3: "Três", 4: "Quatro", 5: "Cinco", 6: "Seis", 7: "Sete", 8: "Oito", 9: "Nove", 10: "Dez", 11: "Onze"}
+NUM_EN = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven"}
 
 SCENES = {
 "floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -351,13 +377,14 @@ def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
     chips = "".join(f'<a class="chip{" live" if G[s][12] else (" por-vir" if s in FUT else "")}" href="#{s}" style="--c:{G[s][3]}"><img src="{icone(s)}" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
     stops = "".join(stop(r, k, num) for k, r in enumerate(route))
+    nvivo = sum(1 for r in route for sl in r if G[sl][12])
     th, tlp, tle = THEME[num]
     bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
     motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
     flies = "".join(f'<b style="--x:{(k * 23 + 5) % 100}%;--y:{(k * 41) % 70 + 12}%;--t:{5 + (k * 3) % 5}s;--dl:{-(k * 1.1):.1f}s"></b>' for k in range(16)) if th == "circuito" else ""
-    return f'''      <li class="track theme-{th}">
+    return f'''      <li class="track theme-{th}" id="trilha-{num}">
         <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}</div></div>
-        <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}</div></div>
+        <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}</p></div></div>
         <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
         {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
@@ -396,7 +423,11 @@ DOCS = [
     ("https://github.com/YUCAVALCANTE/code-fauna/issues", "Sugerir ou relatar", "Suggest or report", "Issues da coleção no GitHub", "Collection issues on GitHub"),
 ]
 
-icons_strip = "".join(f'<a href="#{g[0]}" title="{g[1]}"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in GAMES) + '<span class="strip-sep" aria-hidden="true"></span>' + "".join(f'<a href="#{g[0]}" title="{g[1]} · Studio Experiences"><img src="img/jogos/{g[0]}.svg" alt="{g[1]}" width="44" height="44"></a>' for g in STUDIO)
+# capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 33 jogos)
+TAG = {"ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
+_ICON = {"01": "octopus-alg", "02": "coral-py", "03": "sepia-lab", "04": "raven-sh", "05": "firefly-ino"}
+icons_strip = "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS) + \
+    f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+10</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
 
 import json as _json
 _BASE = "https://yucavalcante.com"
@@ -453,19 +484,20 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=14">
+<link rel="stylesheet" href="css/code-fauna.css?v=15">
 </head>
 <body>
-<a class="skip" href="#jogos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
+<a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
 
 <header class="hero">
   {HILLS}
   <nav class="top" aria-label="Code Fauna">
     <a class="back" href="/">← yucavalcante.com</a>
     <div class="links">
-      <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
-      <a href="#jogos" data-pt="Jogos" data-en="Games">Jogos</a>
       <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
+      <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
+      <a href="#jogos" data-pt="Jogos" data-en="Games">Jogos</a>
+      <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
       <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
@@ -480,12 +512,68 @@ page = f'''<!doctype html>
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
     {T("33 jogos gratuitos e open source para aprender tecnologia jogando: 23 em cinco trilhas e 10 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "33 free, open source games to learn tech by playing: 23 across five tracks and 10 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
-    <div class="hero-actions"><a class="btn primary" href="#jogos" data-pt="Explorar os mundos" data-en="Explore the worlds">Explorar os mundos</a><a class="btn" href="#manifesto" data-pt="Por que existimos" data-en="Why we exist">Por que existimos</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver todos os jogos" data-en="See every game">Ver todos os jogos</a></div>
   </div>
-  <div class="strip" aria-label="Os jogos da coleção">{icons_strip}</div>
+  <nav class="strip" aria-label="Trilhas da coleção">{icons_strip}</nav>
 </header>
 
 <main>
+  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
+    <div class="wrap">
+      {T("Trilhas", "Tracks", "p", "eyebrow")}
+      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
+      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
+      <ol class="tracks">
+{chr(10).join(track(t) for t in TRACKS)}
+      </ol>
+      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
+    </div>
+  </section>
+
+  <section id="studio-sec" class="games studio-sec" aria-label="Studio Experiences">
+    <div class="wrap">
+      <div class="studio" id="studio">
+        <div class="studio-head">
+          {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
+          {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
+          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
+        </div>
+{chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
+      </div>
+    </div>
+  </section>
+
+  <section id="jogos" class="games" aria-labelledby="t-jogos">
+    <div class="wrap">
+      {T("A coleção", "The collection", "p", "eyebrow")}
+      <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
+      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. {NUM_PT[len(LIVE)]} já estão no ar, {NUM_PT[len(EMENTA_CORE)].lower()} já têm site com a ementa e os demais estão em “O que vem aí”.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. {NUM_EN[len(LIVE)]} are live, {NUM_EN[len(EMENTA_CORE)].lower()} already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
+      <div class="posters-big">
+{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
+      </div>
+      <div class="posters">
+{chr(10).join(poster(NUM[g[0]], g) for g in GAMES if not g[12])}
+      </div>
+      <div class="futuros" id="o-que-vem">
+        <div class="futuros-head">
+          {T("O que vem aí", "What's coming", "p", "eyebrow")}
+          {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
+          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.", "p", "note")}
+        </div>
+        {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
+        <ul class="futuros-lista">
+{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] not in FUTUROS_STUDIO)}
+        </ul>
+        {T("Studio Experiences", "Studio Experiences", "h4", "futuros-grupo")}
+        <ul class="futuros-lista">
+{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] in FUTUROS_STUDIO)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
     <div class="wrap">
       {T("Manifesto", "Manifesto", "p", "eyebrow")}
@@ -508,56 +596,7 @@ page = f'''<!doctype html>
     </div>
   </section>
 
-  <section id="jogos" class="games" aria-labelledby="t-jogos">
-    <div class="wrap">
-      {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
-      {T("23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Sete já estão no ar, quatro já têm site com a ementa e os demais estão em “O que vem aí”.", "23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. Seven are live, four already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
-      <div class="posters-big">
-{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
-      </div>
-      <div class="posters">
-{chr(10).join(poster(NUM[g[0]], g) for g in GAMES if not g[12])}
-      </div>
-      <div class="studio" id="studio">
-        <div class="studio-head">
-          {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
-          {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
-        </div>
-{chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
-      </div>
-      <div class="futuros" id="o-que-vem">
-        <div class="futuros-head">
-          {T("O que vem aí", "What's coming", "p", "eyebrow")}
-          {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
-          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.", "p", "note")}
-        </div>
-        {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
-        <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] not in FUTUROS_STUDIO)}
-        </ul>
-        {T("Studio Experiences", "Studio Experiences", "h4", "futuros-grupo")}
-        <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] in FUTUROS_STUDIO)}
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
-    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
-    <div class="wrap">
-      {T("Trilhas", "Tracks", "p", "eyebrow")}
-      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
-      <ol class="tracks">
-{chr(10).join(track(t) for t in TRACKS)}
-      </ol>
-      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
-    </div>
-  </section>
 
   <section id="aberto" class="open" aria-labelledby="t-aberto">
     <div class="wrap">
