@@ -55,6 +55,11 @@ GAMES = [
      "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", "/finch-stat/",
      "Na Reserva Avelã, você investiga com o tentilhão Finch: observa a variação, simula o acaso, mede a incerteza e defende conclusões diante do conselho. Estatística do zero, sem programar.",
      "At Avelã Reserve, you investigate alongside Finch the finch: observe variation, simulate chance, measure uncertainty and defend conclusions before the council. Statistics from zero, no coding."),
+    # nº 04 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0014)
+    ("bison-sys", "Bison.sys", "#3b2416", "#d9a066", "#f6ebdc", "Arquitetura de computadores", "Computer architecture",
+     "Understand the machine.", "bisão", "bison", "Pixel Art 16-bit", "16-bit pixel art", "/bison-sys/",
+     "Na Oficina Sílex, você reconstrói a máquina Sílex-8 com o bisão Bison: acende lâmpadas que contam em binário, monta portas lógicas, soma com fios e guarda bits na memória. Do zero, sem eletrônica.",
+     "At the Sílex Workshop, you rebuild the Sílex-8 machine with Bison the bison: light lamps that count in binary, build logic gates, add with wires and store bits in memory. From zero, no electronics."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -82,10 +87,6 @@ FUTUROS = [
      "From models to production.", "orca", "orca",
      "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
      "Data, experiments, versions and monitoring, to take models and LLMs to production without losing trust."),
-    ("bison-sys", "Bison.sys", "#3b2416", "#d9a066", "#f6ebdc", "Arquitetura de computadores", "Computer architecture",
-     "Understand the machine.", "bisão", "bison",
-     "Dos bits e portas lógicas até uma CPU didática que executa instruções, remontando a máquina peça por peça.",
-     "From bits and logic gates to a teaching CPU that runs instructions, rebuilding the machine piece by piece."),
     ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
      "Think beyond one machine.", "falcão", "falcon",
      "Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.",
@@ -192,7 +193,7 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 # Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
-               "finch-stat": (322, 168)}.items():
+               "finch-stat": (322, 168), "bison-sys": (280, 150)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 

@@ -27,7 +27,8 @@ create table if not exists public.certificado_cursos (
   curso_en  text not null,
   tabela    text not null check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs',
                                             'progresso_sql', 'progresso_flow', 'progresso_sec', 'progresso_net',
-                                            'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat')),
+                                            'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
+                                            'progresso_alg', 'progresso_sys')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -39,7 +40,8 @@ create table if not exists public.certificado_cursos (
 alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
 alter table public.certificado_cursos add constraint certificado_cursos_tabela_check
   check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
-                    'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat'));
+                    'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
+                    'progresso_alg', 'progresso_sys'));
 alter table public.certificado_cursos enable row level security;
 drop policy if exists "ler cursos" on public.certificado_cursos;
 create policy "ler cursos" on public.certificado_cursos for select to anon, authenticated using (true);
@@ -55,7 +57,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 4),
   ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL',          'Mole.sql · Databases and SQL',              'progresso_sql',   'missoes', 'concluida', 6),
   ('math','NMT', 'Nautilus.math · Matemática computacional',  'Nautilus.math · Computational mathematics', 'progresso_math',  'missoes', 'concluida', 6),
-  ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 8)
+  ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 8),
+  ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores',   'Bison.sys · Computer architecture',         'progresso_sys',   'missoes', 'concluida', 12)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 
