@@ -52,7 +52,7 @@ GAMES = [
      "With Nautilus the nautilus, you predict, calculate and justify: sets, vectors, graphs and optimization, the math behind data and AI, without memorizing formulas."),
     # depois do documento mestre v2.0 (decisão 0011); nº 03 no portfólio oficial (decisão 0013)
     ("finch-stat", "Finch.stat", "#23413a", "#e2b27c", "#f7f4ea", "Estatística", "Statistics",
-     "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", "/finch-stat/jogar/",
+     "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", "/finch-stat/",
      "Na Reserva Avelã, você investiga com o tentilhão Finch: observa a variação, simula o acaso, mede a incerteza e defende conclusões diante do conselho. Estatística do zero, sem programar.",
      "At Avelã Reserve, you investigate alongside Finch the finch: observe variation, simulate chance, measure uncertainty and defend conclusions before the council. Statistics from zero, no coding."),
 ]
