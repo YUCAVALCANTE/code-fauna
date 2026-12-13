@@ -23,3 +23,12 @@ A decisão 0012 guardou os jogos que só têm GDD "sem página própria nem emen
 - Quando um desses jogos começar a ser desenvolvido, ele entra em `EM_DESENVOLVIMENTO` no gerador, a ementa passa para o repositório do próprio jogo (`/<slug>/ementa/`) e a página daqui é trocada por um redirecionamento, para não quebrar links.
 - Os cartões de "O que vem aí" podem ganhar o link "Ver ementa" num PR separado, depois que os PRs de lançamento em aberto entrarem (evita conflito no `index.html` gerado).
 - As URLs novas devem entrar no sitemap do site pessoal.
+
+## Revisão de 13/12/2026: cada jogo ganha o próprio site de ementa
+
+- **Situação:** aprovada por Yury Cavalcante, que achou a ementa do hub simples demais e pediu sites bonitos, no nível da página do Mantis.sec.
+- **O que muda:** cada um dos 16 jogos só com GDD tem agora um site de ementa no próprio repositório, em `yucavalcante.com/<slug>/`, com a identidade do jogo (paleta e fontes do GDD, mascote animado em SVG, fundo, personagens e missão de exemplo), em português e inglês, botão "< Code Fauna" no topo, botão para pausar animações e auditoria de acessibilidade (axe, WCAG 2.2 AA) no CI de cada repositório.
+- **Motor comum:** `conteudo/site.json` (textos), `conteudo/arte/*.svg` (arte), `css/tema.css` (identidade) e `scripts/gerar.py`, que gera o `index.html` (o CI confere com `--conferir`). A primeira versão de cada site está no PR 1 do repositório do jogo.
+- **No hub:** `SITE_PROPRIO` em `ferramentas/gerar_pagina.py` lista os jogos com site próprio. Os cartões de "O que vem aí" ganham o link "Ver ementa" para o site do jogo (substitui o PR 58), e o índice `/code-fauna/ementa/` aponta direto para cada site. As páginas antigas `/code-fauna/ementa/<slug>/` viram redirecionamentos (com `canonical` para o site novo e `noindex`), para não quebrar links.
+- **Para ir ao ar:** os repositórios são privados; cada um precisa ficar público e ter o Pages ligado em main / raiz. Este PR só deve entrar depois disso, senão os links levam a uma página 404.
+- **Quando o jogo começar:** o site de ementa vai para `/<slug>/ementa/` no mesmo repositório e a raiz passa a ser o jogo (modelo Coral/Silk). As URLs novas devem entrar no sitemap do site pessoal.

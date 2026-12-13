@@ -3,8 +3,9 @@
 
 Cada jogo de FUTUROS (ferramentas/gerar_pagina.py) ganha ementa/<slug>/index.html,
 montada a partir de docs/gdd/<slug>.md (ver ferramentas/gdd_ementa.py) e marcada "em breve".
-Quando o jogo começa a ser desenvolvido, a ementa passa para o repositório dele
-(/<slug>/ementa/) e a página daqui vira um redirecionamento.
+Quando o jogo ganha o site da ementa no próprio repositório (SITE_PROPRIO em gerar_pagina.py,
+em yucavalcante.com/<slug>/) ou começa a ser desenvolvido, a página daqui vira um redirecionamento
+para lá, para não quebrar links, e o índice aponta direto para o site do jogo.
 
 Uso: python3 ferramentas/gerar_ementas_futuras.py            (escreve as páginas)
      python3 ferramentas/gerar_ementas_futuras.py --conferir (falha se alguma estiver desatualizada)
@@ -27,7 +28,7 @@ def _dados():
     arv = ast.parse((RAIZ / "ferramentas" / "gerar_pagina.py").read_text(encoding="utf-8"))
     out = {}
     for no in arv.body:
-        if isinstance(no, ast.Assign) and isinstance(no.targets[0], ast.Name) and no.targets[0].id in ("FUTUROS", "FUTUROS_STUDIO", "PORTFOLIO"):
+        if isinstance(no, ast.Assign) and isinstance(no.targets[0], ast.Name) and no.targets[0].id in ("FUTUROS", "FUTUROS_STUDIO", "PORTFOLIO", "SITE_PROPRIO"):
             out[no.targets[0].id] = ast.literal_eval(no.value)
     return out
 
@@ -46,6 +47,7 @@ def _en():
 D = _dados()
 EN = _en()
 NUM = {s: k + 1 for k, s in enumerate(D["PORTFOLIO"])}
+SITE = D.get("SITE_PROPRIO", set())
 e = lambda s: html.escape(s, quote=False)
 a = lambda s: html.escape(s, quote=True)
 
@@ -202,12 +204,33 @@ def pagina(f):
 '''
 
 
+def redireciona(f):
+    """Página que leva ao site da ementa no repositório do jogo (yucavalcante.com/<slug>/)."""
+    slug, nome = f[0], f[1]
+    alvo = f"https://yucavalcante.com/{slug}/"
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ementa do {e(nome)} · Code Fauna</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{alvo}">
+<meta http-equiv="refresh" content="0; url=/{slug}/">
+</head>
+<body>
+<p>A ementa do {e(nome)} mudou de endereço: <a href="/{slug}/">{alvo}</a>.<br><span lang="en">The {e(nome)} syllabus has moved: <a href="/{slug}/">{alvo}</a>.</span></p>
+</body>
+</html>
+'''
+
+
 def indice(futuros):
     """ementa/index.html: lista das ementas dos jogos que vêm aí."""
     itens = []
     for f in sorted(futuros, key=lambda f: NUM[f[0]]):
         slug, nome, bg, acc, ink, apt, aen, slogan = f[:8]
-        itens.append(f'''      <li style="--bg:{bg};--acc:{acc};--ink:{ink}"><a href="{slug}/"><img src="../img/jogos/futuros/{slug}.svg" alt="" width="44" height="44"><span><small>Nº {NUM[slug]:02d}</small><b>{e(nome)}</b>{T(apt, aen, "span", "i-area")}</span></a></li>''')
+        itens.append(f'''      <li style="--bg:{bg};--acc:{acc};--ink:{ink}"><a href="{'/' + slug + '/' if slug in SITE else slug + '/'}"><img src="../img/jogos/futuros/{slug}.svg" alt="" width="44" height="44"><span><small>Nº {NUM[slug]:02d}</small><b>{e(nome)}</b>{T(apt, aen, "span", "i-area")}</span></a></li>''')
     t_pt, t_en = "Ementas dos cursos que vêm aí · Code Fauna", "Syllabi of the upcoming courses · Code Fauna"
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -239,8 +262,8 @@ def indice(futuros):
 <main id="conteudo" class="wrap l-main e-main e-indice">
   {T("Ementas", "Syllabi", "p", "l-sobre")}
   {T("Os cursos que vêm aí", "The courses on the way", "h1", "l-titulo")}
-  {T(f"Estes {len(futuros)} cursos ainda estão em desenho. Cada ementa vem do documento de design do jogo e mostra os mundos, o que se aprende em cada um e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna.",
-     f"These {len(futuros)} courses are still being designed. Each syllabus comes from the game design document and shows the worlds, what you learn in each one and the final project. The courses that are already live are on the Code Fauna page.", "p", "e-lead")}
+  {T(f"Estes {len(futuros)} cursos ainda estão em desenho. Cada um tem o próprio site de ementa, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna.",
+     f"These {len(futuros)} courses are still being designed. Each one has its own syllabus site, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page.", "p", "e-lead")}
   <ul class="e-lista">
 {chr(10).join(itens)}
   </ul>
@@ -255,7 +278,7 @@ def indice(futuros):
 def main():
     conferir = "--conferir" in sys.argv
     futuros = [f for f in D["FUTUROS"] if f[0] not in EM_DESENVOLVIMENTO and (RAIZ / "docs" / "gdd" / f"{f[0]}.md").exists() and gdd_ementa.ler(f[0])["mundos"]]
-    alvos = {RAIZ / "ementa" / f[0] / "index.html": pagina(f) for f in futuros}
+    alvos = {RAIZ / "ementa" / f[0] / "index.html": (redireciona(f) if f[0] in SITE else pagina(f)) for f in futuros}
     alvos[RAIZ / "ementa" / "index.html"] = indice(futuros)
     ruins = []
     for p, txt in alvos.items():

@@ -8,7 +8,9 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://localhost:8765/code-fauna/ementa/';
-const slugs = readdirSync(new URL('../ementa/', import.meta.url)).filter((s) => statSync(new URL(`../ementa/${s}`, import.meta.url)).isDirectory());
+const slugs = readdirSync(new URL('../ementa/', import.meta.url)).filter((s) => statSync(new URL(`../ementa/${s}`, import.meta.url)).isDirectory())
+  // páginas que só redirecionam para o site da ementa no repositório do jogo ficam de fora
+  .filter((s) => !readFileSync(new URL(`../ementa/${s}/index.html`, import.meta.url), 'utf8').includes('http-equiv="refresh"'));
 const urls = [BASE, ...slugs.map((s) => `${BASE}${s}/`)];
 const b = await chromium.launch();
 let problemas = 0;

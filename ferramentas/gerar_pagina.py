@@ -160,6 +160,16 @@ FUTUROS = [
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
 FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
+# Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
+SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
+                "falcon-cloud", "firefly-ino", "owl-bi", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops"}
+
+def ver_ementa(slug, name):
+    """Link "Ver ementa" para o site do jogo (só para quem já tem o site próprio)."""
+    if slug not in SITE_PROPRIO:
+        return ""
+    return f'<a class="ver-ementa" href="/{slug}/">{T("Ver ementa", "See syllabus", "span")}<span class="so-leitor"> {name}</span> <span aria-hidden="true">→</span></a>'
+
 def futuro(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
     return f'''        <li class="futuro" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
@@ -169,6 +179,7 @@ def futuro(g):
             <p class="slogan" lang="en">{slogan}</p>
             {T(rpt, ren, "p", "resumo")}
             {T(apt, aen, "p", "tags")}
+            {ver_ementa(slug, name)}
           </div>
         </li>'''
 
@@ -245,6 +256,7 @@ def stop(slugs, k, tid, conj=("ou", "or")):
         live = g[12] is not None
         st = (T("No ar · clique para jogar", "Live · click to play", "span", "tip-st live") if live
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
+              else T("Futuro · ementa no ar", "Future · syllabus online", "span", "tip-st") if sl in SITE_PROPRIO
               else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
         cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
@@ -520,7 +532,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=17">
+<link rel="stylesheet" href="css/code-fauna.css?v=18">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
@@ -602,7 +614,8 @@ page = f'''<!doctype html>
         <div class="futuros-head">
           {T("O que vem aí", "What's coming", "p", "eyebrow")}
           {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
-          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.", "p", "note")}
+          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data, mas cada um já tem o site da ementa no ar.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date yet, but each one already has its syllabus site online.", "p", "note")}
+          <p class="note"><a href="ementa/">{T("Ver todas as ementas dos próximos jogos", "See every upcoming syllabus", "span")} <span aria-hidden="true">→</span></a></p>
         </div>
         {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
         <ul class="futuros-lista">
