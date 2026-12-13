@@ -19,7 +19,7 @@
 | [GDD Ant.api](gdd/ant-api.md) | Back-end e APIs · Formiga · ainda sem desenvolvimento |
 | [GDD Gecko.test](gdd/gecko-test.md) | Qualidade e testes de software · Lagartixa · ainda sem desenvolvimento |
 | [GDD Orca.ml](gdd/orca-ml.md) | Engenharia de IA, MLOps e LLMOps · Orca · ainda sem desenvolvimento |
-| [GDD Bison.sys](gdd/bison-sys.md) | Arquitetura de computadores · Bisão · ainda sem desenvolvimento |
+| [GDD Bison.sys](gdd/bison-sys.md) | Arquitetura de computadores · Bisão · no ar ([repositório](https://github.com/YUCAVALCANTE/bison-sys), mundos detalhados em docs/mundos.md) |
 | [GDD Falcon.cloud](gdd/falcon-cloud.md) | Cloud e sistemas distribuídos · Falcão · ainda sem desenvolvimento |
 | [GDD Chameleon.product](gdd/chameleon-product.md) | Gestão de produtos digitais · Camaleão · ainda sem desenvolvimento |
 | [GDD Owl.bi](gdd/owl-bi.md) | Business Intelligence · Coruja · ainda sem desenvolvimento |

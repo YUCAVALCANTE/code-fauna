@@ -20,9 +20,9 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
 | 01 | **Octopus.alg** | Algoritmos e estruturas de dados | Polvo | Arte geométrica topológica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/octopus-alg.md) | — |
-| 02 | **Nautilus.math** | Matemática computacional | Náutilo | Arte generativa | Ementa no ar · [ver](https://yucavalcante.com/nautilus-math/) | [GDD](docs/gdd/nautilus-math.md) | [nautilus-math](https://github.com/YUCAVALCANTE/nautilus-math) |
-| 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | Ementa no ar · [ver](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
-| 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Pixel Art 16-bit | Futuro · por enquanto só o GDD | [GDD](docs/gdd/bison-sys.md) | — |
+| 02 | **Nautilus.math** | Matemática computacional | Náutilo | Arte generativa | No ar · [jogar](https://yucavalcante.com/nautilus-math/) | [GDD](docs/gdd/nautilus-math.md) | [nautilus-math](https://github.com/YUCAVALCANTE/nautilus-math) |
+| 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | No ar · [jogar](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
+| 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Pixel Art 16-bit | No ar: mundos 01 a 04, 12 missões · [jogar](https://yucavalcante.com/bison-sys/) | [GDD](docs/gdd/bison-sys.md) | [bison-sys](https://github.com/YUCAVALCANTE/bison-sys) |
 
 ### Trilha 02 · Engenharia de software
 
@@ -134,6 +134,6 @@ Code Fauna is an independent tech-education initiative: 33 free, bilingual (PT/E
 - **Track 05 · Electronics and embedded systems:** 23 Firefly.ino (electronic dioramas, organic neon).
 - **Studio Experiences:** 24 Morpho.ux (modular editorial illustration); 25 Owl.bi (editorial infographics); 26 Chameleon.product (editorial collage); 27 Fox.fin (financial editorial, miniature scenarios); 28 Lynx.ai (futuristic editorial studio); 29 Squirrel.sheet (editorial graph paper); 30 Honeybee.auto (hexagonal hive, flowcharts); 31 Capybara.digital (Brazilian cozy game); 32 Otter.ops (operations dioramas); 33 Penguin.money (editorial life sim).
 
-Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql and Morpho.ux (prototype, 4 missions). Nautilus.math, Finch.stat, Beaver.flow, Raven.sh, Tern.net and Mantis.sec already have a syllabus site. The others have only their design document for now.
+Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql, Morpho.ux (prototype, 4 missions), Nautilus.math, Finch.stat and Bison.sys (worlds 01 to 04, 12 missions). Beaver.flow, Raven.sh, Tern.net and Mantis.sec already have a syllabus site. The others have only their design document for now.
 
 Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Code is AGPL-3.0, content is CC BY-NC-SA 4.0 (no commercial use), and the names and logos are protected by the [trademark policy](MARCA.md).
