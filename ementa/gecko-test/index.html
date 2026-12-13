@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ementa do curso de Qualidade e testes de software · Gecko.test (em breve)</title>
+<meta name="description" content="Ementa do Gecko.test, curso grátis de qualidade e testes de software da Code Fauna, em breve: 12 mundos, do Observe ao Release. Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.">
+<meta name="theme-color" content="#163a2e">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/gecko-test/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/gecko-test/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/gecko-test/#en">
+<link rel="icon" href="../../img/jogos/futuros/gecko-test.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Gecko.test · Find it. Fix it. Prove it.">
+<meta property="og:description" content="Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/gecko-test/">
+<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
+<link rel="stylesheet" href="../../css/validar.css?v=2">
+<link rel="stylesheet" href="../../css/legal.css?v=1">
+<link rel="stylesheet" href="../../css/ementa.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Gecko.test: Qualidade e testes de software", "description": "Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.", "url": "https://yucavalcante.com/code-fauna/ementa/gecko-test/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["Qualidade, defeito, erro e falha", "Critérios de aceitação e oráculos", "Classes de equivalência e valores-limite", "Testes unitários e isolamento", "Mocks, stubs e fakes", "Contratos, integração e dados de teste", "Testes end-to-end e acessibilidade", "TDD, BDD e refatoração", "Cobertura, mutação e regressão", "Carga, latência e critérios de serviço", "Flakiness, falhas intermitentes e triagem", "Estratégia de qualidade e risco"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Observe", "description": "Qualidade, defeito, erro e falha"}, {"@type": "Syllabus", "name": "Specification", "description": "Critérios de aceitação e oráculos"}, {"@type": "Syllabus", "name": "Boundaries", "description": "Classes de equivalência e valores-limite"}, {"@type": "Syllabus", "name": "Unit", "description": "Testes unitários e isolamento"}, {"@type": "Syllabus", "name": "Doubles", "description": "Mocks, stubs e fakes"}, {"@type": "Syllabus", "name": "Integration", "description": "Contratos, integração e dados de teste"}, {"@type": "Syllabus", "name": "Journey", "description": "Testes end-to-end e acessibilidade"}, {"@type": "Syllabus", "name": "Design", "description": "TDD, BDD e refatoração"}, {"@type": "Syllabus", "name": "Regression", "description": "Cobertura, mutação e regressão"}, {"@type": "Syllabus", "name": "Performance", "description": "Carga, latência e critérios de serviço"}, {"@type": "Syllabus", "name": "Reliability", "description": "Flakiness, falhas intermitentes e triagem"}, {"@type": "Syllabus", "name": "Release", "description": "Estratégia de qualidade e risco"}]}</script>
+</head>
+<body class="legal ementa-futura" style="--bg:#163a2e;--acc:#8fe08a;--ink:#ecf8ea" data-titulo-pt="Ementa do curso de Qualidade e testes de software · Gecko.test (em breve)" data-titulo-en="Software quality and testing course syllabus · Gecko.test (coming soon)">
+<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="v-topo wrap e-topo">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
+  <span class="e-marca"><img src="../../img/jogos/futuros/gecko-test.svg" alt="" width="34" height="34"><span>Gecko.test</span></span>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap l-main e-main">
+  <article lang="pt-BR">
+    <div class="e-capa">
+      <p class="e-selo"><span>Nº 09 · Core Learning Games</span><span class="e-breve">Em breve</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/gecko-test.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Ementa do curso</p>
+      <h1 class="l-titulo">Gecko.test</h1>
+      <p class="e-slogan" lang="en">Find it. Fix it. Prove it.</p>
+      <p class="e-area">Qualidade e testes de software · 12 mundos · grátis, em português e inglês</p>
+    </div>
+    <p class="e-lead">Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.</p>
+    <div class="l-resumo e-aviso">
+      <h2>Este curso ainda não está no ar</h2>
+      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
+    </div>
+
+    <h2>Sobre o curso</h2>
+    <p>Produtos chegam ao Instituto Prisma com sintomas imprecisos. Gecko investiga a causa, reproduz a falha e demonstra se a correção é suficiente.</p><p>Hermit.rs trabalha confiabilidade da linguagem; Gecko.test aprofunda qualidade, desenho de testes e evidências de regressão.</p>
+    <h3>Para quem é</h3><p>Noções elementares de funções e regras de negócio; casos visuais antes da automação.</p>
+
+    <h2 id="mundos">O que você vai aprender</h2>
+    <p>São 12 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3 lang="en">Observe</h3><p>Qualidade, defeito, erro e falha</p><p class="m-missao"><span>Missão:</span> Reproduzir um incidente</p></div></li>
+      <li><span class="m-n">02</span><div><h3 lang="en">Specification</h3><p>Critérios de aceitação e oráculos</p><p class="m-missao"><span>Missão:</span> Transformar requisitos em casos</p></div></li>
+      <li><span class="m-n">03</span><div><h3 lang="en">Boundaries</h3><p>Classes de equivalência e valores-limite</p><p class="m-missao"><span>Missão:</span> Escolher entradas representativas</p></div></li>
+      <li><span class="m-n">04</span><div><h3 lang="en">Unit</h3><p>Testes unitários e isolamento</p><p class="m-missao"><span>Missão:</span> Validar função com casos contrastantes</p></div></li>
+      <li><span class="m-n">05</span><div><h3 lang="en">Doubles</h3><p>Mocks, stubs e fakes</p><p class="m-missao"><span>Missão:</span> Simular dependências com limites</p></div></li>
+      <li><span class="m-n">06</span><div><h3 lang="en">Integration</h3><p>Contratos, integração e dados de teste</p><p class="m-missao"><span>Missão:</span> Validar fronteiras de componentes</p></div></li>
+      <li><span class="m-n">07</span><div><h3 lang="en">Journey</h3><p>Testes end-to-end e acessibilidade</p><p class="m-missao"><span>Missão:</span> Testar uma jornada completa</p></div></li>
+      <li><span class="m-n">08</span><div><h3 lang="en">Design</h3><p>TDD, BDD e refatoração</p><p class="m-missao"><span>Missão:</span> Evoluir uma regra a partir do teste</p></div></li>
+      <li><span class="m-n">09</span><div><h3 lang="en">Regression</h3><p>Cobertura, mutação e regressão</p><p class="m-missao"><span>Missão:</span> Detectar alteração silenciosa</p></div></li>
+      <li><span class="m-n">10</span><div><h3 lang="en">Performance</h3><p>Carga, latência e critérios de serviço</p><p class="m-missao"><span>Missão:</span> Comparar resultados sob carga</p></div></li>
+      <li><span class="m-n">11</span><div><h3 lang="en">Reliability</h3><p>Flakiness, falhas intermitentes e triagem</p><p class="m-missao"><span>Missão:</span> Isolar condições de execução</p></div></li>
+      <li><span class="m-n">12</span><div><h3 lang="en">Release</h3><p>Estratégia de qualidade e risco</p><p class="m-missao"><span>Missão:</span> Decidir prontidão com evidências</p></div></li>
+    </ol>
+
+    <h2>Como funciona</h2>
+    <p>Ato I — reconhecer e interpretar; Ato II — aplicar e construir; Ato III — comparar e diagnosticar; Ato IV — integrar e defender. As dificuldades crescem pela complexidade do problema, não pela velocidade exigida.</p><ol class="ciclo"><li><b>Observar</b> Receber contexto e identificar o problema.</li><li><b>Prever</b> Registrar hipótese ou resultado esperado.</li><li><b>Construir</b> Manipular o ambiente, parâmetros ou artefatos.</li><li><b>Testar</b> Comparar resultado observado com critérios.</li><li><b>Refletir</b> Explicar erro, alternativa e limite.</li><li><b>Transferir</b> Resolver situação nova com menor apoio.</li></ol>
+
+    <h2>Uma missão de exemplo: O desconto que escapou</h2>
+    <p>Uma loja concede 10% para compras a partir de R$ 100,00. Uma implementação incorreta usa valor maior que 100.</p><p>O jogador escolhe entradas, registra esperado e observado e demonstra a falha antes de alterar a regra.</p><p>Critério verificável: R$ 99,99 não recebe desconto; R$ 100,00 e R$ 100,01 recebem. O caso exato revela o erro de fronteira.</p><p>Transferência: Criar casos para valores inválidos e uma regra de arredondamento explicitada.</p>
+    <h2>Projeto final</h2><p>Entregar plano de testes para um serviço fictício, reproduções, evidências de correção e riscos residuais.</p>
+    <h2>Primeiro lote</h2><p>Primeiro recorte: Observe, Specification, Boundaries, Unit.</p>
+
+    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">GDD do Gecko.test</a> no repositório da Code Fauna.</p>
+  </article>
+
+  <article lang="en">
+    <div class="e-capa">
+      <p class="e-selo"><span>No. 09 · Core Learning Games</span><span class="e-breve">Coming soon</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/gecko-test.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Course syllabus</p>
+      <h1 class="l-titulo">Gecko.test</h1>
+      <p class="e-slogan">Find it. Fix it. Prove it.</p>
+      <p class="e-area">Software quality and testing · 12 worlds · free, in Portuguese and English</p>
+    </div>
+    <p class="e-lead">Reproduce the bug, write the right test and prove the fix works, from edge cases to automation.</p>
+    <div class="l-resumo e-aviso">
+      <h2>This course is not live yet</h2>
+      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
+    </div>
+
+    <h2>What you will learn</h2>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3>Observe</h3><p>Quality, defect, error and failure</p></div></li>
+      <li><span class="m-n">02</span><div><h3>Specification</h3><p>Acceptance criteria and oracles</p></div></li>
+      <li><span class="m-n">03</span><div><h3>Boundaries</h3><p>Equivalence classes and boundary values</p></div></li>
+      <li><span class="m-n">04</span><div><h3>Unit</h3><p>Unit tests and isolation</p></div></li>
+      <li><span class="m-n">05</span><div><h3>Doubles</h3><p>Mocks, stubs and fakes</p></div></li>
+      <li><span class="m-n">06</span><div><h3>Integration</h3><p>Contracts, integration and test data</p></div></li>
+      <li><span class="m-n">07</span><div><h3>Journey</h3><p>End-to-end and accessibility tests</p></div></li>
+      <li><span class="m-n">08</span><div><h3>Design</h3><p>TDD, BDD and refactoring</p></div></li>
+      <li><span class="m-n">09</span><div><h3>Regression</h3><p>Coverage, mutation and regression</p></div></li>
+      <li><span class="m-n">10</span><div><h3>Performance</h3><p>Load, latency and service criteria</p></div></li>
+      <li><span class="m-n">11</span><div><h3>Reliability</h3><p>Flakiness, intermittent failures and triage</p></div></li>
+      <li><span class="m-n">12</span><div><h3>Release</h3><p>Quality strategy and risk</p></div></li>
+    </ol>
+
+    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">Gecko.test GDD</a> (Portuguese) in the Code Fauna repository.</p>
+  </article>
+</main>
+
+<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
+<script src="../../js/legal.js?v=2"></script>
+</body>
+</html>
