@@ -1,0 +1,29 @@
+# Uma vez por dia: confere todos os jogos da coleção (página e scripts abrem), os sites de ementa,
+# a página da coleção, o validador, o site pessoal, o sitemap e o banco. Se algo falhar depois de
+# 3 tentativas, o GitHub manda e-mail e o resumo da execução diz qual jogo falhou.
+# A lista de jogos vem de ferramentas/gerar_pagina.py: jogo novo entra sozinho.
+name: Saúde da coleção
+on:
+  schedule:
+    - cron: "37 10 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ferramentas/saude.py
+      - .github/workflows/saude.yml
+permissions:
+  contents: read
+jobs:
+  saude:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir a coleção
+        env:
+          SUPABASE_URL: https://mssudkzjvzbbdnlwnxso.supabase.co
+          # chave pública (publishable), a mesma que os jogos usam no navegador
+          SUPABASE_CHAVE: sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR
+        run: python3 ferramentas/saude.py
