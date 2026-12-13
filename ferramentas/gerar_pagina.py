@@ -352,6 +352,18 @@ SCENES["circuito"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAs
   <path d="M0 300 L0 250 C120 235 210 255 330 242 S560 228 700 246 S980 232 1200 244 L1200 300Z" fill="#0d1f13"/>
   <g fill="#0a1a10">FERNS</g>
 </svg>"""
+SCENES["grafico"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <pattern id="quad" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#f2c76b" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c76b" stop-opacity=".28"/><stop offset="1" stop-color="#f2c76b" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#quad)"/>
+  <path d="M380 250 C470 240 520 200 600 205 S730 150 800 160 S930 90 1000 95 S1120 40 1200 30 V300 H380Z" fill="url(#area)"/>
+  <path class="curva" d="M380 250 C470 240 520 200 600 205 S730 150 800 160 S930 90 1000 95 S1120 40 1200 30" fill="none" stroke="#f2c76b" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+  <g fill="#f2c76b"><circle cx="600" cy="205" r="5"/><circle cx="800" cy="160" r="5"/><circle cx="1000" cy="95" r="5"/></g>
+  <g class="simbolos" fill="#f2c76b" fill-opacity=".22" font-family="Georgia, serif" font-size="34">SIMBOLOS</g>
+  <g class="moedas">MOEDAS</g>
+</svg>"""
 import random as _r
 _r.seed(7)
 def _pines(n, ybase, hmin, hmax, xs):
@@ -376,7 +388,22 @@ SCENES["circuito"] = (SCENES["circuito"]
     .replace("PULSES", "".join(f'<path d="{d}" pathLength="1" style="--pd:{-k * .9:.1f}s"/>' for k, d in enumerate(_tr)))
     .replace("PADS", "".join(f'<circle cx="{d.split()[0][1:]}" cy="250" r="4"/>' for d in _tr))
     .replace("FERNS", "".join(f'<path d="M{x} 300 q-14 -40 -2 -78 q6 36 4 78z"/><path d="M{x + 10} 300 q10 -34 28 -56 q-12 30 -18 56z"/>' for x in (40, 130, 260, 1120, 1170))))
-THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("oceano", "Oceano", "Ocean"), "04": ("campo", "Campo ao entardecer", "Meadow at dusk"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade")}
+# Trilhas temáticas: cruzam as trilhas oficiais sem tirar nenhum jogo do lugar (decisão 0021)
+TEMATICAS = [
+    ("mf", "Matemática e Finanças", "Math and Finance",
+     "Para quem gosta de números: da matemática e da estatística ao dinheiro do dia a dia e às finanças das empresas.",
+     "For people who like numbers: from math and statistics to everyday money and company finance.",
+     [["nautilus-math"], ["finch-stat"], ["penguin-money"], ["fox-fin"]], ["squirrel-sheet"], "Ferramenta de apoio", "Support tool"),
+]
+RESUMO["mf"] = ("Conjuntos, vetores, matrizes e grafos; estatística para medir incerteza; juros, orçamento, crédito e investimento; e, por fim, demonstrações financeiras, fluxo de caixa e valuation.",
+                "Sets, vectors, matrices and graphs; statistics to measure uncertainty; interest, budgeting, credit and investing; and finally financial statements, cash flow and valuation.",
+                "A decidir com números, da sua vida financeira ao valor de uma empresa, com planilhas como ferramenta de trabalho.",
+                "Deciding with numbers, from your own finances to what a company is worth, with spreadsheets as a working tool.")
+TNO = {"mf": "∑"}
+SCENES["grafico"] = (SCENES["grafico"]
+    .replace("SIMBOLOS", "".join(f'<text x="{x}" y="{y}" style="--sd:{-k * 1.4:.1f}s">{c}</text>' for k, (x, y, c) in enumerate([(470, 80, "∑"), (640, 60, "π"), (760, 250, "%"), (900, 200, "σ"), (1080, 170, "R$"), (1150, 260, "√")])))
+    .replace("MOEDAS", "".join(f'<g style="--md:{-k * 1.6:.1f}s;--mx:{x}px"><circle cx="{x}" cy="290" r="{r}" fill="#d9a441" stroke="#f6dc94" stroke-width="2"/><circle cx="{x}" cy="290" r="{r * .55:.1f}" fill="none" stroke="#f6dc94" stroke-opacity=".7"/></g>' for k, (x, r) in enumerate([(520, 9), (690, 7), (860, 10), (1040, 8), (1160, 9)]))))
+THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("oceano", "Oceano", "Ocean"), "04": ("campo", "Campo ao entardecer", "Meadow at dusk"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "mf": ("grafico", "Trilha temática · cruza as oficiais", "Theme track · crosses the official ones")}
 
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
@@ -389,7 +416,7 @@ def track(t):
     flies = "".join(f'<b style="--x:{(k * 23 + 5) % 100}%;--y:{(k * 41) % 70 + 12}%;--t:{5 + (k * 3) % 5}s;--dl:{-(k * 1.1):.1f}s"></b>' for k in range(16)) if th == "circuito" else ""
     return f'''      <li class="track theme-{th}" id="trilha-{num}">
         <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}</div></div>
-        <div class="track-head"><span class="tno">{num}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}</p></div></div>
+        <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}</p></div></div>
         <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
         {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
@@ -429,9 +456,10 @@ DOCS = [
 ]
 
 # capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 33 jogos)
-TAG = {"ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
+TAG = {"grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
 _ICON = {"01": "octopus-alg", "02": "coral-py", "03": "sepia-lab", "04": "raven-sh", "05": "firefly-ino"}
 icons_strip = "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS) + \
+    "".join(f'<a class="atalho atalho-tematica" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><span class="atalho-n">{TNO[t[0]]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TEMATICAS) + \
     f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+10</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
 
 import json as _json
@@ -489,7 +517,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=16">
+<link rel="stylesheet" href="css/code-fauna.css?v=17">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
@@ -533,6 +561,11 @@ page = f'''<!doctype html>
       <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
+      </ol>
+      {T("Trilhas temáticas", "Theme tracks", "h3", "sub-h tematicas-h")}
+      {T("Caminhos que cruzam as trilhas oficiais, sem tirar nenhum jogo do lugar. Cada jogo continua com o número e a trilha dele.", "Paths that cross the official tracks without moving any game. Each game keeps its own number and track.", "p", "note")}
+      <ol class="tracks tematicas">
+{chr(10).join(track(t) for t in TEMATICAS)}
       </ol>
       <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
     </div>
