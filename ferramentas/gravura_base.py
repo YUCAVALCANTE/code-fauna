@@ -159,3 +159,76 @@ class Gravura:
         with open(out, "w") as fh:
             fh.write(svg)
         print(out, len(svg) // 1024, "KB")
+
+
+# ---------- atalhos usados pelas gravuras dos jogos com ementa ----------
+def mascara(G, nome, cx, cy, r, inicio=.45):
+    """Cria a máscara radial que apaga o fundo nas bordas; devolve o atributo mask="..." para usar nos grupos."""
+    x, y, w, h = G.vb
+    G.add(f'<defs><radialGradient id="{nome}-fade" cx="{cx}" cy="{cy}" r="{r}" gradientUnits="userSpaceOnUse">'
+          f'<stop offset="{inicio}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+          f'<mask id="{nome}-mask"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{nome}-fade)"/></mask></defs>')
+    return f'mask="url(#{nome}-mask)"'
+
+
+def peca(G, pol, base, clara=None, sombra_pelo=None, pelo=0, dir_pelo=90, comp=(3, 6), ang=-30, passo=2.0,
+         pontos=300, fonte=(-.5, -.85), contorno=1.3, brilho=None, cruzada=True, cor_pelo=None):
+    """Forma sombreada no padrão das gravuras: cor, brilho, pelo, hachura (dupla) e pontilhado na sombra, contorno."""
+    sh = luz(pol, fonte)
+    G.fill(pol, base)
+    if brilho and clara: G.fill(brilho, clara, .65)
+    if pelo:
+        f = dir_pelo if callable(dir_pelo) else (lambda p, d=dir_pelo: d)
+        G.pelo(pol, pelo, f, comp, op=.5, w=.4, cor=cor_pelo)
+    G.hachura(pol, ang, passo, sh, .55, op=.5)
+    if cruzada: G.hachura(pol, ang + 62, passo * 1.4, sh, .74, op=.35, w=.4)
+    if pontos: G.pontilhado(pol, pontos, lambda p: sh(p) ** 1.5)
+    if contorno: G.contorno(pol, contorno)
+    return sh
+
+
+def folha(G, c, L, ang, cor, ink, largura=.22):
+    a = math.radians(ang); d = (math.cos(a), math.sin(a)); n = (-d[1], d[0])
+    pts = forma([(c[0] - d[0] * 2, c[1] - d[1] * 2), (c[0] + d[0] * L * .45 + n[0] * L * largura, c[1] + d[1] * L * .45 + n[1] * L * largura),
+                 (c[0] + d[0] * L, c[1] + d[1] * L), (c[0] + d[0] * L * .45 - n[0] * L * largura * .9, c[1] + d[1] * L * .45 - n[1] * L * largura * .9)], 8)
+    G.fill(pts, cor)
+    G.hachura(pts, ang + 60, 1.6, lambda p: 1 if (p[0] - c[0]) * n[0] + (p[1] - c[1]) * n[1] < 0 else 0, .5, op=.45)
+    G.traco([c, (c[0] + d[0] * L * .95, c[1] + d[1] * L * .95)], .6, ink, .7)
+    for k in (.3, .5, .7):
+        b = (c[0] + d[0] * L * k, c[1] + d[1] * L * k)
+        for s in (1, -1): G.traco([b, (b[0] + d[0] * L * .12 + n[0] * s * L * .14, b[1] + d[1] * L * .12 + n[1] * s * L * .14)], .35, ink, .5)
+    G.contorno(pts, .8)
+
+
+def galho(G, x0, y0, x1, y1, esp, cor, cor_d, clara="#9a8a78"):
+    """Galho em diagonal com casca riscada e sombra embaixo."""
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy); n = (-dy / L, dx / L)
+    pol = forma([(x0 + n[0] * esp * .6, y0 + n[1] * esp * .6), (x1 + n[0] * esp * .45, y1 + n[1] * esp * .45),
+                 (x1 - n[0] * esp * .45, y1 - n[1] * esp * .45), (x0 - n[0] * esp * .6, y0 - n[1] * esp * .6)], 4)
+    G.fill(pol, cor)
+    G.hachura(pol, math.degrees(math.atan2(dy, dx)), 1.4, lambda p: 1 if (p[0] - x0) * n[0] + (p[1] - y0) * n[1] > esp * .1 else 0, .5, op=.55)
+    for _ in range(int(L / 5)):
+        t = random.random(); s = random.uniform(-.4, .4) * esp
+        p = (x0 + dx * t + n[0] * s, y0 + dy * t + n[1] * s)
+        G.traco([p, (p[0] + dx / L * random.uniform(5, 14), p[1] + dy / L * random.uniform(5, 14))], .45, cor_d, .8)
+    G.traco([(x0 - n[0] * esp * .5, y0 - n[1] * esp * .5), (x1 - n[0] * esp * .4, y1 - n[1] * esp * .4)], .6, clara, .7)
+    G.contorno(pol, 1.0)
+    return pol
+
+
+def tubo(espinha, larguras, n=4):
+    """Corpo alongado ao longo de uma espinha (lista de pontos) com largura variável (lista do mesmo tamanho).
+    Devolve (contorno, pontos da espinha suavizada, lado esquerdo, lado direito)."""
+    pts = catmull(espinha, n)
+    ws = []
+    for i in range(len(pts)):
+        t = i / (len(pts) - 1) * (len(larguras) - 1)
+        k = min(int(t), len(larguras) - 2); f = t - k
+        ws.append(larguras[k] * (1 - f) + larguras[k + 1] * f)
+    l1, l2 = [], []
+    N = len(pts) - 1
+    for i, (x, y) in enumerate(pts):
+        j = min(i, N - 1); dx, dy = pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]; L = math.hypot(dx, dy) or 1
+        l1.append((x - dy / L * ws[i], y + dx / L * ws[i])); l2.append((x + dy / L * ws[i], y - dx / L * ws[i]))
+    return l1 + l2[::-1], pts, l1, l2
