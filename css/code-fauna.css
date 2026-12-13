@@ -372,3 +372,7 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .futuro .ver-ementa:hover { color: var(--ink); }
 .futuros-head .note a { color: var(--gold); text-underline-offset: 3px; }
 .so-leitor { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* jogos do Studio que já têm ementa: grade de pôsteres embaixo dos que estão no ar */
+.studio .posters-studio { grid-column: 1 / -1; margin-bottom: 0; }
+/* gravura alta não desce sobre o título nos pôsteres grandes de duas colunas */
+.poster.big:not(.wide) .art { max-height: 186px; object-fit: contain; object-position: right top; }

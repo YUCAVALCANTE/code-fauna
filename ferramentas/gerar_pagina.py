@@ -164,6 +164,32 @@ FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "honeybee
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
                 "falcon-cloud", "firefly-ino", "owl-bi", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops"}
 
+# Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
+ESTILO_FUT = {
+    "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
+    "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
+    "heron-arch": ("Blueprint e arquitetura modular", "Blueprint and modular architecture"),
+    "koala-app": ("Formas modulares de interfaces mobile", "Modular mobile interface shapes"),
+    "raccoon-ml": ("Colagem científica", "Scientific collage"),
+    "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
+    "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
+    "elephant-gov": ("Arquivo vivo e mapas de conhecimento", "Living archive and knowledge maps"),
+    "falcon-cloud": ("Ilhas flutuantes futuristas", "Futuristic floating islands"),
+    "firefly-ino": ("Dioramas eletrônicos em neon orgânico", "Electronic dioramas in organic neon"),
+    "owl-bi": ("Infografia editorial", "Editorial infographics"),
+    "chameleon-product": ("Colagem editorial", "Editorial collage"),
+    "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
+    "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
+    "capybara-digital": ("Cozy game brasileiro", "Brazilian cozy game"),
+    "otter-ops": ("Dioramas de operações", "Operations dioramas"),
+}
+
+def pfut(f):
+    """Pôster de um jogo futuro que já tem o site da ementa: mesma ficha dos outros, com "Ver ementa"."""
+    slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = f
+    ept, een = ESTILO_FUT.get(slug, ("Em definição", "To be defined"))
+    return (slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, ept, een, None, rpt, ren)
+
 def ver_ementa(slug, name):
     """Link "Ver ementa" para o site do jogo (só para quem já tem o site próprio)."""
     if slug not in SITE_PROPRIO:
@@ -209,7 +235,11 @@ ART_TAM = {"sepia-lab": (400, 240), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (340, 230),
                "tern-net": (340, 230), "mantis-sec": (330, 230),
                "finch-stat": (340, 230), "bison-sys": (360, 250),
-               "fox-fin": (340, 260), "penguin-money": (320, 280), "squirrel-sheet": (300, 260)}.items():
+               "fox-fin": (340, 260), "penguin-money": (320, 280), "squirrel-sheet": (300, 260),
+               "ant-api": (340, 220), "gecko-test": (340, 230), "heron-arch": (340, 240), "koala-app": (320, 250),
+               "raccoon-ml": (330, 250), "axolotl-dl": (340, 220), "orca-ml": (350, 220), "elephant-gov": (350, 240),
+               "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
+               "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -218,12 +248,18 @@ EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-s
 
 LIVE = [g for g in GAMES if g[12]]
 EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
-LIVE_STUDIO = [g for g in STUDIO if g[12]]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
+FUT_CORE = sorted((pfut(f) for f in FUTUROS if f[0] in SITE_PROPRIO and f[0] not in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
+FUT_STUDIO = sorted((pfut(f) for f in FUTUROS if f[0] in SITE_PROPRIO and f[0] in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
+LIVE_STUDIO = [g for g in STUDIO if g[12]]
+# Studio: os que estão no ar primeiro, depois os que já têm ementa, dois por linha (pedido do usuário, 13/12)
+STUDIO_GRADE = sorted(STUDIO, key=lambda g: NUM[g[0]]) + FUT_STUDIO
+# Coleção: jogos das trilhas que ainda não são jogáveis, todos com site da ementa, em pôster grande, dois por linha
+EMENTA_GRADE = sorted([g for g in GAMES if not g[12]] + FUT_CORE, key=lambda g: NUM[g[0]])  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
     live = href is not None
-    site = EMENTA.get(slug) if not live else None
+    site = (EMENTA.get(slug) or (f"/{slug}/" if slug in SITE_PROPRIO else None)) if not live else None
     status = (T("Jogar agora", "Play now", "span", "pill live") if live
               else T("Ementa no ar", "Syllabus live", "span", "pill ementa") if site
               else T("Em breve", "Coming soon", "span", "pill"))
@@ -237,7 +273,7 @@ def poster(i, g, big=False, wide=False, no=None):
     art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if slug in ART else ""
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
-        <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
+        <img class="icon" src="{icone(slug)}" alt="" width="64" height="64" loading="lazy">
         <h3>{name.replace(".", "<wbr>.")}</h3>
         <p class="slogan" lang="en">{slogan}</p>
         {desc}
@@ -532,7 +568,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=18">
+<link rel="stylesheet" href="css/code-fauna.css?v=19">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
@@ -594,7 +630,9 @@ page = f'''<!doctype html>
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
           {T(f"Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. {({1: 'Uma', 2: 'Duas'}).get(len(LIVE_STUDIO), NUM_PT[len(LIVE_STUDIO)])} já {'estão' if len(LIVE_STUDIO) > 1 else 'está'} no ar.", f"Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. {NUM_EN[len(LIVE_STUDIO)]} {'are' if len(LIVE_STUDIO) > 1 else 'is'} already live.", "p", "note")}
         </div>
-{chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
+        <div class="posters-big posters-studio">
+{chr(10).join(poster(0, g, True, wide=(len(STUDIO_GRADE) % 2 == 1 and g is STUDIO_GRADE[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO_GRADE)}
+        </div>
       </div>
     </div>
   </section>
@@ -603,28 +641,12 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
-      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Nas trilhas, {NUM_PT[len(LIVE)].lower()} jogos já estão no ar e {NUM_PT[len(EMENTA_CORE)].lower()} já têm site com a ementa; no Studio, {len(LIVE_STUDIO)} de 10 já {'está' if len(LIVE_STUDIO) == 1 else 'estão'} no ar. Os demais estão em “O que vem aí”.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. In the tracks, {NUM_EN[len(LIVE)].lower()} games are live and {NUM_EN[len(EMENTA_CORE)].lower()} already have a site with their syllabus; in the Studio, {len(LIVE_STUDIO)} of 10 {'is' if len(LIVE_STUDIO) == 1 else 'are'} live. The rest are under “What's coming”.", "p", "note")}
+      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Nas trilhas, {NUM_PT[len(LIVE)].lower()} jogos já estão no ar e os outros {NUM_PT[23 - len(LIVE)].lower()} já têm site com a ementa; no Studio, {len(LIVE_STUDIO)} de 10 já {'está' if len(LIVE_STUDIO) == 1 else 'estão'} no ar e os demais também têm a ementa publicada.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. In the tracks, {NUM_EN[len(LIVE)].lower()} games are live and the other {NUM_EN[23 - len(LIVE)].lower()} already have a site with their syllabus; in the Studio, {len(LIVE_STUDIO)} of 10 {'is' if len(LIVE_STUDIO) == 1 else 'are'} live and the rest have their syllabus online too.", "p", "note")}
       <div class="posters-big">
 {chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
       </div>
-      <div class="posters">
-{chr(10).join(poster(NUM[g[0]], g) for g in GAMES if not g[12])}
-      </div>
-      <div class="futuros" id="o-que-vem">
-        <div class="futuros-head">
-          {T("O que vem aí", "What's coming", "p", "eyebrow")}
-          {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
-          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data, mas cada um já tem o site da ementa no ar.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date yet, but each one already has its syllabus site online.", "p", "note")}
-          <p class="note"><a href="ementa/">{T("Ver todas as ementas dos próximos jogos", "See every upcoming syllabus", "span")} <span aria-hidden="true">→</span></a></p>
-        </div>
-        {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
-        <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] not in FUTUROS_STUDIO)}
-        </ul>
-        {T("Studio Experiences", "Studio Experiences", "h4", "futuros-grupo")}
-        <ul class="futuros-lista">
-{chr(10).join(futuro(g) for g in sorted(FUTUROS, key=lambda f: NUM[f[0]]) if g[0] in FUTUROS_STUDIO)}
-        </ul>
+      <div class="posters-big" id="o-que-vem">
+{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(EMENTA_GRADE) % 2 == 1 and g is EMENTA_GRADE[-1])) for g in EMENTA_GRADE)}
       </div>
     </div>
   </section>
