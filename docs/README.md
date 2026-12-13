@@ -33,7 +33,7 @@
 | [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha · ainda sem desenvolvimento |
 | [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · ainda sem desenvolvimento |
 | [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · ainda sem desenvolvimento |
-| [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · ainda sem desenvolvimento |
+| [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · no ar (mundos 01 a 04) |
 | [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · ainda sem desenvolvimento |
 | [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |

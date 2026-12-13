@@ -72,6 +72,11 @@ STUDIO = [
      "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", "/morpho-ux/",
      "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
      "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
+    # nº 33 no portfólio oficial; desenvolvido a partir da decisão 0016
+    ("penguin-money", "Penguin.money", "#14324a", "#e8a33d", "#eef5f8", "Educação financeira", "Financial literacy",
+     "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
+     "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros compostos e comparar crédito pelo custo total. Do zero, sem aconselhamento de investimento.",
+     "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand compound interest and compare credit by its total cost. From zero, with no investment advice."),
 ]
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
@@ -140,10 +145,6 @@ FUTUROS = [
      "Plan. Improve. Deliver.", "lontra", "otter",
      "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
      "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
-    ("penguin-money", "Penguin.money", "#173248", "#f0b45a", "#eef5fa", "Educação financeira", "Financial literacy",
-     "Understand money. Build your future.", "pinguim", "penguin",
-     "Orçamento, juros, crédito, investimentos e aposentadoria, tomando decisões ao longo das etapas da vida.",
-     "Budgeting, interest, credit, investing and retirement, making decisions through the stages of life."),
     ("squirrel-sheet", "Squirrel.sheet", "#24352a", "#e6cf95", "#f4f0e2", "Planilhas", "Spreadsheets",
      "Organize. Calculate. Discover.", "esquilo", "squirrel",
      "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
@@ -195,7 +196,7 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190),
                "finch-stat": (322, 168), "bison-sys": (280, 150),
-               "octopus-alg": (270, 230)}.items():
+               "octopus-alg": (270, 230), "penguin-money": (360, 300)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -544,7 +545,7 @@ page = f'''<!doctype html>
         <div class="studio-head">
           {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
+          {T(f"Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. {({1: 'Uma', 2: 'Duas'}).get(len(LIVE_STUDIO), NUM_PT[len(LIVE_STUDIO)])} já {'estão' if len(LIVE_STUDIO) > 1 else 'está'} no ar.", f"Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. {NUM_EN[len(LIVE_STUDIO)]} {'are' if len(LIVE_STUDIO) > 1 else 'is'} already live.", "p", "note")}
         </div>
 {chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
       </div>
