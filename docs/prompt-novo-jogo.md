@@ -251,6 +251,11 @@ Só quando o MVP estiver completo, no ar e verificado:
     link (cartão "Jogar" apontando para a raiz /<slug>/), pôster grande com o Nº do portfólio,
     destaque na trilha, contagens ("N no ar", "N com ementa"); rodar o gerador e commitar o
     index.html. Ícone em img/jogos/<slug>.svg.
+    Gravura do pôster: arte naturalista no traço da cobra-coral do Coral.py (contorno a traço,
+    hachura no lado da sombra, pontilhado, pelo ou penas), com um fundo discreto do assunto do jogo.
+    Não use cartoon nem o estilo visual do próprio jogo; o ícone pequeno continua o do jogo. Crie
+    ferramentas/gerar_gravura_<jogo>.py importando ferramentas/gravura_base.py (veja os geradores
+    existentes), grave em img/jogos/arte/<slug>-gravura.svg e ponha o tamanho em ART_TAM.
 10.2 Privacidade do hub: atualizar a tabela "o que cada jogo usa" (login, métricas, armazenamento).
 10.3 Site yucavalcante.github.io: item no bloco #code-fauna com "Jogar", selos de contagem, textos
     EN em i18n.js (subir ?v=), URLs do jogo e das aulas no sitemap.xml.
