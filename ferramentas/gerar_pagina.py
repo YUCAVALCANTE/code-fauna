@@ -157,6 +157,13 @@ FUTUROS = [
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
 FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
+def ver_ementa(slug, name):
+    """Link para a ementa do hub (decisão 0019), só se a página existir (os jogos já em desenvolvimento têm a ementa no próprio repositório)."""
+    import os
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ementa", slug, "index.html")):
+        return ""
+    return f'<a class="ver-ementa" href="ementa/{slug}/">{T("Ver ementa", "See syllabus", "span")}<span class="so-leitor"> {name}</span> <span aria-hidden="true">→</span></a>'
+
 def futuro(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
     return f'''        <li class="futuro" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
@@ -166,7 +173,7 @@ def futuro(g):
             <p class="slogan" lang="en">{slogan}</p>
             {T(rpt, ren, "p", "resumo")}
             {T(apt, aen, "p", "tags")}
-            <a class="ver-ementa" href="ementa/{slug}/">{T("Ver ementa", "See syllabus", "span")}<span class="so-leitor"> {name}</span> <span aria-hidden="true">→</span></a>
+            {ver_ementa(slug, name)}
           </div>
         </li>'''
 
@@ -190,11 +197,11 @@ GAMES.sort(key=lambda g: NUM[g[0]])
 def icone(sl):
     return f"img/jogos/futuros/{sl}.svg" if sl in FUT else f"img/jogos/{sl}.svg"
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
-ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg"}
-ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520)}
+ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg", "nautilus-math": "img/jogos/arte/nautilus-math-gravura.svg"}
+ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520), "nautilus-math": (272, 242)}
 # Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
-               "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
+               "tern-net": (286, 196), "mantis-sec": (270, 190),
                "finch-stat": (322, 168), "bison-sys": (280, 150),
                "octopus-alg": (270, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
@@ -225,7 +232,7 @@ def poster(i, g, big=False, wide=False, no=None):
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
         <img class="icon" src="img/jogos/{slug}.svg" alt="" width="64" height="64" loading="lazy">
-        <h3>{name}</h3>
+        <h3>{name.replace(".", "<wbr>.")}</h3>
         <p class="slogan" lang="en">{slogan}</p>
         {desc}
         <dl class="meta">
@@ -490,7 +497,8 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=16">
+<link rel="stylesheet" href="css/code-fauna.css?v=17">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>

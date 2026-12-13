@@ -26,3 +26,35 @@
   var pedido = location.hash === '#en' ? 'en' : (location.hash === '#pt' ? 'pt' : null);
   setLang(pedido || salvo || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'), false);
 })();
+
+// Botão "Não contar minhas visitas neste navegador" (privacidade). Usa o js/medicao.js, que vale para todos os jogos.
+(function () {
+  var botoes = document.querySelectorAll('[data-medicao="alternar"]');
+  if (!botoes.length) return;
+  var textos = {
+    pt: { desligar: 'Não contar minhas visitas neste navegador', ligar: 'Voltar a contar minhas visitas',
+      ligada: 'Suas visitas estão sendo contadas, sem identificar você.', desligada: 'Suas visitas não estão sendo contadas neste navegador.',
+      bloqueada: 'Seu navegador pede para não ser rastreado, então nada é contado.' },
+    en: { desligar: 'Do not count my visits in this browser', ligar: 'Count my visits again',
+      ligada: 'Your visits are being counted, without identifying you.', desligada: 'Your visits are not counted in this browser.',
+      bloqueada: 'Your browser asks not to be tracked, so nothing is counted.' }
+  };
+  function atualizar() {
+    var m = window.CodeFaunaMedicao;
+    if (!m) return;
+    var desligadaPorVoce = false;
+    try { desligadaPorVoce = localStorage.getItem('code-fauna-medicao') === 'off'; } catch (e) {}
+    document.querySelectorAll('[data-medicao="estado"]').forEach(function (el) {
+      var t = textos[el.closest('article').getAttribute('lang') === 'en' ? 'en' : 'pt'];
+      el.textContent = m.bloqueada() && !desligadaPorVoce ? t.bloqueada : (m.ligada() ? t.ligada : t.desligada);
+    });
+    botoes.forEach(function (b) {
+      var t = textos[b.closest('article').getAttribute('lang') === 'en' ? 'en' : 'pt'];
+      b.textContent = desligadaPorVoce ? t.ligar : t.desligar;
+      b.hidden = m.bloqueada() && !desligadaPorVoce;
+    });
+  }
+  botoes.forEach(function (b) { b.addEventListener('click', function () { window.CodeFaunaMedicao.alternar(); atualizar(); }); });
+  if (window.CodeFaunaMedicao) atualizar();
+  else window.addEventListener('load', atualizar);
+})();

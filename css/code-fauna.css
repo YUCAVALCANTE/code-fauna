@@ -58,14 +58,14 @@ section { padding: 110px 0; }
 .note { color: var(--muted); max-width: 60ch; margin: 0 0 40px; }
 
 .manifesto { background: var(--cream); color: #17211a; }
-.manifesto .eyebrow { color: #8a6a2a; }
+.manifesto .eyebrow { color: #735621; }
 .manifesto .note, .manifesto .engine span { color: #56604f; }
 .cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; margin-top: 36px; }
 .lede p { margin: 0 0 16px; max-width: 62ch; }
 .lede .big { font-family: var(--serif); font-size: 1.45rem; line-height: 1.45; }
 .mvv { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(23,33,26,.25); }
 .mvv li { display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 18px 0; border-bottom: 1px solid rgba(23,33,26,.25); }
-.mvv .n { grid-row: span 2; font-family: var(--serif); font-size: 1.4rem; color: #8a6a2a; }
+.mvv .n { grid-row: span 2; font-family: var(--serif); font-size: 1.4rem; color: #735621; }
 .mvv b { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
 .mvv span:last-child { font-family: var(--serif); font-size: 1.15rem; line-height: 1.4; }
 .sub-h { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 90px 0 8px; }
@@ -87,7 +87,7 @@ section { padding: 110px 0; }
 .pill.live { background: var(--acc); border-color: var(--acc); color: var(--bg); opacity: 1; }
 .pill.ementa { color: var(--acc); opacity: 1; }
 .poster .icon { width: 64px; height: 64px; border-radius: 16px; margin-top: 18px; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
-.poster h3 { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.3vw, 2.2rem); overflow-wrap: anywhere; line-height: 1; letter-spacing: -.02em; }
+.poster h3 { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.3vw, 2.2rem); overflow-wrap: break-word; hyphens: none; line-height: 1; letter-spacing: -.02em; }
 .poster .slogan { margin: 0; font-family: var(--serif); font-style: italic; color: var(--acc); }
 .poster .desc { margin: 4px 0 0; font-size: .98rem; opacity: .92; max-width: 46ch; }
 .meta { margin: auto 0 0; display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); font-size: .85rem; }
@@ -103,6 +103,8 @@ section { padding: 110px 0; }
 .poster.big::after { width: 360px; height: 360px; right: -90px; bottom: -120px; }
 .poster .art { position: absolute; right: 6px; top: 52px; width: min(42%, 250px); height: auto; z-index: -1; pointer-events: none; }
 .poster.big .art-sepia-lab, .poster.big .art-hermit-rs { width: min(52%, 320px); top: 56px; right: 10px; }
+/* o nome comprido do Nautilus.math ocupa a largura toda: a gravura fica no alto, ao lado do ícone, sem cobrir o título */
+.poster.big .art-nautilus-math { width: auto; height: 172px; max-width: 56%; object-fit: contain; object-position: right top; top: 34px; right: 22px; }
 .poster:not(.big) { min-height: 420px; padding: 26px; }
 .poster:not(.big) .art { width: auto; height: 116px; max-width: 60%; object-fit: contain; object-position: right top; right: 16px; top: 52px; opacity: .95; }
 .poster.wide { grid-column: 1 / -1; min-height: 380px; }
@@ -306,6 +308,8 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .stop:hover .tip, .stop:focus-visible .tip, .route li:first-child .stop:hover .tip, .route li:last-child .stop:hover .tip { transform: translate(0,0) scale(1); }
   .tip::after, .route li:first-child .tip::after, .route li:last-child .tip::after { left: 21px; right: auto; }
   .poster, .poster.big { min-height: 0; }
+  .poster.big h3 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
+  .poster.big .art-nautilus-math { height: 150px; top: 40px; right: 14px; }
   .poster.wide > :not(.art):not(.poster-top) { max-width: none; }
   .poster.wide .art { width: 72%; right: -4%; top: 34px; transform: none; opacity: .5; }
   .lede .big { font-size: 1.22rem; }

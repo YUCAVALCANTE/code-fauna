@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Política de privacidade · Code Fauna</title>
 <meta name="description" content="Quais dados os jogos da Code Fauna guardam, para quê, onde ficam, por quanto tempo e como pedir para apagar. Em português e inglês.">
@@ -14,7 +14,8 @@
 <link rel="icon" href="../img/logo-marca.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/code-fauna.css?v=11">
 <link rel="stylesheet" href="../css/validar.css?v=1">
-<link rel="stylesheet" href="../css/legal.css?v=1">
+<link rel="stylesheet" href="../css/legal.css?v=2">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body class="legal" data-titulo-pt="Política de privacidade · Code Fauna" data-titulo-en="Privacy policy · Code Fauna">
 <a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -31,7 +32,7 @@
 <article lang="pt-BR" id="pt">
   <p class="l-sobre">Code Fauna</p>
   <h1 class="l-titulo">Política de privacidade</h1>
-  <p class="l-data">Atualizada em 12 de dezembro de 2026.</p>
+  <p class="l-data">Atualizada em 13 de dezembro de 2026.</p>
 
   <section class="l-resumo" aria-labelledby="pt-resumo">
     <h2 id="pt-resumo">O resumo</h2>
@@ -39,6 +40,7 @@
       <li>Dá para jogar sem conta. Nesse caso, o progresso fica só no seu navegador.</li>
       <li>Com a conta (opcional), guardamos nome, e-mail, foto do perfil e o seu progresso, só para salvar seu jogo.</li>
       <li>Não vendemos dados, não mostramos anúncios, não usamos cookies de rastreamento e não mandamos e-mails.</li>
+      <li>Contamos visitas de forma anônima (sem cookies e sem guardar o IP) para saber quantas pessoas usam cada jogo. Dá para desligar abaixo.</li>
       <li>Você apaga a conta e tudo o que está nela com um botão, dentro do próprio jogo.</li>
     </ul>
   </section>
@@ -72,26 +74,39 @@
   </ul>
   <p>Ninguém lê os eventos um a um pela internet: os números saem só somados, e alguns jogos mostram esses totais numa página de números abertos.</p>
 
+  <h2 id="pt-visitas">Contagem de visitas</h2>
+  <p>Para saber quantas pessoas usam cada jogo, mesmo sem conta, o site, o hub e os jogos contam visitas com o <a href="https://www.goatcounter.com">GoatCounter</a>, um serviço aberto e sem cookies. A cada página aberta vão só: o endereço da página (sem a parte depois do "?"), o título, o site de onde você veio, a largura da tela, o idioma, o país (calculado pelo IP, que não é guardado) e o nome do navegador e do sistema. Nos jogos também vão os passos da jornada, como "começou a lição 3" ou "terminou o desafio".</p>
+  <ul>
+    <li>não usa cookies e não guarda o endereço IP: o GoatCounter troca a combinação de IP e navegador por um código aleatório, que fica só na memória por até 8 horas, para não contar duas vezes a mesma visita;</li>
+    <li>não leva nome, e-mail, conta, código digitado nem respostas;</li>
+    <li>não conta nada se o navegador pedir para não ser rastreado (Do Not Track ou Global Privacy Control);</li>
+    <li>vale para todos os jogos de uma vez e pode ser desligado neste navegador pelo botão abaixo.</li>
+  </ul>
+  <p class="l-medicao"><button type="button" class="l-botao" data-medicao="alternar" hidden>Não contar minhas visitas neste navegador</button> <span data-medicao="estado" role="status"></span></p>
+  <p>A base legal é o legítimo interesse em saber se o projeto está sendo útil e onde melhorar, com dados que não identificam ninguém.</p>
+
   <h2>O que cada jogo usa</h2>
   <div class="l-tabela-wrap">
   <table class="l-tabela">
-    <thead><tr><th scope="col">Jogo</th><th scope="col">Conta opcional</th><th scope="col">Métricas anônimas</th><th scope="col">Certificado com código</th></tr></thead>
+    <thead><tr><th scope="col">Jogo</th><th scope="col">Conta opcional</th><th scope="col">Contagem de visitas</th><th scope="col">Métricas anônimas</th><th scope="col">Certificado com código</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Coral.py</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-      <tr><th scope="row">Silk.web</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-      <tr><th scope="row">Sepia.lab</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-      <tr><th scope="row">Hermit.rs</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-      <tr><th scope="row">Mole.sql</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-      <tr><th scope="row">Morpho.ux</th><td>Sim</td><td>Não</td><td>Sim</td></tr>
-      <tr><th scope="row">Sites de ementa dos próximos jogos</th><td>Não</td><td>Não</td><td>Não</td></tr>
+      <tr><th scope="row">Coral.py</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th scope="row">Silk.web</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th scope="row">Sepia.lab</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th scope="row">Hermit.rs</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th scope="row">Mole.sql</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+      <tr><th scope="row">Morpho.ux</th><td>Sim</td><td>Sim</td><td>Não</td><td>Sim</td></tr>
+      <tr><th scope="row">Site yucavalcante.com e hub Code Fauna</th><td>Não</td><td>Sim</td><td>Não</td><td>Não</td></tr>
+      <tr><th scope="row">Sites de ementa dos próximos jogos</th><td>Não</td><td>Sim</td><td>Não</td><td>Não</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Os sites de ementa só guardam no navegador o idioma escolhido. O código dos desafios roda no seu próprio aparelho (Python no Coral.py, SQL no Mole.sql). A exceção é o Hermit.rs: o botão "Verificar com o compilador" envia só o código da oficina ao Rust Playground, serviço público do projeto Rust, sem nome, conta nem progresso, e o jogo pede sua confirmação antes do primeiro envio. Não escreva dados pessoais no código.</p>
+  <p>Os sites de ementa só guardam no navegador o idioma escolhido (e contam visitas, como acima). O código dos desafios roda no seu próprio aparelho (Python no Coral.py, SQL no Mole.sql). A exceção é o Hermit.rs: o botão "Verificar com o compilador" envia só o código da oficina ao Rust Playground, serviço público do projeto Rust, sem nome, conta nem progresso, e o jogo pede sua confirmação antes do primeiro envio. Não escreva dados pessoais no código.</p>
 
   <h2>Quem processa os dados</h2>
   <ul>
     <li><strong>Supabase</strong>: guarda as contas, o progresso, os certificados e as métricas anônimas.</li>
+    <li><strong>GoatCounter</strong>: conta as visitas, sem cookies e sem guardar o IP.</li>
     <li><strong>Google e GitHub</strong>: fazem o login, se você escolher um deles. Cada um tem a própria política de privacidade.</li>
     <li><strong>GitHub Pages</strong>: hospeda as páginas.</li>
     <li><strong>jsDelivr</strong> e <strong>Google Fonts</strong>: entregam bibliotecas e fontes usadas por alguns jogos.</li>
@@ -106,6 +121,7 @@
   <ul>
     <li>Conta, progresso e certificados: até você apagar a conta.</li>
     <li>Métricas anônimas: são apagadas depois de cerca de 13 meses.</li>
+    <li>Contagem de visitas: o GoatCounter guarda só os totais por página e por dia, que não identificam ninguém.</li>
     <li>Progresso sem conta: até você apagar os dados do site no navegador.</li>
   </ul>
 
@@ -172,26 +188,39 @@
   </ul>
   <p>Nobody can read individual events over the internet: numbers only come out as totals, and some games publish those totals on an open numbers page.</p>
 
+  <h2 id="en-visits">Visit counting</h2>
+  <p>To know how many people use each game, even without an account, the site, the hub and the games count visits with <a href="https://www.goatcounter.com">GoatCounter</a>, an open service with no cookies. Each page view sends only: the page address (without the part after the "?"), the title, the site you came from, the screen width, the language, the country (worked out from the IP, which is not stored) and the browser and system names. In the games, journey steps are sent too, such as "started lesson 3" or "finished the challenge".</p>
+  <ul>
+    <li>no cookies and no stored IP address: GoatCounter swaps the IP and browser combination for a random code, kept only in memory for up to 8 hours, to avoid counting the same visit twice;</li>
+    <li>no name, email, account, typed code or answers;</li>
+    <li>nothing is counted if your browser asks not to be tracked (Do Not Track or Global Privacy Control);</li>
+    <li>it covers every game at once and can be turned off in this browser with the button below.</li>
+  </ul>
+  <p class="l-medicao"><button type="button" class="l-botao" data-medicao="alternar" hidden>Do not count my visits in this browser</button> <span data-medicao="estado" role="status"></span></p>
+  <p>The legal basis is the legitimate interest in knowing whether the project is useful and where to improve it, with data that identifies no one.</p>
+
   <h2>What each game uses</h2>
   <div class="l-tabela-wrap">
   <table class="l-tabela">
-    <thead><tr><th scope="col">Game</th><th scope="col">Optional account</th><th scope="col">Anonymous metrics</th><th scope="col">Certificate with code</th></tr></thead>
+    <thead><tr><th scope="col">Game</th><th scope="col">Optional account</th><th scope="col">Visit counting</th><th scope="col">Anonymous metrics</th><th scope="col">Certificate with code</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Coral.py</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Silk.web</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Sepia.lab</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Hermit.rs</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Mole.sql</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Morpho.ux</th><td>Yes</td><td>No</td><td>Yes</td></tr>
-      <tr><th scope="row">Syllabus sites for upcoming games</th><td>No</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">Coral.py</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Silk.web</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Sepia.lab</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Hermit.rs</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Mole.sql</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Morpho.ux</th><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">yucavalcante.com and the Code Fauna hub</th><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">Syllabus sites for upcoming games</th><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
     </tbody>
   </table>
   </div>
-  <p>The syllabus sites only store your chosen language in the browser. Challenge code runs on your own device (Python in Coral.py, SQL in Mole.sql). The exception is Hermit.rs: the "Check with the compiler" button sends only the workshop code to the Rust Playground, a public service run by the Rust project, with no name, account or progress, and the game asks for your confirmation before the first send. Do not write personal data in your code.</p>
+  <p>The syllabus sites only store your chosen language in the browser (and count visits, as above). Challenge code runs on your own device (Python in Coral.py, SQL in Mole.sql). The exception is Hermit.rs: the "Check with the compiler" button sends only the workshop code to the Rust Playground, a public service run by the Rust project, with no name, account or progress, and the game asks for your confirmation before the first send. Do not write personal data in your code.</p>
 
   <h2>Who processes the data</h2>
   <ul>
     <li><strong>Supabase</strong>: stores accounts, progress, certificates and anonymous metrics.</li>
+    <li><strong>GoatCounter</strong>: counts visits, with no cookies and no stored IP.</li>
     <li><strong>Google and GitHub</strong>: handle sign-in, if you choose one of them. Each has its own privacy policy.</li>
     <li><strong>GitHub Pages</strong>: hosts the pages.</li>
     <li><strong>jsDelivr</strong> and <strong>Google Fonts</strong>: deliver libraries and fonts used by some games.</li>
@@ -206,6 +235,7 @@
   <ul>
     <li>Account, progress and certificates: until you delete your account.</li>
     <li>Anonymous metrics: deleted after about 13 months.</li>
+    <li>Visit counting: GoatCounter keeps only totals per page and per day, which identify no one.</li>
     <li>Progress without an account: until you clear the site's data in your browser.</li>
   </ul>
 
@@ -234,6 +264,6 @@
   <a href="../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a>
   <a href="../validar/" data-pt="Validar um certificado" data-en="Validate a certificate">Validar um certificado</a>
 </footer>
-<script src="../js/legal.js?v=1"></script>
+<script src="../js/legal.js?v=2"></script>
 </body>
 </html>
