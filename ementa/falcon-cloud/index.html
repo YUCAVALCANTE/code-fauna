@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ementa do curso de Cloud e sistemas distribuídos · Falcon.cloud (em breve)</title>
+<meta name="description" content="Ementa do Falcon.cloud, curso grátis de cloud e sistemas distribuídos da Code Fauna, em breve: 12 mundos, do Cloud ao Architect. Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.">
+<meta name="theme-color" content="#1d3557">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/falcon-cloud/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/falcon-cloud/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/falcon-cloud/#en">
+<link rel="icon" href="../../img/jogos/futuros/falcon-cloud.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Falcon.cloud · Think beyond one machine.">
+<meta property="og:description" content="Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/falcon-cloud/">
+<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
+<link rel="stylesheet" href="../../css/validar.css?v=2">
+<link rel="stylesheet" href="../../css/legal.css?v=1">
+<link rel="stylesheet" href="../../css/ementa.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Falcon.cloud: Cloud e sistemas distribuídos", "description": "Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.", "url": "https://yucavalcante.com/code-fauna/ementa/falcon-cloud/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["IaaS, PaaS, SaaS e responsabilidade compartilhada", "VMs, containers e serverless", "Objetos, blocos, arquivos e durabilidade", "Regiões, zonas, redes e identidade", "Balanceamento, autoscaling e filas", "Replicação, partição, consistência", "SLO, redundância e degradação", "Backup, RTO, RPO e testes de restauração", "Logs, métricas, traces e alertas", "Custos, utilização e orçamento", "Privilégio mínimo e segredos", "Trade-offs e documentação"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Cloud", "description": "IaaS, PaaS, SaaS e responsabilidade compartilhada"}, {"@type": "Syllabus", "name": "Compute", "description": "VMs, containers e serverless"}, {"@type": "Syllabus", "name": "Storage", "description": "Objetos, blocos, arquivos e durabilidade"}, {"@type": "Syllabus", "name": "Network", "description": "Regiões, zonas, redes e identidade"}, {"@type": "Syllabus", "name": "Scale", "description": "Balanceamento, autoscaling e filas"}, {"@type": "Syllabus", "name": "Distributed", "description": "Replicação, partição, consistência"}, {"@type": "Syllabus", "name": "Reliability", "description": "SLO, redundância e degradação"}, {"@type": "Syllabus", "name": "Recovery", "description": "Backup, RTO, RPO e testes de restauração"}, {"@type": "Syllabus", "name": "Observe", "description": "Logs, métricas, traces e alertas"}, {"@type": "Syllabus", "name": "FinOps", "description": "Custos, utilização e orçamento"}, {"@type": "Syllabus", "name": "Security", "description": "Privilégio mínimo e segredos"}, {"@type": "Syllabus", "name": "Architect", "description": "Trade-offs e documentação"}]}</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="legal ementa-futura" style="--bg:#1d3557;--acc:#f2b44a;--ink:#edf3fa" data-titulo-pt="Ementa do curso de Cloud e sistemas distribuídos · Falcon.cloud (em breve)" data-titulo-en="Cloud and distributed systems course syllabus · Falcon.cloud (coming soon)">
+<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="v-topo wrap e-topo">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
+  <span class="e-marca"><img src="../../img/jogos/futuros/falcon-cloud.svg" alt="" width="34" height="34"><span>Falcon.cloud</span></span>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap l-main e-main">
+  <article lang="pt-BR">
+    <div class="e-capa">
+      <p class="e-selo"><span>Nº 22 · Core Learning Games</span><span class="e-breve">Em breve</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/falcon-cloud.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Ementa do curso</p>
+      <h1 class="l-titulo">Falcon.cloud</h1>
+      <p class="e-slogan" lang="en">Think beyond one machine.</p>
+      <p class="e-area">Cloud e sistemas distribuídos · 12 mundos · grátis, em português e inglês</p>
+    </div>
+    <p class="e-lead">Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.</p>
+    <div class="l-resumo e-aviso">
+      <h2>Este curso ainda não está no ar</h2>
+      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
+    </div>
+
+    <h2>Sobre o curso</h2>
+    <p>Cirrus precisa distribuir serviços entre ilhas com falhas, latência e orçamento. Falcon ajuda a construir sistemas que continuam úteis mesmo quando uma parte deixa de funcionar.</p><p>Raven.sh ensina operação e automação; Tern.net ensina transporte; Falcon.cloud aprofunda arquitetura distribuída e custo.</p>
+    <h3>Para quem é</h3><p>Noções de redes e sistemas recomendadas; simulações sem contas cloud.</p>
+
+    <h2 id="mundos">O que você vai aprender</h2>
+    <p>São 12 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3 lang="en">Cloud</h3><p>IaaS, PaaS, SaaS e responsabilidade compartilhada</p><p class="m-missao"><span>Missão:</span> Selecionar modelo de serviço</p></div></li>
+      <li><span class="m-n">02</span><div><h3 lang="en">Compute</h3><p>VMs, containers e serverless</p><p class="m-missao"><span>Missão:</span> Alocar capacidade para cargas</p></div></li>
+      <li><span class="m-n">03</span><div><h3 lang="en">Storage</h3><p>Objetos, blocos, arquivos e durabilidade</p><p class="m-missao"><span>Missão:</span> Escolher armazenamento por acesso</p></div></li>
+      <li><span class="m-n">04</span><div><h3 lang="en">Network</h3><p>Regiões, zonas, redes e identidade</p><p class="m-missao"><span>Missão:</span> Desenhar topologia segura</p></div></li>
+      <li><span class="m-n">05</span><div><h3 lang="en">Scale</h3><p>Balanceamento, autoscaling e filas</p><p class="m-missao"><span>Missão:</span> Atender picos de demanda</p></div></li>
+      <li><span class="m-n">06</span><div><h3 lang="en">Distributed</h3><p>Replicação, partição, consistência</p><p class="m-missao"><span>Missão:</span> Simular falhas de comunicação</p></div></li>
+      <li><span class="m-n">07</span><div><h3 lang="en">Reliability</h3><p>SLO, redundância e degradação</p><p class="m-missao"><span>Missão:</span> Priorizar recuperação de serviço</p></div></li>
+      <li><span class="m-n">08</span><div><h3 lang="en">Recovery</h3><p>Backup, RTO, RPO e testes de restauração</p><p class="m-missao"><span>Missão:</span> Restaurar dados sob restrições</p></div></li>
+      <li><span class="m-n">09</span><div><h3 lang="en">Observe</h3><p>Logs, métricas, traces e alertas</p><p class="m-missao"><span>Missão:</span> Diagnosticar incidente</p></div></li>
+      <li><span class="m-n">10</span><div><h3 lang="en">FinOps</h3><p>Custos, utilização e orçamento</p><p class="m-missao"><span>Missão:</span> Comparar arquiteturas equivalentes</p></div></li>
+      <li><span class="m-n">11</span><div><h3 lang="en">Security</h3><p>Privilégio mínimo e segredos</p><p class="m-missao"><span>Missão:</span> Corrigir permissões excessivas</p></div></li>
+      <li><span class="m-n">12</span><div><h3 lang="en">Architect</h3><p>Trade-offs e documentação</p><p class="m-missao"><span>Missão:</span> Defender arquitetura distribuída</p></div></li>
+    </ol>
+
+    <h2>Como funciona</h2>
+    <p>Ato I — reconhecer e interpretar; Ato II — aplicar e construir; Ato III — comparar e diagnosticar; Ato IV — integrar e defender. As dificuldades crescem pela complexidade do problema, não pela velocidade exigida.</p><ol class="ciclo"><li><b>Observar</b> Receber contexto e identificar o problema.</li><li><b>Prever</b> Registrar hipótese ou resultado esperado.</li><li><b>Construir</b> Manipular o ambiente, parâmetros ou artefatos.</li><li><b>Testar</b> Comparar resultado observado com critérios.</li><li><b>Refletir</b> Explicar erro, alternativa e limite.</li><li><b>Transferir</b> Resolver situação nova com menor apoio.</li></ol>
+
+    <h2>Uma missão de exemplo: A ilha indisponível</h2>
+    <p>Uma aplicação tem duas instâncias em uma única zona. A zona inteira fica indisponível.</p><p>O jogador distribui instâncias entre zonas, simula falhas e verifica se banco, rede e balanceador também são dependências resilientes.</p><p>Critério verificável: Duas instâncias na mesma zona não toleram a perda dessa zona. Distribuição ajuda apenas se os demais componentes suportarem a falha.</p><p>Transferência: Introduzir limite de orçamento e comparar disponibilidade, RTO e custo.</p>
+    <h2>Projeto final</h2><p>Projetar arquitetura de serviço educacional com SLO, diagrama, orçamento hipotético, teste de recuperação e justificativas.</p>
+    <h2>Primeiro lote</h2><p>Primeiro recorte: Cloud, Compute, Storage, Network.</p>
+
+    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/falcon-cloud.md">GDD do Falcon.cloud</a> no repositório da Code Fauna.</p>
+  </article>
+
+  <article lang="en">
+    <div class="e-capa">
+      <p class="e-selo"><span>No. 22 · Core Learning Games</span><span class="e-breve">Coming soon</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/falcon-cloud.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Course syllabus</p>
+      <h1 class="l-titulo">Falcon.cloud</h1>
+      <p class="e-slogan">Think beyond one machine.</p>
+      <p class="e-area">Cloud and distributed systems · 12 worlds · free, in Portuguese and English</p>
+    </div>
+    <p class="e-lead">Compute, storage, networking and resilience, to keep services running across islands with failures and a tight budget.</p>
+    <div class="l-resumo e-aviso">
+      <h2>This course is not live yet</h2>
+      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
+    </div>
+
+    <h2>What you will learn</h2>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3>Cloud</h3><p>IaaS, PaaS, SaaS and shared responsibility</p></div></li>
+      <li><span class="m-n">02</span><div><h3>Compute</h3><p>VMs, containers and serverless</p></div></li>
+      <li><span class="m-n">03</span><div><h3>Storage</h3><p>Object, block and file storage, and durability</p></div></li>
+      <li><span class="m-n">04</span><div><h3>Network</h3><p>Regions, zones, networks and identity</p></div></li>
+      <li><span class="m-n">05</span><div><h3>Scale</h3><p>Load balancing, autoscaling and queues</p></div></li>
+      <li><span class="m-n">06</span><div><h3>Distributed</h3><p>Replication, partitioning and consistency</p></div></li>
+      <li><span class="m-n">07</span><div><h3>Reliability</h3><p>SLOs, redundancy and graceful degradation</p></div></li>
+      <li><span class="m-n">08</span><div><h3>Recovery</h3><p>Backups, RTO, RPO and restore tests</p></div></li>
+      <li><span class="m-n">09</span><div><h3>Observe</h3><p>Logs, metrics, traces and alerts</p></div></li>
+      <li><span class="m-n">10</span><div><h3>FinOps</h3><p>Costs, utilization and budget</p></div></li>
+      <li><span class="m-n">11</span><div><h3>Security</h3><p>Least privilege and secrets</p></div></li>
+      <li><span class="m-n">12</span><div><h3>Architect</h3><p>Trade-offs and documentation</p></div></li>
+    </ol>
+
+    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/falcon-cloud.md">Falcon.cloud GDD</a> (Portuguese) in the Code Fauna repository.</p>
+  </article>
+</main>
+
+<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
+<script src="../../js/legal.js?v=2"></script>
+</body>
+</html>

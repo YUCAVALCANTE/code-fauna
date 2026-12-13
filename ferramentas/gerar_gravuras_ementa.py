@@ -260,47 +260,6 @@ def mantis():
     return v.svg("24 22 270 190")
 
 
-def nautilus():
-    random.seed(1689); P = "#f3ead2"; v = Gravura(P)
-    # areia do fundo e bolhas
-    v.chao(206, graos=110)
-    for c, r in [((246, 60), 3), ((256, 42), 2), ((240, 30), 1.4), ((262, 80), 1.8)]:
-        v.g.append(f'<circle cx="{c[0]}" cy="{c[1]}" r="{r}" fill="none" stroke="{P}" stroke-width=".7" opacity=".6"/>')
-    CREME, LISTRA = "#f1e4c4", "#a5562c"
-    C = (140, 128); b = .17
-    def esp(t, s=1.0):  # espiral logarítmica
-        r = 7 * math.exp(b * t) * s
-        return (C[0] + r * math.cos(t), C[1] - r * math.sin(t) * .96)
-    T0, T1 = 2.0, 4 * math.pi - .35
-    contorno = [esp(T1 - 2 * math.pi + i * .05) for i in range(int(2 * math.pi / .05) + 1)]
-    v.forma(contorno, CREME, ang=-25, sombra=.55, pont=90, traco=1.4)
-    # listras flamejantes castanhas, só na volta externa, do umbigo para a borda
-    for k in range(12):
-        t = T1 - 2 * math.pi + .5 + k * .44
-        pts = []
-        for j in range(9):
-            f = .55 + j * .05
-            q = esp(t - j * .04, f); pts.append((q[0] + 1.5 * math.sin(j + k), q[1]))
-        v.traco(pts, 3.6 - k * .15, LISTRA, .85)
-    # suturas internas e a volta interna
-    for t in [T1 - 2 * math.pi - .3 - k * .5 for k in range(8)]:
-        a, bb = esp(t, .55), esp(t, 1.0)
-        v.traco([a, ((a[0] + bb[0]) / 2 + 2, (a[1] + bb[1]) / 2 + 2), bb], .6, INK, .5)
-    v.traco([esp(T0 + i * .06) for i in range(int((T1 - 2 * math.pi - T0) / .06))], 1.1)
-    # abertura virada para a direita: capuz e tentáculos saindo dela
-    fora, dentro_ = esp(T1), esp(T1 - 2 * math.pi)
-    mx, my = (fora[0] + dentro_[0]) / 2, (fora[1] + dentro_[1]) / 2
-    capuz = [dentro_, (dentro_[0] + 12, dentro_[1] - 8), (mx + 22, my - 6), (fora[0] + 14, fora[1] - 2), fora, (mx + 2, my + 4)]
-    v.forma(capuz, "#c98a5a", ang=20, sombra=.4, pont=30, traco=1.1)
-    for k in range(10):
-        y0 = my - 6 + k * 3.4
-        pts = [(mx + 18, y0), (mx + 36 + k, y0 + 3 + k * .8), (mx + 54 + k * 2.4, y0 + 8 + k * 2 + 3 * math.sin(k))]
-        v.traco(pts, 1.3, "#b9764a"); v.traco(pts, .4, INK, .8)
-    olho = (mx + 16, my - 10)
-    v.ponto(olho, 3.2, INK); v.ponto((olho[0] + .8, olho[1] - .8), .9, P)
-    return v.svg("40 20 250 210")
-
-
 def finch():
     random.seed(1835); P = "#f7f4ea"; v = Gravura(P)
     def S(pts): return [(x * .6 + 40, y * .6 + 20) for x, y in pts]
@@ -398,7 +357,7 @@ def octopus():
     return v.svg("30 0 270 230")
 
 
-ARTES = {"octopus-alg": octopus, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "nautilus-math": nautilus, "finch-stat": finch}
+ARTES = {"octopus-alg": octopus, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "finch-stat": finch}
 
 if __name__ == "__main__":
     for slug, f in ARTES.items():

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ementa do curso de Deep learning · Axolotl.dl (em breve)</title>
+<meta name="description" content="Ementa do Axolotl.dl, curso grátis de deep learning da Code Fauna, em breve: 18 mundos, do Tensors ao Project. De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.">
+<meta name="theme-color" content="#231a45">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/axolotl-dl/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/axolotl-dl/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/axolotl-dl/#en">
+<link rel="icon" href="../../img/jogos/futuros/axolotl-dl.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Axolotl.dl · Build networks. Understand learning.">
+<meta property="og:description" content="De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/axolotl-dl/">
+<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
+<link rel="stylesheet" href="../../css/validar.css?v=2">
+<link rel="stylesheet" href="../../css/legal.css?v=1">
+<link rel="stylesheet" href="../../css/ementa.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Axolotl.dl: Deep learning", "description": "De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.", "url": "https://yucavalcante.com/code-fauna/ementa/axolotl-dl/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["Tensores, formas e operações", "Perceptron e ativações", "Propagação e funções de perda", "Derivadas e gradientes", "Regra da cadeia e backpropagation", "SGD, Adam e learning rate", "MLPs e aproximação", "Regularização, dropout e early stopping", "CNN e filtros", "Classificação de imagens e transferência", "RNN, LSTM e sequências", "Representações vetoriais", "Atenção e máscaras", "Arquitetura e tokenização", "Autoencoders e noções de difusão", "Avaliação, vieses e ablação", "Quantização, inferência e orçamento computacional", "Projeto final documentado"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Tensors", "description": "Tensores, formas e operações"}, {"@type": "Syllabus", "name": "Neuron", "description": "Perceptron e ativações"}, {"@type": "Syllabus", "name": "Forward", "description": "Propagação e funções de perda"}, {"@type": "Syllabus", "name": "Gradient", "description": "Derivadas e gradientes"}, {"@type": "Syllabus", "name": "Backprop", "description": "Regra da cadeia e backpropagation"}, {"@type": "Syllabus", "name": "Optimize", "description": "SGD, Adam e learning rate"}, {"@type": "Syllabus", "name": "Dense", "description": "MLPs e aproximação"}, {"@type": "Syllabus", "name": "Generalize", "description": "Regularização, dropout e early stopping"}, {"@type": "Syllabus", "name": "Convolution", "description": "CNN e filtros"}, {"@type": "Syllabus", "name": "Vision", "description": "Classificação de imagens e transferência"}, {"@type": "Syllabus", "name": "Sequence", "description": "RNN, LSTM e sequências"}, {"@type": "Syllabus", "name": "Embeddings", "description": "Representações vetoriais"}, {"@type": "Syllabus", "name": "Attention", "description": "Atenção e máscaras"}, {"@type": "Syllabus", "name": "Transformers", "description": "Arquitetura e tokenização"}, {"@type": "Syllabus", "name": "Generative", "description": "Autoencoders e noções de difusão"}, {"@type": "Syllabus", "name": "Evaluate", "description": "Avaliação, vieses e ablação"}, {"@type": "Syllabus", "name": "Efficient", "description": "Quantização, inferência e orçamento computacional"}, {"@type": "Syllabus", "name": "Project", "description": "Projeto final documentado"}]}</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="legal ementa-futura" style="--bg:#231a45;--acc:#5fe0e6;--ink:#efeafd" data-titulo-pt="Ementa do curso de Deep learning · Axolotl.dl (em breve)" data-titulo-en="Deep learning course syllabus · Axolotl.dl (coming soon)">
+<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="v-topo wrap e-topo">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
+  <span class="e-marca"><img src="../../img/jogos/futuros/axolotl-dl.svg" alt="" width="34" height="34"><span>Axolotl.dl</span></span>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap l-main e-main">
+  <article lang="pt-BR">
+    <div class="e-capa">
+      <p class="e-selo"><span>Nº 16 · Core Learning Games</span><span class="e-breve">Em breve</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/axolotl-dl.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Ementa do curso</p>
+      <h1 class="l-titulo">Axolotl.dl</h1>
+      <p class="e-slogan" lang="en">Build networks. Understand learning.</p>
+      <p class="e-area">Deep learning · 18 mundos · grátis, em português e inglês</p>
+    </div>
+    <p class="e-lead">De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.</p>
+    <div class="l-resumo e-aviso">
+      <h2>Este curso ainda não está no ar</h2>
+      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
+    </div>
+
+    <h2>Sobre o curso</h2>
+    <p>No laboratório Synapse, Axolotl restaura uma rede de módulos adaptativos. Cada missão revela como pesos, ativações e gradientes transformam sinais em representações.</p>
+    <h3>Para quem é</h3><p>Python e fundamentos de ML, álgebra linear e derivadas recomendados; ponte didática disponível.</p>
+
+    <h2 id="mundos">O que você vai aprender</h2>
+    <p>São 18 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3 lang="en">Tensors</h3><p>Tensores, formas e operações</p></div></li>
+      <li><span class="m-n">02</span><div><h3 lang="en">Neuron</h3><p>Perceptron e ativações</p></div></li>
+      <li><span class="m-n">03</span><div><h3 lang="en">Forward</h3><p>Propagação e funções de perda</p></div></li>
+      <li><span class="m-n">04</span><div><h3 lang="en">Gradient</h3><p>Derivadas e gradientes</p></div></li>
+      <li><span class="m-n">05</span><div><h3 lang="en">Backprop</h3><p>Regra da cadeia e backpropagation</p></div></li>
+      <li><span class="m-n">06</span><div><h3 lang="en">Optimize</h3><p>SGD, Adam e learning rate</p></div></li>
+      <li><span class="m-n">07</span><div><h3 lang="en">Dense</h3><p>MLPs e aproximação</p></div></li>
+      <li><span class="m-n">08</span><div><h3 lang="en">Generalize</h3><p>Regularização, dropout e early stopping</p></div></li>
+      <li><span class="m-n">09</span><div><h3 lang="en">Convolution</h3><p>CNN e filtros</p></div></li>
+      <li><span class="m-n">10</span><div><h3 lang="en">Vision</h3><p>Classificação de imagens e transferência</p></div></li>
+      <li><span class="m-n">11</span><div><h3 lang="en">Sequence</h3><p>RNN, LSTM e sequências</p></div></li>
+      <li><span class="m-n">12</span><div><h3 lang="en">Embeddings</h3><p>Representações vetoriais</p></div></li>
+      <li><span class="m-n">13</span><div><h3 lang="en">Attention</h3><p>Atenção e máscaras</p></div></li>
+      <li><span class="m-n">14</span><div><h3 lang="en">Transformers</h3><p>Arquitetura e tokenização</p></div></li>
+      <li><span class="m-n">15</span><div><h3 lang="en">Generative</h3><p>Autoencoders e noções de difusão</p></div></li>
+      <li><span class="m-n">16</span><div><h3 lang="en">Evaluate</h3><p>Avaliação, vieses e ablação</p></div></li>
+      <li><span class="m-n">17</span><div><h3 lang="en">Efficient</h3><p>Quantização, inferência e orçamento computacional</p></div></li>
+      <li><span class="m-n">18</span><div><h3 lang="en">Project</h3><p>Projeto final documentado</p></div></li>
+    </ol>
+
+    <h2>Como funciona</h2>
+    <p>O ciclo de cada missão é observar → prever → experimentar → interpretar → transferir. O mascote orienta sem resolver a tarefa pelo aluno. A narrativa evolui em quatro atos: descoberta, construção de fundamentos, investigação de falhas e entrega autônoma. Cada ato encerra com um desafio que exige explicar o raciocínio.</p>
+
+    <h2>Uma missão de exemplo</h2>
+    <p>Treinar uma pequena rede em dados bidimensionais, variar camadas e taxa de aprendizado, observar curvas de treino/validação e diagnosticar overfitting.</p>
+    <h2>Projeto final</h2><p>Comparar uma rede simples com outra arquitetura adequada a um conjunto licenciado, documentando baseline, curvas, resultados em teste, custo e limites.</p>
+    <h2>Primeiro lote</h2><p>Tensors, Neuron, Forward, Gradient e Dense; laboratório de rede pequena sem GPU obrigatória.</p>
+
+    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/axolotl-dl.md">GDD do Axolotl.dl</a> no repositório da Code Fauna.</p>
+  </article>
+
+  <article lang="en">
+    <div class="e-capa">
+      <p class="e-selo"><span>No. 16 · Core Learning Games</span><span class="e-breve">Coming soon</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/axolotl-dl.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Course syllabus</p>
+      <h1 class="l-titulo">Axolotl.dl</h1>
+      <p class="e-slogan">Build networks. Understand learning.</p>
+      <p class="e-area">Deep learning · 18 worlds · free, in Portuguese and English</p>
+    </div>
+    <p class="e-lead">From tensors and gradients to CNNs, attention and transformers, restoring a neural network module by module.</p>
+    <div class="l-resumo e-aviso">
+      <h2>This course is not live yet</h2>
+      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
+    </div>
+
+    <h2>What you will learn</h2>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3>Tensors</h3><p>Tensors, shapes and operations</p></div></li>
+      <li><span class="m-n">02</span><div><h3>Neuron</h3><p>Perceptron and activations</p></div></li>
+      <li><span class="m-n">03</span><div><h3>Forward</h3><p>Forward pass and loss functions</p></div></li>
+      <li><span class="m-n">04</span><div><h3>Gradient</h3><p>Derivatives and gradients</p></div></li>
+      <li><span class="m-n">05</span><div><h3>Backprop</h3><p>Chain rule and backpropagation</p></div></li>
+      <li><span class="m-n">06</span><div><h3>Optimize</h3><p>SGD, Adam and learning rate</p></div></li>
+      <li><span class="m-n">07</span><div><h3>Dense</h3><p>MLPs and approximation</p></div></li>
+      <li><span class="m-n">08</span><div><h3>Generalize</h3><p>Regularization, dropout and early stopping</p></div></li>
+      <li><span class="m-n">09</span><div><h3>Convolution</h3><p>CNNs and filters</p></div></li>
+      <li><span class="m-n">10</span><div><h3>Vision</h3><p>Image classification and transfer learning</p></div></li>
+      <li><span class="m-n">11</span><div><h3>Sequence</h3><p>RNNs, LSTMs and sequences</p></div></li>
+      <li><span class="m-n">12</span><div><h3>Embeddings</h3><p>Vector representations</p></div></li>
+      <li><span class="m-n">13</span><div><h3>Attention</h3><p>Attention and masks</p></div></li>
+      <li><span class="m-n">14</span><div><h3>Transformers</h3><p>Architecture and tokenization</p></div></li>
+      <li><span class="m-n">15</span><div><h3>Generative</h3><p>Autoencoders and an introduction to diffusion</p></div></li>
+      <li><span class="m-n">16</span><div><h3>Evaluate</h3><p>Evaluation, bias and ablation</p></div></li>
+      <li><span class="m-n">17</span><div><h3>Efficient</h3><p>Quantization, inference and compute budget</p></div></li>
+      <li><span class="m-n">18</span><div><h3>Project</h3><p>Documented final project</p></div></li>
+    </ol>
+
+    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/axolotl-dl.md">Axolotl.dl GDD</a> (Portuguese) in the Code Fauna repository.</p>
+  </article>
+</main>
+
+<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
+<script src="../../js/legal.js?v=2"></script>
+</body>
+</html>
