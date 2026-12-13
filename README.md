@@ -17,51 +17,51 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 
 ### Trilha 01 · Fundamentos computacionais
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 01 | **Octopus.alg** | Algoritmos e estruturas de dados | Polvo | Futuro · por enquanto só o GDD | [GDD](docs/gdd/octopus-alg.md) | — |
-| 02 | **Nautilus.math** | Matemática computacional | Náutilo | Ementa no ar · [ver](https://yucavalcante.com/nautilus-math/) | [GDD](docs/gdd/nautilus-math.md) | [nautilus-math](https://github.com/YUCAVALCANTE/nautilus-math) |
-| 03 | **Finch.stat** | Estatística | Tentilhão | Ementa no ar · [ver](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
-| 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Futuro · por enquanto só o GDD | [GDD](docs/gdd/bison-sys.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 01 | **Octopus.alg** | Algoritmos e estruturas de dados | Polvo | Arte geométrica topológica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/octopus-alg.md) | — |
+| 02 | **Nautilus.math** | Matemática computacional | Náutilo | Arte generativa | Ementa no ar · [ver](https://yucavalcante.com/nautilus-math/) | [GDD](docs/gdd/nautilus-math.md) | [nautilus-math](https://github.com/YUCAVALCANTE/nautilus-math) |
+| 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | Ementa no ar · [ver](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
+| 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Pixel Art 16-bit | Futuro · por enquanto só o GDD | [GDD](docs/gdd/bison-sys.md) | — |
 
 ### Trilha 02 · Engenharia de software
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 05 | **Coral.py** | Python e análise de dados | Cobra-coral | Publicado · [jogar](https://yucavalcante.com/coral-py/) | [GDD](docs/gdd/coral-py.md) | [coral-py](https://github.com/YUCAVALCANTE/coral-py) |
-| 06 | **Silk.web** | HTML, CSS e JavaScript | Aranha | Em desenvolvimento, já jogável · [jogar](https://yucavalcante.com/silk-web/) | [GDD](docs/gdd/silk-web.md) | [silk-web](https://github.com/YUCAVALCANTE/silk-web) |
-| 07 | **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita | Versão 1.0: 12 setores · [jogar](https://yucavalcante.com/hermit-rs/) | [GDD](docs/gdd/hermit-rs.md) | [hermit-rs](https://github.com/YUCAVALCANTE/hermit-rs) |
-| 08 | **Ant.api** | Back-end e APIs | Formiga | Futuro · por enquanto só o GDD | [GDD](docs/gdd/ant-api.md) | — |
-| 09 | **Gecko.test** | Qualidade e testes de software | Lagartixa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/gecko-test.md) | — |
-| 10 | **Heron.arch** | Arquitetura de software | Garça | Futuro · por enquanto só o GDD | [GDD](docs/gdd/heron-arch.md) | — |
-| 11 | **Koala.app** | Desenvolvimento mobile | Coala | Futuro · por enquanto só o GDD | [GDD](docs/gdd/koala-app.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 05 | **Coral.py** | Python e análise de dados | Cobra-coral | Pixel Art 8-bit | Publicado · [jogar](https://yucavalcante.com/coral-py/) | [GDD](docs/gdd/coral-py.md) | [coral-py](https://github.com/YUCAVALCANTE/coral-py) |
+| 06 | **Silk.web** | HTML, CSS e JavaScript | Aranha | Isométrico vetorial 2.5D | Em desenvolvimento, já jogável · [jogar](https://yucavalcante.com/silk-web/) | [GDD](docs/gdd/silk-web.md) | [silk-web](https://github.com/YUCAVALCANTE/silk-web) |
+| 07 | **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita | Low-poly 3D industrial | Versão 1.0: 12 setores · [jogar](https://yucavalcante.com/hermit-rs/) | [GDD](docs/gdd/hermit-rs.md) | [hermit-rs](https://github.com/YUCAVALCANTE/hermit-rs) |
+| 08 | **Ant.api** | Back-end e APIs | Formiga | Ilustração em corte transversal | Futuro · por enquanto só o GDD | [GDD](docs/gdd/ant-api.md) | — |
+| 09 | **Gecko.test** | Qualidade e testes de software | Lagartixa | Ilustração editorial de laboratório | Futuro · por enquanto só o GDD | [GDD](docs/gdd/gecko-test.md) | — |
+| 10 | **Heron.arch** | Arquitetura de software | Garça | Blueprint e arquitetura modular | Futuro · por enquanto só o GDD | [GDD](docs/gdd/heron-arch.md) | — |
+| 11 | **Koala.app** | Desenvolvimento mobile | Coala | Formas modulares de interfaces mobile | Futuro · por enquanto só o GDD | [GDD](docs/gdd/koala-app.md) | — |
 
 ### Trilha 03 · Dados e inteligência artificial
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 12 | **Sepia.lab** | Lógica, dados e IA | Sépia | Versão 1.0: 18 mundos · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
-| 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | No ar · [jogar](https://yucavalcante.com/mole-sql/jogar/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
-| 14 | **Beaver.flow** | Engenharia de dados | Castor | Ementa no ar · [ver](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
-| 15 | **Raccoon.ml** | Machine learning clássico | Guaxinim | Futuro · por enquanto só o GDD | [GDD](docs/gdd/raccoon-ml.md) | — |
-| 16 | **Axolotl.dl** | Deep learning | Axolote | Futuro · por enquanto só o GDD | [GDD](docs/gdd/axolotl-dl.md) | — |
-| 17 | **Orca.ml** | Engenharia de IA, MLOps e LLMOps | Orca | Futuro · por enquanto só o GDD | [GDD](docs/gdd/orca-ml.md) | — |
-| 18 | **Elephant.gov** | Governança de dados | Elefante | Futuro · por enquanto só o GDD | [GDD](docs/gdd/elephant-gov.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 12 | **Sepia.lab** | Lógica, dados e IA | Sépia | Retrofuturismo científico | Versão 1.0: 18 mundos · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
+| 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | Ilustração lateral 2D | No ar · [jogar](https://yucavalcante.com/mole-sql/jogar/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
+| 14 | **Beaver.flow** | Engenharia de dados | Castor | Diorama 3D | Ementa no ar · [ver](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
+| 15 | **Raccoon.ml** | Machine learning clássico | Guaxinim | Colagem científica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/raccoon-ml.md) | — |
+| 16 | **Axolotl.dl** | Deep learning | Axolote | Redes luminosas e arte generativa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/axolotl-dl.md) | — |
+| 17 | **Orca.ml** | Engenharia de IA, MLOps e LLMOps | Orca | Ficção científica marítima holográfica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/orca-ml.md) | — |
+| 18 | **Elephant.gov** | Governança de dados | Elefante | Arquivo vivo e mapas de conhecimento | Futuro · por enquanto só o GDD | [GDD](docs/gdd/elephant-gov.md) | — |
 
 ### Trilha 04 · Infraestrutura e segurança
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 19 | **Raven.sh** | Linux, Git e DevOps | Corvo | Ementa no ar · [ver](https://yucavalcante.com/raven-sh/) | [GDD](docs/gdd/raven-sh.md) | [raven-sh](https://github.com/YUCAVALCANTE/raven-sh) |
-| 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Ementa no ar · [ver](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
-| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Ementa no ar · [ver](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
-| 22 | **Falcon.cloud** | Cloud e sistemas distribuídos | Falcão | Futuro · por enquanto só o GDD | [GDD](docs/gdd/falcon-cloud.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 19 | **Raven.sh** | Linux, Git e DevOps | Corvo | Retrocomputação CRT | Ementa no ar · [ver](https://yucavalcante.com/raven-sh/) | [GDD](docs/gdd/raven-sh.md) | [raven-sh](https://github.com/YUCAVALCANTE/raven-sh) |
+| 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Minimalismo geométrico | Ementa no ar · [ver](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
+| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Ementa no ar · [ver](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
+| 22 | **Falcon.cloud** | Cloud e sistemas distribuídos | Falcão | Ilhas flutuantes futuristas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/falcon-cloud.md) | — |
 
 ### Trilha 05 · Eletrônica e sistemas embarcados
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 23 | **Firefly.ino** | Arduino, eletrônica e IoT | Vagalume | Futuro · por enquanto só o GDD | [GDD](docs/gdd/firefly-ino.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 23 | **Firefly.ino** | Arduino, eletrônica e IoT | Vagalume | Dioramas eletrônicos em neon orgânico | Futuro · por enquanto só o GDD | [GDD](docs/gdd/firefly-ino.md) | — |
 
 Os jogos são lançados aos poucos. "Ementa no ar" quer dizer que o jogo já tem site com a ementa e ainda não é jogável; "futuro" quer dizer que, por enquanto, existe só o GDD conceitual ([decisão 0012](decisoes/0012-colecao-planejada-com-31-jogos.md)).
 
@@ -71,18 +71,18 @@ O Silk.web foi além do recorte inicial do GDD; o que ele já tem e o que ainda 
 
 Experiências especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá para jogar antes, durante ou depois dos jogos das trilhas. A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experiences.md).
 
-| Nº | Jogo | O que ensina | Mascote | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|
-| 24 | **Morpho.ux** | Design de interfaces e experiência (UI/UX) | Borboleta-azul | Protótipo: 4 missões · [jogar](https://yucavalcante.com/morpho-ux/) | [GDD](docs/gdd/morpho-ux.md) | [morpho-ux](https://github.com/YUCAVALCANTE/morpho-ux) |
-| 25 | **Owl.bi** | Business Intelligence | Coruja | Futuro · por enquanto só o GDD | [GDD](docs/gdd/owl-bi.md) | — |
-| 26 | **Chameleon.product** | Gestão de produtos digitais | Camaleão | Futuro · por enquanto só o GDD | [GDD](docs/gdd/chameleon-product.md) | — |
-| 27 | **Fox.fin** | Modelagem financeira e valuation | Raposa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/fox-fin.md) | — |
-| 28 | **Lynx.ai** | Uso crítico de IA | Lince | Futuro · por enquanto só o GDD | [GDD](docs/gdd/lynx-ai.md) | — |
-| 29 | **Squirrel.sheet** | Planilhas | Esquilo | Futuro · por enquanto só o GDD | [GDD](docs/gdd/squirrel-sheet.md) | — |
-| 30 | **Honeybee.auto** | Automação de processos | Abelha | Futuro · por enquanto só o GDD | [GDD](docs/gdd/honeybee-auto.md) | — |
-| 31 | **Capybara.digital** | Letramento digital | Capivara | Futuro · por enquanto só o GDD | [GDD](docs/gdd/capybara-digital.md) | — |
-| 32 | **Otter.ops** | Gestão de projetos e operações | Lontra | Futuro · por enquanto só o GDD | [GDD](docs/gdd/otter-ops.md) | — |
-| 33 | **Penguin.money** | Educação financeira | Pinguim | Futuro · por enquanto só o GDD | [GDD](docs/gdd/penguin-money.md) | — |
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 24 | **Morpho.ux** | Design de interfaces e experiência (UI/UX) | Borboleta-azul | Ilustração editorial modular | Protótipo: 4 missões · [jogar](https://yucavalcante.com/morpho-ux/) | [GDD](docs/gdd/morpho-ux.md) | [morpho-ux](https://github.com/YUCAVALCANTE/morpho-ux) |
+| 25 | **Owl.bi** | Business Intelligence | Coruja | Infografia editorial | Futuro · por enquanto só o GDD | [GDD](docs/gdd/owl-bi.md) | — |
+| 26 | **Chameleon.product** | Gestão de produtos digitais | Camaleão | Colagem editorial | Futuro · por enquanto só o GDD | [GDD](docs/gdd/chameleon-product.md) | — |
+| 27 | **Fox.fin** | Modelagem financeira e valuation | Raposa | Editorial financeiro com cenários em miniatura | Futuro · por enquanto só o GDD | [GDD](docs/gdd/fox-fin.md) | — |
+| 28 | **Lynx.ai** | Uso crítico de IA | Lince | Estúdio editorial futurista | Futuro · por enquanto só o GDD | [GDD](docs/gdd/lynx-ai.md) | — |
+| 29 | **Squirrel.sheet** | Planilhas | Esquilo | Papel quadriculado editorial | Futuro · por enquanto só o GDD | [GDD](docs/gdd/squirrel-sheet.md) | — |
+| 30 | **Honeybee.auto** | Automação de processos | Abelha | Colmeia hexagonal e fluxogramas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/honeybee-auto.md) | — |
+| 31 | **Capybara.digital** | Letramento digital | Capivara | Cozy game brasileiro | Futuro · por enquanto só o GDD | [GDD](docs/gdd/capybara-digital.md) | — |
+| 32 | **Otter.ops** | Gestão de projetos e operações | Lontra | Dioramas de operações | Futuro · por enquanto só o GDD | [GDD](docs/gdd/otter-ops.md) | — |
+| 33 | **Penguin.money** | Educação financeira | Pinguim | Simulação de vida editorial | Futuro · por enquanto só o GDD | [GDD](docs/gdd/penguin-money.md) | — |
 
 ## O que tem neste repositório
 
@@ -127,12 +127,12 @@ Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo so
 
 Code Fauna is an independent tech-education initiative: 33 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 23 Core Learning Games across five tracks and 10 Studio Experiences outside the tracks.
 
-- **Track 01 · Computational foundations:** 01 Octopus.alg, 02 Nautilus.math, 03 Finch.stat, 04 Bison.sys.
-- **Track 02 · Software engineering:** 05 Coral.py, 06 Silk.web, 07 Hermit.rs, 08 Ant.api, 09 Gecko.test, 10 Heron.arch, 11 Koala.app.
-- **Track 03 · Data and AI:** 12 Sepia.lab, 13 Mole.sql, 14 Beaver.flow, 15 Raccoon.ml, 16 Axolotl.dl, 17 Orca.ml, 18 Elephant.gov.
-- **Track 04 · Infrastructure and security:** 19 Raven.sh, 20 Tern.net, 21 Mantis.sec, 22 Falcon.cloud.
-- **Track 05 · Electronics and embedded systems:** 23 Firefly.ino.
-- **Studio Experiences:** 24 Morpho.ux, 25 Owl.bi, 26 Chameleon.product, 27 Fox.fin, 28 Lynx.ai, 29 Squirrel.sheet, 30 Honeybee.auto, 31 Capybara.digital, 32 Otter.ops, 33 Penguin.money.
+- **Track 01 · Computational foundations:** 01 Octopus.alg (topological geometric art); 02 Nautilus.math (generative art); 03 Finch.stat (naturalist notebook); 04 Bison.sys (16-bit pixel art).
+- **Track 02 · Software engineering:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 09 Gecko.test (editorial lab illustration); 10 Heron.arch (blueprint, modular architecture); 11 Koala.app (modular mobile-interface shapes).
+- **Track 03 · Data and AI:** 12 Sepia.lab (retro-futuristic science); 13 Mole.sql (2D side view); 14 Beaver.flow (3D diorama); 15 Raccoon.ml (scientific collage); 16 Axolotl.dl (luminous networks, generative art); 17 Orca.ml (holographic maritime sci-fi); 18 Elephant.gov (living archive, knowledge maps).
+- **Track 04 · Infrastructure and security:** 19 Raven.sh (CRT retro computing); 20 Tern.net (geometric minimalism); 21 Mantis.sec (neon noir cyberpunk); 22 Falcon.cloud (futuristic floating islands).
+- **Track 05 · Electronics and embedded systems:** 23 Firefly.ino (electronic dioramas, organic neon).
+- **Studio Experiences:** 24 Morpho.ux (modular editorial illustration); 25 Owl.bi (editorial infographics); 26 Chameleon.product (editorial collage); 27 Fox.fin (financial editorial, miniature scenarios); 28 Lynx.ai (futuristic editorial studio); 29 Squirrel.sheet (editorial graph paper); 30 Honeybee.auto (hexagonal hive, flowcharts); 31 Capybara.digital (Brazilian cozy game); 32 Otter.ops (operations dioramas); 33 Penguin.money (editorial life sim).
 
 Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql and Morpho.ux (prototype, 4 missions). Nautilus.math, Finch.stat, Beaver.flow, Raven.sh, Tern.net and Mantis.sec already have a syllabus site. The others have only their design document for now.
 
