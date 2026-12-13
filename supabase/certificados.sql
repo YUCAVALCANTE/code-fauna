@@ -68,6 +68,7 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 8),
   ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores',   'Bison.sys · Computer architecture',         'progresso_sys',   'missoes', 'concluida', 12),
   ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 20),
+  ('money','PMN', 'Penguin.money · Educação financeira',      'Penguin.money · Personal finance',          'progresso_money', 'missoes', 'concluida', 8),
   ('fin', 'FFN', 'Fox.fin · Modelagem financeira',            'Fox.fin · Financial modelling',             'progresso_fin',   'missoes', 'concluida', 8)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;

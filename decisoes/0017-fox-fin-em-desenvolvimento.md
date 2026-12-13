@@ -1,4 +1,4 @@
-# 0016 · Fox.fin sai da fila de GDD e começa a ser desenvolvido
+# 0017 · Fox.fin sai da fila de GDD e começa a ser desenvolvido
 
 - **Data:** 13/12/2026
 - **Situação:** aprovada por Yury Cavalcante (pediu, em 13/12/2026, que o curso de finanças e Excel começasse a ser desenvolvido seguindo o prompt oficial de jogo novo, `docs/prompt-novo-jogo.md`)

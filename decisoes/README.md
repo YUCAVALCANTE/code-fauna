@@ -21,4 +21,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0013](0013-portfolio-oficial-cinco-trilhas.md) | Portfólio oficial: 33 jogos numerados, cinco trilhas e dez Studio Experiences | Aprovada |
 | [0014](0014-bison-sys-em-desenvolvimento.md) | Bison.sys sai da fila de GDD e entra no ar | Aprovada |
 | [0015](0015-octopus-alg-em-desenvolvimento.md) | Octopus.alg sai da fila de GDD e entra no ar | Aprovada |
-| [0016](0016-fox-fin-em-desenvolvimento.md) | Fox.fin sai da fila de GDD e começa a ser desenvolvido (MVP em dois lotes) | Aprovada |
+| [0016](0016-penguin-money-em-desenvolvimento.md) | Penguin.money sai da fila de GDD e entra em desenvolvimento | Aprovada |
+| [0017](0017-fox-fin-em-desenvolvimento.md) | Fox.fin sai da fila de GDD e começa a ser desenvolvido (MVP em dois lotes) | Aprovada |
