@@ -166,6 +166,7 @@ def futuro(g):
             <p class="slogan" lang="en">{slogan}</p>
             {T(rpt, ren, "p", "resumo")}
             {T(apt, aen, "p", "tags")}
+            <a class="ver-ementa" href="ementa/{slug}/">{T("Ver ementa", "See syllabus", "span")}<span class="so-leitor"> {name}</span> <span aria-hidden="true">→</span></a>
           </div>
         </li>'''
 
@@ -242,7 +243,7 @@ def stop(slugs, k, tid, conj=("ou", "or")):
         live = g[12] is not None
         st = (T("No ar · clique para jogar", "Live · click to play", "span", "tip-st live") if live
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
-              else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
+              else T("Futuro · ementa no ar", "Future · syllabus online", "span", "tip-st"))
         cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
         items.append(f'''<a class="stop{cls}" href="{g[12] if live else "#" + sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
@@ -489,7 +490,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=15">
+<link rel="stylesheet" href="css/code-fauna.css?v=16">
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
@@ -565,7 +566,8 @@ page = f'''<!doctype html>
         <div class="futuros-head">
           {T("O que vem aí", "What's coming", "p", "eyebrow")}
           {T("Próximos mundos", "Next worlds", "h3", "studio-title")}
-          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data e sem página.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date or page yet.", "p", "note")}
+          {T("A coleção está planejada com 33 jogos: 23 jogos principais e 10 Studio Experiences. Estes entram na fila aos poucos, ainda sem data, mas cada um já tem a ementa no ar.", "The collection is planned at 33 games: 23 core games and 10 Studio Experiences. These join the queue gradually, with no date yet, but each one already has its syllabus online.", "p", "note")}
+          <p class="note"><a href="ementa/">{T("Ver todas as ementas dos próximos jogos", "See every upcoming syllabus", "span")} <span aria-hidden="true">→</span></a></p>
         </div>
         {T("Jogos principais", "Core games", "h4", "futuros-grupo")}
         <ul class="futuros-lista">
