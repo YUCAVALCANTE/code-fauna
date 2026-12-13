@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera as gravuras pequenas dos jogos que já têm ementa no ar (Mole.sql, Beaver.flow, Raven.sh,
-Tern.net, Mantis.sec, Nautilus.math, Finch.stat e Octopus.alg), no mesmo espírito das gravuras de história natural do Coral.py,
+Tern.net, Mantis.sec e Finch.stat), no mesmo espírito das gravuras de história natural do Coral.py,
 do Silk.web, do Sepia.lab e do Hermit.rs: contorno a traço, hachura no lado da sombra, pontilhado e
 um chão ou galho gravado em creme. Cada bicho usa a paleta do próprio jogo.
 Desenhos originais, feitos por código para serem reproduzíveis.
@@ -295,68 +295,6 @@ def finch():
     return v.svg("8 64 322 168")
 
 
-def octopus():
-    random.seed(1758); P = "#fbeef3"; v = Gravura(P)
-    ROSA, ESCURO, TURQ, AMBAR = "#f08fb0", "#c9688c", "#3fb8af", "#f4b860"
-    v.chao(206, graos=100)
-    # rede de nós no fundo (o arquivo do Octo): pontos ligados por fios finos
-    nos = [(30, 60), (62, 34), (96, 58), (232, 40), (268, 66), (250, 104), (40, 112)]
-    for a, b in [(0, 1), (1, 2), (0, 6), (3, 4), (4, 5), (3, 5)]:
-        v.traco([nos[a], nos[b]], .6, P, .45, suave=False)
-    for c in nos:
-        v.g.append(f'<circle cx="{c[0]}" cy="{c[1]}" r="2.6" fill="none" stroke="{P}" stroke-width=".7" opacity=".6"/>')
-    for c, r in [((206, 30), 2.6), ((214, 16), 1.8), ((200, 8), 1.2)]:
-        v.g.append(f'<circle cx="{c[0]}" cy="{c[1]}" r="{r}" fill="none" stroke="{P}" stroke-width=".7" opacity=".6"/>')
-    # rocha com coral turquesa e uma chave âmbar no chão
-    v.forma([(214, 210), (226, 186), (252, 176), (280, 184), (292, 210)], "#5a4466", ang=10, sombra=.35, pont=40, traco=1.1)
-    for x0, h in [(246, 30), (262, 22), (232, 18)]:
-        v.traco([(x0, 182), (x0 - 3, 182 - h * .5), (x0 + 2, 182 - h)], 2.4, TURQ)
-        v.traco([(x0 - 2, 182 - h * .5), (x0 - 9, 182 - h * .75)], 1.6, TURQ)
-    v.forma(elipse((44, 204), 6, 6), AMBAR, sombra=.5, pont=8, traco=1)
-    v.forma([(49, 202), (70, 202), (70, 206), (49, 206)], AMBAR, sombra=.6, pont=4, traco=.9)
-    v.traco([(64, 206), (64, 210)], 1.4, INK, 1, suave=False); v.traco([(68, 206), (68, 211)], 1.4, INK, 1, suave=False)
-    v.ponto((44, 204), 1.8, INK)
-    # oito braços: fita afinando ao longo de uma curva, com ventosas
-    def braco(pts, w0, cor):
-        c = catmull(pts, 10, closed=False)
-        esq, dir_ = [], []
-        for i, q in enumerate(c):
-            a, b = c[max(i - 1, 0)], c[min(i + 1, len(c) - 1)]
-            dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy) or 1
-            w = w0 * (1 - i / len(c)) + .6
-            esq.append((q[0] - dy / n * w, q[1] + dx / n * w)); dir_.append((q[0] + dy / n * w, q[1] - dx / n * w))
-        v.forma(esq + dir_[::-1], cor, ang=30, sombra=.5, pont=18, traco=1)
-        for i in range(3, len(c) - 4, 5):
-            v.g.append(f'<circle cx="{esq[i][0]:.1f}" cy="{esq[i][1]:.1f}" r="{max(.6, w0 * (1 - i / len(c)) * .32):.1f}" fill="{P}" stroke="{INK}" stroke-width=".4"/>')
-    C = (150, 150)
-    caminhos = [
-        [(132, 150), (100, 168), (80, 196), (58, 194)],
-        [(140, 156), (124, 186), (112, 206), (92, 210)],
-        [(150, 158), (150, 190), (142, 208), (128, 214)],
-        [(160, 156), (176, 186), (196, 204), (212, 196)],
-        [(168, 150), (200, 160), (222, 150), (228, 132)],
-        [(126, 144), (96, 140), (78, 122), (84, 104)],
-    ]
-    for k, pts in enumerate(caminhos):
-        braco(pts, 7.5, ESCURO if k % 2 else "#d97b9c")
-    # manto (cabeça) do polvo
-    manto = [(118, 146), (112, 112), (124, 76), (150, 62), (178, 74), (190, 110), (184, 146), (150, 160)]
-    v.forma(manto, ROSA, ang=-30, sombra=.5, pont=90, traco=1.4)
-    for c, r in [((136, 92), 3), ((166, 86), 2.4), ((152, 76), 2), ((172, 112), 2.6), ((128, 120), 2.2)]:
-        v.forma(elipse(c, r, r * .8), ESCURO, traco=.5, hach=0, pont=3)
-    # dois braços da frente segurando uma pérola-nó
-    braco([(140, 150), (126, 172), (138, 186), (156, 180)], 6, "#e889aa")
-    braco([(162, 150), (180, 170), (170, 186), (158, 182)], 6, "#e889aa")
-    v.forma(elipse((157, 178), 6.5, 6.5), TURQ, sombra=.55, pont=10, traco=1.1)
-    v.ponto((155, 176), 1.4, P)
-    # olhos grandes e simpáticos
-    for x in (138, 164):
-        v.forma(elipse((x, 128), 8, 8.5), P, traco=1.1, hach=0, pont=0)
-        v.ponto((x + 1.5, 129), 4.2, INK); v.ponto((x + 3, 127), 1.3, P)
-    v.traco([(146, 142), (151, 145), (156, 142)], .9, INK, .9)
-    return v.svg("30 0 270 230")
-
-
 def squirrel():
     random.seed(2929); P = "#f4f0e2"; v = Gravura(P)
     RUIVO, ESCURO, AREIA, VERDE, AMBAR = "#c8693a", "#9e4b26", "#f6e3c4", "#3e7d5a", "#e6cf95"
@@ -409,7 +347,7 @@ def squirrel():
     return v.svg("30 0 270 230")
 
 
-ARTES = {"squirrel-sheet": squirrel, "octopus-alg": octopus, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "finch-stat": finch}
+ARTES = {"squirrel-sheet": squirrel, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "finch-stat": finch}
 
 if __name__ == "__main__":
     for slug, f in ARTES.items():
