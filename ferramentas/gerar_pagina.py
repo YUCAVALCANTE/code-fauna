@@ -72,6 +72,11 @@ STUDIO = [
      "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", "/morpho-ux/",
      "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
      "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
+    # nº 27 no portfólio oficial; desenvolvido a partir da decisão 0017
+    ("fox-fin", "Fox.fin", "#1f4d3f", "#e08a4e", "#f8f3e6", "Modelagem financeira e Excel", "Financial modelling and Excel",
+     "Model. Forecast. Decide.", "raposa", "fox", "Editorial financeiro", "Financial editorial", "/fox-fin/",
+     "No Instituto Meridian, você monta planilhas que se explicam com a raposa Fox: fórmulas auditáveis, juros compostos, VPL, TIR e inflação, até defender um modelo diante do comitê.",
+     "At the Meridian Institute, you build spreadsheets that explain themselves with Fox the fox: auditable formulas, compound interest, NPV, IRR and inflation, up to defending a model before the committee."),
 ]
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
@@ -148,10 +153,6 @@ FUTUROS = [
      "Organize. Calculate. Discover.", "esquilo", "squirrel",
      "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
      "Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems."),
-    ("fox-fin", "Fox.fin", "#2a1f1a", "#e67e3a", "#f7efe4", "Modelagem financeira e valuation", "Financial modeling and valuation",
-     "Model. Forecast. Decide.", "raposa", "fox",
-     "Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê.",
-     "Assumptions, statements, cash flow, DCF and scenarios, defending a financial model before a committee."),
 ]
 
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
@@ -195,7 +196,7 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
                "finch-stat": (322, 168), "bison-sys": (280, 150),
-               "octopus-alg": (270, 230)}.items():
+               "octopus-alg": (270, 230), "fox-fin": (420, 330)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -543,7 +544,7 @@ page = f'''<!doctype html>
         <div class="studio-head">
           {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
+          {T(f"Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. {NUM_PT[len(STUDIO)]} já {'está' if len(STUDIO) == 1 else 'estão'} no ar.", f"Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. {NUM_EN[len(STUDIO)]} {'is' if len(STUDIO) == 1 else 'are'} already live.", "p", "note")}
         </div>
 {chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
       </div>
