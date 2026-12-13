@@ -60,6 +60,11 @@ GAMES = [
      "Understand the machine.", "bisão", "bison", "Pixel Art 16-bit", "16-bit pixel art", "/bison-sys/",
      "Na Oficina Sílex, você reconstrói a máquina Sílex-8 com o bisão Bison: acende lâmpadas que contam em binário, monta portas lógicas, soma com fios e guarda bits na memória. Do zero, sem eletrônica.",
      "At the Sílex Workshop, you rebuild the Sílex-8 machine with Bison the bison: light lamps that count in binary, build logic gates, add with wires and store bits in memory. From zero, no electronics."),
+    # nº 01 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0015)
+    ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
+     "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
+     "No arquivo submerso do polvo Octo, você monta passos em ordem, conta quanto cada algoritmo trabalha, arruma gavetas e acha a chave certa com poucas tentativas. Do zero, sem programar.",
+     "In Octo the octopus's sunken archive, you put steps in order, count how much each algorithm works, tidy drawers and find the right key in a few tries. From zero, no coding."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -71,10 +76,6 @@ STUDIO = [
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
 FUTUROS = [
-    ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
-     "Many paths. Better solutions.", "polvo", "octopus",
-     "Do custo de cada passo a grafos e programação dinâmica, encontrando rotas melhores num labirinto submerso.",
-     "From the cost of each step to graphs and dynamic programming, finding better routes in a sunken maze."),
     ("ant-api", "Ant.api", "#2e2a1c", "#e7b04a", "#f6eedb", "Back-end e APIs", "Back-end and APIs",
      "Small requests. Powerful systems.", "formiga", "ant",
      "Requisições, contratos, validação, autenticação e filas, levando cada pedido da colônia até uma resposta confiável.",
@@ -193,7 +194,8 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 # Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
-               "finch-stat": (322, 168), "bison-sys": (280, 150)}.items():
+               "finch-stat": (322, 168), "bison-sys": (280, 150),
+               "octopus-alg": (270, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
