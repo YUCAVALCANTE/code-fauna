@@ -100,7 +100,7 @@ def pagina(f):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(titulo_pt)}</title>
 <meta name="description" content="{a(desc)}">
@@ -123,6 +123,7 @@ def pagina(f):
 <link rel="stylesheet" href="../../css/legal.css?v=1">
 <link rel="stylesheet" href="../../css/ementa.css?v=1">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body class="legal ementa-futura" style="--bg:{bg};--acc:{acc};--ink:{ink}" data-titulo-pt="{a(titulo_pt)}" data-titulo-en="{a(titulo_en)}">
 <a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -213,7 +214,7 @@ def indice(futuros):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{t_pt}</title>
 <meta name="description" content="Ementas dos {len(futuros)} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, arquitetura, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais.">
@@ -224,6 +225,7 @@ def indice(futuros):
 <link rel="stylesheet" href="../css/validar.css?v=2">
 <link rel="stylesheet" href="../css/legal.css?v=1">
 <link rel="stylesheet" href="../css/ementa.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body class="legal" data-titulo-pt="{t_pt}" data-titulo-en="{t_en}">
 <a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
