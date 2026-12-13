@@ -33,6 +33,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Sepia.lab | curso de lógica de programação grátis | introdução à ciência de dados grátis, aprender inteligência artificial do zero | Lógica de programação, dados e IA grátis, jogando · Sepia.lab |
 | Hermit.rs | curso de Rust grátis | aprender Rust do zero, Rust em português, jogo para aprender Rust | Curso de Rust grátis em português, jogando · Hermit.rs |
 | Morpho.ux | curso de UI UX grátis | aprender UX do zero, curso de design de interface gratuito, UX sem programar | Curso de UI e UX grátis, sem programar · Morpho.ux |
+| Fox.fin | curso de modelagem financeira grátis | curso de Excel financeiro grátis, VPL e TIR na prática, modelagem financeira do zero, valuation para iniciantes | Curso de modelagem financeira e Excel grátis · Fox.fin |
 | Mole.sql | curso de SQL grátis | aprender SQL do zero, banco de dados para iniciantes, jogo para aprender SQL | Curso de SQL grátis e jogando, do zero · Mole.sql |
 | Beaver.flow | curso de engenharia de dados grátis | pipeline de dados para iniciantes, ETL do zero | Engenharia de dados grátis, do zero · Beaver.flow |
 | Raven.sh | curso de Linux grátis | aprender Git do zero, terminal Linux para iniciantes, DevOps grátis | Curso de Linux e Git grátis, jogando · Raven.sh |

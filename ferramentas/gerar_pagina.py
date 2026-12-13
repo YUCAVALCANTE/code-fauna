@@ -72,6 +72,11 @@ STUDIO = [
      "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", "/morpho-ux/",
      "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
      "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
+    # nº 27 no portfólio oficial; desenvolvido a partir da decisão 0017
+    ("fox-fin", "Fox.fin", "#1f4d3f", "#e08a4e", "#f8f3e6", "Modelagem financeira e Excel", "Financial modelling and Excel",
+     "Model. Forecast. Decide.", "raposa", "fox", "Editorial financeiro", "Financial editorial", "/fox-fin/",
+     "No Instituto Meridian, você monta planilhas que se explicam com a raposa Fox: fórmulas auditáveis, juros compostos, VPL, TIR e inflação, até defender um modelo diante do comitê.",
+     "At the Meridian Institute, you build spreadsheets that explain themselves with Fox the fox: auditable formulas, compound interest, NPV, IRR and inflation, up to defending a model before the committee."),
     # nº 33 no portfólio oficial; desenvolvido a partir da decisão 0016
     ("penguin-money", "Penguin.money", "#14324a", "#e8a33d", "#eef5f8", "Educação financeira", "Financial literacy",
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
@@ -149,10 +154,6 @@ FUTUROS = [
      "Organize. Calculate. Discover.", "esquilo", "squirrel",
      "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
      "Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems."),
-    ("fox-fin", "Fox.fin", "#2a1f1a", "#e67e3a", "#f7efe4", "Modelagem financeira e valuation", "Financial modeling and valuation",
-     "Model. Forecast. Decide.", "raposa", "fox",
-     "Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê.",
-     "Assumptions, statements, cash flow, DCF and scenarios, defending a financial model before a committee."),
 ]
 
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
@@ -196,7 +197,7 @@ ART_TAM = {"sepia-lab": (400, 240), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (340, 230),
                "tern-net": (340, 230), "mantis-sec": (330, 230),
                "finch-stat": (340, 230), "bison-sys": (360, 250),
-               "penguin-money": (320, 280)}.items():
+               "fox-fin": (340, 260), "penguin-money": (320, 280)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
