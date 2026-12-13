@@ -212,10 +212,16 @@ Só quando o MVP estiver completo, no ar e verificado:
     EN em i18n.js (subir ?v=), URLs do jogo e das aulas no sitemap.xml.
 9.4 README do perfil (YUCAVALCANTE/YUCAVALCANTE, EN + pt-BR): linha do jogo na tabela da Code Fauna.
 9.5 Search Console: pedir indexação da URL do jogo.
-9.6 Se algum desses repositórios não estiver nesta conversa, peça à ramificação
+9.6 Saúde diária: o workflow "Saúde da coleção" do hub (.github/workflows/saude.yml, script
+    ferramentas/saude.py) confere todo dia cada jogo no ar (página e scripts abrem), os sites de
+    ementa, o sitemap e o banco, com 3 tentativas antes de acusar erro. O jogo entra sozinho pela
+    lista do gerador (passo 9.1); não crie checagem diária própria no repositório do jogo. Depois do
+    lançamento, rode o workflow à mão (Actions → Saúde da coleção → Run workflow) e confira que o
+    jogo aparece verde no resumo.
+9.7 Se algum desses repositórios não estiver nesta conversa, peça à ramificação
     "Organizar o GitHub sob a Code Fauna" e acompanhe até o merge.
-Pronto quando: o cartão "Jogar" abre o jogo, as contagens batem nos três lugares e as URLs estão
-no sitemap.
+Pronto quando: o cartão "Jogar" abre o jogo, as contagens batem nos três lugares, as URLs estão
+no sitemap e o jogo aparece verde na "Saúde da coleção".
 
 ========================================================================
 10. ENTREGA
