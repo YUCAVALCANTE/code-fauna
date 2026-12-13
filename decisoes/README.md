@@ -22,4 +22,7 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0014](0014-bison-sys-em-desenvolvimento.md) | Bison.sys sai da fila de GDD e entra no ar | Aprovada |
 | [0015](0015-octopus-alg-em-desenvolvimento.md) | Octopus.alg sai da fila de GDD e entra no ar | Aprovada |
 | [0016](0016-penguin-money-em-desenvolvimento.md) | Penguin.money sai da fila de GDD e entra em desenvolvimento | Aprovada |
-| [0017](0017-squirrel-sheet-em-desenvolvimento.md) | Squirrel.sheet sai da fila de GDD e entra no ar | Aprovada |
+| [0017](0017-fox-fin-em-desenvolvimento.md) | Fox.fin sai da fila de GDD e começa a ser desenvolvido (MVP em dois lotes) | Aprovada |
+| [0019](0019-ementas-dos-jogos-futuros.md) | Ementa pública para os jogos que ainda só têm GDD | Aprovada |
+| [0020](0020-contagem-de-visitas.md) | Contagem anônima de visitas com GoatCounter | Aprovada |
+| [0021](0021-squirrel-sheet-em-desenvolvimento.md) | Squirrel.sheet sai da fila de GDD e entra no ar | Aprovada |

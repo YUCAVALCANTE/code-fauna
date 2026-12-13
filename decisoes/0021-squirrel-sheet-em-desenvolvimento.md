@@ -1,4 +1,4 @@
-# 0017 · Squirrel.sheet sai da fila de GDD e entra no ar
+# 0021 · Squirrel.sheet sai da fila de GDD e entra no ar
 
 - **Data:** 13/12/2026
 - **Situação:** aprovada por Yury Cavalcante (pediu, em 13/12/2026, para iniciar o desenvolvimento do curso de Excel seguindo o prompt oficial de jogo novo, `docs/prompt-novo-jogo.md`)

@@ -1,0 +1,61 @@
+/* Code Fauna · ementas dos jogos que ainda só têm GDD (decisão 0019).
+   Usa as variáveis de code-fauna.css e o layout de validar.css + legal.css.
+   Cada página traz a paleta do próprio jogo em --bg, --acc e --ink (as mesmas do cartão em "O que vem aí"). */
+
+/* topo: "< Code Fauna" à esquerda, antes da marca (padrão de todos os cursos) */
+.e-topo { gap: 14px; }
+.voltar-cf { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .88rem; font-weight: 600; text-decoration: none; color: var(--cream); white-space: nowrap; }
+.voltar-cf:hover { border-color: var(--cream-2); }
+.e-marca { display: flex; align-items: center; gap: 10px; margin-right: auto; font-family: var(--serif); font-size: 1.2rem; min-width: 0; }
+.e-marca img { border-radius: 9px; flex: none; }
+.e-marca span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.e-topo > .lang { flex: none; }
+.e-topo > .voltar-cf + .lang { margin-left: auto; }
+
+/* capa com as cores do jogo */
+.e-capa { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); color: var(--ink); border-radius: 26px; padding: 30px 30px 28px; margin-bottom: 26px; }
+.e-capa::after { content: ""; position: absolute; right: -80px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; background: var(--acc); opacity: .14; z-index: -1; }
+.e-capa .l-sobre { color: var(--ink); opacity: .8; margin-top: 18px; }
+.e-capa .l-titulo { color: var(--ink); overflow-wrap: anywhere; }
+.e-selo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.e-breve { border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; letter-spacing: .08em; }
+.e-icone { width: 72px; height: 72px; border-radius: 18px; margin-top: 22px; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+.e-slogan { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--acc); }
+.e-area { margin: 14px 0 0; font-size: .92rem; color: var(--ink); opacity: .85; }
+.e-main .e-lead { font-size: 1.15rem; color: var(--cream); margin: 0 0 6px; }
+.e-aviso { border-left: 4px solid var(--gold); }
+
+/* lista de mundos */
+.e-mundos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.l-main .e-mundos li + li { margin-top: 0; }
+.e-mundos li { display: flex; gap: 16px; align-items: flex-start; background: var(--moss); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+.e-mundos .m-n { flex: none; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; color: var(--gold); min-width: 2ch; }
+.l-main .e-mundos h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.2rem; color: var(--cream); }
+.e-mundos p { margin: 2px 0 0; }
+.l-main .e-mundos .m-missao { font-size: .9rem; color: var(--muted); }
+.e-mundos .m-missao span { color: var(--cream-2); font-weight: 600; }
+.ciclo { padding-left: 1.3em; }
+.ciclo b { color: var(--cream); font-weight: 600; }
+.l-main .e-fonte { margin-top: 40px; font-size: .88rem; color: var(--muted); }
+
+/* índice /ementa/ */
+.e-lista { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.l-main .e-lista li + li { margin-top: 0; }
+.e-lista a { display: flex; gap: 12px; align-items: center; min-height: 72px; padding: 14px; border-radius: 16px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.l-main .e-lista a { color: var(--ink); }
+.e-lista a:hover { box-shadow: 0 0 0 2px var(--acc); }
+.e-lista img { flex: none; border-radius: 11px; }
+.e-lista span { display: flex; flex-direction: column; min-width: 0; }
+.e-lista small { font-size: .72rem; letter-spacing: .12em; opacity: .8; }
+.e-lista b { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; overflow-wrap: anywhere; }
+.e-lista .i-area { font-size: .85rem; opacity: .85; }
+
+@media (max-width: 560px) {
+  .voltar-cf .voltar-txt { display: none; }
+  .voltar-cf { padding: 6px 12px; }
+  .e-capa { padding: 22px 20px; border-radius: 20px; }
+  .e-mundos li { padding: 12px 14px; gap: 12px; }
+  .e-lista { grid-template-columns: 1fr; }
+}
+.e-indice .l-titulo { margin-bottom: 18px; }
