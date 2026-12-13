@@ -144,32 +144,70 @@ Igual à auditoria do Silk.web (veja silk-web/ACESSIBILIDADE.md e testes/acessib
 6.4 Um teste de ponta a ponta (Playwright) joga TODAS as missões do MVP no CI.
 6.5 O CI roda tudo isso a cada push e PR; PR só entra com zero problemas.
 Pronto quando: o job do CI mostra 0 problemas do axe em todas as telas nos dois tamanhos.
+(O teste automático não substitui a auditoria de UI/UX do passo 7: faça as duas.)
 
 ========================================================================
-7. SEO (CADA JOGO TEM QUE APARECER SOZINHO NO GOOGLE)
+7. AUDITORIA COMPLETA DE UI/UX (SEMPRE, ANTES DE CADA PR GRANDE)
+========================================================================
+Além do teste automático do passo 6, faça SEMPRE uma auditoria completa de UI/UX, olhando as telas
+de verdade (screenshots no computador 1280x900 e no celular 390x844, em PT e EN, com e sem
+"reduzir movimento"). Ela é obrigatória antes do PR do MVP e de cada PR que mude telas.
+7.1 Sensação de app, igual ao Coral.py e ao Silk.web:
+    - no celular, ocupa a tela inteira (100dvh, sem barra branca, safe-area respeitada) e quase
+      não rola: capa, mapa e cada passo da lição cabem na tela;
+    - botão principal fixo embaixo, sempre ao alcance do polegar, com o mesmo lugar e o mesmo
+      nome em todas as telas ("Continuar", "Verificar");
+    - transições curtas entre telas (entrar, sair, abrir lição), sem pulos de layout;
+    - retorno visual e sonoro imediato a cada ação (acerto, erro, conclusão), com o mascote
+      animado reagindo;
+    - nada de cara de página de texto ou de ementa dentro do jogo.
+7.2 Heurísticas de Nielsen, tela por tela: estado do sistema visível (progresso, XP, onde estou),
+    linguagem do aluno, controle e saída fácil (✕, voltar, desfazer), consistência, prevenção de
+    erro, reconhecer em vez de lembrar, eficiência, estética enxuta, mensagens de erro que dizem o
+    que fazer e ajuda à mão (dicas em degraus).
+7.3 Hierarquia e leitura: um objetivo claro por tela, título → explicação → ação; tamanho de texto
+    ≥ 16 px no corpo; linhas curtas; contraste ≥ 4,5:1; espaçamento consistente (escala de 4/8 px).
+7.4 Consistência visual: as mesmas cores, raios, sombras, ícones e componentes em todas as telas;
+    botões primário/secundário/fantasma com o mesmo padrão; identidade do GDD respeitada.
+7.5 Estados de cada componente: normal, hover, foco, pressionado, desativado, carregando, vazio,
+    erro e sucesso; sem tela em branco enquanto carrega; mensagens para offline e para falha de login.
+7.6 Toque e gestos: alvos ≥ 44 px no celular (o mínimo do CI é 24 px), espaço entre alvos, nada
+    que dependa de hover, teclado virtual que não cobre o campo nem o botão.
+7.7 Fluxos completos sem travar: primeira visita, voltar no dia seguinte (Continuar), errar e pedir
+    dica, terminar um mundo, trocar idioma no meio, entrar e sair da conta, apagar progresso.
+7.8 Textos (UX writing): curtos, na voz do mascote, sem jargão antes da hora, botões com verbo,
+    PT e EN do mesmo tamanho aproximado (nada estourando no EN).
+7.9 Relatório: AUDITORIA-UIUX.md no repositório do jogo com como foi feita, as telas e tamanhos,
+    cada problema encontrado (gravidade alta/média/baixa), o que foi corrigido com prints de antes e
+    depois, e o que ficou para depois e por quê. Corrija tudo de gravidade alta e média ANTES do PR.
+Pronto quando: AUDITORIA-UIUX.md está no repositório, sem pendência alta ou média, e os prints de
+capa, mapa, lição, retorno de erro/acerto e comemoração estão no chat, no computador e no celular.
+
+========================================================================
+8. SEO (CADA JOGO TEM QUE APARECER SOZINHO NO GOOGLE)
 ========================================================================
 Siga docs/seo-dos-jogos.md do hub.
-7.1 Título com a busca principal do assunto (até ~60 caracteres, nome do jogo no fim) e descrição
+8.1 Título com a busca principal do assunto (até ~60 caracteres, nome do jogo no fim) e descrição
     até ~155 caracteres com "grátis", "do zero" e o que a pessoa vai conseguir fazer. Se o jogo
     ainda não está na tabela de buscas-alvo, acrescente a linha no doc do hub.
-7.2 Texto de verdade no HTML antes do JavaScript: <h1>, parágrafo, lista dos mundos, para quem é.
+8.2 Texto de verdade no HTML antes do JavaScript: <h1>, parágrafo, lista dos mundos, para quem é.
     Esse bloco é GERADO a partir do conteúdo (ferramentas/gerar_*), nunca editado à mão, e o CI
     confere com --conferir/--verificar.
-7.3 JSON-LD Course (preço zero, idiomas, nível, módulos) gerado do mesmo conteúdo.
-7.4 Canonical https://yucavalcante.com/<slug>/, og:image 1200x630 própria, twitter:card
+8.3 JSON-LD Course (preço zero, idiomas, nível, módulos) gerado do mesmo conteúdo.
+8.4 Canonical https://yucavalcante.com/<slug>/, og:image 1200x630 própria, twitter:card
     summary_large_image.
-7.5 Uma página de aula por lição/missão em /<slug>/aulas/<slug-da-aula>/ (gerada), com título
+8.5 Uma página de aula por lição/missão em /<slug>/aulas/<slug-da-aula>/ (gerada), com título
     "<Conceito>: aula grátis com exercícios", texto do conceito e botão "Jogar esta aula".
-7.6 O gerador imprime a lista de URLs para o sitemap.xml do repositório yucavalcante.github.io
+8.6 O gerador imprime a lista de URLs para o sitemap.xml do repositório yucavalcante.github.io
     (o único sitemap do domínio).
 Pronto quando: o CI confere que o HTML e as aulas estão em dia com o conteúdo.
 
 ========================================================================
-8. CONTA, SUPABASE E CERTIFICADO
+9. CONTA, SUPABASE E CERTIFICADO
 ========================================================================
 Projeto Supabase único (mssudkzjvzbbdnlwnxso). Base técnica: copie conta/certificado/métricas do
 Finch.stat ou do Mole.sql.
-8.1 supabase/esquema.sql no repo do jogo, que pode rodar várias vezes sem apagar nada:
+9.1 supabase/esquema.sql no repo do jogo, que pode rodar várias vezes sem apagar nada:
     - tabela public.progresso_<x> (user_id, dados jsonb, atualizado), check de tamanho, RLS
       (cada um lê e grava só o seu) e GRANT explícito para authenticated (o projeto não dá grant
       automático a tabela nova);
@@ -180,55 +218,56 @@ Finch.stat ou do Mole.sql.
       (on conflict do update);
     - user_id references auth.users on delete cascade (o botão "Apagar minha conta" apaga o
       usuário e o progresso vai junto).
-8.2 O progresso guarda as missões como objeto { id: { concluida: true, ... } } (é o que a regra
+9.2 O progresso guarda as missões como objeto { id: { concluida: true, ... } } (é o que a regra
     do certificado lê). O gerador de missões confere no CI que minimo = nº de missões.
-8.3 Login Google/GitHub (esconder o botão de provedor desligado), redirectTo = location.origin
+9.3 Login Google/GitHub (esconder o botão de provedor desligado), redirectTo = location.origin
     + caminho do jogo; sincroniza o localStorage com a conta.
-8.4 Métricas anônimas com jogo '<x>' na tabela eventos (nunca o que a pessoa digitou).
-8.5 Certificado: carregar /code-fauna/js/vendor/qrcode.js e /code-fauna/js/certificado.js;
+9.4 Métricas anônimas com jogo '<x>' na tabela eventos (nunca o que a pessoa digitou).
+9.5 Certificado: carregar /code-fauna/js/vendor/qrcode.js e /code-fauna/js/certificado.js;
     emitir só logado e com o curso concluído; mostrar nome, curso, carga horária, código
     CF-<SIGLA>-XXXX-XXXX e QR do validador; sem login, certificado local sem código, com aviso.
     Teste com Supabase falso no CI.
-8.6 No hub: CARGA['<x>'] em js/certificado.js (≈30 min por missão ou 2 min por lição +
+9.6 No hub: CARGA['<x>'] em js/certificado.js (≈30 min por missão ou 2 min por lição +
     1 por cartão + 2 por exercício) e linha na tabela de docs/certificados.md.
-8.7 Atualizar /mnt/project-files/code-fauna-hub/supabase/code-fauna-tudo.sql (tabela, checks,
+9.7 Atualizar /mnt/project-files/code-fauna-hub/supabase/code-fauna-tudo.sql (tabela, checks,
     insert do certificado) e testar num Postgres limpo.
-8.8 No Supabase (pelo Chrome, se liberado; senão me passe o passo a passo): rodar
+9.8 No Supabase (pelo Chrome, se liberado; senão me passe o passo a passo): rodar
     supabase/esquema.sql e adicionar a Redirect URL https://yucavalcante.com/<slug>/** em
     Authentication → URL Configuration. Testar login real, gravação e emissão.
 Pronto quando: login no ar volta para o jogo, o progresso grava, e um código emitido valida em
 yucavalcante.com/code-fauna/validar/.
 
 ========================================================================
-9. LANÇAMENTO: HUB, SITE, PERFIL, PRIVACIDADE
+10. LANÇAMENTO: HUB, SITE, PERFIL, PRIVACIDADE
 ========================================================================
 Só quando o MVP estiver completo, no ar e verificado:
-9.1 Hub (code-fauna): em ferramentas/gerar_pagina.py, tirar o jogo de FUTUROS/EMENTA, preencher o
+10.1 Hub (code-fauna): em ferramentas/gerar_pagina.py, tirar o jogo de FUTUROS/EMENTA, preencher o
     link (cartão "Jogar" apontando para a raiz /<slug>/), pôster grande com o Nº do portfólio,
     destaque na trilha, contagens ("N no ar", "N com ementa"); rodar o gerador e commitar o
     index.html. Ícone em img/jogos/<slug>.svg.
-9.2 Privacidade do hub: atualizar a tabela "o que cada jogo usa" (login, métricas, armazenamento).
-9.3 Site yucavalcante.github.io: item no bloco #code-fauna com "Jogar", selos de contagem, textos
+10.2 Privacidade do hub: atualizar a tabela "o que cada jogo usa" (login, métricas, armazenamento).
+10.3 Site yucavalcante.github.io: item no bloco #code-fauna com "Jogar", selos de contagem, textos
     EN em i18n.js (subir ?v=), URLs do jogo e das aulas no sitemap.xml.
-9.4 README do perfil (YUCAVALCANTE/YUCAVALCANTE, EN + pt-BR): linha do jogo na tabela da Code Fauna.
-9.5 Search Console: pedir indexação da URL do jogo.
-9.6 Saúde diária: o workflow "Saúde da coleção" do hub (.github/workflows/saude.yml, script
+10.4 README do perfil (YUCAVALCANTE/YUCAVALCANTE, EN + pt-BR): linha do jogo na tabela da Code Fauna.
+10.5 Search Console: pedir indexação da URL do jogo.
+10.6 Saúde diária: o workflow "Saúde da coleção" do hub (.github/workflows/saude.yml, script
     ferramentas/saude.py) confere todo dia cada jogo no ar (página e scripts abrem), os sites de
     ementa, o sitemap e o banco, com 3 tentativas antes de acusar erro. O jogo entra sozinho pela
-    lista do gerador (passo 9.1); não crie checagem diária própria no repositório do jogo. Depois do
+    lista do gerador (passo 10.1); não crie checagem diária própria no repositório do jogo. Depois do
     lançamento, rode o workflow à mão (Actions → Saúde da coleção → Run workflow) e confira que o
     jogo aparece verde no resumo.
-9.7 Se algum desses repositórios não estiver nesta conversa, peça à ramificação
+10.7 Se algum desses repositórios não estiver nesta conversa, peça à ramificação
     "Organizar o GitHub sob a Code Fauna" e acompanhe até o merge.
 Pronto quando: o cartão "Jogar" abre o jogo, as contagens batem nos três lugares, as URLs estão
 no sitemap e o jogo aparece verde na "Saúde da coleção".
 
 ========================================================================
-10. ENTREGA
+11. ENTREGA
 ========================================================================
 - Um PR por etapa grande (ex.: site-inicial, mvp-jogavel, mascote-animado, conta-e-certificado,
   lancamento), cada um com descrição completa e prints.
 - Prévias (prints, bundle) em /mnt/project-files/<slug>/.
+- Auditorias em dia no repositório: ACESSIBILIDADE.md (passo 6) e AUDITORIA-UIUX.md (passo 7).
 - Memória do projeto atualizada (<slug>.md e o índice MEMORY.md).
 - Resumo final no chat: o que está no ar, links dos PRs, o que ficou para mim (SQL, Redirect URL,
   Pages, apagar rodapé dos PRs) e próximos mundos sugeridos.
