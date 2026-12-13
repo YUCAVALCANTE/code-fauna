@@ -27,13 +27,19 @@ create table if not exists public.certificado_cursos (
   curso_en  text not null,
   tabela    text not null check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs',
                                             'progresso_sql', 'progresso_flow', 'progresso_sec', 'progresso_net',
-                                            'progresso_sh', 'progresso_math', 'progresso_ux')),
+                                            'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
   horas     int  check (horas > 0),
   ativo     boolean not null default true
 );
+-- O check acima só vale na criação da tabela. Para bancos que já têm a tabela, recria o check com a lista atual
+-- (a lista é uma trava de segurança: emitir_certificado só lê destas tabelas).
+alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
+alter table public.certificado_cursos add constraint certificado_cursos_tabela_check
+  check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
+                    'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat'));
 alter table public.certificado_cursos enable row level security;
 drop policy if exists "ler cursos" on public.certificado_cursos;
 create policy "ler cursos" on public.certificado_cursos for select to anon, authenticated using (true);
