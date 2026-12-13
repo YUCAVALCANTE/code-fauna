@@ -398,7 +398,59 @@ def octopus():
     return v.svg("30 0 270 230")
 
 
-ARTES = {"octopus-alg": octopus, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "nautilus-math": nautilus, "finch-stat": finch}
+def squirrel():
+    random.seed(2929); P = "#f4f0e2"; v = Gravura(P)
+    RUIVO, ESCURO, AREIA, VERDE, AMBAR = "#c8693a", "#9e4b26", "#f6e3c4", "#3e7d5a", "#e6cf95"
+    v.chao(208, graos=90)
+    # papel quadriculado ao fundo (a planilha do armazém), com uma célula selecionada
+    for x in range(40, 300, 22):
+        v.traco([(x, 14), (x, 196)], .5, P, .28, suave=False)
+    for y in range(14, 200, 16):
+        v.traco([(36, y), (296, y)], .5, P, .28, suave=False)
+    v.g.append(f'<rect x="238" y="46" width="22" height="16" fill="none" stroke="{AMBAR}" stroke-width="1.6"/>')
+    # bolota no chão
+    v.forma(elipse((262, 200), 8, 9), "#a9773f", sombra=.5, pont=12, traco=1)
+    v.forma([(252, 194), (272, 194), (270, 188), (254, 188)], "#6e4a24", sombra=.4, pont=8, traco=1)
+    v.traco([(262, 188), (264, 182)], 1.2)
+    # cauda grande em S atrás do corpo
+    cauda = [(176, 200), (214, 186), (232, 150), (224, 104), (200, 72), (178, 70), (186, 96), (206, 126), (200, 160), (176, 180)]
+    v.forma(cauda, RUIVO, ang=40, sombra=.42, pont=80, traco=1.3, lado=0)
+    v.traco([(196, 90), (212, 116), (214, 150), (198, 178)], .9, ESCURO, .7)
+    # corpo sentado e barriga clara
+    v.sombra(150, 206, 40)
+    corpo = [(124, 204), (114, 172), (122, 140), (150, 128), (178, 140), (186, 172), (176, 204)]
+    v.forma(corpo, RUIVO, ang=-30, sombra=.5, pont=60, traco=1.3)
+    v.forma([(134, 200), (130, 170), (150, 150), (170, 170), (166, 200)], AREIA, traco=.9, hach=.3, sombra=.65, pont=12)
+    # pés
+    for x in (134, 166):
+        v.forma(elipse((x, 205), 11, 5), ESCURO, traco=1, hach=0, pont=4)
+    # prancheta com uma planilha pequena nas patas
+    v.forma([(130, 150), (170, 150), (172, 186), (128, 186)], "#fbfaf4", traco=1.2, hach=0, pont=0)
+    v.forma([(144, 146), (156, 146), (156, 152), (144, 152)], VERDE, traco=.8, hach=0, pont=0)
+    for x in (141, 152, 163):
+        v.traco([(x, 156), (x, 182)], .6, VERDE, .9, suave=False)
+    for y in (162, 170, 178):
+        v.traco([(132, y), (168, y)], .6, VERDE, .9, suave=False)
+    v.g.append(f'<rect x="152" y="162" width="11" height="8" fill="{VERDE}" opacity=".8"/>')
+    for x in (128, 172):
+        v.forma(elipse((x, 168), 6, 8), RUIVO, traco=1, hach=0, pont=4)
+    # cabeça, orelhas com tufo, focinho claro
+    for pts in ([(126, 98), (120, 64), (140, 86)], [(174, 98), (180, 64), (160, 86)]):
+        v.forma(pts, RUIVO, traco=1.1, hach=.3, pont=6)
+    v.traco([(120, 64), (116, 54)], 1.4, ESCURO); v.traco([(180, 64), (184, 54)], 1.4, ESCURO)
+    cabeca = elipse((150, 108), 30, 26)
+    v.forma(cabeca, RUIVO, ang=-30, sombra=.55, pont=40, traco=1.3)
+    v.forma(elipse((150, 120), 17, 12), AREIA, traco=.8, hach=0, pont=4)
+    for x in (139, 161):
+        v.forma(elipse((x, 104), 6.5, 7), P, traco=1, hach=0, pont=0)
+        v.ponto((x + 1, 105), 3.6, INK); v.ponto((x + 2.2, 103.4), 1.1, P)
+    v.ponto((150, 115), 2.4, INK)
+    v.traco([(145, 120), (150, 123), (155, 120)], .9, INK, .9)
+    v.g.append(f'<rect x="147.6" y="122" width="4.8" height="4" fill="{P}" stroke="{INK}" stroke-width=".5"/>')
+    return v.svg("30 0 270 230")
+
+
+ARTES = {"squirrel-sheet": squirrel, "octopus-alg": octopus, "mole-sql": mole, "beaver-flow": beaver, "raven-sh": raven, "tern-net": tern, "mantis-sec": mantis, "nautilus-math": nautilus, "finch-stat": finch}
 
 if __name__ == "__main__":
     for slug, f in ARTES.items():

@@ -34,7 +34,7 @@
 | [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · ainda sem desenvolvimento |
 | [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · ainda sem desenvolvimento |
 | [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · ainda sem desenvolvimento |
-| [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · ainda sem desenvolvimento |
+| [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · no ar ([repositório](https://github.com/YUCAVALCANTE/squirrel-sheet), mundos detalhados na [ementa](https://yucavalcante.com/squirrel-sheet/ementa/)) |
 | [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |
 | [Certificados](certificados.md) | Certificado com código de validação e QR: regras, validador e como integrar cada jogo |

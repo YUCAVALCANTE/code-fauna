@@ -49,6 +49,7 @@ Já cadastrados:
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 6 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 | `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
+| `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
@@ -133,6 +134,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Nautilus.math (`math`) | 6 missões do MVP (lição, previsão, laboratório e transferência), cerca de 30 min cada | **3 horas** |
 | Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
 | Penguin.money (`money`) | 8 missões dos mundos 01 a 04 (lição, previsão, laboratório e caso novo), cerca de 30 min cada | **4 horas** |
+| Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 

@@ -72,6 +72,11 @@ STUDIO = [
      "Design interfaces. Test experiences.", "borboleta-azul", "blue morpho butterfly", "Ilustração editorial modular", "Modular editorial illustration", "/morpho-ux/",
      "No Atelier Iris, você investiga necessidades, desenha interfaces, testa protótipos e melhora a experiência com base em evidências. Sem exigir código.",
      "At Atelier Iris, you research needs, design interfaces, test prototypes and improve the experience based on evidence. No code required."),
+    # nº 29 no portfólio oficial; desenvolvido como Studio (decisão 0017)
+    ("squirrel-sheet", "Squirrel.sheet", "#23412f", "#e8875a", "#f6f0e1", "Planilhas (Excel e Google Planilhas)", "Spreadsheets (Excel and Google Sheets)",
+     "Organize. Calculate. Discover.", "esquilo", "squirrel", "Papel quadriculado editorial", "Editorial graph paper", "/squirrel-sheet/",
+     "No armazém da esquilo Hazel, você monta planilhas de verdade: fórmulas que se atualizam sozinhas, o cifrão que segura uma célula, SOMA, MÉDIA, SE e os erros que a planilha usa para avisar. Do zero, para Excel e Google Planilhas.",
+     "In Hazel the squirrel's storehouse, you build real spreadsheets: formulas that update themselves, the dollar sign that locks a cell, SUM, AVERAGE, IF and the errors a sheet uses to warn you. From zero, for Excel and Google Sheets."),
 ]
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
@@ -144,10 +149,6 @@ FUTUROS = [
      "Understand money. Build your future.", "pinguim", "penguin",
      "Orçamento, juros, crédito, investimentos e aposentadoria, tomando decisões ao longo das etapas da vida.",
      "Budgeting, interest, credit, investing and retirement, making decisions through the stages of life."),
-    ("squirrel-sheet", "Squirrel.sheet", "#24352a", "#e6cf95", "#f4f0e2", "Planilhas", "Spreadsheets",
-     "Organize. Calculate. Discover.", "esquilo", "squirrel",
-     "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
-     "Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems."),
     ("fox-fin", "Fox.fin", "#2a1f1a", "#e67e3a", "#f7efe4", "Modelagem financeira e valuation", "Financial modeling and valuation",
      "Model. Forecast. Decide.", "raposa", "fox",
      "Premissas, demonstrações, fluxo de caixa, DCF e cenários, defendendo um modelo financeiro diante de um comitê.",
@@ -155,7 +156,7 @@ FUTUROS = [
 ]
 
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
+FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
 def futuro(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
@@ -195,7 +196,7 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190), "nautilus-math": (250, 210),
                "finch-stat": (322, 168), "bison-sys": (280, 150),
-               "octopus-alg": (270, 230)}.items():
+               "octopus-alg": (270, 230), "squirrel-sheet": (270, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -543,7 +544,7 @@ page = f'''<!doctype html>
         <div class="studio-head">
           {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
           {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T("Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. A primeira já está no ar.", "Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. The first one is already live.", "p", "note")}
+          {T(f"Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. {({1: 'Uma', 2: 'Duas'}).get(len(LIVE_STUDIO), NUM_PT[len(LIVE_STUDIO)])} já {'estão' if len(LIVE_STUDIO) > 1 else 'está'} no ar.", f"Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. {NUM_EN[len(LIVE_STUDIO)]} {'are' if len(LIVE_STUDIO) > 1 else 'is'} already live.", "p", "note")}
         </div>
 {chr(10).join(poster(0, g, True, True, no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO)}
       </div>

@@ -40,6 +40,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Mantis.sec | curso de segurança da informação grátis | cibersegurança para iniciantes, segurança defensiva do zero | Curso de cibersegurança grátis, do zero · Mantis.sec |
 | Nautilus.math | matemática para programação grátis | matemática computacional, álgebra linear para programadores | Matemática para programação grátis · Nautilus.math |
 | Finch.stat | curso de estatística grátis | estatística do zero, estatística para ciência de dados, probabilidade e inferência para iniciantes | Curso de estatística grátis, do zero · Finch.stat |
+| Squirrel.sheet | curso de Excel grátis | aprender Excel do zero, fórmulas do Excel, PROCV e SE, Google Planilhas para iniciantes | Curso de Excel grátis do zero · Squirrel.sheet |
 
 Os títulos em inglês seguem a mesma ideia ("Free Python course, learn by playing · Coral.py") na versão EN, quando houver URL própria para ela.
 
