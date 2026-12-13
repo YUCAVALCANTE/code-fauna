@@ -2,127 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Ementa do curso de Automação de processos · Honeybee.auto (em breve)</title>
-<meta name="description" content="Ementa do Honeybee.auto, curso grátis de automação de processos da Code Fauna, em breve: 12 mundos, do Process ao Control. Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.">
-<meta name="theme-color" content="#2a2622">
-<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/honeybee-auto/">
-<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/honeybee-auto/">
-<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/honeybee-auto/#en">
-<link rel="icon" href="../../img/jogos/futuros/honeybee-auto.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Code Fauna">
-<meta property="og:title" content="Honeybee.auto · Work smarter, together.">
-<meta property="og:description" content="Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.">
-<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/honeybee-auto/">
-<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
-<link rel="stylesheet" href="../../css/validar.css?v=2">
-<link rel="stylesheet" href="../../css/legal.css?v=1">
-<link rel="stylesheet" href="../../css/ementa.css?v=1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Honeybee.auto: Automação de processos", "description": "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.", "url": "https://yucavalcante.com/code-fauna/ementa/honeybee-auto/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["Mapear e simplificar processos", "Eventos e gatilhos", "Ações e parâmetros", "Regras e ramificações", "Mapeamento de dados", "APIs e webhooks", "Falhas, repetição e idempotência", "Automação de interface e limites", "Comparar plataformas", "IA com aprovação humana", "ROI, tempo e qualidade", "Permissões, logs e manutenção"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Process", "description": "Mapear e simplificar processos"}, {"@type": "Syllabus", "name": "Trigger", "description": "Eventos e gatilhos"}, {"@type": "Syllabus", "name": "Actions", "description": "Ações e parâmetros"}, {"@type": "Syllabus", "name": "Conditions", "description": "Regras e ramificações"}, {"@type": "Syllabus", "name": "Transform", "description": "Mapeamento de dados"}, {"@type": "Syllabus", "name": "Connect", "description": "APIs e webhooks"}, {"@type": "Syllabus", "name": "Retry", "description": "Falhas, repetição e idempotência"}, {"@type": "Syllabus", "name": "RPA", "description": "Automação de interface e limites"}, {"@type": "Syllabus", "name": "LowCode", "description": "Comparar plataformas"}, {"@type": "Syllabus", "name": "Agents", "description": "IA com aprovação humana"}, {"@type": "Syllabus", "name": "Measure", "description": "ROI, tempo e qualidade"}, {"@type": "Syllabus", "name": "Control", "description": "Permissões, logs e manutenção"}]}</script>
-<script src="/code-fauna/js/medicao.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ementa do Honeybee.auto · Code Fauna</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://yucavalcante.com/honeybee-auto/">
+<meta http-equiv="refresh" content="0; url=/honeybee-auto/">
 </head>
-<body class="legal ementa-futura" style="--bg:#2a2622;--acc:#f2b233;--ink:#f7efdf" data-titulo-pt="Ementa do curso de Automação de processos · Honeybee.auto (em breve)" data-titulo-en="Process automation course syllabus · Honeybee.auto (coming soon)">
-<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
-<header class="v-topo wrap e-topo">
-  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
-  <span class="e-marca"><img src="../../img/jogos/futuros/honeybee-auto.svg" alt="" width="34" height="34"><span>Honeybee.auto</span></span>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
-    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-  </div>
-</header>
-
-<main id="conteudo" class="wrap l-main e-main">
-  <article lang="pt-BR">
-    <div class="e-capa">
-      <p class="e-selo"><span>Nº 30 · Code Fauna Studio</span><span class="e-breve">Em breve</span></p>
-      <img class="e-icone" src="../../img/jogos/futuros/honeybee-auto.svg" alt="" width="72" height="72">
-      <p class="l-sobre">Ementa do curso</p>
-      <h1 class="l-titulo">Honeybee.auto</h1>
-      <p class="e-slogan" lang="en">Work smarter, together.</p>
-      <p class="e-area">Automação de processos · 12 mundos · grátis, em português e inglês</p>
-    </div>
-    <p class="e-lead">Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.</p>
-    <div class="l-resumo e-aviso">
-      <h2>Este curso ainda não está no ar</h2>
-      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
-    </div>
-
-    <h2>Sobre o curso</h2>
-    <p>A colmeia Melia perde tempo com tarefas repetitivas. Honeybee orienta o redesenho de processos antes de automatizar as atividades.</p>
-    <h3>Para quem é</h3><p>Nenhum; lógica básica ajuda.</p>
-
-    <h2 id="mundos">O que você vai aprender</h2>
-    <p>São 12 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
-    <ol class="e-mundos">
-      <li><span class="m-n">01</span><div><h3 lang="en">Process</h3><p>Mapear e simplificar processos</p></div></li>
-      <li><span class="m-n">02</span><div><h3 lang="en">Trigger</h3><p>Eventos e gatilhos</p></div></li>
-      <li><span class="m-n">03</span><div><h3 lang="en">Actions</h3><p>Ações e parâmetros</p></div></li>
-      <li><span class="m-n">04</span><div><h3 lang="en">Conditions</h3><p>Regras e ramificações</p></div></li>
-      <li><span class="m-n">05</span><div><h3 lang="en">Transform</h3><p>Mapeamento de dados</p></div></li>
-      <li><span class="m-n">06</span><div><h3 lang="en">Connect</h3><p>APIs e webhooks</p></div></li>
-      <li><span class="m-n">07</span><div><h3 lang="en">Retry</h3><p>Falhas, repetição e idempotência</p></div></li>
-      <li><span class="m-n">08</span><div><h3 lang="en">RPA</h3><p>Automação de interface e limites</p></div></li>
-      <li><span class="m-n">09</span><div><h3 lang="en">LowCode</h3><p>Comparar plataformas</p></div></li>
-      <li><span class="m-n">10</span><div><h3 lang="en">Agents</h3><p>IA com aprovação humana</p></div></li>
-      <li><span class="m-n">11</span><div><h3 lang="en">Measure</h3><p>ROI, tempo e qualidade</p></div></li>
-      <li><span class="m-n">12</span><div><h3 lang="en">Control</h3><p>Permissões, logs e manutenção</p></div></li>
-    </ol>
-
-    <h2>Como funciona</h2>
-    <p>O ciclo de cada missão é observar → prever → experimentar → interpretar → transferir. O mascote orienta sem resolver a tarefa pelo aluno. A narrativa evolui em quatro atos: descoberta, construção de fundamentos, investigação de falhas e entrega autônoma. Cada ato encerra com um desafio que exige explicar o raciocínio.</p>
-
-    <h2>Uma missão de exemplo</h2>
-    <p>Automatizar consolidação de planilhas semanais com validação, tratamento de linhas duplicadas, alerta de falhas e cálculo de horas poupadas.</p>
-    <h2>Projeto final</h2><p>Entregar um fluxo de automação para uma operação fictícia, com mapa antes/depois, testes, controles e análise de benefício.</p>
-    <h2>Primeiro lote</h2><p>Process, Trigger, Conditions e Retry, com editor de nós acessível.</p>
-
-    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/honeybee-auto.md">GDD do Honeybee.auto</a> no repositório da Code Fauna.</p>
-  </article>
-
-  <article lang="en">
-    <div class="e-capa">
-      <p class="e-selo"><span>No. 30 · Code Fauna Studio</span><span class="e-breve">Coming soon</span></p>
-      <img class="e-icone" src="../../img/jogos/futuros/honeybee-auto.svg" alt="" width="72" height="72">
-      <p class="l-sobre">Course syllabus</p>
-      <h1 class="l-titulo">Honeybee.auto</h1>
-      <p class="e-slogan">Work smarter, together.</p>
-      <p class="e-area">Process automation · 12 worlds · free, in Portuguese and English</p>
-    </div>
-    <p class="e-lead">Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain.</p>
-    <div class="l-resumo e-aviso">
-      <h2>This course is not live yet</h2>
-      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
-    </div>
-
-    <h2>What you will learn</h2>
-    <ol class="e-mundos">
-      <li><span class="m-n">01</span><div><h3>Process</h3><p>Mapping and simplifying processes</p></div></li>
-      <li><span class="m-n">02</span><div><h3>Trigger</h3><p>Events and triggers</p></div></li>
-      <li><span class="m-n">03</span><div><h3>Actions</h3><p>Actions and parameters</p></div></li>
-      <li><span class="m-n">04</span><div><h3>Conditions</h3><p>Rules and branching</p></div></li>
-      <li><span class="m-n">05</span><div><h3>Transform</h3><p>Data mapping</p></div></li>
-      <li><span class="m-n">06</span><div><h3>Connect</h3><p>APIs and webhooks</p></div></li>
-      <li><span class="m-n">07</span><div><h3>Retry</h3><p>Failures, retries and idempotency</p></div></li>
-      <li><span class="m-n">08</span><div><h3>RPA</h3><p>UI automation and its limits</p></div></li>
-      <li><span class="m-n">09</span><div><h3>LowCode</h3><p>Comparing platforms</p></div></li>
-      <li><span class="m-n">10</span><div><h3>Agents</h3><p>AI with human approval</p></div></li>
-      <li><span class="m-n">11</span><div><h3>Measure</h3><p>ROI, time and quality</p></div></li>
-      <li><span class="m-n">12</span><div><h3>Control</h3><p>Permissions, logs and maintenance</p></div></li>
-    </ol>
-
-    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/honeybee-auto.md">Honeybee.auto GDD</a> (Portuguese) in the Code Fauna repository.</p>
-  </article>
-</main>
-
-<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
-<script src="../../js/legal.js?v=2"></script>
+<body>
+<p>A ementa do Honeybee.auto mudou de endereço: <a href="/honeybee-auto/">https://yucavalcante.com/honeybee-auto/</a>.<br><span lang="en">The Honeybee.auto syllabus has moved: <a href="/honeybee-auto/">https://yucavalcante.com/honeybee-auto/</a>.</span></p>
 </body>
 </html>

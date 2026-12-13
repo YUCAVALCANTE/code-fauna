@@ -80,7 +80,9 @@ Pronto quando: Pages publicado (Actions "pages build and deployment" verde) e ru
 ========================================================================
 O endereço raiz é o JOGO, não uma página de texto. Entrada de jogo = jogar logo.
 3.1 /<slug>/ abre o jogo. A ementa fica em /<slug>/ementa/. Se existir /jogar/, ele redireciona
-    para a raiz.
+    para a raiz. Os 16 jogos só com GDD já têm um site de ementa na raiz do repositório (motor
+    conteudo/site.json + scripts/gerar.py, decisão 0019): ao começar o jogo, esse site vai para
+    /<slug>/ementa/ (mesmo conteúdo, caminhos ajustados) e a raiz passa a ser o jogo.
 3.2 Tela inicial: cena viva do mascote (animado, no cenário do jogo) + cartão "Começar a jornada"
     (ou "Continuar" com a próxima lição) + placar com XP, nível e sequência de dias.
 3.3 Primeira visita: no máximo 3 falas curtas do mascote e um botão direto para a primeira lição.

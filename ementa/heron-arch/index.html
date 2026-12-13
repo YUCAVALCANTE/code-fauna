@@ -2,127 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Ementa do curso de Arquitetura de software · Heron.arch (em breve)</title>
-<meta name="description" content="Ementa do Heron.arch, curso grátis de arquitetura de software da Code Fauna, em breve: 12 mundos, do Brief ao Review. Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.">
-<meta name="theme-color" content="#123c44">
-<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/heron-arch/">
-<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/heron-arch/">
-<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/heron-arch/#en">
-<link rel="icon" href="../../img/jogos/futuros/heron-arch.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Code Fauna">
-<meta property="og:title" content="Heron.arch · Design systems that last.">
-<meta property="og:description" content="Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.">
-<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/heron-arch/">
-<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
-<link rel="stylesheet" href="../../css/validar.css?v=2">
-<link rel="stylesheet" href="../../css/legal.css?v=1">
-<link rel="stylesheet" href="../../css/ementa.css?v=1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Heron.arch: Arquitetura de software", "description": "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.", "url": "https://yucavalcante.com/code-fauna/ementa/heron-arch/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["Requisitos e atributos de qualidade", "Coesão, acoplamento e modularidade", "SOLID e responsabilidades", "Padrões e trade-offs", "Arquitetura em camadas e hexagonal", "DDD e contextos delimitados", "Persistência e contratos", "Monólitos e microsserviços", "Disponibilidade, filas e cache", "ADRs e dívida técnica", "Falhas, observabilidade e segurança", "Evolução arquitetural"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Brief", "description": "Requisitos e atributos de qualidade"}, {"@type": "Syllabus", "name": "Boundaries", "description": "Coesão, acoplamento e modularidade"}, {"@type": "Syllabus", "name": "Principles", "description": "SOLID e responsabilidades"}, {"@type": "Syllabus", "name": "Patterns", "description": "Padrões e trade-offs"}, {"@type": "Syllabus", "name": "Layers", "description": "Arquitetura em camadas e hexagonal"}, {"@type": "Syllabus", "name": "Domain", "description": "DDD e contextos delimitados"}, {"@type": "Syllabus", "name": "Data", "description": "Persistência e contratos"}, {"@type": "Syllabus", "name": "Services", "description": "Monólitos e microsserviços"}, {"@type": "Syllabus", "name": "Scale", "description": "Disponibilidade, filas e cache"}, {"@type": "Syllabus", "name": "Decisions", "description": "ADRs e dívida técnica"}, {"@type": "Syllabus", "name": "Resilience", "description": "Falhas, observabilidade e segurança"}, {"@type": "Syllabus", "name": "Review", "description": "Evolução arquitetural"}]}</script>
-<script src="/code-fauna/js/medicao.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ementa do Heron.arch · Code Fauna</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://yucavalcante.com/heron-arch/">
+<meta http-equiv="refresh" content="0; url=/heron-arch/">
 </head>
-<body class="legal ementa-futura" style="--bg:#123c44;--acc:#f1e6c8;--ink:#eef5f4" data-titulo-pt="Ementa do curso de Arquitetura de software · Heron.arch (em breve)" data-titulo-en="Software architecture course syllabus · Heron.arch (coming soon)">
-<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
-<header class="v-topo wrap e-topo">
-  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
-  <span class="e-marca"><img src="../../img/jogos/futuros/heron-arch.svg" alt="" width="34" height="34"><span>Heron.arch</span></span>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
-    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-  </div>
-</header>
-
-<main id="conteudo" class="wrap l-main e-main">
-  <article lang="pt-BR">
-    <div class="e-capa">
-      <p class="e-selo"><span>Nº 10 · Core Learning Games</span><span class="e-breve">Em breve</span></p>
-      <img class="e-icone" src="../../img/jogos/futuros/heron-arch.svg" alt="" width="72" height="72">
-      <p class="l-sobre">Ementa do curso</p>
-      <h1 class="l-titulo">Heron.arch</h1>
-      <p class="e-slogan" lang="en">Design systems that last.</p>
-      <p class="e-area">Arquitetura de software · 12 mundos · grátis, em português e inglês</p>
-    </div>
-    <p class="e-lead">Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.</p>
-    <div class="l-resumo e-aviso">
-      <h2>Este curso ainda não está no ar</h2>
-      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
-    </div>
-
-    <h2>Sobre o curso</h2>
-    <p>A cidade de Atrium cresce e seus sistemas começam a falhar. Heron orienta a reconstrução dos serviços, confrontando escolhas arquiteturais e seus custos.</p>
-    <h3>Para quem é</h3><p>Lógica e noções de desenvolvimento recomendadas.</p>
-
-    <h2 id="mundos">O que você vai aprender</h2>
-    <p>São 12 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
-    <ol class="e-mundos">
-      <li><span class="m-n">01</span><div><h3 lang="en">Brief</h3><p>Requisitos e atributos de qualidade</p></div></li>
-      <li><span class="m-n">02</span><div><h3 lang="en">Boundaries</h3><p>Coesão, acoplamento e modularidade</p></div></li>
-      <li><span class="m-n">03</span><div><h3 lang="en">Principles</h3><p>SOLID e responsabilidades</p></div></li>
-      <li><span class="m-n">04</span><div><h3 lang="en">Patterns</h3><p>Padrões e trade-offs</p></div></li>
-      <li><span class="m-n">05</span><div><h3 lang="en">Layers</h3><p>Arquitetura em camadas e hexagonal</p></div></li>
-      <li><span class="m-n">06</span><div><h3 lang="en">Domain</h3><p>DDD e contextos delimitados</p></div></li>
-      <li><span class="m-n">07</span><div><h3 lang="en">Data</h3><p>Persistência e contratos</p></div></li>
-      <li><span class="m-n">08</span><div><h3 lang="en">Services</h3><p>Monólitos e microsserviços</p></div></li>
-      <li><span class="m-n">09</span><div><h3 lang="en">Scale</h3><p>Disponibilidade, filas e cache</p></div></li>
-      <li><span class="m-n">10</span><div><h3 lang="en">Decisions</h3><p>ADRs e dívida técnica</p></div></li>
-      <li><span class="m-n">11</span><div><h3 lang="en">Resilience</h3><p>Falhas, observabilidade e segurança</p></div></li>
-      <li><span class="m-n">12</span><div><h3 lang="en">Review</h3><p>Evolução arquitetural</p></div></li>
-    </ol>
-
-    <h2>Como funciona</h2>
-    <p>O ciclo de cada missão é observar → prever → experimentar → interpretar → transferir. O mascote orienta sem resolver a tarefa pelo aluno. A narrativa evolui em quatro atos: descoberta, construção de fundamentos, investigação de falhas e entrega autônoma. Cada ato encerra com um desafio que exige explicar o raciocínio.</p>
-
-    <h2>Uma missão de exemplo</h2>
-    <p>Reorganizar um sistema de reservas com dependências cíclicas. Comparar uma solução modular com serviços separados, simular falha e justificar a opção em um ADR.</p>
-    <h2>Projeto final</h2><p>Projetar a arquitetura de um sistema de inscrições, com diagrama, requisitos, ADRs e testes de cenários de falha.</p>
-    <h2>Primeiro lote</h2><p>Brief, Boundaries, Layers e Decisions, com um simulador de dependências.</p>
-
-    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/heron-arch.md">GDD do Heron.arch</a> no repositório da Code Fauna.</p>
-  </article>
-
-  <article lang="en">
-    <div class="e-capa">
-      <p class="e-selo"><span>No. 10 · Core Learning Games</span><span class="e-breve">Coming soon</span></p>
-      <img class="e-icone" src="../../img/jogos/futuros/heron-arch.svg" alt="" width="72" height="72">
-      <p class="l-sobre">Course syllabus</p>
-      <h1 class="l-titulo">Heron.arch</h1>
-      <p class="e-slogan">Design systems that last.</p>
-      <p class="e-area">Software architecture · 12 worlds · free, in Portuguese and English</p>
-    </div>
-    <p class="e-lead">Modularity, patterns, DDD, services and ADRs, weighing the cost of each choice in a growing city.</p>
-    <div class="l-resumo e-aviso">
-      <h2>This course is not live yet</h2>
-      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
-    </div>
-
-    <h2>What you will learn</h2>
-    <ol class="e-mundos">
-      <li><span class="m-n">01</span><div><h3>Brief</h3><p>Requirements and quality attributes</p></div></li>
-      <li><span class="m-n">02</span><div><h3>Boundaries</h3><p>Cohesion, coupling and modularity</p></div></li>
-      <li><span class="m-n">03</span><div><h3>Principles</h3><p>SOLID and responsibilities</p></div></li>
-      <li><span class="m-n">04</span><div><h3>Patterns</h3><p>Patterns and trade-offs</p></div></li>
-      <li><span class="m-n">05</span><div><h3>Layers</h3><p>Layered and hexagonal architecture</p></div></li>
-      <li><span class="m-n">06</span><div><h3>Domain</h3><p>DDD and bounded contexts</p></div></li>
-      <li><span class="m-n">07</span><div><h3>Data</h3><p>Persistence and contracts</p></div></li>
-      <li><span class="m-n">08</span><div><h3>Services</h3><p>Monoliths and microservices</p></div></li>
-      <li><span class="m-n">09</span><div><h3>Scale</h3><p>Availability, queues and caching</p></div></li>
-      <li><span class="m-n">10</span><div><h3>Decisions</h3><p>ADRs and technical debt</p></div></li>
-      <li><span class="m-n">11</span><div><h3>Resilience</h3><p>Failures, observability and security</p></div></li>
-      <li><span class="m-n">12</span><div><h3>Review</h3><p>Architectural evolution</p></div></li>
-    </ol>
-
-    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/heron-arch.md">Heron.arch GDD</a> (Portuguese) in the Code Fauna repository.</p>
-  </article>
-</main>
-
-<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
-<script src="../../js/legal.js?v=2"></script>
+<body>
+<p>A ementa do Heron.arch mudou de endereço: <a href="/heron-arch/">https://yucavalcante.com/heron-arch/</a>.<br><span lang="en">The Heron.arch syllabus has moved: <a href="/heron-arch/">https://yucavalcante.com/heron-arch/</a>.</span></p>
 </body>
 </html>
