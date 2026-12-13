@@ -127,10 +127,11 @@ def main():
               f"{len(resultados) - len(falhas)} de {len(resultados)} conferências ok." + (" **Falhou:** " + ", ".join(r[1] for r in falhas) if falhas else ""),
               "", "| | Grupo | O quê | Detalhe |", "|---|---|---|---|"]
     linhas += [f"| {'✅' if ok else '❌'} | {gr} | {no} | {de.replace('|', '/')} |" for gr, no, ok, de in resultados]
-    resumo = os.environ.get("GITHUB_STEP_SUMMARY")
-    if resumo:
-        with open(resumo, "a", encoding="utf-8") as f:
-            f.write("\n".join(linhas) + "\n")
+    # resumo da execução no GitHub e, se pedido, num arquivo para o aviso na issue de status
+    for destino in (os.environ.get("GITHUB_STEP_SUMMARY"), os.environ.get("SAUDE_RESUMO")):
+        if destino:
+            with open(destino, "a", encoding="utf-8") as f:
+                f.write("\n".join(linhas) + "\n")
     for gr, no, ok, de in falhas:
         print(f"::error title={no}::{de}")
     return 1 if falhas else 0

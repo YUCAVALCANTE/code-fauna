@@ -1,6 +1,8 @@
 # Duas vezes por dia (6h e 12h de Brasília): confere todos os jogos da coleção (página e scripts abrem), os sites de ementa,
 # a página da coleção, o validador, o site pessoal, o sitemap e o banco. Se algo falhar depois de
 # 3 tentativas, o GitHub manda e-mail e o resumo da execução diz qual jogo falhou.
+# Em toda rodada agendada ou manual, o resultado (tudo certo ou o que falhou) vira um comentário na
+# issue fixa "Status da checagem diária", marcando o dono do repositório: chega e-mail e aviso no app.
 # A lista de jogos vem de ferramentas/gerar_pagina.py: jogo novo entra sozinho.
 name: Saúde da coleção
 on:
@@ -14,6 +16,7 @@ on:
       - .github/workflows/saude.yml
 permissions:
   contents: read
+  issues: write
 jobs:
   saude:
     runs-on: ubuntu-latest
@@ -27,4 +30,23 @@ jobs:
           SUPABASE_URL: https://mssudkzjvzbbdnlwnxso.supabase.co
           # chave pública (publishable), a mesma que os jogos usam no navegador
           SUPABASE_CHAVE: sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR
+          SAUDE_RESUMO: ${{ runner.temp }}/resumo.md
         run: python3 ferramentas/saude.py
+      - name: Avisar na issue de status
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTADO: ${{ job.status }}
+          RESUMO: ${{ runner.temp }}/resumo.md
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Status da checagem diária"
+          num=$(gh issue list --state open --search "\"$titulo\" in:title" --json number,title --jq ".[] | select(.title == \"$titulo\") | .number" | head -1)
+          if [ -z "$num" ]; then
+            url=$(gh issue create --title "$titulo" --body "Cada rodada da Saúde da coleção (06h03 e 12h03 de Brasília) comenta aqui o resultado. Deixe esta issue aberta.")
+            num=${url##*/}
+          fi
+          quando=$(TZ=America/Sao_Paulo date '+%d/%m/%Y às %Hh%M')
+          if [ "$RESULTADO" = "success" ]; then cabeca="✅ **Tudo certo** na checagem de $quando."; else cabeca="❌ **Algo falhou** na checagem de $quando. Veja abaixo qual item."; fi
+          { echo "@${{ github.repository_owner }} $cabeca"; echo; [ -f "$RESUMO" ] && sed '1,2d' "$RESUMO"; echo; echo "[Ver a execução]($EXECUCAO)"; } > corpo.md
+          gh issue comment "$num" --body-file corpo.md
