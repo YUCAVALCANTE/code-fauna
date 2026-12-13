@@ -193,12 +193,12 @@ def icone(sl):
     return f"img/jogos/futuros/{sl}.svg" if sl in FUT else f"img/jogos/{sl}.svg"
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg", "nautilus-math": "img/jogos/arte/nautilus-math-gravura.svg", "octopus-alg": "img/jogos/arte/octopus-alg-gravura.svg"}
-ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 520), "nautilus-math": (272, 242), "octopus-alg": (336, 292)}
-# Gravuras pequenas dos jogos com ementa no ar (geradas por ferramentas/gerar_gravuras_ementa.py)
-for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
-               "tern-net": (286, 196), "mantis-sec": (270, 190),
-               "finch-stat": (322, 168), "bison-sys": (280, 150),
-               "fox-fin": (420, 330), "penguin-money": (360, 300), "squirrel-sheet": (270, 230)}.items():
+ART_TAM = {"sepia-lab": (400, 240), "hermit-rs": (400, 300), "morpho-ux": (680, 520), "nautilus-math": (272, 242), "octopus-alg": (336, 292)}
+# Gravuras dos demais jogos (cada uma gerada por ferramentas/gerar_gravura_<jogo>.py, com ferramentas/gravura_base.py)
+for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (340, 230),
+               "tern-net": (340, 230), "mantis-sec": (330, 230),
+               "finch-stat": (340, 230), "bison-sys": (360, 250),
+               "fox-fin": (340, 260), "penguin-money": (320, 280), "squirrel-sheet": (300, 260)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
