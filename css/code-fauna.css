@@ -340,7 +340,7 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .conta-trilha .vivo { border-color: var(--tag, var(--gold)); color: var(--tag, var(--gold)); }
 .stop.live .ring { width: 64px; height: 64px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
 .stop.live .ring img { width: 52px; height: 52px; }
-.stop .jogar { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--bg); background: var(--c); border-radius: 999px; padding: 2px 9px; margin-top: -4px; }
+.stop .jogar { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--jt, var(--bg)); background: var(--jf, var(--c)); border-radius: 999px; padding: 2px 9px; margin-top: -4px; }
 .studio-sec { background: var(--night); padding-bottom: 0; }
 .studio-sec .studio { margin-top: 0; padding-top: 0; border-top: 0; }
 .strip { gap: 10px; max-width: 1180px; margin: 0 auto; align-items: center; }
@@ -376,3 +376,42 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .studio .posters-studio { grid-column: 1 / -1; margin-bottom: 0; }
 /* gravura alta não desce sobre o título nos pôsteres grandes de duas colunas */
 .poster.big:not(.wide) .art { max-height: 186px; object-fit: contain; object-position: right top; }
+/* Coleção em abas: cursos profissionais x experiências Studio */
+.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; position: sticky; top: 0; z-index: 5; padding: 12px 0; background: var(--night); }
+.aba { display: flex; align-items: center; gap: 16px; min-width: 0; text-align: left; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+.aba:hover { border-color: rgba(250, 249, 245, .45); }
+.aba[aria-selected="true"] { background: var(--cream); color: #17211a; border-color: var(--cream); }
+.aba:focus-visible { outline: 3px solid #f2c76b; outline-offset: 3px; }
+.aba-n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; flex: none; }
+.aba-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.aba-txt b { font-size: 1.05rem; }
+.aba-txt small { font-size: .85rem; opacity: .8; line-height: 1.35; }
+.aba[aria-selected="true"] .aba-txt small { opacity: 1; color: #3f4a3c; }
+.painel[hidden] { display: none; }
+.grupo + .grupo { margin-top: 44px; }
+.grupo-h { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.grupo-n { font-family: var(--serif); font-size: 2rem; line-height: 1; color: #f2c76b; flex: none; }
+.grupo-h h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; }
+.grupo-h p { margin: 4px 0 0; font-size: .9rem; color: rgba(250, 249, 245, .72); }
+.ancora { display: block; position: relative; top: -120px; }
+@media (max-width: 760px) {
+  .abas { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 26px; padding: 8px 0; }
+  .aba { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border-radius: 14px; }
+  .aba-n { font-size: 1.6rem; }
+  .aba-txt b { font-size: .95rem; }
+  .aba-txt small { display: none; }
+}
+.ir-trilha { display: flex; flex-wrap: wrap; gap: 8px; margin: -14px 0 34px; }
+.ir-trilha a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .85rem; }
+.ir-trilha a:hover { border-color: var(--c); }
+.ir-trilha a:focus-visible { outline: 3px solid #f2c76b; outline-offset: 2px; }
+.ir-trilha b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #17211a; font-size: .75rem; }
+.painel .grupo, .painel .poster { scroll-margin-top: 130px; }
+@media (max-width: 760px) {
+  .aba { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  .aba-n { font-size: 1.35rem; }
+  .aba-txt b { font-size: .9rem; line-height: 1.2; }
+  .ir-trilha { flex-wrap: nowrap; overflow-x: auto; margin: -10px -4px 26px; padding: 2px 4px 6px; }
+  .ir-trilha a { flex: none; }
+  .painel .grupo, .painel .poster { scroll-margin-top: 90px; }
+}

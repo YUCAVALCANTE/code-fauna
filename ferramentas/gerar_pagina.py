@@ -285,6 +285,22 @@ def poster(i, g, big=False, wide=False, no=None):
         <div class="poster-actions">{cta}</div>
       </article>'''
 
+def _lum(h):
+    h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+def _contraste(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True); return (la + .05) / (lb + .05)
+def selo_jogar(c, bg):
+    """Cores do selo "jogar" com contraste AA (4,5:1): fundo = acento do jogo (clareado se preciso), texto = fundo do jogo ou quase preto."""
+    fundo = c
+    for _ in range(20):
+        for tinta in (bg, "#14110d"):
+            if _contraste(fundo, tinta) >= 4.5: return fundo, tinta
+        r, g_, b = (int(fundo.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        fundo = "#%02x%02x%02x" % tuple(min(255, round(x + (255 - x) * .12)) for x in (r, g_, b))
+    return "#faf3e0", "#14110d"
+
 def stop(slugs, k, tid, conj=("ou", "or")):
     items = []
     for j, sl in enumerate(slugs):
@@ -296,7 +312,7 @@ def stop(slugs, k, tid, conj=("ou", "or")):
               else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
         cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{cls}" href="{g[12] if live else "#" + sl}" style="--c:{g[3]};--bg:{g[2]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+        items.append(f'''<a class="stop{cls}" href="{g[12] if live else "#" + sl}" style="--c:{g[3]};--bg:{g[2]};--jf:{selo_jogar(g[3], g[2])[0]};--jt:{selo_jogar(g[3], g[2])[1]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
             <span class="bob"><span class="ring"><img src="{icone(sl)}" alt="" width="44" height="44"></span></span>
             <span class="name">{g[1]}</span>{T("jogar", "play", "span", "jogar") if live else ""}
             <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b><small>Nº {NUM[sl]:02d}</small> {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
@@ -456,6 +472,19 @@ SCENES["grafico"] = (SCENES["grafico"]
     .replace("MOEDAS", "".join(f'<g style="--md:{-k * 1.6:.1f}s;--mx:{x}px"><circle cx="{x}" cy="290" r="{r}" fill="#d9a441" stroke="#f6dc94" stroke-width="2"/><circle cx="{x}" cy="290" r="{r * .55:.1f}" fill="none" stroke="#f6dc94" stroke-opacity=".7"/></g>' for k, (x, r) in enumerate([(520, 9), (690, 7), (860, 10), (1040, 8), (1160, 9)]))))
 THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("oceano", "Oceano", "Ocean"), "04": ("campo", "Campo ao entardecer", "Meadow at dusk"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "mf": ("grafico", "Trilha temática · cruza as oficiais", "Theme track · crosses the official ones")}
 
+POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE}
+def grupo_core(t):
+    gs = [POR_SLUG[sl[0]] for sl in t[5]]
+    nl = sum(1 for g in gs if g[12])
+    st = (f"{nl} de {len(gs)} no ar", f"{nl} of {len(gs)} live") if len(gs) > 1 else (("No ar", "Live") if nl else ("Ementa no ar", "Syllabus live"))
+    cards = chr(10).join(poster(NUM[g[0]], g, True, wide=(len(gs) % 2 == 1 and g is gs[-1])) for g in gs)
+    return f'''        <div class="grupo" id="grupo-{t[0]}">
+          <div class="grupo-h"><span class="grupo-n">{t[0]}</span><div>{T(t[1], t[2], "h3")}{T(st[0], st[1], "p")}</div></div>
+          <div class="posters-big">
+{cards}
+          </div>
+        </div>'''
+
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
     chips = "".join(f'<a class="chip{" live" if G[s][12] else (" por-vir" if s in FUT else "")}" href="#{s}" style="--c:{G[s][3]}"><img src="{icone(s)}" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
@@ -568,7 +597,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=19">
+<link rel="stylesheet" href="css/code-fauna.css?v=20">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
@@ -579,10 +608,10 @@ page = f'''<!doctype html>
   <nav class="top" aria-label="Code Fauna">
     <a class="back" href="/">← yucavalcante.com</a>
     <div class="links">
-      <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
-      <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
-      <a href="#jogos" data-pt="Jogos" data-en="Games">Jogos</a>
       <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
+      <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
+      <a href="#core" data-pt="Cursos" data-en="Courses">Cursos</a>
+      <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
       <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
@@ -597,60 +626,12 @@ page = f'''<!doctype html>
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
     {T("33 jogos gratuitos e open source para aprender tecnologia jogando: 23 em cinco trilhas e 10 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "33 free, open source games to learn tech by playing: 23 across five tracks and 10 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
-    <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver todos os jogos" data-en="See every game">Ver todos os jogos</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
   </div>
   <nav class="strip" aria-label="Trilhas da coleção">{icons_strip}</nav>
 </header>
 
 <main>
-  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
-    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
-    <div class="wrap">
-      {T("Trilhas", "Tracks", "p", "eyebrow")}
-      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
-      <ol class="tracks">
-{chr(10).join(track(t) for t in TRACKS)}
-      </ol>
-      {T("Trilhas temáticas", "Theme tracks", "h3", "sub-h tematicas-h")}
-      {T("Caminhos que cruzam as trilhas oficiais, sem tirar nenhum jogo do lugar. Cada jogo continua com o número e a trilha dele.", "Paths that cross the official tracks without moving any game. Each game keeps its own number and track.", "p", "note")}
-      <ol class="tracks tematicas">
-{chr(10).join(track(t) for t in TEMATICAS)}
-      </ol>
-      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
-    </div>
-  </section>
-
-  <section id="studio-sec" class="games studio-sec" aria-label="Studio Experiences">
-    <div class="wrap">
-      <div class="studio" id="studio">
-        <div class="studio-head">
-          {T("Studio Experiences", "Studio Experiences", "p", "eyebrow")}
-          {T("Experiências especiais", "Special experiences", "h3", "studio-title")}
-          {T(f"Dez experiências fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos jogos das trilhas. {({1: 'Uma', 2: 'Duas'}).get(len(LIVE_STUDIO), NUM_PT[len(LIVE_STUDIO)])} já {'estão' if len(LIVE_STUDIO) > 1 else 'está'} no ar.", f"Ten experiences outside the tracks and with no prerequisites, to play before, during or after the track games. {NUM_EN[len(LIVE_STUDIO)]} {'are' if len(LIVE_STUDIO) > 1 else 'is'} already live.", "p", "note")}
-        </div>
-        <div class="posters-big posters-studio">
-{chr(10).join(poster(0, g, True, wide=(len(STUDIO_GRADE) % 2 == 1 and g is STUDIO_GRADE[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO_GRADE)}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="jogos" class="games" aria-labelledby="t-jogos">
-    <div class="wrap">
-      {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
-      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Nas trilhas, {NUM_PT[len(LIVE)].lower()} jogos já estão no ar e os outros {NUM_PT[23 - len(LIVE)].lower()} já têm site com a ementa; no Studio, {len(LIVE_STUDIO)} de 10 já {'está' if len(LIVE_STUDIO) == 1 else 'estão'} no ar e os demais também têm a ementa publicada.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. In the tracks, {NUM_EN[len(LIVE)].lower()} games are live and the other {NUM_EN[23 - len(LIVE)].lower()} already have a site with their syllabus; in the Studio, {len(LIVE_STUDIO)} of 10 {'is' if len(LIVE_STUDIO) == 1 else 'are'} live and the rest have their syllabus online too.", "p", "note")}
-      <div class="posters-big">
-{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
-      </div>
-      <div class="posters-big" id="o-que-vem">
-{chr(10).join(poster(NUM[g[0]], g, True, wide=(len(EMENTA_GRADE) % 2 == 1 and g is EMENTA_GRADE[-1])) for g in EMENTA_GRADE)}
-      </div>
-    </div>
-  </section>
-
   <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
     <div class="wrap">
       {T("Manifesto", "Manifesto", "p", "eyebrow")}
@@ -674,6 +655,51 @@ page = f'''<!doctype html>
   </section>
 
 
+
+  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
+    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
+    <div class="wrap">
+      {T("Trilhas", "Tracks", "p", "eyebrow")}
+      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
+      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
+      <ol class="tracks">
+{chr(10).join(track(t) for t in TRACKS)}
+      </ol>
+      {T("Trilhas temáticas", "Theme tracks", "h3", "sub-h tematicas-h")}
+      {T("Caminhos que cruzam as trilhas oficiais, sem tirar nenhum jogo do lugar. Cada jogo continua com o número e a trilha dele.", "Paths that cross the official tracks without moving any game. Each game keeps its own number and track.", "p", "note")}
+      <ol class="tracks tematicas">
+{chr(10).join(track(t) for t in TEMATICAS)}
+      </ol>
+      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
+    </div>
+  </section>
+
+  <section id="jogos" class="games" aria-labelledby="t-jogos">
+    <div class="wrap">
+      {T("A coleção", "The collection", "p", "eyebrow")}
+      <h2 id="t-jogos" class="display" data-pt="33 jogos, dois jeitos de aprender." data-en="33 games, two ways to learn.">33 jogos, dois jeitos de aprender.</h2>
+      {T(f"São 23 cursos profissionais de tecnologia, organizados nas cinco trilhas, e 10 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada.", f"There are 23 professional tech courses, organised in the five tracks, and 10 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus online.", "p", "note")}
+      <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
+        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">23</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas cinco trilhas" data-en="Programming, data, infrastructure and electronics, in the five tracks">Programação, dados, infraestrutura e eletrônica, nas cinco trilhas</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">10</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos" data-en="Design, product, finance, spreadsheets and everyday AI, no prerequisites">Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos</small></span></button>
+      </div>
+      <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
+        <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
+        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track">{"".join(f'<a href="#grupo-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><b>{t[0]}</b>{T(t[1], t[2], "span")}</a>' for t in TRACKS)}</nav>
+{chr(10).join(grupo_core(t) for t in TRACKS)}
+      </div>
+      <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
+        <div class="grupo-h">
+          <span class="grupo-n">+10</span>
+          <div>{T("Studio Experiences", "Studio Experiences", "h3")}{T(f"Fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 10 no ar.", f"Outside the tracks and with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 10 live.", "p")}</div>
+        </div>
+        <div class="posters-big">
+{chr(10).join(poster(0, g, True, wide=(len(STUDIO_GRADE) % 2 == 1 and g is STUDIO_GRADE[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO_GRADE)}
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="aberto" class="open" aria-labelledby="t-aberto">
     <div class="wrap">
@@ -707,12 +733,53 @@ page = f'''<!doctype html>
       document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
       document.querySelectorAll('[data-pt]').forEach(function (el) {{ el.textContent = el.getAttribute('data-' + lang); }});
       document.querySelectorAll('[data-set-lang]').forEach(function (b) {{ b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); }});
+      document.querySelectorAll('[data-aria-pt]').forEach(function (el) {{ el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang)); }});
       try {{ localStorage.setItem(KEY, lang); }} catch (e) {{}}
     }}
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {{ b.addEventListener('click', function () {{ set(b.dataset.setLang); }}); }});
     var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
+    var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
+    var paineis = abas.map(function (a) {{ return document.getElementById(a.getAttribute('aria-controls')); }});
+    function mostrar(i, foco) {{
+      abas.forEach(function (a, k) {{
+        var on = k === i;
+        a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1;
+        paineis[k].hidden = !on;
+      }});
+      if (foco) abas[i].focus();
+    }}
+    function painelDe(id) {{
+      if (!id) return -1;
+      var el = document.getElementById(id); if (!el) return -1;
+      for (var k = 0; k < paineis.length; k++) if (paineis[k] === el || paineis[k].contains(el)) return k;
+      return -1;
+    }}
+    function peloEndereco(rolar) {{
+      var id = decodeURIComponent(location.hash.slice(1)), k = painelDe(id);
+      if (k < 0) return;
+      mostrar(k, false);
+      if (rolar) {{
+        var alvo = (id === 'core' || id === 'studio') ? document.querySelector('.abas') : document.getElementById(id);
+        if (alvo) alvo.scrollIntoView({{ block: 'start' }});
+      }}
+    }}
+    if (abas.length) {{
+      mostrar(0, false);
+      abas.forEach(function (a, i) {{
+        a.addEventListener('click', function () {{ mostrar(i, false); if (history.replaceState) history.replaceState(null, '', '#' + paineis[i].id); }});
+        a.addEventListener('keydown', function (e) {{
+          var n = abas.length, j = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+          else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
+          if (j !== null) {{ e.preventDefault(); mostrar(j, true); if (history.replaceState) history.replaceState(null, '', '#' + paineis[j].id); }}
+        }});
+      }});
+      peloEndereco(true);
+      window.addEventListener('hashchange', function () {{ peloEndereco(true); }});
+    }}
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function centers(route) {{
       var r = route.getBoundingClientRect();
