@@ -77,6 +77,11 @@ STUDIO = [
      "Model. Forecast. Decide.", "raposa", "fox", "Editorial financeiro", "Financial editorial", "/fox-fin/",
      "No Instituto Meridian, você monta planilhas que se explicam com a raposa Fox: fórmulas auditáveis, juros compostos, VPL, TIR e inflação, até defender um modelo diante do comitê.",
      "At the Meridian Institute, you build spreadsheets that explain themselves with Fox the fox: auditable formulas, compound interest, NPV, IRR and inflation, up to defending a model before the committee."),
+    # nº 29 no portfólio oficial; desenvolvido como Studio (decisão 0022)
+    ("squirrel-sheet", "Squirrel.sheet", "#23412f", "#e8875a", "#f6f0e1", "Planilhas (Excel e Google Planilhas)", "Spreadsheets (Excel and Google Sheets)",
+     "Organize. Calculate. Discover.", "esquilo", "squirrel", "Papel quadriculado editorial", "Editorial graph paper", "/squirrel-sheet/",
+     "No armazém da esquilo Hazel, você monta planilhas de verdade: fórmulas que se atualizam sozinhas, o cifrão que segura uma célula, SOMA, MÉDIA, SE e os erros que a planilha usa para avisar. Do zero, para Excel e Google Planilhas.",
+     "In Hazel the squirrel's storehouse, you build real spreadsheets: formulas that update themselves, the dollar sign that locks a cell, SUM, AVERAGE, IF and the errors a sheet uses to warn you. From zero, for Excel and Google Sheets."),
     # nº 33 no portfólio oficial; desenvolvido a partir da decisão 0016
     ("penguin-money", "Penguin.money", "#14324a", "#e8a33d", "#eef5f8", "Educação financeira", "Financial literacy",
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
@@ -150,14 +155,10 @@ FUTUROS = [
      "Plan. Improve. Deliver.", "lontra", "otter",
      "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
      "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
-    ("squirrel-sheet", "Squirrel.sheet", "#24352a", "#e6cf95", "#f4f0e2", "Planilhas", "Spreadsheets",
-     "Organize. Calculate. Discover.", "esquilo", "squirrel",
-     "Fórmulas, PROCX, tabelas dinâmicas, gráficos e auditoria, montando planilhas que resolvem problemas reais.",
-     "Formulas, XLOOKUP, pivot tables, charts and auditing, building spreadsheets that solve real problems."),
 ]
 
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
+FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
 def futuro(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
@@ -197,7 +198,7 @@ ART_TAM = {"sepia-lab": (510, 270), "hermit-rs": (400, 300), "morpho-ux": (680, 
 for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (250, 166),
                "tern-net": (286, 196), "mantis-sec": (270, 190),
                "finch-stat": (322, 168), "bison-sys": (280, 150),
-               "fox-fin": (420, 330), "penguin-money": (360, 300)}.items():
+               "fox-fin": (420, 330), "penguin-money": (360, 300), "squirrel-sheet": (270, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
