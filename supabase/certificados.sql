@@ -28,7 +28,7 @@ create table if not exists public.certificado_cursos (
   tabela    text not null check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs',
                                             'progresso_sql', 'progresso_flow', 'progresso_sec', 'progresso_net',
                                             'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
-                                            'progresso_alg', 'progresso_sys')),
+                                            'progresso_alg', 'progresso_sys', 'progresso_money')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -41,7 +41,7 @@ alter table public.certificado_cursos drop constraint if exists certificado_curs
 alter table public.certificado_cursos add constraint certificado_cursos_tabela_check
   check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
                     'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
-                    'progresso_alg', 'progresso_sys'));
+                    'progresso_alg', 'progresso_sys', 'progresso_money'));
 alter table public.certificado_cursos enable row level security;
 drop policy if exists "ler cursos" on public.certificado_cursos;
 create policy "ler cursos" on public.certificado_cursos for select to anon, authenticated using (true);
@@ -59,7 +59,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('math','NMT', 'Nautilus.math · Matemática computacional',  'Nautilus.math · Computational mathematics', 'progresso_math',  'missoes', 'concluida', 6),
   ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 8),
   ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores',   'Bison.sys · Computer architecture',         'progresso_sys',   'missoes', 'concluida', 12),
-  ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 20)
+  ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 20),
+  ('money','PMN', 'Penguin.money · Educação financeira',      'Penguin.money · Personal finance',          'progresso_money', 'missoes', 'concluida', 8)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 
