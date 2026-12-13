@@ -125,6 +125,12 @@ no computador e no celular.
 5.4 Progresso anônimo no localStorage com chave <slug>:v1; nada de dados pessoais sem login.
 5.5 CSP sem script inline (script-src 'self'; connect-src com o Supabase quando houver login).
 5.6 Sem banner de cookies (só armazenamento necessário).
+5.7 Contagem de visitas desde o primeiro PR (guia: docs/medicao.md do hub): em TODA página
+    (jogo, abertura, ementa, aulas, 404) <script src="/code-fauna/js/medicao.js" defer></script>
+    antes de </head>; na CSP, script-src 'self' (nunca 'none', nem nas aulas) e
+    https://*.goatcounter.com em connect-src e img-src. Na função de métricas do jogo, repassar
+    licao_inicio, licao_fim e desafio_ok com CodeFaunaMedicao.evento('<repo>', tipo, idMissao)
+    (o id da missão, nunca o que a pessoa digitou). Se o HTML for gerado, mexer no gerador.
 Pronto quando: trocar o idioma muda todas as telas, e o botão de voltar e os links do rodapé
 aparecem em todas.
 
@@ -136,7 +142,7 @@ Igual à auditoria do Silk.web (veja silk-web/ACESSIBILIDADE.md e testes/acessib
     TODAS as telas, no computador (1280x900) e no celular emulado (iPhone 13).
 6.2 Regras de UI/UX conferidas pelo mesmo teste: sem rolagem horizontal em 320 px; alvos ≥ 24 px;
     um <h1> por tela; foco visível (contorno de 3 px) e ordem do Tab igual à visual; botão
-    "< Code Fauna" presente no topo; links de privacidade/termos no rodapé; animações desligadas com
+    "< Code Fauna" presente no topo; links de privacidade/termos no rodapé; medicao.js em toda página; animações desligadas com
     reduzir movimento; tudo jogável só pelo teclado.
 6.3 ACESSIBILIDADE.md com a auditoria: como foi feita, telas, o que foi corrigido, o que foi
     conferido à mão e o que falta (leitor de tela real, pessoas, celular real). Não declarar
