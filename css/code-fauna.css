@@ -241,8 +241,8 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .track.theme-circuito { background: radial-gradient(70% 90% at 82% 30%, #1f4a2a 0%, #12281a 55%, #0b1a10 100%); --fade: rgba(11,26,16,.94); --tag: #e8ff7a; border-color: rgba(232,255,122,.2); }
 .theme-circuito .ring { background: #0f2416; } .theme-circuito .door { background: rgba(10,24,14,.55); }
 .lumen-glow { transform-origin: 980px 120px; animation: glow 6s ease-in-out infinite; }
-.pulses path { stroke-dasharray: .08 .92; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px #e8ff7a); animation: pulse 4.5s linear var(--pd) infinite; }
-@keyframes pulse { to { stroke-dashoffset: 0; } }
+.pulses path { stroke-dasharray: .08 .92; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px #e8ff7a); animation: corrente 4.5s linear var(--pd) infinite; }
+@keyframes corrente { to { stroke-dashoffset: 0; } }
 .theme-circuito .particles b { position: absolute; left: var(--x); top: var(--y); width: 5px; height: 5px; border-radius: 50%; background: #efff9a; box-shadow: 0 0 12px 4px rgba(232,255,122,.55); opacity: 0; animation: drift var(--t) ease-in-out var(--dl) infinite; }
 /* vaga-lumes da seção */
 .tracks-sec { position: relative; overflow: hidden; }
@@ -326,3 +326,25 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .futuro .tags { margin: 8px 0 0; font-size: .72rem; letter-spacing: .02em; opacity: .65; }
 @media (max-width: 1100px) { .futuros-lista { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .futuros-lista { grid-template-columns: 1fr; } }
+
+/* trilhas no topo (dez/2026): resumo de cada trilha e jogos no ar em destaque */
+.resumo-trilha { margin: 12px 0 0; display: grid; gap: 6px; }
+.resumo-trilha div { font-size: .86rem; line-height: 1.5; color: color-mix(in srgb, var(--cream) 82%, transparent); }
+.resumo-trilha b { display: block; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tag, var(--gold)); }
+.conta-trilha { display: inline-flex; gap: 6px; margin-top: 12px; font-size: .76rem; font-weight: 600; letter-spacing: .04em; }
+.conta-trilha span { border: 1px solid rgba(239,232,216,.22); border-radius: 999px; padding: 2px 10px; }
+.conta-trilha .vivo { border-color: var(--tag, var(--gold)); color: var(--tag, var(--gold)); }
+.stop.live .ring { width: 64px; height: 64px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+.stop.live .ring img { width: 52px; height: 52px; }
+.stop .jogar { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--bg); background: var(--c); border-radius: 999px; padding: 2px 9px; margin-top: -4px; }
+.studio-sec { background: var(--night); padding-bottom: 0; }
+.studio-sec .studio { margin-top: 0; padding-top: 0; border-top: 0; }
+.strip { gap: 10px; max-width: 1180px; margin: 0 auto; align-items: center; }
+.strip .atalho { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; overflow: visible; text-decoration: none; color: var(--cream); background: rgba(13,22,17,.62); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .2s, background .2s; }
+.strip .atalho:hover, .strip .atalho:focus-visible { transform: translateY(-3px); background: color-mix(in srgb, var(--c) 16%, rgba(13,22,17,.75)); }
+.strip .atalho img { width: 28px; height: 28px; border-radius: 8px; }
+.atalho-n { font-family: var(--serif); font-size: 1.05rem; color: var(--c); }
+.atalho-t { font-size: .86rem; font-weight: 600; white-space: nowrap; }
+.track { scroll-margin-top: 24px; }
+@media (max-width: 560px) { .strip .atalho { padding-right: 12px; } .atalho-t { font-size: .8rem; } }
+@media (max-width: 560px) { .legend { flex-direction: column; gap: 8px; margin-top: -10px; } }
