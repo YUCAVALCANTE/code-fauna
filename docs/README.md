@@ -38,6 +38,7 @@
 | [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
 | [SEO dos jogos](seo-dos-jogos.md) | Padrão de SEO: buscas-alvo, títulos e dados estruturados de cada jogo |
 | [Certificados](certificados.md) | Certificado com código de validação e QR: regras, validador e como integrar cada jogo |
+| [Prompt para iniciar um novo jogo](prompt-novo-jogo.md) | Passo a passo completo, para colar ao começar qualquer jogo novo: didática, formato Coral/Silk, arte, acessibilidade, SEO, Supabase, certificado e lançamento |
 | [GDD Morpho.ux](gdd/morpho-ux.md) | Studio Experiences · Design de interfaces e experiência (UI/UX) · Borboleta-azul · Ilustração editorial modular |
 
 Os GDDs de Coral.py, Silk.web, Hermit.rs e Sepia.lab são a versão 1.0 e não mudaram na v2.0 do mestre. Os seis GDDs novos são a versão 1.0 de cada jogo, de dezembro de 2026.
