@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ementa do curso de Arduino, eletrônica e IoT · Firefly.ino (em breve)</title>
+<meta name="description" content="Ementa do Firefly.ino, curso grátis de Arduino, eletrônica e IoT da Code Fauna, em breve: 18 mundos, do Spark ao Maker. Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.">
+<meta name="theme-color" content="#102a1c">
+<link rel="canonical" href="https://yucavalcante.com/code-fauna/ementa/firefly-ino/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/code-fauna/ementa/firefly-ino/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/code-fauna/ementa/firefly-ino/#en">
+<link rel="icon" href="../../img/jogos/futuros/firefly-ino.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Firefly.ino · Code the physical world.">
+<meta property="og:description" content="Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.">
+<meta property="og:url" content="https://yucavalcante.com/code-fauna/ementa/firefly-ino/">
+<meta property="og:image" content="https://yucavalcante.com/code-fauna/img/og-code-fauna.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/code-fauna.css?v=11">
+<link rel="stylesheet" href="../../css/validar.css?v=2">
+<link rel="stylesheet" href="../../css/legal.css?v=1">
+<link rel="stylesheet" href="../../css/ementa.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Firefly.ino: Arduino, eletrônica e IoT", "description": "Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.", "url": "https://yucavalcante.com/code-fauna/ementa/firefly-ino/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Beginner", "teaches": ["Tensão, corrente e resistência", "Protoboard e componentes", "Arduino e sketch", "Entrada e saída digital", "ADC e sinais analógicos", "PWM", "C/C++ e controle", "millis e temporização não bloqueante", "Sensores ambientais", "Motores e drivers", "LCD e OLED", "UART, I2C e SPI", "Registro de dados", "Controle e robótica", "ESP32, Wi-Fi e MQTT", "Interrupções e estados", "IoT, Edge e TinyML", "Projeto integrado"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "syllabusSections": [{"@type": "Syllabus", "name": "Spark", "description": "Tensão, corrente e resistência"}, {"@type": "Syllabus", "name": "Circuit", "description": "Protoboard e componentes"}, {"@type": "Syllabus", "name": "First Light", "description": "Arduino e sketch"}, {"@type": "Syllabus", "name": "Signals", "description": "Entrada e saída digital"}, {"@type": "Syllabus", "name": "Analog", "description": "ADC e sinais analógicos"}, {"@type": "Syllabus", "name": "Pulse", "description": "PWM"}, {"@type": "Syllabus", "name": "Logic", "description": "C/C++ e controle"}, {"@type": "Syllabus", "name": "Time", "description": "millis e temporização não bloqueante"}, {"@type": "Syllabus", "name": "Sensors", "description": "Sensores ambientais"}, {"@type": "Syllabus", "name": "Motion", "description": "Motores e drivers"}, {"@type": "Syllabus", "name": "Display", "description": "LCD e OLED"}, {"@type": "Syllabus", "name": "Communication", "description": "UART, I2C e SPI"}, {"@type": "Syllabus", "name": "Storage", "description": "Registro de dados"}, {"@type": "Syllabus", "name": "Robotics", "description": "Controle e robótica"}, {"@type": "Syllabus", "name": "Connected", "description": "ESP32, Wi-Fi e MQTT"}, {"@type": "Syllabus", "name": "Embedded", "description": "Interrupções e estados"}, {"@type": "Syllabus", "name": "Smart Devices", "description": "IoT, Edge e TinyML"}, {"@type": "Syllabus", "name": "Maker", "description": "Projeto integrado"}]}</script>
+</head>
+<body class="legal ementa-futura" style="--bg:#102a1c;--acc:#e8f060;--ink:#eef7e6" data-titulo-pt="Ementa do curso de Arduino, eletrônica e IoT · Firefly.ino (em breve)" data-titulo-en="Arduino, electronics and IoT course syllabus · Firefly.ino (coming soon)">
+<a class="skip" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="v-topo wrap e-topo">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria="Voltar para a Code Fauna" data-en-aria="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-txt"> Code Fauna</span></a>
+  <span class="e-marca"><img src="../../img/jogos/futuros/firefly-ino.svg" alt="" width="34" height="34"><span>Firefly.ino</span></span>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap l-main e-main">
+  <article lang="pt-BR">
+    <div class="e-capa">
+      <p class="e-selo"><span>Nº 23 · Core Learning Games</span><span class="e-breve">Em breve</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/firefly-ino.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Ementa do curso</p>
+      <h1 class="l-titulo">Firefly.ino</h1>
+      <p class="e-slogan" lang="en">Code the physical world.</p>
+      <p class="e-area">Arduino, eletrônica e IoT · 18 mundos · grátis, em português e inglês</p>
+    </div>
+    <p class="e-lead">Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.</p>
+    <div class="l-resumo e-aviso">
+      <h2>Este curso ainda não está no ar</h2>
+      <p>A ementa abaixo vem do documento de design do jogo (GDD) e pode mudar até o lançamento. Enquanto isso, os jogos que já estão no ar ficam na <a href="/code-fauna/">página da Code Fauna</a>.</p>
+    </div>
+
+    <h2>Sobre o curso</h2>
+    <p>A floresta de Lúmen perde seus sensores e iluminação. Firefly guia a recuperação dos circuitos e dispositivos conectados.</p>
+    <h3>Para quem é</h3><p>Nenhum; hardware físico opcional.</p>
+
+    <h2 id="mundos">O que você vai aprender</h2>
+    <p>São 18 mundos, em ordem sugerida. Cada um junta uma ideia nova, prática guiada, um desafio e uma situação nova para aplicar o que aprendeu.</p>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3 lang="en">Spark</h3><p>Tensão, corrente e resistência</p></div></li>
+      <li><span class="m-n">02</span><div><h3 lang="en">Circuit</h3><p>Protoboard e componentes</p></div></li>
+      <li><span class="m-n">03</span><div><h3 lang="en">First Light</h3><p>Arduino e sketch</p></div></li>
+      <li><span class="m-n">04</span><div><h3 lang="en">Signals</h3><p>Entrada e saída digital</p></div></li>
+      <li><span class="m-n">05</span><div><h3 lang="en">Analog</h3><p>ADC e sinais analógicos</p></div></li>
+      <li><span class="m-n">06</span><div><h3 lang="en">Pulse</h3><p>PWM</p></div></li>
+      <li><span class="m-n">07</span><div><h3 lang="en">Logic</h3><p>C/C++ e controle</p></div></li>
+      <li><span class="m-n">08</span><div><h3 lang="en">Time</h3><p>millis e temporização não bloqueante</p></div></li>
+      <li><span class="m-n">09</span><div><h3 lang="en">Sensors</h3><p>Sensores ambientais</p></div></li>
+      <li><span class="m-n">10</span><div><h3 lang="en">Motion</h3><p>Motores e drivers</p></div></li>
+      <li><span class="m-n">11</span><div><h3 lang="en">Display</h3><p>LCD e OLED</p></div></li>
+      <li><span class="m-n">12</span><div><h3 lang="en">Communication</h3><p>UART, I2C e SPI</p></div></li>
+      <li><span class="m-n">13</span><div><h3 lang="en">Storage</h3><p>Registro de dados</p></div></li>
+      <li><span class="m-n">14</span><div><h3 lang="en">Robotics</h3><p>Controle e robótica</p></div></li>
+      <li><span class="m-n">15</span><div><h3 lang="en">Connected</h3><p>ESP32, Wi-Fi e MQTT</p></div></li>
+      <li><span class="m-n">16</span><div><h3 lang="en">Embedded</h3><p>Interrupções e estados</p></div></li>
+      <li><span class="m-n">17</span><div><h3 lang="en">Smart Devices</h3><p>IoT, Edge e TinyML</p></div></li>
+      <li><span class="m-n">18</span><div><h3 lang="en">Maker</h3><p>Projeto integrado</p></div></li>
+    </ol>
+
+    <h2>Como funciona</h2>
+    <p>O ciclo de cada missão é observar → prever → experimentar → interpretar → transferir. O mascote orienta sem resolver a tarefa pelo aluno. A narrativa evolui em quatro atos: descoberta, construção de fundamentos, investigação de falhas e entrega autônoma. Cada ato encerra com um desafio que exige explicar o raciocínio.</p>
+
+    <h2>Uma missão de exemplo</h2>
+    <p>Acender um LED virtual com resistor adequado e saída digital; depois programar um semáforo sem bloqueio e verificar estados e intervalos.</p>
+    <h2>Projeto final</h2><p>Projetar um observatório ambiental simulado, com sensores, lógica, registro de dados, alarmes e documentação dos testes.</p>
+    <h2>Primeiro lote</h2><p>Spark, Circuit, First Light, Signals e Time; placa Uno de referência e simulação visual.</p>
+
+    <p class="e-fonte">Fonte: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/firefly-ino.md">GDD do Firefly.ino</a> no repositório da Code Fauna.</p>
+  </article>
+
+  <article lang="en">
+    <div class="e-capa">
+      <p class="e-selo"><span>No. 23 · Core Learning Games</span><span class="e-breve">Coming soon</span></p>
+      <img class="e-icone" src="../../img/jogos/futuros/firefly-ino.svg" alt="" width="72" height="72">
+      <p class="l-sobre">Course syllabus</p>
+      <h1 class="l-titulo">Firefly.ino</h1>
+      <p class="e-slogan">Code the physical world.</p>
+      <p class="e-area">Arduino, electronics and IoT · 18 worlds · free, in Portuguese and English</p>
+    </div>
+    <p class="e-lead">From the first LED to sensors, motors, ESP32 and MQTT, relighting the forest with simulated circuits.</p>
+    <div class="l-resumo e-aviso">
+      <h2>This course is not live yet</h2>
+      <p>The syllabus comes from the game design document (GDD) and may change before launch. The worked example and the final project are described in Portuguese, in the GDD. Meanwhile, the games that are already live are on the <a href="/code-fauna/">Code Fauna page</a>.</p>
+    </div>
+
+    <h2>What you will learn</h2>
+    <ol class="e-mundos">
+      <li><span class="m-n">01</span><div><h3>Spark</h3><p>Voltage, current and resistance</p></div></li>
+      <li><span class="m-n">02</span><div><h3>Circuit</h3><p>Breadboard and components</p></div></li>
+      <li><span class="m-n">03</span><div><h3>First Light</h3><p>Arduino and sketches</p></div></li>
+      <li><span class="m-n">04</span><div><h3>Signals</h3><p>Digital input and output</p></div></li>
+      <li><span class="m-n">05</span><div><h3>Analog</h3><p>ADC and analog signals</p></div></li>
+      <li><span class="m-n">06</span><div><h3>Pulse</h3><p>PWM</p></div></li>
+      <li><span class="m-n">07</span><div><h3>Logic</h3><p>C/C++ and control flow</p></div></li>
+      <li><span class="m-n">08</span><div><h3>Time</h3><p>millis and non-blocking timing</p></div></li>
+      <li><span class="m-n">09</span><div><h3>Sensors</h3><p>Environmental sensors</p></div></li>
+      <li><span class="m-n">10</span><div><h3>Motion</h3><p>Motors and drivers</p></div></li>
+      <li><span class="m-n">11</span><div><h3>Display</h3><p>LCD and OLED displays</p></div></li>
+      <li><span class="m-n">12</span><div><h3>Communication</h3><p>UART, I2C and SPI</p></div></li>
+      <li><span class="m-n">13</span><div><h3>Storage</h3><p>Data logging</p></div></li>
+      <li><span class="m-n">14</span><div><h3>Robotics</h3><p>Control and robotics</p></div></li>
+      <li><span class="m-n">15</span><div><h3>Connected</h3><p>ESP32, Wi-Fi and MQTT</p></div></li>
+      <li><span class="m-n">16</span><div><h3>Embedded</h3><p>Interrupts and state machines</p></div></li>
+      <li><span class="m-n">17</span><div><h3>Smart Devices</h3><p>IoT, edge and TinyML</p></div></li>
+      <li><span class="m-n">18</span><div><h3>Maker</h3><p>Integrated project</p></div></li>
+    </ol>
+
+    <p class="e-fonte">Source: <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/firefly-ino.md">Firefly.ino GDD</a> (Portuguese) in the Code Fauna repository.</p>
+  </article>
+</main>
+
+<footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../" data-pt="Todas as ementas" data-en="All syllabi">Todas as ementas</a><a href="../../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
+<script src="../../js/legal.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Ementas dos jogos que ainda só têm GDD (decisão 0019): confere se as páginas batem com os GDDs
+# e roda a auditoria de acessibilidade (axe) em computador, celular e 320 px.
+name: Ementas
+on:
+  pull_request:
+    paths:
+      - docs/gdd/**
+      - ementa/**
+      - css/**
+      - js/legal.js
+      - ferramentas/gerar_pagina.py
+      - ferramentas/gerar_ementas_futuras.py
+      - ferramentas/gdd_ementa.py
+      - ferramentas/ementa_en.txt
+      - testes/acessibilidade-ementas.mjs
+      - .github/workflows/ementas.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ementas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code-fauna
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Páginas atualizadas com os GDDs
+        run: python3 code-fauna/ferramentas/gerar_ementas_futuras.py --conferir
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Playwright e axe
+        working-directory: code-fauna
+        run: |
+          npm i --no-save --no-package-lock playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Acessibilidade
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node code-fauna/testes/acessibilidade-ementas.mjs

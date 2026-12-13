@@ -1,0 +1,228 @@
+# Tradução para inglês da coluna "Competência" dos mundos de cada GDD (uma linha por mundo, na ordem do GDD).
+# Usada por ferramentas/gerar_ementas_futuras.py. Ao mudar um GDD, atualize também a lista dele aqui.
+# ant-api
+Client, server, HTTP, methods and status codes
+Resources, REST, JSON and contracts
+Schemas, errors, pagination and filters
+Persistence, transactions and idempotency
+Authentication, authorization and scopes
+Layers, domain and dependencies
+Caching, limits and invalidation
+Queues, jobs, retries and dead letters
+Webhooks, signatures and deduplication
+GraphQL, contracts and trade-offs
+Timeouts, observability and testing
+Documentation, versioning and integration
+# gecko-test
+Quality, defect, error and failure
+Acceptance criteria and oracles
+Equivalence classes and boundary values
+Unit tests and isolation
+Mocks, stubs and fakes
+Contracts, integration and test data
+End-to-end and accessibility tests
+TDD, BDD and refactoring
+Coverage, mutation and regression
+Load, latency and service criteria
+Flakiness, intermittent failures and triage
+Quality strategy and risk
+# heron-arch
+Requirements and quality attributes
+Cohesion, coupling and modularity
+SOLID and responsibilities
+Patterns and trade-offs
+Layered and hexagonal architecture
+DDD and bounded contexts
+Persistence and contracts
+Monoliths and microservices
+Availability, queues and caching
+ADRs and technical debt
+Failures, observability and security
+Architectural evolution
+# koala-app
+Mobile ecosystems and requirements
+Components and layout
+Types, functions and collections
+Widget tree
+State and events
+Navigation and flows
+Forms and validation
+Local persistence
+APIs and error handling
+Permissions and privacy
+Accessibility and adaptation
+Testing, distribution and native alternatives
+# raccoon-ml
+Problem framing and baseline
+Data, labels, quality and splits
+Transformation and encoding
+Linear regression and regularization
+Logistic regression, kNN and decision boundaries
+Trees and ensembles
+SVM and kernels
+Naive Bayes and its assumptions
+K-means and hierarchical clustering
+PCA and scaling
+MAE, RMSE, precision, recall and AUC
+Cross-validation and model selection
+Hyperparameters and pipelines
+Rare classes, thresholds and costs
+Interpretability, fairness and limits
+Time-based validation and forecasting
+Generalization and distribution shift
+Reproducible final project
+# axolotl-dl
+Tensors, shapes and operations
+Perceptron and activations
+Forward pass and loss functions
+Derivatives and gradients
+Chain rule and backpropagation
+SGD, Adam and learning rate
+MLPs and approximation
+Regularization, dropout and early stopping
+CNNs and filters
+Image classification and transfer learning
+RNNs, LSTMs and sequences
+Vector representations
+Attention and masks
+Architecture and tokenization
+Autoencoders and an introduction to diffusion
+Evaluation, bias and ablation
+Quantization, inference and compute budget
+Documented final project
+# orca-ml
+Problem, baseline, contracts and risks
+Versioning, quality, leakage and splits
+Tracking, metrics and parameters
+Artifacts, registry and promotion
+Batch, online, latency and throughput
+Shadow, canary and rollback
+Drift, quality and label delay
+Training/serving consistency and feature stores
+Embeddings, retrieval and RAG
+Tools, permissions and human oversight
+LLM evaluation, safety and cost
+Governance, incidents and reproducibility
+# elephant-gov
+Value and responsibilities
+Inventory and catalog
+Metadata and glossary
+Owner, steward and RACI
+Quality dimensions and rules
+Master and reference data
+Origin and transformation
+Privacy and legal bases
+Classification and access control
+Model inventory and risk assessment
+Controls, auditing and indicators
+Committee and governance plan
+# falcon-cloud
+IaaS, PaaS, SaaS and shared responsibility
+VMs, containers and serverless
+Object, block and file storage, and durability
+Regions, zones, networks and identity
+Load balancing, autoscaling and queues
+Replication, partitioning and consistency
+SLOs, redundancy and graceful degradation
+Backups, RTO, RPO and restore tests
+Logs, metrics, traces and alerts
+Costs, utilization and budget
+Least privilege and secrets
+Trade-offs and documentation
+# firefly-ino
+Voltage, current and resistance
+Breadboard and components
+Arduino and sketches
+Digital input and output
+ADC and analog signals
+PWM
+C/C++ and control flow
+millis and non-blocking timing
+Environmental sensors
+Motors and drivers
+LCD and OLED displays
+UART, I2C and SPI
+Data logging
+Control and robotics
+ESP32, Wi-Fi and MQTT
+Interrupts and state machines
+IoT, edge and TinyML
+Integrated project
+# owl-bi
+Business question and metric tree
+Grain, keys, quality and context
+Facts, dimensions and star schema
+Sums, ratios, distinct counts and filter context
+Calendar, YTD, MoM and YoY
+Visualization, hierarchy and accessibility
+Measures, row/filter context and CALCULATE
+Volume, price, mix and decomposition
+Baseline, scenarios and error
+Storytelling, segmentation and recommendations
+Dictionary, security, lineage and quality
+Integrating business case
+# chameleon-product
+Problem, vision, mission and opportunity
+Interviews, evidence and hypotheses
+Segmentation, competition and value proposition
+Goals, positioning and trade-offs
+North Star, funnel, cohorts and guardrails
+Impact, effort, risk and dependencies
+Scope, prototype and success criteria
+A/B tests, biases and effect size
+Outcomes, phases and dependencies
+Collaboration, quality and launch
+Unit economics, cost and sustainability
+Ethics, stakeholders and decisions
+# lynx-ai
+Capabilities and limits
+Goal and criteria
+Instructions, examples and constraints
+Context and documentation
+Research and sources
+Synthesis and document analysis
+Interpreting and checking numbers
+Hallucinations and evidence
+Personal and confidential data
+Choosing tools and costs
+Automation and oversight
+Verifiable professional workflow
+# honeybee-auto
+Mapping and simplifying processes
+Events and triggers
+Actions and parameters
+Rules and branching
+Data mapping
+APIs and webhooks
+Failures, retries and idempotency
+UI automation and its limits
+Comparing platforms
+AI with human approval
+ROI, time and quality
+Permissions, logs and maintenance
+# capybara-digital
+Devices, mouse, touch and keyboard
+Files, folders and formats
+Browser and searching
+Email and attachments
+Documents and presentations
+Basic spreadsheets
+Sharing and permissions
+Accounts, passwords and authentication
+Digital public services
+Scams and safety
+Misinformation and sources
+Basic and critical use of AI
+# otter-ops
+Scope and deliverables
+WBS and estimates
+Dependencies and critical path
+Capacity and allocation
+Risks and responses
+Scrum, Kanban and adaptation
+BPMN and value stream
+Waste and flow
+Variation and improvement
+Bottlenecks and the theory of constraints
+Stakeholders and change
+Indicators and retrospectives
