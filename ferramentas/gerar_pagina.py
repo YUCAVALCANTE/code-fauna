@@ -201,7 +201,8 @@ for _s, _t in {"mole-sql": (260, 120), "beaver-flow": (270, 160), "raven-sh": (2
 EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "raven-sh", "tern-net", "mantis-sec", "morpho-ux")}
 
 LIVE = [g for g in GAMES if g[12]]
-EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
+EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
+LIVE_STUDIO = [g for g in STUDIO if g[12]]  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
 def poster(i, g, big=False, wide=False, no=None):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
@@ -298,8 +299,9 @@ RESUMO = {
            "A tirar o código da tela e criar objetos que medem, acendem, se movem e conversam entre si.",
            "Taking code off the screen to build objects that measure, light up, move and talk to each other."),
 }
-NUM_PT = {1: "Um", 2: "Dois", 3: "Três", 4: "Quatro", 5: "Cinco", 6: "Seis", 7: "Sete", 8: "Oito", 9: "Nove", 10: "Dez", 11: "Onze"}
-NUM_EN = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven"}
+# números por extenso para as contagens calculadas a partir dos dados (até os 23 jogos das trilhas)
+NUM_PT = {k + 1: v for k, v in enumerate(['Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezesseis', 'Dezessete', 'Dezoito', 'Dezenove', 'Vinte', 'Vinte e um', 'Vinte e dois', 'Vinte e três'])}
+NUM_EN = {k + 1: v for k, v in enumerate(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three'])}
 
 SCENES = {
 "floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -550,7 +552,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="33 mundos. Uma jornada." data-en="33 worlds. One journey.">33 mundos. Uma jornada.</h2>
-      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. {NUM_PT[len(LIVE)]} já estão no ar, {NUM_PT[len(EMENTA_CORE)].lower()} já têm site com a ementa e os demais estão em “O que vem aí”.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. {NUM_EN[len(LIVE)]} are live, {NUM_EN[len(EMENTA_CORE)].lower()} already have a site with their syllabus and the rest are under “What's coming”.", "p", "note")}
+      {T(f"23 jogos em cinco trilhas e 10 Studio Experiences, cada um com nome, mascote, arte e narrativa próprios. Os números seguem o portfólio. Nas trilhas, {NUM_PT[len(LIVE)].lower()} jogos já estão no ar e {NUM_PT[len(EMENTA_CORE)].lower()} já têm site com a ementa; no Studio, {len(LIVE_STUDIO)} de 10 já {'está' if len(LIVE_STUDIO) == 1 else 'estão'} no ar. Os demais estão em “O que vem aí”.", f"23 games across five tracks and 10 Studio Experiences, each with its own name, mascot, art and story. Numbers follow the portfolio. In the tracks, {NUM_EN[len(LIVE)].lower()} games are live and {NUM_EN[len(EMENTA_CORE)].lower()} already have a site with their syllabus; in the Studio, {len(LIVE_STUDIO)} of 10 {'is' if len(LIVE_STUDIO) == 1 else 'are'} live. The rest are under “What's coming”.", "p", "note")}
       <div class="posters-big">
 {chr(10).join(poster(NUM[g[0]], g, True, wide=(len(LIVE) % 2 == 1 and g is LIVE[-1])) for g in LIVE)}
       </div>
