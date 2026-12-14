@@ -27,3 +27,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0020](0020-contagem-de-visitas.md) | Contagem anônima de visitas com GoatCounter | Aprovada |
 | [0021](0021-trilha-tematica-matematica-e-financas.md) | Trilha temática Matemática e Finanças | Aprovada |
 | [0022](0022-squirrel-sheet-em-desenvolvimento.md) | Squirrel.sheet sai da fila de GDD e entra no ar | Aprovada |
+| [0023](0023-owl-bi-em-desenvolvimento.md) | Owl.bi sai da fila de GDD e entra no ar | Aprovada |

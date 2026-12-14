@@ -22,7 +22,7 @@
 | [GDD Bison.sys](gdd/bison-sys.md) | Arquitetura de computadores · Bisão · no ar ([repositório](https://github.com/YUCAVALCANTE/bison-sys), mundos detalhados em docs/mundos.md) |
 | [GDD Falcon.cloud](gdd/falcon-cloud.md) | Cloud e sistemas distribuídos · Falcão · ainda sem desenvolvimento |
 | [GDD Chameleon.product](gdd/chameleon-product.md) | Gestão de produtos digitais · Camaleão · ainda sem desenvolvimento |
-| [GDD Owl.bi](gdd/owl-bi.md) | Business Intelligence · Coruja · ainda sem desenvolvimento |
+| [GDD Owl.bi](gdd/owl-bi.md) | Business Intelligence · Coruja · no ar ([repositório](https://github.com/YUCAVALCANTE/owl-bi), mundos detalhados na [ementa](https://yucavalcante.com/owl-bi/ementa/)) |
 | [GDD Axolotl.dl](gdd/axolotl-dl.md) | Deep learning · Axolote · ainda sem desenvolvimento |
 | [GDD Raccoon.ml](gdd/raccoon-ml.md) | Machine learning clássico · Guaxinim · ainda sem desenvolvimento |
 | [GDD Elephant.gov](gdd/elephant-gov.md) | Governança de dados · Elefante · ainda sem desenvolvimento |

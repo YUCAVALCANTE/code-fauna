@@ -51,6 +51,7 @@ Já cadastrados:
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
 | `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
+| `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
@@ -130,6 +131,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Silk.web (`web`) | 76 lições: 2 min por lição + 1 min por cartão (234) + 2 min por exercício (380) ≈ 19,1 h | **19 horas** |
 | Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
+| Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 | Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
@@ -138,6 +140,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Penguin.money (`money`) | 8 missões dos mundos 01 a 04 (lição, previsão, laboratório e caso novo), cerca de 30 min cada | **4 horas** |
 | Fox.fin (`fin`) | 8 missões dos mundos 01 a 04 com a duração que o próprio jogo mostra (176 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
+| Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 

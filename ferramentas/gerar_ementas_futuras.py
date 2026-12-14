@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 BASE = "https://yucavalcante.com/code-fauna/"
 GH = "https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/"
 # Jogos que já começaram a ser desenvolvidos têm a ementa no próprio repositório (/<slug>/ementa/)
-EM_DESENVOLVIMENTO = {"octopus-alg", "bison-sys", "fox-fin", "penguin-money", "squirrel-sheet"}
+EM_DESENVOLVIMENTO = {"octopus-alg", "bison-sys", "fox-fin", "penguin-money", "squirrel-sheet", "owl-bi"}
 
 
 def _dados():
