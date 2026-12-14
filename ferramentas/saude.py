@@ -54,6 +54,21 @@ def baixar(url, metodo="GET", corpo=None, cabecalhos=None):
     return ultimo
 
 
+# Erros que vêm do navegador, do app ou de extensões, e não do código dos jogos.
+RUIDO = [
+    r"Java object is gone",              # WebView do Android (apps que abrem links por dentro)
+    r"navigation_performance_logger",    # idem, script injetado pelo app
+    r"Error invoking postMessage",
+    r"^\s*\w+:\s*Script error\.?\s*(@|$)",  # erro de script de outra origem, sem detalhe
+    r"(chrome|moz|safari|safari-web)-extension://",
+    r"ResizeObserver loop",
+    r"webkit\.messageHandlers",
+    r"__gCrWeb|instantSearchSDKJSBridge|zaloJSV2|ucbrowser",
+]
+def ruido(erro):
+    return any(re.search(p, erro, re.I) for p in RUIDO)
+
+
 resultados = []  # (grupo, nome, ok, detalhe)
 
 
@@ -63,9 +78,19 @@ def anotar(grupo, nome, ok, detalhe=""):
 
 
 def conferir_pagina(grupo, nome, url, scripts=True):
-    st, txt = baixar(url)
-    if st != 200 or "<html" not in txt.lower():
+    # O Pages às vezes responde 200 com a página vazia ou cortada (cache no meio de um deploy);
+    # nesse caso tenta de novo antes de marcar falha.
+    for n in range(TENTATIVAS):
+        st, txt = baixar(url)
+        if st != 200 or "<html" in txt.lower():
+            break
+        if n < TENTATIVAS - 1:
+            time.sleep(ESPERA)
+    if st != 200:
         anotar(grupo, nome, False, f"{url} respondeu {st or 'erro de rede'}")
+        return
+    if "<html" not in txt.lower():
+        anotar(grupo, nome, False, f"{url} respondeu 200, mas sem HTML ({len(txt)} caracteres)")
         return
     if scripts:
         host = urlparse(url).netloc
@@ -87,6 +112,8 @@ def main():
     d = dados_da_colecao()
     jogos = [g for g in d["GAMES"] + d["STUDIO"] if g[12]]
     ementas = [(g[0], g[1]) for g in d["GAMES"] + d["STUDIO"] if not g[12] and g[0] in d["EMENTA"]]
+    # jogos futuros que já têm site próprio com a ementa
+    ementas += sorted(((f[0], f[1]) for f in d.get("FUTUROS", []) if f[0] in d.get("SITE_PROPRIO", set())), key=lambda e: d["NUM"][e[0]])
 
     for g in jogos:
         conferir_pagina("Jogo no ar", g[1], BASE + g[12])
@@ -116,8 +143,18 @@ def main():
         else:
             r = json.loads(txt)
             erros = r.get("erros_24h", 0)
-            anotar("Banco", "Erros dos jogos nas últimas 24 h", erros == 0,
-                   f"{erros} erro(s): " + "; ".join(r.get("erros_recentes", [])) if erros else f"{r.get('eventos_24h', 0)} eventos, nenhum erro")
+            recentes = r.get("erros_recentes", [])
+            reais = [e for e in recentes if not ruido(e)]
+            ignorados = len(recentes) - len(reais)
+            # a função lista no máximo 5 erros diferentes; com 5 listados pode haver outros não vistos
+            ok = erros == 0 or (not reais and len(recentes) < 5)
+            if erros == 0:
+                det = f"{r.get('eventos_24h', 0)} eventos, nenhum erro"
+            elif ok:
+                det = f"nenhum erro dos jogos ({ignorados} aviso(s) do navegador ignorado(s): " + "; ".join(recentes) + ")"
+            else:
+                det = f"{erros} erro(s): " + "; ".join(reais or recentes) + (f" (+{ignorados} do navegador, ignorado(s))" if reais and ignorados else "")
+            anotar("Banco", "Erros dos jogos nas últimas 24 h", ok, det)
         st, txt = baixar(sb + "/rest/v1/certificado_cursos?select=jogo&ativo=eq.true", "GET", None, cab)
         ok = st == 200 and txt.strip().startswith("[") and len(json.loads(txt)) > 0
         anotar("Banco", "Cursos com certificado", ok, (f"{len(json.loads(txt))} cursos" if ok else f"respondeu {st or 'erro de rede'}"))
