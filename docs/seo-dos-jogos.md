@@ -42,6 +42,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Nautilus.math | matemática para programação grátis | matemática computacional, álgebra linear para programadores | Matemática para programação grátis · Nautilus.math |
 | Finch.stat | curso de estatística grátis | estatística do zero, estatística para ciência de dados, probabilidade e inferência para iniciantes | Curso de estatística grátis, do zero · Finch.stat |
 | Squirrel.sheet | curso de Excel grátis | aprender Excel do zero, fórmulas do Excel, PROCV e SE, Google Planilhas para iniciantes | Curso de Excel grátis do zero · Squirrel.sheet |
+| Owl.bi | curso de BI grátis | curso de Power BI grátis, modelagem de dados, esquema estrela, tabela fato e dimensão, medidas DAX, KPI e métricas | Curso de BI grátis: Power BI, modelagem e métricas · Owl.bi |
 
 Os títulos em inglês seguem a mesma ideia ("Free Python course, learn by playing · Coral.py") na versão EN, quando houver URL própria para ela.
 

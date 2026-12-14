@@ -77,6 +77,11 @@ STUDIO = [
      "Model. Forecast. Decide.", "raposa", "fox", "Editorial financeiro", "Financial editorial", "/fox-fin/",
      "No Instituto Meridian, você monta planilhas que se explicam com a raposa Fox: fórmulas auditáveis, juros compostos, VPL, TIR e inflação, até defender um modelo diante do comitê.",
      "At the Meridian Institute, you build spreadsheets that explain themselves with Fox the fox: auditable formulas, compound interest, NPV, IRR and inflation, up to defending a model before the committee."),
+    # nº 25 no portfólio oficial; desenvolvido como Studio (decisão 0023)
+    ("owl-bi", "Owl.bi", "#1a2033", "#e6b347", "#f4ead6", "Business Intelligence e modelagem de dados", "Business Intelligence and data modeling",
+     "See beyond the numbers.", "coruja", "owl", "Infografia editorial", "Editorial infographics", "/owl-bi/",
+     "No Observatório Mercúrio, a coruja Owl ensina a perguntar antes de calcular: árvore de métricas, chaves e duplicatas, modelo estrela montado como uma constelação e medidas que continuam certas em qualquer filtro. Do zero, para Power BI, Looker e Tableau.",
+     "At the Mercury Observatory, Owl the owl teaches you to ask before you calculate: metric trees, keys and duplicates, a star schema built like a constellation and measures that stay right under any filter. From zero, for Power BI, Looker and Tableau."),
     # nº 29 no portfólio oficial; desenvolvido como Studio (decisão 0022)
     ("squirrel-sheet", "Squirrel.sheet", "#23412f", "#e8875a", "#f6f0e1", "Planilhas (Excel e Google Planilhas)", "Spreadsheets (Excel and Google Sheets)",
      "Organize. Calculate. Discover.", "esquilo", "squirrel", "Papel quadriculado editorial", "Editorial graph paper", "/squirrel-sheet/",
@@ -111,10 +116,6 @@ FUTUROS = [
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
      "Discovery, market, prioritization and experiments, to decide what to build before building it."),
-    ("owl-bi", "Owl.bi", "#1a2033", "#e6b347", "#f4ead6", "Business Intelligence", "Business Intelligence",
-     "See beyond the numbers.", "coruja", "owl",
-     "Modelagem, medidas, painéis e narrativa com dados, trocando métricas de vaidade por decisões de negócio.",
-     "Modeling, measures, dashboards and data storytelling, trading vanity metrics for business decisions."),
     ("axolotl-dl", "Axolotl.dl", "#231a45", "#5fe0e6", "#efeafd", "Deep learning", "Deep learning",
      "Build networks. Understand learning.", "axolote", "axolotl",
      "De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.",
@@ -158,11 +159,11 @@ FUTUROS = [
 ]
 
 # Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
-                "falcon-cloud", "firefly-ino", "owl-bi", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops"}
+                "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops"}
 
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
