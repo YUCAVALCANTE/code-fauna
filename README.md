@@ -41,7 +41,7 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
 | 12 | **Sepia.lab** | Lógica, dados e IA | Sépia | Retrofuturismo científico | Versão 1.0: 18 mundos · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
-| 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | Ilustração lateral 2D | No ar · [jogar](https://yucavalcante.com/mole-sql/jogar/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
+| 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | Ilustração lateral 2D | No ar · [jogar](https://yucavalcante.com/mole-sql/) · [ementa](https://yucavalcante.com/mole-sql/ementa/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
 | 14 | **Beaver.flow** | Engenharia de dados | Castor | Diorama 3D | Ementa no ar · [ver](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
 | 15 | **Raccoon.ml** | Machine learning clássico | Guaxinim | Colagem científica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/raccoon-ml.md) | — |
 | 16 | **Axolotl.dl** | Deep learning | Axolote | Redes luminosas e arte generativa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/axolotl-dl.md) | — |
