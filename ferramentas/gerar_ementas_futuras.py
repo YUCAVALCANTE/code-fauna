@@ -109,7 +109,6 @@ def pagina(f):
 <meta name="theme-color" content="{bg}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="pt-BR" href="{url}">
-<link rel="alternate" hreflang="en" href="{url}#en">
 <link rel="icon" href="../../img/jogos/futuros/{slug}.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
