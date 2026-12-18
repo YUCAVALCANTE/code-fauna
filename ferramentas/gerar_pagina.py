@@ -504,18 +504,6 @@ def track(t):
 
 MARK = '''<svg class="mark" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-6 0-8 3-8 8v8c0 4-2 6-5 8 3 2 5 4 5 8v8c0 5 2 8 8 8"/><path d="M47 8c6 0 8 3 8 8v8c0 4 2 6 5 8-3 2-5 4-5 8v8c0 5-2 8-8 8"/></g><path d="M32 34c-5.5 0-10 5.5-10 10 0 3.6 2.6 5.5 5.4 5.5 1.9 0 3-.9 4.6-.9s2.7.9 4.6.9c2.8 0 5.4-1.9 5.4-5.5 0-4.5-4.5-10-10-10z" fill="currentColor"/><ellipse cx="21.5" cy="28" rx="3.4" ry="4.4" transform="rotate(-25 21.5 28)" fill="#ff5a3c"/><ellipse cx="28" cy="20.5" rx="3.4" ry="4.6" transform="rotate(-8 28 20.5)" fill="#b4a9f0"/><ellipse cx="36" cy="20.5" rx="3.4" ry="4.6" transform="rotate(8 36 20.5)" fill="#7fc4c0"/><ellipse cx="42.5" cy="28" rx="3.4" ry="4.4" transform="rotate(25 42.5 28)" fill="#e8c46a"/></svg>'''
 
-HILLS = '''<svg class="hills" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1611" stop-opacity="0"/><stop offset="1" stop-color="#0d1611"/></linearGradient>
-  </defs>
-  <path d="M0 250C180 190 340 230 520 200S860 120 1040 170 1380 150 1600 120V520H0Z" fill="#1d3326"/>
-  <path d="M0 320C220 270 420 300 640 270S1020 230 1240 260 1480 240 1600 230V520H0Z" fill="#244231"/>
-  <path d="M0 390C260 350 500 380 760 350S1200 330 1600 340V520H0Z" fill="#2e5339"/>
-  <path d="M0 450C300 420 640 445 960 425S1400 410 1600 420V520H0Z" fill="#3a6644"/>
-  <g fill="#14231a"><path d="M1232 262l10-46 10 46z"/><path d="M1252 268l13-62 13 62z"/><path d="M1282 266l9-38 9 38z"/><path d="M262 330l11-52 11 52z"/><path d="M286 334l8-34 8 34z"/></g>
-  <rect width="1600" height="520" fill="url(#mist)"/>
-</svg>'''
-
 ENGINE = [
     ("Código de verdade", "Real code", "Python e JavaScript rodam no próprio navegador, sem instalar nada.", "Python and JavaScript run right in your browser, nothing to install."),
     ("Erro vira explicação", "Mistakes become lessons", "Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio.", "Three levels of hints and feedback that shows why, with no lives and no timer."),
@@ -599,13 +587,18 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/code-fauna.css?v=20">
+<link rel="stylesheet" href="css/cara-pixel.css?v=1">
 <script src="/code-fauna/js/medicao.js" defer></script>
+<script src="js/cara-pixel.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
 
 <header class="hero">
-  {HILLS}
+  <canvas class="px cena-capa" aria-hidden="true"></canvas>
+  <div class="veu" aria-hidden="true"></div>
+  <div class="raios" aria-hidden="true"></div>
+  <div class="ev-pilha" aria-hidden="true"></div>
   <nav class="top" aria-label="Code Fauna">
     <a class="back" href="/">← yucavalcante.com</a>
     <div class="links">
@@ -615,9 +608,12 @@ page = f'''<!doctype html>
       <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
       <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
     </div>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <div class="ctl">
+      <div class="modo" role="group" aria-label="Cenário / Scene" data-aria-pt="Cenário" data-aria-en="Scene"><button type="button" data-modo="dia" aria-pressed="false" data-pt="Dia" data-en="Day">Dia</button><button type="button" data-modo="noite" aria-pressed="true" data-pt="Noite" data-en="Night">Noite</button></div>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </nav>
   <div class="corner tl">Nº 01 — 33</div>
@@ -657,6 +653,7 @@ page = f'''<!doctype html>
 
 
 
+  <canvas class="px borda-px" data-de="#efe8d8" data-para="#15231a" data-tipo="grama" aria-hidden="true"></canvas>
   <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
     <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
     <div class="wrap">
@@ -676,6 +673,7 @@ page = f'''<!doctype html>
     </div>
   </section>
 
+  <canvas class="px borda-px" data-de="#15231a" data-para="#0d1611" data-tipo="po" aria-hidden="true"></canvas>
   <section id="jogos" class="games" aria-labelledby="t-jogos">
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
@@ -702,6 +700,7 @@ page = f'''<!doctype html>
     </div>
   </section>
 
+  <div class="faixa-px" aria-hidden="true"><canvas class="px"></canvas></div>
   <section id="aberto" class="open" aria-labelledby="t-aberto">
     <div class="wrap">
       {T("Aberto", "Open", "p", "eyebrow")}
@@ -725,6 +724,7 @@ page = f'''<!doctype html>
     <p class="foot-note foot-links"><a href="validar/">{T("Validar um certificado", "Validate a certificate", "span")}</a><a href="privacidade/">{T("Privacidade", "Privacy", "span")}</a><a href="termos/">{T("Termos de uso", "Terms of use", "span")}</a></p>
     {T("Code Fauna é um projeto independente de Yury Cavalcante.", "Code Fauna is an independent project by Yury Cavalcante.", "p", "foot-note")}
   </div>
+  <div class="grama-fim" aria-hidden="true"><canvas class="px"></canvas></div>
 </footer>
 
 <script>
