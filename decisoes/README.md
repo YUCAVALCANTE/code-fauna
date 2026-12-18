@@ -29,3 +29,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0022](0022-squirrel-sheet-em-desenvolvimento.md) | Squirrel.sheet sai da fila de GDD e entra no ar | Aprovada |
 | [0023](0023-owl-bi-em-desenvolvimento.md) | Owl.bi sai da fila de GDD e entra no ar | Aprovada |
 | [0024](0024-especies-dos-personagens-do-mole-sql.md) | Espécies da Luma (vaga-lume) e do Flint (tatu) no Mole.sql | Aprovada |
+| [0025](0025-cenario-em-pixel-na-pagina-da-colecao.md) | Cenário em pixel art na página da coleção | Aprovada |

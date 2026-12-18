@@ -1,0 +1,49 @@
+/* Code Fauna · cenário em pixel: camada por cima da identidade da coleção.
+   Capa animada, bordas de pixel entre seções, faixa de floresta e grama no rodapé. */
+canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.hero{background:var(--cream)}
+.cena-capa{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .veu{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(48% 42% at 50% 46%,rgba(13,22,17,.62) 0%,rgba(13,22,17,.25) 60%,rgba(13,22,17,0) 100%),linear-gradient(rgba(13,22,17,.45),rgba(13,22,17,0) 22%)}
+body.dia .hero .veu{background:radial-gradient(48% 42% at 50% 46%,rgba(14,52,98,.5) 0%,rgba(14,52,98,.18) 60%,rgba(14,52,98,0) 100%),linear-gradient(rgba(14,52,98,.35),rgba(14,52,98,0) 22%)}
+.hero .raios{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.1;
+  background:repeating-linear-gradient(115deg,rgba(255,240,200,0) 0 70px,rgba(255,240,200,.55) 70px 110px,rgba(255,240,200,0) 110px 230px);
+  -webkit-mask:linear-gradient(200deg,#000 0%,transparent 55%);mask:linear-gradient(200deg,#000 0%,transparent 55%);animation:cf-raios 7s ease-in-out infinite alternate}
+body.dia .hero .raios{mix-blend-mode:soft-light;opacity:.5}
+@keyframes cf-raios{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+.hero h1,.hero .claim,.hero .sub{text-shadow:0 2px 24px rgba(5,12,8,.45)}
+.hero .strip{margin-bottom:46px}
+.modo{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(13,22,17,.35);backdrop-filter:blur(6px)}
+.modo button{font:600 .78rem var(--sans);background:none;color:var(--cream);border:0;border-radius:999px;padding:5px 11px;cursor:pointer}
+.modo button[aria-pressed="true"]{background:var(--cream);color:var(--night)}
+.top .lang{background:rgba(13,22,17,.35);backdrop-filter:blur(6px)}
+.top .ctl{display:flex;gap:8px;align-items:center}
+/* cartões que surgem sobre o notebook */
+.ev-pilha{position:absolute;z-index:3;display:flex;flex-direction:column;gap:6px;width:250px;pointer-events:none}
+.ev{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(13,22,17,.55);backdrop-filter:blur(8px);border:1px solid rgba(239,232,216,.2);color:var(--cream);font:500 .78rem var(--sans);
+  animation:cf-entra .6s cubic-bezier(.2,.9,.3,1.2) both;transition:opacity .5s,transform .5s}
+.ev small{font:600 .64rem var(--sans);letter-spacing:.04em;color:var(--gold);white-space:nowrap}
+.ev .pt{width:7px;height:7px;border-radius:50%;background:#7ee08a;box-shadow:0 0 8px #7ee08a;flex:none}
+.ev.rodando .pt{background:transparent;border:1.5px solid #9fd0ff;border-top-color:transparent;box-shadow:none;animation:cf-gira .8s linear infinite}
+.ev.rodando small{color:#9fd0ff}
+.ev.sai{opacity:0;transform:translateY(-10px) scale(.96)}
+@keyframes cf-entra{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.95)}to{opacity:1;transform:none}}
+@keyframes cf-gira{to{transform:rotate(360deg)}}
+/* bordas de pixel entre seções */
+canvas.borda-px{width:100%;height:120px;margin:-1px 0}
+/* faixa de floresta em pixel */
+.faixa-px{position:relative;height:560px;background:var(--night);overflow:hidden}
+.faixa-px canvas{position:absolute;inset:0;width:100%;height:100%}
+.faixa-px p{position:absolute;z-index:2;left:0;right:0;top:40%;margin:0;text-align:center;font:italic 300 clamp(1.6rem,4vw,3rem)/1.1 var(--serif);color:var(--cream);text-shadow:0 2px 24px rgba(5,12,8,.6)}
+.faixa-px p em{color:var(--gold)}
+.grama-fim{position:relative;height:96px}
+.grama-fim canvas{position:absolute;inset:0;width:100%;height:100%}
+/* aparecer ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--d,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.rv.on{opacity:1;transform:none}
+.foot{padding-bottom:0}
+.foot .wrap{padding-bottom:40px}
+@media(max-width:700px){.ev-pilha{width:200px}.ev{font-size:.7rem;padding:5px 8px}canvas.borda-px{height:80px}.faixa-px{height:440px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero .raios,.ev{animation:none}}
+@media(max-width:700px){.ev-pilha{display:none}}
+@media(max-width:480px){.modo button,.top .lang button{padding:5px 8px}.top .back{white-space:nowrap;font-size:.75rem}.top .ctl{gap:4px}}
