@@ -58,15 +58,17 @@ function Cena(cv,cfg){
   }
   function monta(){
     const {W,H}=S,P=PAL[cfg.modo||MODO],hor=Math.round(H*(cfg.hor??.62));
+    // no celular, a área do texto fica calma: sem estrelas, nuvens, vagalumes nem árvore atrás das letras
+    const port=W<H*1.1;S.port=port;const calma=(x,y)=>cfg.calma&&port&&x>W*.04&&x<W*.96&&y>H*.15&&y<H*.88;S.calma=calma;anc.galho=null;
     S.hor=hor;
     bg=off(W,H);const b=bg.getContext('2d');
     // céu
     for(let y=0;y<Math.min(hor+2,H);y++)for(let x=0;x<W;x++){
       const t=y/Math.max(1,hor);const i=cl(Math.floor(t*P.sky.length+bay(x,y)*.7),0,P.sky.length-1);
       b.fillStyle=P.sky[i];b.fillRect(x,y,1,1);
-      if(P.star&&t<.7&&hash(x,y)>.993){b.fillStyle=P.star;b.fillRect(x,y,1,1);}
+      if(P.star&&t<.7&&hash(x,y)>.993&&!calma(x,y)){b.fillStyle=P.star;b.fillRect(x,y,1,1);}
     }
-    if(P.star&&cfg.lua!==false){const lx=Math.round(W*(cfg.arvore==='esq'?.8:.62)),ly=Math.round(hor*.25),lr=Math.max(3,Math.round(W*.018));
+    if(P.star&&cfg.lua!==false){const lx=Math.round(W*(port&&cfg.calma?.86:cfg.arvore==='esq'?.8:.62)),ly=Math.round(port&&cfg.calma?H*.09:hor*.25),lr=Math.max(3,Math.round(W*.018));
       for(let y=-lr;y<=lr;y++)for(let x=-lr;x<=lr;x++){if(x*x+y*y<=lr*lr){b.fillStyle=(x-lr*.3)**2+(y+lr*.2)**2<(lr*.45)**2?'#d9cfb4':'#f3ead2';b.fillRect(lx+x,ly+y,1,1);}}}
     if(hor>4){
       // morros distantes
@@ -92,20 +94,21 @@ function Cena(cv,cfg){
     // trevos na frente
     for(let y=Math.round(H*.86);y<H;y++)for(let x=0;x<W;x++){const n=vn(x/2.6,y/2.6);if(n>.56){b.fillStyle=P.clover[cl(Math.floor((n-.56)*9+bay(x,y)),0,2)];b.fillRect(x,y,1,1);}}
     // árvore pequena ao fundo
-    if(hor>8&&cfg.arvorePeq!==false){const ax=Math.round(W*(cfg.arvore==='esq'?.9:.09)),ah=Math.round(H*.09);
+    if(hor>8&&cfg.arvorePeq!==false&&!(port&&cfg.calma)){const ax=Math.round(W*(cfg.arvore==='esq'?.9:.09)),ah=Math.round(H*.09);
       b.fillStyle=P.trunk[1];b.fillRect(ax,hor-ah,2,ah+1);
       const r=Math.max(4,W*.035);blobs(b,W,H,[{x:ax,y:hor-ah-r*.4,r},{x:ax-r*.8,y:hor-ah+r*.2,r:r*.75},{x:ax+r*.8,y:hor-ah+r*.15,r:r*.8}],P.leaf);}
     // árvore grande: tronco
     copaA=off(W,H);copaB=off(W,H);
     if(cfg.arvore){
-      const dir=cfg.arvore==='esq';const tw=Math.max(5,Math.round(W*.055));const tx=Math.round(dir?W*.1:W*.82);const base=Math.round(Math.min(H-2,hor+H*.12));
+      const dir=cfg.arvore==='esq';const tw=Math.max(5,Math.round(W*.055));const tx=Math.round(dir?W*(port&&cfg.calma?-.035:.1):W*.82);const base=Math.round(Math.min(H-2,hor+H*.12));
       for(let y=0;y<=base;y++){const flare=y>base-8?Math.round((y-(base-8))*.9):0;
         for(let x=tx-flare;x<tx+tw+flare;x++){const u=(x-tx+flare)/(tw+2*flare);let v=.85-u*.9+(vn(x/1.5,y/6)-.5)*.6+bay(x,y)*.2;if(dir)v=.15+u*.7+(vn(x/1.5,y/6)-.5)*.6;
           b.fillStyle=P.trunk[cl(Math.floor(v*4),0,3)];b.fillRect(x,y,1,1);}}
-      // galho
+      // galho (no celular sai da frente do texto)
+      if(!(port&&cfg.calma)){
       const gy=Math.round(H*.4),gl=Math.round(W*.1),gs=dir?1:-1,gx=dir?tx+tw:tx;
       for(let i=0;i<gl;i++){const y=gy-Math.round(i*.25);b.fillStyle=P.trunk[2];b.fillRect(gx+gs*i,y,1,2);b.fillStyle=P.trunk[0];b.fillRect(gx+gs*i,y+2,1,1);}
-      anc.galho={x:gx+gs*(gl-3),y:gy-Math.round((gl-3)*.25)};
+      anc.galho={x:gx+gs*(gl-3),y:gy-Math.round((gl-3)*.25)};}
       // flores na base
       for(let i=0;i<40;i++){const x=Math.round(tx+(hash(i,1)-.5)*W*.35),y=Math.round(base-2+hash(i,2)*H*.08);if(y<H){b.fillStyle=hash(i,3)>.5?'#e04b4b':'#f6f1e4';if(MODO==='noite'&&!cfg.modo)b.fillStyle=hash(i,3)>.5?'#6b2a2a':'#8c887a';b.fillRect(x,y,1,1);}}
       // copa
@@ -120,15 +123,15 @@ function Cena(cv,cfg){
     for(let i=0;i<nn;i++){const w=Math.round(W*(.14+hash(i,31)*.14)),h=Math.round(w*.45),c=off(w+2,h+2);const cs=[];
       for(let k=0;k<6;k++)cs.push({x:w*(.15+k*.14)+(hash(i,k)-.5)*w*.1,y:h*(.62-Math.sin(k/5*Math.PI)*.32),r:h*(.28+Math.sin(k/5*Math.PI)*.22)});
       blobs(c.getContext('2d'),w+2,h+2,cs,P.cloud,{cloud:1,jag:.08});
-      nuvens.push({c,x:hash(i,32)*W*1.2-W*.1,y:Math.round(hor*(.06+hash(i,33)*.45)),v:.6+hash(i,34)*1.2,z:.5+hash(i,35)});}
+      nuvens.push({c,x:hash(i,32)*W*1.2-W*.1,y:Math.round(port&&cfg.calma?H*(.02+hash(i,33)*.08):hor*(.06+hash(i,33)*.45)),v:.6+hash(i,34)*1.2,z:.5+hash(i,35)});}
     // tufos de grama
     tufos=[];const nt=Math.round(W*(H-hor)/18);
     for(let i=0;i<nt;i++){const y=Math.round(hor+3+hash(i,41)*(H-hor-3));const t=(y-hor)/(H-hor);tufos.push({x:Math.round(hash(i,42)*W),y,h:1+Math.round(t*3+hash(i,43)),c:P.grass[t<.5?4:3]});}
-    vagalumes=[];for(let i=0;i<26;i++)vagalumes.push({x:hash(i,51)*W,y:hor*.5+hash(i,52)*(H-hor*.5),f:hash(i,53)*6});
+    vagalumes=[];for(let i=0;i<26;i++){const v={x:hash(i,51)*W,y:hor*.5+hash(i,52)*(H-hor*.5),f:hash(i,53)*6};if(!calma(v.x,v.y))vagalumes.push(v);}
     // erosão
     hs=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)hs[y*W+x]=.55*hash(Math.floor(x/2)*1.3,Math.floor(y/2)*2.1)+.45*hash(x*1.7,y*2.3);
     // âncora do notebook
-    if(cfg.note){const port=W<H*1.1;anc.lap={x:Math.round(W*(port?(cfg.lapXc??.36):(cfg.lapX??.52))),y:Math.round(H*(port?(cfg.lapYc??.8):(cfg.lapY??.73))),w:Math.max(26,Math.round(W*(port?.3:(cfg.lapW??.14))))};}
+    anc.lap=null;if(cfg.note&&!(port&&cfg.calma)){anc.lap={x:Math.round(W*(port?(cfg.lapXc??.36):(cfg.lapX??.52))),y:Math.round(H*(port?(cfg.lapYc??.8):(cfg.lapY??.73))),w:Math.max(26,Math.round(W*(port?.3:(cfg.lapW??.14))))};}
   }
   const CODIGO=[[['#e3c27a',5],['#cfe9ff',8]],[['#9fe0f0',3],['#ffffff',6],['#f2a7a7',4]],[['#7a8a80',9]],[['#e3c27a',3],['#b9d7a6',10]],[['#ffffff',4],['#9fe0f0',5]],[['#c9b8ff',7],['#ffffff',3]]];
   function notebook(c,t){
@@ -178,8 +181,8 @@ function Cena(cv,cfg){
   function quadro(t){
     S.t=t;const {W,H,hor}=S;const c=ctx;c.clearRect(0,0,W,H);c.drawImage(bg,0,0);
     const mx=Math.round(S.mx*2);
-    for(const n of nuvens){if(!reduz)n.x+=n.v*.016*(cfg.vel||1);if(n.x>W+10)n.x=-n.c.width-5;c.drawImage(n.c,Math.round(n.x+mx*n.z),n.y);}
-    if(cfg.borb)borboleta(c,t,W*(.5+Math.sin(t*.25)*.28),hor*(.75+Math.sin(t*.8)*.18));
+    for(const n of nuvens){if(!reduz)n.x+=n.v*.016*(cfg.vel||1);if(n.x>W+10)n.x=-n.c.width-5;const cx=(n.x+n.c.width/2)/W;const meio=cfg.calma&&!S.port&&cx>.22&&cx<.78;if(meio)c.globalAlpha=.3;c.drawImage(n.c,Math.round(n.x+mx*n.z),n.y);c.globalAlpha=1;}
+    if(cfg.borb)borboleta(c,t,W*(.5+Math.sin(t*.25)*.28),S.port&&cfg.calma?H*(.92+Math.sin(t*.8)*.02):hor*(.75+Math.sin(t*.8)*.18));
     // tufos balançando
     for(const g of tufos){const s=Math.sin(t*1.7-g.x*.09+g.y*.03)>.45?1:0;c.fillStyle=g.c;c.fillRect(g.x,g.y-g.h+1,1,g.h-1);c.fillRect(g.x+s,g.y-g.h,1,1);}
     if(cfg.note)notebook(c,t);
@@ -191,7 +194,7 @@ function Cena(cv,cfg){
     if((cfg.modo||MODO)==='noite')for(const f of vagalumes){const a=(Math.sin(t*2+f.f)+1)/2;if(a<.35)continue;const x=Math.round(f.x+Math.sin(t*.5+f.f)*6),y=Math.round(f.y+Math.cos(t*.4+f.f)*4);
       c.fillStyle=`rgba(227,194,122,${a*.25})`;c.fillRect(x-1,y-1,3,3);c.fillStyle=`rgba(255,236,170,${a})`;c.fillRect(x,y,1,1);}
     // bordas de pixel se desfazendo
-    const eb=cfg.baixo?cfg.baixo+S.prog*(cfg.baixoVel||1.1):0,et=cfg.cima?cfg.cima+(cfg.cimaProg?S.prog2:0):0;
+    const eb=cfg.baixo?cfg.baixo+(S.port&&cfg.calma?0:S.prog*(cfg.baixoVel||1.1)):0,et=cfg.cima?cfg.cima+(cfg.cimaProg?S.prog2:0):0;
     if(eb>0)for(let y=H-1;y>=0;y--){const yn=y/H,th=(yn-(1-eb))/eb;if(th<=0)break;if(th>=1){c.clearRect(0,y,W,1);continue;}
       const tt=Math.pow(th,.85);for(let x=0;x<W;x++)if(hs[y*W+x]<tt)c.clearRect(x,y,1,1);}
     if(et>0)for(let y=0;y<H;y++){const yn=y/H,th=1-yn/et;if(th<=0)break;if(th>=1){c.clearRect(0,y,W,1);continue;}
@@ -223,7 +226,7 @@ function Borda(cv){
 
 /* ---------- montagem na página ---------- */
 const cvCapa=document.querySelector('.cena-capa');
-const capa=Cena(cvCapa,{arvore:'esq',note:true,lapX:.74,lapY:.74,lapW:.11,lapXc:.6,lapYc:.9,borb:true,cobra:true,passaro:true,flor:false,baixo:.06,baixoVel:.35,arvorePeq:true});capa.cv=cvCapa;
+const capa=Cena(cvCapa,{calma:true,arvore:'esq',note:true,lapX:.74,lapY:.74,lapW:.11,lapXc:.6,lapYc:.9,borb:true,cobra:true,passaro:true,flor:false,baixo:.06,baixoVel:.35,arvorePeq:true});capa.cv=cvCapa;
 const cenas=[capa];
 document.querySelectorAll('.faixa-px canvas').forEach(cv=>{const c=Cena(cv,{arvore:'dir',hor:.72,borb:true,passaro:true,cobra:true,cobraY:.88,trilha:false,cima:.12,cimaProg:true,baixo:.12,baixoVel:0,nuvens:4});c.cv=cv;cenas.push(c);});
 document.querySelectorAll('canvas.borda-px').forEach(cv=>{cenas.push(Borda(cv));});

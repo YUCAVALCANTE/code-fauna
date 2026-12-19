@@ -587,9 +587,9 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/code-fauna.css?v=20">
-<link rel="stylesheet" href="css/cara-pixel.css?v=1">
+<link rel="stylesheet" href="css/cara-pixel.css?v=2">
 <script src="/code-fauna/js/medicao.js" defer></script>
-<script src="js/cara-pixel.js?v=1" defer></script>
+<script src="js/cara-pixel.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
