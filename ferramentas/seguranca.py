@@ -16,6 +16,7 @@ Uso: python3 seguranca.py [pasta do repositório]   (padrão: pasta atual)
 Guia: docs/seguranca.md no hub.
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -104,11 +105,11 @@ def conferir_csp(caminho, texto):
         return
     if re.search(r'http-equiv=["\']refresh["\']', texto, re.I) and not re.search(r"<script", texto, re.I):
         return  # página que só redireciona, sem script
-    m = re.search(r'http-equiv=["\']Content-Security-Policy["\'][^>]*content=["\']([^"\']+)', texto, re.I)
+    m = re.search(r'http-equiv=["\']Content-Security-Policy["\'][^>]*content=(?:"([^"]*)"|\'([^\']*)\')', texto, re.I)
     if not m:
         problemas.append(f"{r}: página sem CSP (<meta http-equiv=\"Content-Security-Policy\">)")
         return
-    csp = m.group(1)
+    csp = m.group(1) or m.group(2) or ""
     if "'unsafe-eval'" in csp:
         problemas.append(f"{r}: CSP com 'unsafe-eval' (use 'wasm-unsafe-eval' se for WebAssembly)")
     sc = re.search(r"script-src([^;]*)", csp)
@@ -116,6 +117,16 @@ def conferir_csp(caminho, texto):
         problemas.append(f"{r}: CSP com script-src aberto demais ({sc.group(1).strip()})")
     if not sc and not re.search(r"default-src", csp):
         problemas.append(f"{r}: CSP sem script-src nem default-src")
+    # Script em linha só roda se o hash dele estiver na CSP: confere que nenhum ficou de fora
+    # (acontece quando alguém muda o texto do script e esquece de atualizar o hash).
+    fonte = (sc.group(1) if sc else (re.search(r"default-src([^;]*)", csp) or [None, ""])[1])
+    if "'unsafe-inline'" not in fonte:
+        for attrs, corpo in re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", texto, re.S | re.I):
+            if re.search(r"type=[\"']?(application/ld\+json|application/json|text/template)", attrs, re.I):
+                continue
+            h = "'sha256-" + base64.b64encode(hashlib.sha256(corpo.encode()).digest()).decode() + "'"
+            if h not in fonte:
+                problemas.append(f"{r}: script em linha sem o hash na CSP (o navegador vai bloquear): {h}")
 
 
 def main():

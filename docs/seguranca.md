@@ -52,7 +52,8 @@ três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece 
 - **Em todo PR de todo jogo:** `.github/workflows/seguranca.yml` chama
   `seguranca-comum.yml` deste repositório, que roda `ferramentas/seguranca.py`. Ele barra o PR
   com chave secreta, tabela sem RLS ou sem política, grant perigoso para `anon`, política de
-  update/delete com `using (true)`, página sem CSP ou CSP com `'unsafe-eval'`.
+  update/delete com `using (true)`, página sem CSP, CSP com `'unsafe-eval'` ou script em linha
+  cujo hash não está na CSP (o navegador bloquearia).
   Rodar local: `python3 ferramentas/seguranca.py ../<repo>`.
 - **Duas vezes por dia:** a "Saúde da coleção" (`ferramentas/saude.py`) tenta ler todas as
   tabelas de progresso, `certificados` e `eventos` como visitante anônimo, gravar um certificado
