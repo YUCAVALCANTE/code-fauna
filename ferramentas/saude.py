@@ -108,6 +108,36 @@ def conferir_pagina(grupo, nome, url, scripts=True):
     anotar(grupo, nome, True, url)
 
 
+def conferir_rls(sb, cab):
+    """Segurança: um visitante anônimo (só a chave pública) não pode ler nem gravar dados de ninguém.
+    As tabelas de progresso vêm de certificado_cursos.tabela; certificados e eventos são fixas."""
+    st, txt = baixar(sb + "/rest/v1/certificado_cursos?select=tabela", "GET", None, cab)
+    tabelas = {"progresso", "certificados", "eventos"}
+    if st == 200 and txt.strip().startswith("["):
+        tabelas |= {c["tabela"] for c in json.loads(txt) if c.get("tabela")}
+    expostas = []
+    for t in sorted(tabelas):
+        st, txt = baixar(f"{sb}/rest/v1/{t}?select=*&limit=1", "GET", None, cab)
+        if st == 0:
+            anotar("Segurança", "Regras do banco (RLS)", False, f"sem resposta ao ler {t}")
+            return
+        # 200 com lista vazia = RLS escondeu as linhas; 401/403/404 = sem permissão ou sem tabela
+        if st == 200 and txt.strip() not in ("", "[]"):
+            expostas.append(f"{t} (leitura)")
+    # gravar como anônimo também tem de falhar
+    st, txt = baixar(sb + "/rest/v1/certificados", "POST",
+                     json.dumps({"codigo": "CF-TESTE-0000-0000", "user_id": "00000000-0000-0000-0000-000000000000",
+                                 "jogo": "py", "nome": "teste"}).encode(), {**cab, "Prefer": "return=minimal"})
+    if 200 <= st < 300:
+        expostas.append("certificados (gravação)")
+    st, txt = baixar(sb + "/rest/v1/rpc/emitir_certificado", "POST",
+                     json.dumps({"p_jogo": "py", "p_nome": "teste"}).encode(), cab)
+    if st == 200:
+        expostas.append("emitir_certificado sem login")
+    anotar("Segurança", "Regras do banco (RLS)", not expostas,
+           ("ABERTO para anônimo: " + ", ".join(expostas)) if expostas else f"{len(tabelas)} tabelas fechadas para anônimo")
+
+
 def main():
     d = dados_da_colecao()
     jogos = [g for g in d["GAMES"] + d["STUDIO"] if g[12]]
@@ -158,6 +188,7 @@ def main():
         st, txt = baixar(sb + "/rest/v1/certificado_cursos?select=jogo&ativo=eq.true", "GET", None, cab)
         ok = st == 200 and txt.strip().startswith("[") and len(json.loads(txt)) > 0
         anotar("Banco", "Cursos com certificado", ok, (f"{len(json.loads(txt))} cursos" if ok else f"respondeu {st or 'erro de rede'}"))
+        conferir_rls(sb, cab)
 
     falhas = [r for r in resultados if not r[2]]
     linhas = ["## Saúde da coleção Code Fauna", "",

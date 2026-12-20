@@ -558,6 +558,7 @@ page = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
 <meta name="description" content="Code Fauna: 33 jogos gratuitos, bilíngues e open source para aprender tecnologia, dos fundamentos à IA, da programação à infraestrutura e à eletrônica.">
@@ -820,4 +821,14 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
+# CSP (segurança): só roda script daqui; o script em linha entra pelo hash, calculado agora
+# para nunca ficar velho quando o texto dele mudar. Guia: docs/seguranca.md.
+import base64 as _b64, hashlib as _hl, re as _re
+_hashes = " ".join("'sha256-" + _b64.b64encode(_hl.sha256(m.encode()).digest()).decode() + "'"
+                   for m in _re.findall(r"<script>(.*?)</script>", page, _re.S))
+CSP = ("default-src 'self'; script-src 'self' " + _hashes + "; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+       "img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; "
+       "object-src 'none'; base-uri 'self'; form-action 'none'")
+page = page.replace("__CSP__", CSP, 1)
 open(OUT, "w").write(page)
