@@ -1,0 +1,28 @@
+# Teste de segurança comum a todos os repositórios da Code Fauna (workflow reutilizável).
+# Cada jogo chama este arquivo no seu .github/workflows/seguranca.yml:
+#
+#   jobs:
+#     seguranca:
+#       uses: YUCAVALCANTE/code-fauna/.github/workflows/seguranca-comum.yml@main
+#
+# O script (ferramentas/seguranca.py) barra o PR se houver chave secreta no código, tabela sem
+# RLS nos .sql ou página sem CSP. Guia: docs/seguranca.md.
+name: Segurança (comum)
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: YUCAVALCANTE/code-fauna
+          ref: main
+          path: .code-fauna-hub
+          sparse-checkout: ferramentas/seguranca.py
+          sparse-checkout-cone-mode: false
+      - name: Conferir segurança
+        run: python3 .code-fauna-hub/ferramentas/seguranca.py .

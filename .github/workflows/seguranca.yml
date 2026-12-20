@@ -1,0 +1,15 @@
+# Teste de segurança do próprio hub (os jogos usam seguranca-comum.yml). Guia: docs/seguranca.md.
+name: Segurança
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir segurança
+        run: python3 ferramentas/seguranca.py .

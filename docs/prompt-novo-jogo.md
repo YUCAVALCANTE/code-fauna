@@ -127,6 +127,12 @@ no computador e no celular.
 5.4 Progresso anônimo no localStorage com chave <slug>:v1; nada de dados pessoais sem login.
 5.5 CSP sem script inline (script-src 'self'; connect-src com o Supabase quando houver login).
 5.6 Sem banner de cookies (só armazenamento necessário).
+5.6a Segurança desde o primeiro PR (guia: docs/seguranca.md do hub): .github/workflows/seguranca.yml
+    chamando o teste comum do hub (uses: YUCAVALCANTE/code-fauna/.github/workflows/seguranca-comum.yml@main);
+    CSP em TODA página publicada; nenhuma chave além da publicável (sb_publishable_); toda tabela
+    nova com enable row level security + políticas por auth.uid() + grant explícito só a
+    authenticated; texto vindo do usuário (nome, código, resposta) entra na tela por textContent ou
+    esc(), nunca direto em innerHTML; certificado só pela RPC emitir_certificado.
 5.7 Contagem de visitas desde o primeiro PR (guia: docs/medicao.md do hub): em TODA página
     (jogo, abertura, ementa, aulas, 404) <script src="/code-fauna/js/medicao.js" defer></script>
     antes de </head>; na CSP, script-src 'self' (nunca 'none', nem nas aulas) e
