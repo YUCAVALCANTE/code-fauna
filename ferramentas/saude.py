@@ -4,6 +4,8 @@
 Confere, para cada jogo no ar e cada site de ementa listado em ferramentas/gerar_pagina.py:
   - a página abre (HTTP 200, com HTML);
   - os scripts locais que a página carrega também abrem (o jogo consegue carregar);
+  - nos jogos, o login: segue os módulos e os scripts carregados só na hora de entrar (como js/vendor/supabase.js),
+    que não aparecem no HTML, e exige que todos abram e que a biblioteca do Supabase esteja entre eles;
 e ainda: a página da coleção, o validador de certificados, o site pessoal, o sitemap
 (e se cada jogo no ar está nele), o banco (função saude) e a lista de cursos com certificado.
 
@@ -11,7 +13,7 @@ Cada endereço tem até 3 tentativas, com 15 s entre elas, antes de contar como 
 Uso: python3 ferramentas/saude.py   (só biblioteca padrão; variáveis SUPABASE_URL e SUPABASE_CHAVE opcionais)
 Jogo novo entra sozinho: basta estar em GAMES/STUDIO (com link) ou em EMENTA no gerador.
 """
-import json, os, re, runpy, sys, tempfile, time, urllib.error, urllib.request
+import base64, hashlib, json, os, re, runpy, sys, tempfile, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse
 
@@ -108,6 +110,65 @@ def conferir_pagina(grupo, nome, url, scripts=True):
     anotar(grupo, nome, True, url)
 
 
+# Como o código dos jogos aponta para outro script. Os dois primeiros são relativos ao próprio arquivo;
+# os demais, à página (script criado na hora, com src).
+IMPORTS = [
+    r"""(?:^|[;\s}])(?:import|export)\b[^'";]*?\bfrom\s*['"]([^'"\s]+\.m?js)['"]""",
+    r"""(?:^|[;\s}])import\s*\(?\s*['"]([^'"\s]+\.m?js)['"]""",
+    r"""new URL\(\s*['"]([^'"\s]+\.m?js)['"]\s*,\s*import\.meta\.url""",
+]
+SRC = [
+    r"""\bsrc\s*[:=]\s*['"]([^'"\s]+\.m?js)['"]""",
+    r"""['"](/code-fauna/js/[^'"\s]+\.js)['"]""",
+]
+INTEGRIDADE = r"""integrity\s*[:=]\s*['"]sha384-([A-Za-z0-9+/=]+)['"]"""
+baixados = {}
+
+
+def baixar_script(url):
+    if url not in baixados:
+        baixados[url] = baixar(url)
+    return baixados[url]
+
+
+def conferir_login(nome, url):
+    """A biblioteca de login só é pedida quando a pessoa vai entrar, então não aparece no HTML.
+    Percorre os scripts da página, os módulos que eles importam e os que eles carregam depois."""
+    st, txt = baixar(url)
+    if st != 200:
+        anotar("Login", nome, False, f"{url} respondeu {st or 'erro de rede'}")
+        return
+    fila = [(urljoin(url, s), "a página", None) for s in re.findall(r'<script[^>]+src="([^"]+)"', txt)]
+    vistos, problemas, biblioteca = set(), [], None
+    while fila:
+        alvo, origem, hash_esperado = fila.pop()
+        if alvo in vistos:
+            continue
+        vistos.add(alvo)
+        st, js = baixar_script(alvo)
+        eh_login = "supabase" in urlparse(alvo).path
+        if st != 200:
+            problemas.append(f"{alvo} ({st or 'erro de rede'}, pedido por {origem})")
+        elif eh_login and "createClient" not in js:
+            problemas.append(f"{alvo} não é a biblioteca do Supabase")
+        elif hash_esperado and base64.b64encode(hashlib.sha384(js.encode()).digest()).decode() != hash_esperado:
+            problemas.append(f"{alvo} mudou: o navegador recusa, porque a integridade não bate")
+        if eh_login:
+            biblioteca = alvo
+        # bibliotecas prontas e arquivos de fora não têm módulos dos jogos para seguir
+        if st != 200 or "/vendor/" in alvo or urlparse(alvo).netloc != urlparse(url).netloc:
+            continue
+        arquivo = urlparse(alvo).path.rsplit("/", 1)[-1]
+        achados = [urljoin(alvo, m) for p in IMPORTS for m in re.findall(p, js)]
+        achados += [urljoin(url, m) for p in SRC for m in re.findall(p, js)]
+        integridade = re.search(INTEGRIDADE, js)
+        for a in achados:
+            fila.append((a, arquivo, integridade.group(1) if integridade and "supabase" in a else None))
+    if not biblioteca:
+        problemas.append("não achei a biblioteca de login em nenhum script")
+    anotar("Login", nome, not problemas, "; ".join(problemas) if problemas else biblioteca)
+
+
 def conferir_rls(sb, cab):
     """Segurança: um visitante anônimo (só a chave pública) não pode ler nem gravar dados de ninguém.
     As tabelas de progresso vêm de certificado_cursos.tabela; certificados e eventos são fixas."""
@@ -147,6 +208,8 @@ def main():
 
     for g in jogos:
         conferir_pagina("Jogo no ar", g[1], BASE + g[12])
+    for g in jogos:
+        conferir_login(g[1], BASE + g[12])
     for slug, nome in ementas:
         conferir_pagina("Ementa no ar", nome, f"{BASE}/{slug}/", scripts=False)
 
@@ -188,6 +251,10 @@ def main():
         st, txt = baixar(sb + "/rest/v1/certificado_cursos?select=jogo&ativo=eq.true", "GET", None, cab)
         ok = st == 200 and txt.strip().startswith("[") and len(json.loads(txt)) > 0
         anotar("Banco", "Cursos com certificado", ok, (f"{len(json.loads(txt))} cursos" if ok else f"respondeu {st or 'erro de rede'}"))
+        st, txt = baixar(sb + "/auth/v1/settings", "GET", None, cab)
+        ext = json.loads(txt).get("external", {}) if st == 200 else {}
+        ligados = [n for n, p in (("Google", "google"), ("GitHub", "github"), ("Microsoft", "azure")) if ext.get(p)]
+        anotar("Login", "Provedores ligados", bool(ligados), ", ".join(ligados) if ligados else f"nenhum provedor ligado (resposta {st or 'erro de rede'})")
         conferir_rls(sb, cab)
 
     falhas = [r for r in resultados if not r[2]]
