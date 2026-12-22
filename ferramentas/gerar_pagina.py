@@ -58,8 +58,8 @@ GAMES = [
     # nº 04 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0014)
     ("bison-sys", "Bison.sys", "#3b2416", "#d9a066", "#f6ebdc", "Arquitetura de computadores", "Computer architecture",
      "Understand the machine.", "bisão", "bison", "Pixel Art 16-bit", "16-bit pixel art", "/bison-sys/",
-     "Na Oficina Sílex, você reconstrói a máquina Sílex-8 com o bisão Bison: acende lâmpadas que contam em binário, monta portas lógicas, soma com fios e guarda bits na memória. Do zero, sem eletrônica.",
-     "At the Sílex Workshop, you rebuild the Sílex-8 machine with Bison the bison: light lamps that count in binary, build logic gates, add with wires and store bits in memory. From zero, no electronics."),
+     "Na Oficina Sílex, você reconstrói a máquina Sílex-8 com o bisão Bison: acende lâmpadas que contam em binário, monta portas lógicas, soma com fios, monta a ALU e programa o processador em assembly. Do zero, sem eletrônica.",
+     "At the Sílex Workshop, you rebuild the Sílex-8 machine with Bison the bison: light lamps that count in binary, build logic gates, add with wires, build the ALU and program the processor in assembly. From zero, no electronics."),
     # nº 01 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0015)
     ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
      "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
