@@ -80,8 +80,8 @@ STUDIO = [
     # nº 25 no portfólio oficial; desenvolvido como Studio (decisão 0023)
     ("owl-bi", "Owl.bi", "#1a2033", "#e6b347", "#f4ead6", "Business Intelligence e modelagem de dados", "Business Intelligence and data modeling",
      "See beyond the numbers.", "coruja", "owl", "Infografia editorial", "Editorial infographics", "/owl-bi/",
-     "No Observatório Mercúrio, a coruja Owl ensina a perguntar antes de calcular: árvore de métricas, chaves e duplicatas, modelo estrela montado como uma constelação e medidas que continuam certas em qualquer filtro. Do zero, para Power BI, Looker e Tableau.",
-     "At the Mercury Observatory, Owl the owl teaches you to ask before you calculate: metric trees, keys and duplicates, a star schema built like a constellation and measures that stay right under any filter. From zero, for Power BI, Looker and Tableau."),
+     "No Observatório Mercúrio, a coruja Owl ensina a perguntar antes de calcular: árvore de métricas, chaves e duplicatas, modelo estrela montado como uma constelação, medidas e DAX, inteligência de tempo, painéis honestos, preço, volume e mix, previsão, storytelling e governança, até o projeto final. Do zero, para Power BI, Looker e Tableau.",
+     "At the Mercury Observatory, Owl the owl teaches you to ask before you calculate: metric trees, keys and duplicates, a star schema built like a constellation, measures and DAX, time intelligence, honest dashboards, price, volume and mix, forecasting, storytelling and governance, up to the final project. From zero, for Power BI, Looker and Tableau."),
     # nº 29 no portfólio oficial; desenvolvido como Studio (decisão 0022)
     ("squirrel-sheet", "Squirrel.sheet", "#23412f", "#e8875a", "#f6f0e1", "Planilhas (Excel e Google Planilhas)", "Spreadsheets (Excel and Google Sheets)",
      "Organize. Calculate. Discover.", "esquilo", "squirrel", "Papel quadriculado editorial", "Editorial graph paper", "/squirrel-sheet/",
