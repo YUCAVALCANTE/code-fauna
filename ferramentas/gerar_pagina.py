@@ -90,8 +90,8 @@ STUDIO = [
     # nº 33 no portfólio oficial; desenvolvido a partir da decisão 0016
     ("penguin-money", "Penguin.money", "#14324a", "#e8a33d", "#eef5f8", "Educação financeira", "Financial literacy",
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
-     "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros compostos e comparar crédito pelo custo total. Do zero, sem aconselhamento de investimento.",
-     "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand compound interest and compare credit by its total cost. From zero, with no investment advice."),
+     "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros, sair das dívidas, se proteger de golpes, comparar investimentos, entender impostos e planejar a aposentadoria. São 14 mundos e um projeto final. Do zero, sem aconselhamento de investimento.",
+     "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand interest, get out of debt, spot scams, compare investments, understand taxes and plan for retirement. 14 worlds and a final project. From zero, with no investment advice."),
 ]
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en

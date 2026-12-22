@@ -48,7 +48,7 @@ Já cadastrados:
 | `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 | `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
-| `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
+| `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 28 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
 | `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
 | `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
@@ -137,7 +137,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
 | Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
-| Penguin.money (`money`) | 8 missões dos mundos 01 a 04 (lição, previsão, laboratório e caso novo), cerca de 30 min cada | **4 horas** |
+| Penguin.money (`money`) | 28 missões dos 14 mundos (lição, previsão, laboratório e caso novo), cerca de 30 min cada, mais os desafios de explicação dos atos e o projeto final (plano de 12 meses com rubrica) | **16 horas** |
 | Fox.fin (`fin`) | 8 missões dos mundos 01 a 04 com a duração que o próprio jogo mostra (176 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
