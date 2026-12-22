@@ -138,7 +138,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
 | Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
 | Penguin.money (`money`) | 28 missões dos 14 mundos (lição, previsão, laboratório e caso novo), cerca de 30 min cada, mais os desafios de explicação dos atos e o projeto final (plano de 12 meses com rubrica) | **16 horas** |
-| Fox.fin (`fin`) | 8 missões dos mundos 01 a 04 com a duração que o próprio jogo mostra (176 min) ≈ 2,9 h | **3 horas** |
+| Fox.fin (`fin`) | 40 missões dos 20 mundos, com o projeto final, a uns 22 min cada pela duração que o próprio jogo mostra (≈ 880 min) ≈ 14,7 h | **15 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 
