@@ -47,7 +47,7 @@ Já cadastrados:
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
 | `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
-| `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
+| `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 33 itens `concluida = true`: as 32 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 28 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
 | `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
@@ -136,7 +136,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
-| Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
+| Finch.stat (`stat`) | 32 missões dos 16 mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 704 min), mais o projeto final com rubrica (≈ 30 min) ≈ 12,2 h | **12 horas** |
 | Penguin.money (`money`) | 28 missões dos 14 mundos (lição, previsão, laboratório e caso novo), cerca de 30 min cada, mais os desafios de explicação dos atos e o projeto final (plano de 12 meses com rubrica) | **16 horas** |
 | Fox.fin (`fin`) | 40 missões dos 20 mundos, com o projeto final, a uns 22 min cada pela duração que o próprio jogo mostra (≈ 880 min) ≈ 14,7 h | **15 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
