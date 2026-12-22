@@ -36,3 +36,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0029](0029-cenario-no-ritmo-de-sao-paulo.md) | Cenário no ritmo de São Paulo: sol, estação e tempo reais | Aprovada |
 | [0030](0030-festas-do-ano-na-capa.md) | Festas do ano na capa: Natal, Ano-Novo, Carnaval, junina e aniversário | Aprovada |
 | [0031](0031-colecao-com-39-jogos.md) | Coleção com 39 jogos: Weaver.hub, Armadillo.ts, Turtle.geo, Meerkat.bot, Bowerbird.viz e Centipede.chain | Aprovada |
+| [0032](0032-colecao-com-40-jogos.md) | Coleção com 40 jogos: Termite.cicd | Aprovada |

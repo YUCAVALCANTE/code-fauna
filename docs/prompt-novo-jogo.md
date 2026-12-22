@@ -8,7 +8,7 @@ Copie o bloco abaixo e cole na conversa (ou na ramificação "Desenvolver o <Jog
 | `<slug>` | nome do repositório e da pasta no site | finch-stat |
 | `<x>` | código curto do jogo (métricas, certificado, tabela) | stat |
 | `<SIGLA>` | 2 a 4 letras maiúsculas do código do certificado | FST |
-| `<Nº>` | número do jogo no portfólio oficial (01 a 39) | 03 |
+| `<Nº>` | número do jogo no portfólio oficial (01 a 40) | 03 |
 | `<trilha>` | trilha do portfólio ou Studio | Computational Foundations |
 
 Este arquivo reúne o que aprendemos lançando Coral.py, Silk.web, Sepia.lab, Hermit.rs, Morpho.ux, Mole.sql, Nautilus.math e Finch.stat. Quando surgir uma lição nova, atualize este arquivo num PR.

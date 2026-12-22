@@ -5,7 +5,7 @@
 **Different worlds. Different languages. One journey.**
 *Mundos diferentes. Linguagens diferentes. Uma só jornada.*
 
-A Code Fauna é uma iniciativa independente de educação tecnológica: 39 universos interativos, gratuitos, bilíngues (PT/EN) e open source para aprender tecnologia, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica. Cada jogo tem seu próprio universo, mascote e direção artística.
+A Code Fauna é uma iniciativa independente de educação tecnológica: 40 universos interativos, gratuitos, bilíngues (PT/EN) e open source para aprender tecnologia, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica. Cada jogo tem seu próprio universo, mascote e direção artística.
 
 **Site:** https://yucavalcante.com/code-fauna/
 
@@ -13,7 +13,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: 39 unive
 
 ## A coleção
 
-São 39 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md) e [0031](decisoes/0031-colecao-com-39-jogos.md)): 27 Core Learning Games em cinco trilhas e 12 Studio Experiences, fora das trilhas. Os jogos 34 a 39 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
+São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md), [0031](decisoes/0031-colecao-com-39-jogos.md) e [0032](decisoes/0032-colecao-com-40-jogos.md)): 28 Core Learning Games em cinco trilhas e 12 Studio Experiences, fora das trilhas. Os jogos 34 a 40 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
 
 ### Trilha 01 · Fundamentos computacionais
 
@@ -37,6 +37,7 @@ São 39 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoe
 | 10 | **Heron.arch** | Arquitetura de software | Garça | Blueprint e arquitetura modular | Futuro · por enquanto só o GDD | [GDD](docs/gdd/heron-arch.md) | — |
 | 11 | **Koala.app** | Desenvolvimento mobile | Coala | Formas modulares de interfaces mobile | Futuro · por enquanto só o GDD | [GDD](docs/gdd/koala-app.md) | — |
 | 34 | **Weaver.hub** | GitHub, versionamento e colaboração | Pássaro tecelão | Stop motion de palha, fibras e barro | Futuro · por enquanto só o GDD | [GDD](docs/gdd/weaver-hub.md) | — |
+| 40 | **Termite.cicd** | DevOps e CI/CD | Cupim-de-montículo | Diorama industrial isométrico | Ementa no ar · [ver](https://yucavalcante.com/termite-cicd/) | [GDD](docs/gdd/termite-cicd.md) | [termite-cicd](https://github.com/YUCAVALCANTE/termite-cicd) |
 
 ### Trilha 03 · Dados e inteligência artificial
 
@@ -131,10 +132,10 @@ Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo so
 
 ## English
 
-Code Fauna is an independent tech-education initiative: 39 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 27 Core Learning Games across five tracks and 12 Studio Experiences outside the tracks; games 34 to 39 joined later and continue the numbering.
+Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 28 Core Learning Games across five tracks and 12 Studio Experiences outside the tracks; games 34 to 40 joined later and continue the numbering.
 
 - **Track 01 · Computational foundations:** 01 Octopus.alg (topological geometric art); 02 Nautilus.math (generative art); 03 Finch.stat (naturalist notebook); 04 Bison.sys (16-bit pixel art).
-- **Track 02 · Software engineering:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 35 Armadillo.ts (handcrafted stained glass); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 09 Gecko.test (editorial lab illustration); 10 Heron.arch (blueprint, modular architecture); 11 Koala.app (modular mobile-interface shapes); 34 Weaver.hub (straw, fibre and clay stop motion).
+- **Track 02 · Software engineering:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 35 Armadillo.ts (handcrafted stained glass); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 09 Gecko.test (editorial lab illustration); 10 Heron.arch (blueprint, modular architecture); 11 Koala.app (modular mobile-interface shapes); 34 Weaver.hub (straw, fibre and clay stop motion); 40 Termite.cicd (isometric industrial diorama).
 - **Track 03 · Data and AI:** 12 Sepia.lab (retro-futuristic science); 13 Mole.sql (2D side view); 14 Beaver.flow (3D diorama); 36 Turtle.geo (cordel woodcut); 15 Raccoon.ml (scientific collage); 16 Axolotl.dl (luminous networks, generative art); 17 Orca.ml (holographic maritime sci-fi); 37 Meerkat.bot (screen printing); 18 Elephant.gov (living archive, knowledge maps).
 - **Track 04 · Infrastructure and security:** 19 Raven.sh (CRT retro computing); 20 Tern.net (geometric minimalism); 21 Mantis.sec (neon noir cyberpunk); 22 Falcon.cloud (futuristic floating islands).
 - **Track 05 · Electronics and embedded systems:** 23 Firefly.ino (electronic dioramas, organic neon).
