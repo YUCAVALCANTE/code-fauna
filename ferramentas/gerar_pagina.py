@@ -277,7 +277,9 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "ant-api": (340, 220), "gecko-test": (340, 230), "heron-arch": (340, 240), "koala-app": (320, 250),
                "raccoon-ml": (330, 250), "axolotl-dl": (340, 220), "orca-ml": (350, 220), "elephant-gov": (350, 240),
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
-               "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230)}.items():
+               "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
+               "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
