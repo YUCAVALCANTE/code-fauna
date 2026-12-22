@@ -44,7 +44,7 @@ Já cadastrados:
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
-| `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
+| `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 13 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
 | `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 | `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 33 itens `concluida = true`: as 32 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
@@ -133,7 +133,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 | Hermit.rs (`rs`) | 77 missões com a fórmula de minutos do próprio jogo ≈ 10,5 h | **10 horas** |
-| Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
+| Morpho.ux (`ux`) | 13 missões (12 módulos e o projeto final) com a duração que o próprio jogo mostra (209 min) ≈ 3,48 h | **3 horas** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
 | Finch.stat (`stat`) | 32 missões dos 16 mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 704 min), mais o projeto final com rubrica (≈ 30 min) ≈ 12,2 h | **12 horas** |
