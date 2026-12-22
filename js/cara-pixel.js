@@ -245,8 +245,12 @@ function Cena(cv,cfg){
     ar:{primavera:['morpho','abelha','tentilhao','morpho','coruja'],verao:['abelha','tentilhao','morpho','corvo','coruja'],outono:['corvo','tentilhao','coruja'],inverno:['coruja','corvo','tentilhao']}},
    oceano:{chao:['eremita'],nado:['orca','polvo','pinguim','nautilo'],nadoFrio:['pinguim','orca','pinguim','polvo','nautilo'],ar:['trintareis'],boia:['lontra']}};
   let bichos=[],filas={};
+  /* dobra o desenho arredondando os cantos (Scale2x), para o bicho crescer com pixels do mesmo tamanho */
+  function dobra(r){const w=Math.max(...r.map(l=>l.length)),p=(x,y)=>(r[y]&&r[y][x])||'.',o=[];
+    r.forEach((_,y)=>{let u='',d='';for(let x=0;x<w;x++){const e=p(x,y),a=p(x,y-1),b=p(x+1,y),c=p(x-1,y),f=p(x,y+1);
+      u+=(c===a&&c!==f&&a!==b?a:e)+(a===b&&a!==c&&b!==f?b:e);d+=(f===c&&f!==b&&c!==a?c:e)+(b===f&&b!==a&&f!==c?f:e);}o.push(u,d);});return o;}
   const folhas=new Map();
-  function folha(n,f,esq){const id=n+f+esq+MODO;if(folhas.has(id))return folhas.get(id);const s=CF_BICHOS[n],r=f?[...s.a.slice(0,s.a.length-s.b.length),...s.b]:s.a,w=Math.max(...r.map(l=>l.length)),c=off(w,r.length),x=c.getContext('2d');
+  function folha(n,f,esq){const id=n+f+esq+MODO;if(folhas.has(id))return folhas.get(id);const s=CF_BICHOS[n],r0=f?[...s.a.slice(0,s.a.length-s.b.length),...s.b]:s.a,r=s.grande?dobra(r0):r0,w=Math.max(...r.map(l=>l.length)),c=off(w,r.length),x=c.getContext('2d');
     r.forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='.')return;x.fillStyle=MODO==='noite'?mix(s.cores[q],'#0a1420',.26):s.cores[q];x.fillRect(esq?w-1-i:i,j,1,1);}));folhas.set(id,c);return c;}
   function proximo(b){const l=filas[b.tipo];b.n=l.lista[l.i++%l.lista.length];}
   function montaBichos(){
@@ -264,8 +268,8 @@ function Cena(cv,cfg){
   let tAnt=0;
   function quadroBichos(c,t){
     const dt=reduz?0:cl(t-tAnt,0,.1);tAnt=t;const {W}=S;
-    for(const b of bichos){const s=CF_BICHOS[b.n],v=s.v||6,w=s.a[0].length;b.x+=b.dir*v*dt;
-      if(b.x>W+30||b.x<-30-w){proximo(b);b.dir=hash(t,b.f)>.5?1:-1;b.x=b.dir>0?-26:W+4;continue;}
+    for(const b of bichos){const s=CF_BICHOS[b.n],v=s.v||6,w=s.a[0].length*(s.grande?2:1);b.x+=b.dir*v*dt;
+      if(b.x>W+30||b.x<-30-w){proximo(b);b.dir=hash(t,b.f)>.5?1:-1;b.x=b.dir>0?-CF_BICHOS[b.n].a[0].length*(CF_BICHOS[b.n].grande?2:1):W+2;continue;}
       const f=s.b&&!reduz&&Math.floor(t*(s.jeito==='voa'?6:s.jeito==='anda'?Math.max(2,v*.55):2.2)+b.f)%2,im=folha(b.n,f?1:0,b.dir<0),x=Math.round(b.x);
       let y=b.y;if(s.jeito==='voa')y+=Math.sin(t*1.3+b.f)*4-im.height/2;else if(s.jeito==='nada')y+=Math.sin(t*.9+b.f)*3-im.height/2;else if(s.jeito==='boia')y+=Math.sin(b.x*.11+t*1.1)-im.height;else y-=im.height;y=Math.round(y);
       if(s.jeito==='anda'){c.fillStyle='rgba(0,0,0,.2)';c.fillRect(x+1,y+im.height-1,im.width-3,2);}
