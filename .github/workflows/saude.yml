@@ -1,4 +1,4 @@
-# Duas vezes por dia (6h e 12h de Brasília): confere todos os jogos da coleção (página e scripts abrem), os sites de ementa,
+# Duas vezes por dia (6h e 12h de Brasília): confere todos os jogos da coleção (página, scripts e biblioteca de login abrem), os sites de ementa,
 # a página da coleção, o validador, o site pessoal, o sitemap e o banco. Se algo falhar depois de
 # 3 tentativas, o GitHub manda e-mail e o resumo da execução diz qual jogo falhou.
 # Em toda rodada agendada ou manual, o resultado (tudo certo ou o que falhou) vira um comentário na

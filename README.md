@@ -21,7 +21,7 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 |---|---|---|---|---|---|---|---|
 | 01 | **Octopus.alg** | Algoritmos e estruturas de dados | Polvo | Arte geométrica topológica | No ar: mundos 01 a 04, 20 lições · [jogar](https://yucavalcante.com/octopus-alg/) | [GDD](docs/gdd/octopus-alg.md) | [octopus-alg](https://github.com/YUCAVALCANTE/octopus-alg) |
 | 02 | **Nautilus.math** | Matemática computacional | Náutilo | Arte generativa | No ar · [jogar](https://yucavalcante.com/nautilus-math/) | [GDD](docs/gdd/nautilus-math.md) | [nautilus-math](https://github.com/YUCAVALCANTE/nautilus-math) |
-| 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | No ar · [jogar](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
+| 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | No ar · 16 mundos · [jogar](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
 | 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Pixel Art 16-bit | No ar: mundos 01 a 04, 12 missões · [jogar](https://yucavalcante.com/bison-sys/) | [GDD](docs/gdd/bison-sys.md) | [bison-sys](https://github.com/YUCAVALCANTE/bison-sys) |
 
 ### Trilha 02 · Engenharia de software
@@ -42,7 +42,7 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 |---|---|---|---|---|---|---|---|
 | 12 | **Sepia.lab** | Lógica, dados e IA | Sépia | Retrofuturismo científico | Versão 1.0: 18 mundos · [jogar](https://yucavalcante.com/sepia-lab/) | [GDD](docs/gdd/sepia-lab.md) | [sepia-lab](https://github.com/YUCAVALCANTE/sepia-lab) |
 | 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | Ilustração lateral 2D | No ar · [jogar](https://yucavalcante.com/mole-sql/) · [ementa](https://yucavalcante.com/mole-sql/ementa/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
-| 14 | **Beaver.flow** | Engenharia de dados | Castor | Diorama 3D | Ementa no ar · [ver](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
+| 14 | **Beaver.flow** | Engenharia de dados | Castor | Diorama 3D | Publicado: 21 missões · [jogar](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
 | 15 | **Raccoon.ml** | Machine learning clássico | Guaxinim | Colagem científica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/raccoon-ml.md) | — |
 | 16 | **Axolotl.dl** | Deep learning | Axolote | Redes luminosas e arte generativa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/axolotl-dl.md) | — |
 | 17 | **Orca.ml** | Engenharia de IA, MLOps e LLMOps | Orca | Ficção científica marítima holográfica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/orca-ml.md) | — |
@@ -53,8 +53,8 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
 | 19 | **Raven.sh** | Linux, Git e DevOps | Corvo | Retrocomputação CRT | Ementa no ar · [ver](https://yucavalcante.com/raven-sh/) | [GDD](docs/gdd/raven-sh.md) | [raven-sh](https://github.com/YUCAVALCANTE/raven-sh) |
-| 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Minimalismo geométrico | Ementa no ar · [ver](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
-| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Ementa no ar · [ver](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
+| 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Minimalismo geométrico | Publicado: 20 missões e projeto final · [jogar](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
+| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Publicado: 10 mundos, 20 missões e projeto final · [jogar](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
 | 22 | **Falcon.cloud** | Cloud e sistemas distribuídos | Falcão | Ilhas flutuantes futuristas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/falcon-cloud.md) | — |
 
 ### Trilha 05 · Eletrônica e sistemas embarcados
@@ -73,16 +73,16 @@ Experiências especiais da Code Fauna, fora das trilhas e sem pré-requisitos. D
 
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
-| 24 | **Morpho.ux** | Design de interfaces e experiência (UI/UX) | Borboleta-azul | Ilustração editorial modular | Protótipo: 4 missões · [jogar](https://yucavalcante.com/morpho-ux/) | [GDD](docs/gdd/morpho-ux.md) | [morpho-ux](https://github.com/YUCAVALCANTE/morpho-ux) |
+| 24 | **Morpho.ux** | Design de interfaces e experiência (UI/UX) | Borboleta-azul | Ilustração editorial modular | Completo: 12 módulos e projeto final · [jogar](https://yucavalcante.com/morpho-ux/) | [GDD](docs/gdd/morpho-ux.md) | [morpho-ux](https://github.com/YUCAVALCANTE/morpho-ux) |
 | 25 | **Owl.bi** | Business Intelligence e modelagem de dados | Coruja | Infografia editorial | No ar: mundos 01 a 04, 20 lições · [jogar](https://yucavalcante.com/owl-bi/) | [GDD](docs/gdd/owl-bi.md) | [owl-bi](https://github.com/YUCAVALCANTE/owl-bi) |
 | 26 | **Chameleon.product** | Gestão de produtos digitais | Camaleão | Colagem editorial | Futuro · por enquanto só o GDD | [GDD](docs/gdd/chameleon-product.md) | — |
-| 27 | **Fox.fin** | Modelagem financeira e Excel | Raposa | Editorial financeiro | No ar · mundos 01 a 04 · [jogar](https://yucavalcante.com/fox-fin/) | [GDD](docs/gdd/fox-fin.md) | [fox-fin](https://github.com/YUCAVALCANTE/fox-fin) |
+| 27 | **Fox.fin** | Modelagem financeira e Excel | Raposa | Editorial financeiro | No ar · 20 mundos · [jogar](https://yucavalcante.com/fox-fin/) | [GDD](docs/gdd/fox-fin.md) | [fox-fin](https://github.com/YUCAVALCANTE/fox-fin) |
 | 28 | **Lynx.ai** | Uso crítico de IA | Lince | Estúdio editorial futurista | Futuro · por enquanto só o GDD | [GDD](docs/gdd/lynx-ai.md) | — |
 | 29 | **Squirrel.sheet** | Planilhas (Excel e Google Planilhas) | Esquilo | Papel quadriculado editorial | No ar: mundos 01 a 04, 20 lições · [jogar](https://yucavalcante.com/squirrel-sheet/) | [GDD](docs/gdd/squirrel-sheet.md) | [squirrel-sheet](https://github.com/YUCAVALCANTE/squirrel-sheet) |
 | 30 | **Honeybee.auto** | Automação de processos | Abelha | Colmeia hexagonal e fluxogramas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/honeybee-auto.md) | — |
 | 31 | **Capybara.digital** | Letramento digital | Capivara | Cozy game brasileiro | Futuro · por enquanto só o GDD | [GDD](docs/gdd/capybara-digital.md) | — |
 | 32 | **Otter.ops** | Gestão de projetos e operações | Lontra | Dioramas de operações | Futuro · por enquanto só o GDD | [GDD](docs/gdd/otter-ops.md) | — |
-| 33 | **Penguin.money** | Educação financeira | Pinguim | Simulação de vida editorial | MVP: mundos 01 a 04, 8 missões · [jogar](https://yucavalcante.com/penguin-money/) | [GDD](docs/gdd/penguin-money.md) | [penguin-money](https://github.com/YUCAVALCANTE/penguin-money) |
+| 33 | **Penguin.money** | Educação financeira | Pinguim | Simulação de vida editorial | Completo: 14 mundos, 28 missões e projeto final · [jogar](https://yucavalcante.com/penguin-money/) | [GDD](docs/gdd/penguin-money.md) | [penguin-money](https://github.com/YUCAVALCANTE/penguin-money) |
 
 ## O que tem neste repositório
 
@@ -134,6 +134,6 @@ Code Fauna is an independent tech-education initiative: 33 free, bilingual (PT/E
 - **Track 05 · Electronics and embedded systems:** 23 Firefly.ino (electronic dioramas, organic neon).
 - **Studio Experiences:** 24 Morpho.ux (modular editorial illustration); 25 Owl.bi (editorial infographics); 26 Chameleon.product (editorial collage); 27 Fox.fin (financial editorial, miniature scenarios); 28 Lynx.ai (futuristic editorial studio); 29 Squirrel.sheet (editorial graph paper); 30 Honeybee.auto (hexagonal hive, flowcharts); 31 Capybara.digital (Brazilian cozy game); 32 Otter.ops (operations dioramas); 33 Penguin.money (editorial life sim).
 
-Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql, Morpho.ux (prototype, 4 missions), Nautilus.math, Finch.stat, Bison.sys (worlds 01 to 04, 12 missions), Octopus.alg (worlds 01 to 04, 20 lessons), Penguin.money (worlds 01 to 04, 8 missions), Fox.fin (worlds 01 to 04, 8 missions) Squirrel.sheet (Excel, worlds 01 to 04, 20 lessons) and Owl.bi (Business Intelligence, worlds 01 to 04, 20 lessons). Beaver.flow, Raven.sh, Tern.net and Mantis.sec already have a syllabus site. The others have only their design document for now.
+Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql, Morpho.ux (complete: 12 modules and a final project), Nautilus.math (all 10 worlds, 20 missions and the final project), Finch.stat (complete: 16 worlds, 32 missions and the final project), Bison.sys (worlds 01 to 04, 12 missions), Octopus.alg (worlds 01 to 04, 20 lessons), Penguin.money (complete: 14 worlds, 28 missions and a final project), Fox.fin (worlds 01 to 04, 8 missions) Squirrel.sheet (Excel, worlds 01 to 04, 20 lessons), Owl.bi (Business Intelligence, worlds 01 to 04, 20 lessons), Raven.sh (Linux, Git and DevOps, 11 missions), Beaver.flow (data engineering, 21 missions), Tern.net (computer networks: 10 worlds, 20 missions and the final project) and Mantis.sec (defensive cybersecurity: 10 worlds, 20 missions and the final project). The others have only their design document for now.
 
 Games are released gradually. This repository holds the master document (v2.0), the game design documents (in Portuguese for now) and the decision log. Code is AGPL-3.0, content is CC BY-NC-SA 4.0 (no commercial use), and the names and logos are protected by the [trademark policy](MARCA.md).

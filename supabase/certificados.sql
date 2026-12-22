@@ -59,20 +59,23 @@ grant select on public.certificado_cursos to anon, authenticated;
 
 -- Cursos com certificado hoje. Cada jogo novo acrescenta a sua linha (ver docs/certificados.md).
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values
-  ('rs',  'HRS', 'Hermit.rs · Rust e engenharia de software', 'Hermit.rs · Rust and software engineering', 'progresso_rs',    'feitas',  null,        71),
+  ('rs',  'HRS', 'Hermit.rs · Rust e engenharia de software', 'Hermit.rs · Rust and software engineering', 'progresso_rs',    'feitas',  null,        77),
   ('lab', 'SPL', 'Sepia.lab · Lógica, dados e IA',            'Sepia.lab · Logic, data and AI',            'progresso_sepia', 'missoes', 'concluida', 20),
-  ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript',         'Silk.web · HTML, CSS and JavaScript',       'progresso_web',   'done',    null,        76),
+  ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript',         'Silk.web · HTML, CSS and JavaScript',       'progresso_web',   'done',    null,        82),
   ('py',  'CPY', 'Coral.py · Python e dados',                 'Coral.py · Python and data',                'progresso',       'done',    null,        48),
-  ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 4),
-  ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL',          'Mole.sql · Databases and SQL',              'progresso_sql',   'missoes', 'concluida', 6),
-  ('math','NMT', 'Nautilus.math · Matemática computacional',  'Nautilus.math · Computational mathematics', 'progresso_math',  'missoes', 'concluida', 6),
-  ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 8),
-  ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores',   'Bison.sys · Computer architecture',         'progresso_sys',   'missoes', 'concluida', 12),
-  ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 20),
-  ('money','PMN', 'Penguin.money · Educação financeira',      'Penguin.money · Personal finance',          'progresso_money', 'missoes', 'concluida', 8),
-  ('fin', 'FFN', 'Fox.fin · Modelagem financeira',            'Fox.fin · Financial modelling',             'progresso_fin',   'missoes', 'concluida', 8),
-  ('sheet','SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 20),
-  ('bi',  'OBI', 'Owl.bi · Business Intelligence e modelagem de dados', 'Owl.bi · Business Intelligence and data modeling', 'progresso_bi', 'licoes', 'concluida', 20)
+  ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 13),
+  ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL',          'Mole.sql · Databases and SQL',              'progresso_sql',   'missoes', 'concluida', 19),
+  ('math','NMT', 'Nautilus.math · Matemática computacional',  'Nautilus.math · Computational mathematics', 'progresso_math',  'missoes', 'concluida', 21),
+  ('stat','FST', 'Finch.stat · Estatística',                  'Finch.stat · Statistics',                   'progresso_stat',  'missoes', 'concluida', 33),
+  ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores',   'Bison.sys · Computer architecture',         'progresso_sys',   'missoes', 'concluida', 35),
+  ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 60),
+  ('money','PMN', 'Penguin.money · Educação financeira',      'Penguin.money · Personal finance',          'progresso_money', 'missoes', 'concluida', 28),
+  ('fin', 'FFN', 'Fox.fin · Modelagem financeira',            'Fox.fin · Financial modelling',             'progresso_fin',   'missoes', 'concluida', 40),
+  ('sheet','SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 70),
+  ('bi',  'OBI', 'Owl.bi · Business Intelligence e modelagem de dados', 'Owl.bi · Business Intelligence and data modeling', 'progresso_bi', 'licoes', 'concluida', 60),
+  ('flow','BFL', 'Beaver.flow · Engenharia de dados',         'Beaver.flow · Data engineering',            'progresso_flow',  'missoes', 'concluida', 21),
+  ('sec', 'MSC', 'Mantis.sec · Cibersegurança defensiva',   'Mantis.sec · Defensive cybersecurity',      'progresso_sec',   'missoes', 'concluida', 21),
+  ('net', 'TNT', 'Tern.net · Redes de computadores',          'Tern.net · Computer networking',            'progresso_net',   'missoes', 'concluida', 21)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

@@ -40,17 +40,21 @@ Já cadastrados:
 
 | jogo | sigla | regra |
 | --- | --- | --- |
-| `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
+| `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 77 missões |
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
-| `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 76 lições |
-| `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
-| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 6 missões `concluida = true` |
-| `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 6 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
-| `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
-| `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
+| `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
+| `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 13 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
+| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
+| `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
+| `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 33 itens `concluida = true`: as 32 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
+| `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 28 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
 | `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
+| `sh` (Raven.sh) | `RSH` | `progresso_sh.dados.missoes` com 11 missões `concluida = true` (os 10 mundos + o projeto final; tabela criada pelo `supabase/esquema.sql` do raven-sh) |
+| `flow` (Beaver.flow) | `BFL` | `progresso_flow.dados.missoes` com 21 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do beaver-flow) |
+| `sec` (Mantis.sec) | `MSC` | `progresso_sec.dados.missoes` com 21 itens `concluida = true`: as 20 missões dos 10 mundos e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do mantis-sec) |
+| `net` (Tern.net) | `TNT` | `progresso_net.dados.missoes` com 21 itens `concluida = true`: as 20 missões dos dez mundos e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do tern-net) |
 | `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
@@ -128,17 +132,21 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Curso | Base da estimativa | Carga |
 | --- | --- | --- |
 | Coral.py (`py`) | 48 lições: 2 min por lição + 1 min por cartão (101) + 2 min por exercício (263) ≈ 12,0 h | **12 horas** |
-| Silk.web (`web`) | 76 lições: 2 min por lição + 1 min por cartão (234) + 2 min por exercício (380) ≈ 19,1 h | **19 horas** |
+| Silk.web (`web`) | 82 lições: 2 min por lição + 1 min por cartão (252) + 2 min por exercício (410) ≈ 20,6 h | **21 horas** |
 | Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
-| Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
-| Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
+| Hermit.rs (`rs`) | 77 missões com a fórmula de minutos do próprio jogo ≈ 10,5 h | **10 horas** |
+| Morpho.ux (`ux`) | 13 missões (12 módulos e o projeto final) com a duração que o próprio jogo mostra (209 min) ≈ 3,48 h | **3 horas** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
-| Nautilus.math (`math`) | 6 missões do MVP (lição, previsão, laboratório e transferência), cerca de 30 min cada | **3 horas** |
-| Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
-| Penguin.money (`money`) | 8 missões dos mundos 01 a 04 (lição, previsão, laboratório e caso novo), cerca de 30 min cada | **4 horas** |
-| Fox.fin (`fin`) | 8 missões dos mundos 01 a 04 com a duração que o próprio jogo mostra (176 min) ≈ 2,9 h | **3 horas** |
+| Raven.sh (`sh`) | 11 consoles (10 mundos e o projeto final), cada um com lição, 4 a 5 etapas no terminal simulado e um caso de transferência, cerca de 50 min cada ≈ 9,5 h | **10 horas** |
+| Beaver.flow (`flow`) | 21 missões dos mundos, estimativa da equipe do jogo | **5 horas** |
+| Mantis.sec (`sec`) | 20 missões dos 10 mundos (lição, previsão, console de defesa e caso novo), a uns 18 min cada pela duração que o próprio jogo mostra (≈ 360 min), mais o projeto final com rubrica (≈ 30 min) ≈ 6,5 h | **7 horas** |
+| Tern.net (`net`) | 20 missões dos dez mundos (lição, previsão, bancada de rede e caso novo), a uns 22 min cada (≈ 440 min), mais o projeto final com dossiê e rubrica (≈ 30 min) ≈ 7,8 h | **8 horas** |
+| Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
+| Finch.stat (`stat`) | 32 missões dos 16 mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 704 min), mais o projeto final com rubrica (≈ 30 min) ≈ 12,2 h | **12 horas** |
+| Penguin.money (`money`) | 28 missões dos 14 mundos (lição, previsão, laboratório e caso novo), cerca de 30 min cada, mais os desafios de explicação dos atos e o projeto final (plano de 12 meses com rubrica) | **16 horas** |
+| Fox.fin (`fin`) | 40 missões dos 20 mundos, com o projeto final, a uns 22 min cada pela duração que o próprio jogo mostra (≈ 880 min) ≈ 14,7 h | **15 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 

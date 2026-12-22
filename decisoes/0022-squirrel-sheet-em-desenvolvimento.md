@@ -23,3 +23,7 @@ A decisão 0012 guardou 21 jogos só com o GDD conceitual, sem página nem ement
 - O Studio passa a ter dois jogos no ar (Morpho.ux e Squirrel.sheet); o cartão do Squirrel.sheet sai de "O que vem aí".
 - Ao acrescentar lições, o mínimo do certificado (certificado_cursos.minimo) e a carga horária sobem juntos.
 - Os demais jogos da decisão 0012 continuam só com o GDD até ganharem decisão própria.
+
+## Atualização de 22/12/2026
+
+Os 14 mundos da ementa ficaram jogáveis (56 lições e 14 desafios), e o projeto final do GDD virou o desafio do mundo 14: orçamento com fórmulas auditáveis, resumo de vendas, teste de sanidade, gráfico e uma limitação explicada. O mínimo do certificado subiu para 70 e a carga horária para 16 h.
