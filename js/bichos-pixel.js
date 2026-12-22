@@ -20,7 +20,7 @@ window.CF_BICHOS={
   b:['.....oo....oo.....','....dd......dd....']},
  capivara:{jeito:'anda',v:4,cores:{b:'#a8713f',d:'#7a4e2a',k:K,n:'#4a2d18'},
   a:['............d.d...','..bbbbbbb..bbbbbb.','.bbbbbbbbbbbbkbbbb','bbbbbbbbbbbbbbbbnn','bbbbbbbbbbbbbbbbbb','bbbbbbbbbbbb.bbbb.','dbbbbbbbbbbb......','.ddbbbbbddb.......','..dd.....dd.......','..nn.....nn.......'],b:['.dd.......dd......','.nn.......nn......']},
- elefante:{jeito:'anda',v:4,cores:{g:'#9aa7ab',d:'#76848a',e:'#c3cdd0',k:K,w:W},
+ elefante:{jeito:'anda',grande:true,v:5,cores:{g:'#9aa7ab',d:'#76848a',e:'#c3cdd0',k:K,w:W},
   a:['.............gggg....','...ggggggg..gggggg...','..gggggggggdddggggg..','.gggggggggdddddgkggg.','.gggggggggdddddggggg.','gggggggggggddddggwgg.','g.gggggggggddd.gww.gg','g.ggggggggggg......gg','..ggggggggggg......gg','..gggg...gggg.....gg.','..ggg.....ggg........','..ggg.....ggg........','..eee.....eee........'],
   b:['.gggg...gggg......gg.','.ggg.....ggg.........','.ggg.....ggg.........','.eee.....eee.........']},
  guaxinim:{jeito:'anda',v:8,cores:{g:'#9a9aa6',d:'#3a3945',w:'#f1eef0',k:'#0f0f14',l:'#c9c8d2'},
