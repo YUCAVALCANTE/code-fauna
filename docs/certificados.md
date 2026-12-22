@@ -43,7 +43,7 @@ Já cadastrados:
 | `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
-| `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 76 lições |
+| `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
 | `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 6 missões `concluida = true` |
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 6 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
@@ -128,7 +128,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Curso | Base da estimativa | Carga |
 | --- | --- | --- |
 | Coral.py (`py`) | 48 lições: 2 min por lição + 1 min por cartão (101) + 2 min por exercício (263) ≈ 12,0 h | **12 horas** |
-| Silk.web (`web`) | 76 lições: 2 min por lição + 1 min por cartão (234) + 2 min por exercício (380) ≈ 19,1 h | **19 horas** |
+| Silk.web (`web`) | 82 lições: 2 min por lição + 1 min por cartão (252) + 2 min por exercício (410) ≈ 20,6 h | **21 horas** |
 | Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
