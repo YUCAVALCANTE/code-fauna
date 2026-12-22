@@ -63,8 +63,8 @@ GAMES = [
     # nº 01 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0015)
     ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
      "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
-     "No arquivo submerso do polvo Octo, você monta passos em ordem, conta quanto cada algoritmo trabalha, arruma gavetas e acha a chave certa com poucas tentativas. Do zero, sem programar.",
-     "In Octo the octopus's sunken archive, you put steps in order, count how much each algorithm works, tidy drawers and find the right key in a few tries. From zero, no coding."),
+     "Do recife à fossa, no arquivo submerso do polvo Octo: passos, custo, vetores, busca, pilhas, hash, ordenação, recursão, árvores, grafos e estratégias, em 12 mundos. Do zero, sem programar.",
+     "From reef to trench, in Octo the octopus's sunken archive: steps, cost, arrays, search, stacks, hashing, sorting, recursion, trees, graphs and strategies, in 12 worlds. From zero, no coding."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
