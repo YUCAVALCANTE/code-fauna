@@ -11,7 +11,7 @@
   // Carga horária de cada curso, em horas (número fixo por curso; não fica no banco).
   // Estimada pelo conteúdo de cada jogo e arredondada para a hora mais próxima (docs/certificados.md).
   // Quando o conteúdo de um curso crescer, atualize aqui na mesma entrega.
-  var CARGA = { py: 12, web: 21, lab: 3, rs: 10, ux: 1, sql: 2, math: 12, stat: 12, sys: 6, alg: 16, money: 16, fin: 15, sheet: 16, bi: 3 };
+  var CARGA = { py: 12, web: 21, lab: 3, rs: 10, ux: 1, sql: 8, math: 12, stat: 12, sys: 6, alg: 16, money: 16, fin: 15, sheet: 16, bi: 3 };
   function cargaHoraria(jogo) { return CARGA[jogo] || null; }
 
   function urlValidacao(codigo) { return VALIDAR + '?c=' + encodeURIComponent(codigo); }
