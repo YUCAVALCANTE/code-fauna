@@ -51,6 +51,7 @@ Já cadastrados:
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 28 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
 | `sheet` (Squirrel.sheet) | `SQS` | `progresso_sheet.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do squirrel-sheet) |
+| `sh` (Raven.sh) | `RSH` | `progresso_sh.dados.missoes` com 11 missões `concluida = true` (os 10 mundos + o projeto final; tabela criada pelo `supabase/esquema.sql` do raven-sh) |
 | `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
@@ -135,6 +136,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Hermit.rs (`rs`) | 77 missões com a fórmula de minutos do próprio jogo ≈ 10,5 h | **10 horas** |
 | Morpho.ux (`ux`) | 13 missões (12 módulos e o projeto final) com a duração que o próprio jogo mostra (209 min) ≈ 3,48 h | **3 horas** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
+| Raven.sh (`sh`) | 11 consoles (10 mundos e o projeto final), cada um com lição, 4 a 5 etapas no terminal simulado e um caso de transferência, cerca de 50 min cada ≈ 9,5 h | **10 horas** |
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
 | Finch.stat (`stat`) | 32 missões dos 16 mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 704 min), mais o projeto final com rubrica (≈ 30 min) ≈ 12,2 h | **12 horas** |
 | Penguin.money (`money`) | 28 missões dos 14 mundos (lição, previsão, laboratório e caso novo), cerca de 30 min cada, mais os desafios de explicação dos atos e o projeto final (plano de 12 meses com rubrica) | **16 horas** |
