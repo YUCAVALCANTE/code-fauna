@@ -33,3 +33,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0026](0026-penguin-money-curso-completo.md) | Penguin.money completo: 14 mundos, desafios dos atos e projeto final | Aprovada |
 | [0027](0027-mantis-sec-casos-de-seguranca.md) | Mantis.sec jogável, com os casos de segurança da coleção como prática | Aprovada |
 | [0028](0028-estacoes-oceano-e-mascotes-em-pixel.md) | Estações, oceano e mascotes no cenário em pixel | Aprovada |
+| [0029](0029-cenario-no-ritmo-de-sao-paulo.md) | Cenário no ritmo de São Paulo: sol, estação e tempo reais | Aprovada |
