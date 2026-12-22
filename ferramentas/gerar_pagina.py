@@ -194,10 +194,10 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
                 "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "termite-cicd"}
+                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz", "centipede-chain", "termite-cicd"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
-SO_GDD = {"bowerbird-viz", "centipede-chain"}
+SO_GDD = set()
 
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
