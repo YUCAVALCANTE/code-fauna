@@ -54,7 +54,7 @@ São 33 jogos, numerados conforme o portfólio oficial ([decisão 0013](decisoes
 |---|---|---|---|---|---|---|---|
 | 19 | **Raven.sh** | Linux, Git e DevOps | Corvo | Retrocomputação CRT | Ementa no ar · [ver](https://yucavalcante.com/raven-sh/) | [GDD](docs/gdd/raven-sh.md) | [raven-sh](https://github.com/YUCAVALCANTE/raven-sh) |
 | 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Minimalismo geométrico | Ementa no ar · [ver](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
-| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Ementa no ar · [ver](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
+| 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Publicado: 10 mundos, 20 missões e projeto final · [jogar](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
 | 22 | **Falcon.cloud** | Cloud e sistemas distribuídos | Falcão | Ilhas flutuantes futuristas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/falcon-cloud.md) | — |
 
 ### Trilha 05 · Eletrônica e sistemas embarcados

@@ -30,3 +30,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0023](0023-owl-bi-em-desenvolvimento.md) | Owl.bi sai da fila de GDD e entra no ar | Aprovada |
 | [0024](0024-especies-dos-personagens-do-mole-sql.md) | Espécies da Luma (vaga-lume) e do Flint (tatu) no Mole.sql | Aprovada |
 | [0025](0025-cenario-em-pixel-na-pagina-da-colecao.md) | Cenário em pixel art na página da coleção | Aprovada |
+| [0026](0026-penguin-money-curso-completo.md) | Penguin.money completo: 14 mundos, desafios dos atos e projeto final | Aprovada |
+| [0027](0027-mantis-sec-casos-de-seguranca.md) | Mantis.sec jogável, com os casos de segurança da coleção como prática | Aprovada |
