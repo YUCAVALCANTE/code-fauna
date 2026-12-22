@@ -2,7 +2,8 @@
    faixa de floresta, grama do rodapé, cartões de evento, entrada em cascata e a escolha do cenário
    (floresta ou oceano e as quatro estações). O dia, a noite, a estação inicial e o tempo (nuvens,
    chuva, tempestade) seguem São Paulo. Os mascotes vêm de js/bichos-pixel.js.
-   Para testar: ?hora=18:40&tempo=limpo|nublado|garoa|chuva|tempestade
+   Nas festas do ano (Natal, Ano-Novo, Carnaval, junina, 19/08 e 12/12) a cena ganha enfeites.
+   Para testar: ?data=2027-02-08&hora=18:40&tempo=limpo|nublado|garoa|chuva|tempestade
    Respeita "reduzir movimento": desenha uma vez e não anima. */
 (()=>{
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +14,7 @@ const naSessao=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);ses
 const TESTE=new URLSearchParams(location.search);
 const TEMPOS=['limpo','nublado','garoa','chuva','tempestade'];
 /* relógio de São Paulo (UTC-3 o ano todo): use os métodos getUTC* */
-function agoraSP(){const d=new Date(Date.now()-108e5),h=/^(\d{1,2}):(\d{2})$/.exec(TESTE.get('hora')||'');if(h)d.setUTCHours(+h[1],+h[2],0);return d;}
+function agoraSP(){const d=new Date(Date.now()-108e5),h=/^(\d{1,2}):(\d{2})$/.exec(TESTE.get('hora')||'');if(h)d.setUTCHours(+h[1],+h[2],0);const q=/^(\d{4})-(\d{2})-(\d{2})$/.exec(TESTE.get('data')||'');if(q)d.setUTCFullYear(+q[1],+q[2]-1,+q[3]);return d;}
 /* nascer e pôr do sol na cidade, em minutos do dia (fórmula da NOAA) */
 function solSP(d){const lat=-23.55*Math.PI/180,lon=-46.63,dia=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,1))/864e5,g=2*Math.PI/365*dia;
   const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
@@ -23,6 +24,25 @@ function solSP(d){const lat=-23.55*Math.PI/180,lon=-46.63,dia=(Date.UTC(d.getUTC
 /* aurora e poente duram um pouco antes e depois do horário exato */
 function faseSP(){const d=agoraSP(),m=d.getUTCHours()*60+d.getUTCMinutes(),{nasce,poe}=solSP(d);return m<nasce-20||m>=poe+20?'noite':m<nasce+35?'aurora':m>=poe-35?'poente':'dia';}
 function estacaoSP(){const d=agoraSP(),n=(d.getUTCMonth()+1)*100+d.getUTCDate();return n>=1221||n<320?'verao':n<621?'outono':n<922?'inverno':'primavera';}
+/* domingo de Páscoa (algoritmo gregoriano anônimo), em UTC */
+function pascoa(a){const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((8*c+13)/25),h=(19*b+c-e-g+15)%30,i=Math.floor(d/4),k=d%4,l=(32+2*f+2*i-h-k)%7,m=Math.floor((b+11*h+22*l)/451),n=h+l-7*m+114;return Date.UTC(a,Math.floor(n/31)-1,n%31+1);}
+/* Carnaval: da sexta à Quarta-feira de Cinzas (46 dias antes da Páscoa) */
+/* a Code Fauna começou em 12/12/2026 (decisão 0001); no dia, a festa dela vence o Natal */
+const NASCEU=2026;
+function anosFauna(){return agoraSP().getUTCFullYear()-NASCEU;}
+function festaSP(){const d=agoraSP(),a=d.getUTCFullYear(),n=(d.getUTCMonth()+1)*100+d.getUTCDate(),falta=(pascoa(a)-Date.UTC(a,d.getUTCMonth(),d.getUTCDate()))/864e5;
+  return n===1212&&a>NASCEU?'fauna':n>=1201&&n<=1228?'natal':n>=1229||n<=102?'anonovo':falta>=46&&falta<=51?'carnaval':n>=601&&n<=630?'junina':n===819?'aniversario':'';}
+let FESTA=festaSP();
+const CORES=['#e5484d','#f5b83d','#3fae6a','#3f8ef0','#e86bb0','#f6f1e4'];
+/* chapéus dos bichos: última linha encosta na cabeça */
+const CHAPEUS={natal:['...RR.','..RRRG','.RRRR.','GGGGGG'],junina:['..YYY..','..OOO..','YYYYYYY'],aniversario:['..A..','..P..','.PAP.','.APA.','PAPAP']};
+CHAPEUS.fauna=CHAPEUS.aniversario;
+const CORCHAPEU={R:'#d8322b',G:'#ffffff',Y:'#e8c46a',O:'#b8562a',P:'#e86bb0',A:'#5fc4f0'};
+function comChapeu(r){const h=CHAPEUS[FESTA];if(!h)return r;const w=Math.max(...r.map(l=>l.length)),meio=Math.floor(w*.5);
+  let y=0;while(y<r.length&&![...(r[y].slice(meio))].some(q=>q!=='.'))y++;if(y>=r.length)return r;
+  const xs=[...r[y]].map((q,i)=>q!=='.'&&i>=meio?i:-1).filter(i=>i>=0),cx=Math.round((Math.min(...xs)+Math.max(...xs))/2),lw=Math.max(...h.map(l=>l.length)),x0=cx-Math.floor(lw/2);
+  const falta=Math.max(0,h.length-1-y),tw=Math.max(w,x0+lw),o=[...Array(falta).fill(''),...r].map(l=>l.padEnd(tw,'.').split(''));const base=y+falta;
+  h.forEach((l,j)=>[...l].forEach((q,i)=>{const yy=base-(h.length-1)+j,xx=x0+i;if(q!=='.'&&o[yy]&&xx>=0)o[yy][xx]=q;}));return o.map(l=>l.join(''));}
 let FASE=faseSP();
 let MODO=FASE==='noite'?'noite':'dia';
 let LUGAR=uma(guardado.lugar,['floresta','oceano'],'floresta');
@@ -176,6 +196,7 @@ function Cena(cv,cfg){
       // flores na base
       if(ESTACAO!=='inverno'&&ESTACAO!=='outono')for(let i=0;i<40;i++){const x=Math.round(tx+(hash(i,1)-.5)*W*.35),y=Math.round(base-2+hash(i,2)*H*.08);if(y<H){b.fillStyle=hash(i,3)>.5?'#e04b4b':'#f6f1e4';if(MODO==='noite')b.fillStyle=hash(i,3)>.5?'#6b2a2a':'#8c887a';b.fillRect(x,y,1,1);}}
       // copa
+      anc.copa={x:tx+tw*.5,r:Math.max(10,W<H?W*.17:Math.min(W*(dir?.09:.11),H*.2))};
       const cx=tx+tw*.5,R=Math.max(10,W<H?W*.17:Math.min(W*(dir?.09:.11),H*.2));const ca=[],cb=[],sg=dir?1:-1;
       for(let i=0;i<11;i++){const a=hash(i,11)*Math.PI*2,d=hash(i,12)*R*1.5;ca.push({x:cx+Math.cos(a)*d*1.3+sg*R*.3,y:R*.3+Math.sin(a)*d*.55,r:R*(.55+hash(i,13)*.45)});}
       for(let i=0;i<8;i++){const a=hash(i,21)*Math.PI*2,d=hash(i,22)*R*1.2;cb.push({x:cx+Math.cos(a)*d*1.3-sg*R*.1,y:R*1.05+Math.sin(a)*d*.5,r:R*(.45+hash(i,23)*.4)});}
@@ -250,8 +271,8 @@ function Cena(cv,cfg){
     r.forEach((_,y)=>{let u='',d='';for(let x=0;x<w;x++){const e=p(x,y),a=p(x,y-1),b=p(x+1,y),c=p(x-1,y),f=p(x,y+1);
       u+=(c===a&&c!==f&&a!==b?a:e)+(a===b&&a!==c&&b!==f?b:e);d+=(f===c&&f!==b&&c!==a?c:e)+(b===f&&b!==a&&f!==c?f:e);}o.push(u,d);});return o;}
   const folhas=new Map();
-  function folha(n,f,esq){const id=n+f+esq+MODO;if(folhas.has(id))return folhas.get(id);const s=CF_BICHOS[n],r0=f?[...s.a.slice(0,s.a.length-s.b.length),...s.b]:s.a,r=s.grande?dobra(r0):r0,w=Math.max(...r.map(l=>l.length)),c=off(w,r.length),x=c.getContext('2d');
-    r.forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='.')return;x.fillStyle=MODO==='noite'?mix(s.cores[q],'#0a1420',.26):s.cores[q];x.fillRect(esq?w-1-i:i,j,1,1);}));folhas.set(id,c);return c;}
+  function folha(n,f,esq){const id=n+f+esq+MODO+FESTA;if(folhas.has(id))return folhas.get(id);const s=CF_BICHOS[n],r0=f?[...s.a.slice(0,s.a.length-s.b.length),...s.b]:s.a,r1=s.jeito==='anda'?comChapeu(r0):r0,r=s.grande?dobra(r1):r1,w=Math.max(...r.map(l=>l.length)),c=off(w,r.length),x=c.getContext('2d');
+    r.forEach((l,j)=>[...l].forEach((q,i)=>{if(q==='.')return;const cor=s.cores[q]||CORCHAPEU[q];x.fillStyle=MODO==='noite'?mix(cor,'#0a1420',.26):cor;x.fillRect(esq?w-1-i:i,j,1,1);}));folhas.set(id,c);return c;}
   function proximo(b){const l=filas[b.tipo];b.n=l.lista[l.i++%l.lista.length];}
   function montaBichos(){
     bichos=[];filas={};if(!window.CF_BICHOS||!cfg.bichos)return;const {W,H,hor}=S,cel=S.port,d=cfg.bichos;
@@ -294,6 +315,56 @@ function Cena(cv,cfg){
       if(d<.28){const lim=S.mar?S.sup:hor;let x=W*(hash(ci,172)>.5?.86+hash(ci,173)*.1:.03+hash(ci,173)*.13);if(S.port)x=W*(.3+hash(ci,173)*.5);const base=S.port&&cfg.calma?H*.14:lim;c.fillStyle='#fff7d6';
         for(let y=0;y<base;y++){x+=(hash(Math.floor(y/3),ci+180)-.5)*2.4;c.fillRect(Math.round(x),y,y<base*.5?2:1,1);}}}}
   }
+  /* ---------- festas do ano ---------- */
+  const noite=c=>MODO==='noite'?mix(c,'#0a1420',.2):c;
+  function ponto(c,x,y,cor,w=1,h=1){c.fillStyle=cor;c.fillRect(Math.round(x),Math.round(y),w,h);}
+  function lugarFesta(){const {W,H,hor}=S;if(!S.mar&&hor<=4||S.mar&&!S.chao)return null;const cel=S.port,ch=S.mar?S.chao:hor;
+    return cfg.calma&&cel?{x:W*.87,y:H*.935,k:.5}:cfg.calma?{x:W*.243,y:S.mar?ch+(H-ch)*.35:ch+(H-ch)*.38,k:1}:{x:W*(cel?.5:.42),y:ch+(H-ch)*.4,k:cel?.8:1.1};}
+  function pinheiro(c,t,L){const h=Math.round(40*L.k),x=Math.round(L.x),y=Math.round(L.y),tr=Math.max(3,Math.round(h*.12)),alt=h-tr,nv=ESTACAO==='inverno'&&!S.mar;
+    ponto(c,x-1,y-tr,noite('#6b4527'),3,tr);
+    for(let j=0;j<alt;j++){const u=j/alt,and=(u*3)%1,lg=Math.round((u*.62+and*.38*(.35+u*.65))*h*.36);
+      for(let i=-lg;i<=lg;i++){const v=hash(x+i,j*3)+(i<0?.25:-.15);ponto(c,x+i,y-h+j,noite(nv&&and>.8?'#eef6fb':v>.8?'#3f9a4e':v>.35?'#2a7a3c':'#1c5a2e'));}
+      if(j>3&&j%4===2)for(let i=-lg+1;i<lg;i+=4){const q=Math.floor(t*1.6+i*.7+j)%3,cor=CORES[Math.abs(i+j)%5];if(q===0&&!reduz){c.globalAlpha=.3;ponto(c,x+i-1,y-h+j-1,cor,3,3);c.globalAlpha=1;}ponto(c,x+i,y-h+j,q===0?mix(cor,'#ffffff',.45):cor);}}
+    const e='#ffd75e';ponto(c,x-2,y-h-2,e,5,1);ponto(c,x-1,y-h-3,e,3,3);ponto(c,x,y-h-5,e,1,6);
+    const pr=[[-.36,.17,'#d8322b','#ffe08a'],[.2,.2,'#3f6fd8','#ffffff'],[.42,.13,'#8a4fc0','#ffd75e']];for(const [dx,q,a,b] of pr){const w=Math.max(4,Math.round(h*q)),g=Math.max(3,Math.round(w*.75)),px=x+Math.round(dx*h);ponto(c,px,y-g+1,noite(a),w,g);ponto(c,px+(w>>1),y-g+1,noite(b),1,g);ponto(c,px+(w>>1)-1,y-g,noite(b),3,1);}}
+  function pisca(c,t){const o=anc.copa;if(!o||S.mar||S.port&&cfg.calma)return;for(let i=0;i<26;i++){const a=hash(i,201)*6.28,d=Math.sqrt(hash(i,202)),x=o.x+Math.cos(a)*d*o.r*1.5,y=o.r*.75+Math.sin(a)*d*o.r*.75,cor=CORES[i%5],q=Math.sin(t*2+i*1.9)>.1;if(y<1)continue;if(q){c.globalAlpha=.3;ponto(c,x-1,y-1,cor,3,3);c.globalAlpha=1;}ponto(c,x,y,q?mix(cor,'#ffffff',.4):mix(cor,'#101010',.35));}}
+  function bandeirinhas(c,t){const {W,H}=S,cel=S.port,y0=Math.round(H*(cfg.calma?(cel?.092:.118):.24)),vao=cel?W/2:W/4,sag=cel?4:6;
+    for(let x=0;x<W;x++){const u=(x%vao)/vao,y=y0+Math.round(Math.sin(u*Math.PI)*sag);ponto(c,x,y,noite('#e9dfc6'));
+      const k=Math.floor(x/7),m=x%7;if(m<5){const s1=!reduz&&Math.sin(t*1.8+k*.6)>.5?1:0,cor=noite(CORES[(k*7+Math.floor(k/5))%6]),alt=m===2?4:m===1||m===3?5:6;ponto(c,x+s1*(m>2?1:0),y+1,cor,1,FESTA==='junina'?alt:Math.max(1,5-Math.abs(m-2)*2));}}}
+  function fogueira(c,t,L){const k=L.k,x=Math.round(L.x),y=Math.round(L.y),w=Math.round(9*k),h=Math.round(20*k);
+    const br=Math.round(30*k),lu=MODO==='noite'?.5:.18;c.fillStyle='rgba(255,170,70,.55)';for(let j=-br;j<=br*.4;j++)for(let i=-br;i<=br;i++){const d=Math.hypot(i,j*(j>0?2.4:1))/br;if(d<1&&(1-d)*lu>bay(x+i,y+j)+.5)c.fillRect(x+i,y+j,1,1);}
+    for(let i=-w;i<=w;i++){const m=1-Math.abs(i)/(w+1),a=h*m*(.65+.5*vn(i*.4+3,t*(reduz?0:3.2)));for(let j=0;j<a;j++){const u=j/a;ponto(c,x+i,y-3-j,u<.25&&m>.5?'#fff3b0':u<.5?'#ffc93d':u<.78?'#f58a2a':'#dd4a22');}}
+    for(let i=-w-2;i<=w+2;i++){ponto(c,x+i,y-2+Math.round(i*.18),noite('#6b4527'),1,2);ponto(c,x+i,y-2-Math.round(i*.18),noite('#4c2f1a'),1,2);}
+    if(!reduz)for(let i=0;i<9;i++){const v=(t*.5+hash(i,211))%1;ponto(c,x+(hash(i,212)-.5)*w*2.4+Math.sin(t*2+i)*2,y-h*.6-v*h*1.4,'rgba(255,190,80,'+(1-v)+')');}}
+  function tambor(c,t,L){const k=L.k,b=reduz?0:Math.abs(Math.sin(t*4.6))>.8?1:0,w=Math.round(20*k),h=Math.round(16*k),x=Math.round(L.x-w/2),y=Math.round(L.y-h-b);
+    for(let i=0;i<w;i++){const u=Math.abs(i/(w-1)*2-1),f=Math.round((1-Math.sqrt(1-u*u))*2.5);for(let j=0;j<h;j++){const z=(i+(j%8<4?j%8:8-j%8))%8;ponto(c,x+i,y+j-f,noite(j<2||j>h-3?'#f5b83d':z<2?'#f6f1e4':i<w*.35?'#3fae6a':'#2a8a50'));}ponto(c,x+i,y-1-f,noite('#fbf6ea'),1,2);}
+    ponto(c,x+w*.2,y-6*k-(b?0:3),noite('#c99a5a'),1,5);ponto(c,x+w*.2-1,y-3*k-(b?-1:3),'#fff',3,2);ponto(c,x+w*.7,y-6*k-(b?3:0),noite('#c99a5a'),1,5);ponto(c,x+w*.7-1,y-3*k-(b?3:-1),'#fff',3,2);
+    for(let i=0;i<3;i++){const v=reduz?.4:(t*.35+i/3)%1,nx=x+w*(.1+i*.4)+Math.sin(t*2+i)*3,ny=y-8*k-v*22*k;c.globalAlpha=1-v;ponto(c,nx,ny,CORES[i],2,2);ponto(c,nx+1,ny-4,CORES[i],1,5);ponto(c,nx+2,ny-4,CORES[i],2,1);c.globalAlpha=1;}}
+  function serpentinas(c,t){const {W,H}=S;if(S.port&&cfg.calma)return;[.015,.045,.2,.835,.93,.98].forEach((u,i)=>{const n=Math.round(H*(.18+.16*hash(i,221)));for(let j=0;j<n;j++)ponto(c,W*u+Math.sin(j*.42+i)*3+Math.sin(t*1.2+j*.06+i)*j*.05,j,noite(j%6<3?CORES[i%5]:mix(CORES[i%5],'#ffffff',.35)),2,1);});}
+  function confete(c,t){const {W,H}=S,n=Math.min(130,Math.round(W*H/600));for(let i=0;i<n;i++){const x=Math.round(((hash(i,231)*W+Math.sin(t*1.1+i)*6)%W+W)%W),y=Math.round((hash(i,232)*H+t*(7+hash(i,233)*9))%H);if(S.calma(x,y))continue;if(noMeio(x,y))c.globalAlpha=.4;ponto(c,x,y,noite(CORES[i%6]),1+(Math.floor(t*4+i)%2),1);c.globalAlpha=1;}}
+  function bexigas(c,t,L){const k=L.k;[[-16,0],[14,1],[-22,2]].forEach(([dx,i])=>{const x=L.x+dx*k+Math.sin(t*.9+i*2)*1.5,y=L.y-(28+i*4)*k+Math.sin(t*1.1+i)*2,r=Math.max(2,4*k),cor=noite([CORES[0],CORES[3],CORES[1]][i]);
+    for(let j=0;j<16*k;j++)ponto(c,x+Math.sin(j*.4+t)*.8,y+r+j,noite('#e9dfc6'));for(let b=-r-1;b<=r+1;b++)for(let a=-r;a<=r;a++)if(a*a/(r*r)+b*b/((r+1)*(r+1))<=1)ponto(c,x+a,y+b,a<-r*.2&&b<-r*.2&&a>-r*.7?mix(cor,'#ffffff',.55):cor);});}
+  /* a vela é a idade da Code Fauna */
+  const ALG=['75557','26227','71747','71717','55711','74717','74757','71122','75757','75717'];
+  function velaNumero(c,t,x,base,z){const n=String(anosFauna()),w=n.length*4*z-z,x0=x-(w>>1);
+    [...n].forEach((d,k)=>{const dx=x0+k*4*z,m=[];[...ALG[d]].forEach((l,j)=>{for(let i=0;i<3;i++)if(+l>>(2-i)&1)m.push([dx+i*z,base-(5-j)*z]);});
+      for(const [a,b] of m)ponto(c,a-1,b-1,'#5a1f3d',z+2,z+2);for(const [a,b] of m)ponto(c,a,b,'#ffd75e',z,z);
+      const f=!reduz&&Math.sin(t*9+k*2)>0?1:0,vx=dx+z,vy=base-5*z-2;c.globalAlpha=.35;ponto(c,vx-1,vy-3,'#ffd75e',z+2,3);c.globalAlpha=1;ponto(c,vx,vy-2-f,'#fff3b0',z,2+f);});}
+  function bolo(c,t,L){const k=L.k*(L.k>.6?1.3:1),x=Math.round(L.x),y=Math.round(L.y),w=Math.round(11*k),h=Math.max(3,Math.round(6*k));
+    ponto(c,x-w-2,y,noite('#5c4a72'),w*2+5,1);ponto(c,x-w,y-h,noite('#ee4f8f'),w*2+1,h);ponto(c,x-w,y-h,noite('#fff6ea'),w*2+1,2);for(let i=-w;i<=w;i+=3)ponto(c,x+i,y-h+2,noite('#fff6ea'),1,1+Math.round(hash(i,241)*k));
+    const w2=Math.round(w*.62);ponto(c,x-w2,y-h*2,noite('#6b35c9'),w2*2+1,h);ponto(c,x-w2,y-h*2,noite('#fff6ea'),w2*2+1,2);for(let i=-w2+1;i<w2;i+=3)ponto(c,x+i,y-h-2,CORES[Math.abs(i)%5]);
+    if(FESTA==='fauna'){velaNumero(c,t,x,y-h*2,L.k>.6?2:1);return;}
+    for(const i of [-1,0,1]){const vx=x+i*Math.max(2,Math.round(4*k)),vy=y-h*2;ponto(c,vx,vy-4,CORES[i+3],1,4);const f=!reduz&&Math.sin(t*9+i*2)>0?1:0;c.globalAlpha=.35;ponto(c,vx-1,vy-7,'#ffd75e',3,3);c.globalAlpha=1;ponto(c,vx,vy-6-f,'#fff3b0',1,2+f);}}
+  function fogos(c,t){const {W,H,hor}=S,teto=S.mar?S.sup:cfg.calma&&S.port?H*.14:hor;if(teto<=4)return;const baixo=S.mar||cfg.calma&&S.port,n=baixo?4:9;
+    for(let i=0;i<n;i++){const per=3.4+hash(i,251),q=t/per+hash(i,252),ci=Math.floor(q),d=(q-ci)*per,lado=hash(ci,i+253),x=W*(cfg.calma&&!S.port?.17+lado*.8:.06+lado*.88),y=teto*(baixo?.2+hash(ci,i+254)*.55:.12+hash(ci,i+254)*.5),cor=CORES[Math.floor(hash(ci,i+255)*5)],R=(baixo?8:18+hash(ci,i+256)*13),fraco=noMeio(x,y)?.5:1;
+      if(d<.7){const v=d/.7;for(let k=0;k<5;k++)ponto(c,x,teto+(y-teto)*v+k,'rgba(255,220,150,'+(1-k/5)+')');continue;}
+      const v=(d-.7)/1.9;if(v>=1)continue;const e=1-Math.pow(1-v,3),np=baixo?16:34;c.globalAlpha=(1-Math.pow(v,4))*fraco;
+      for(let k=0;k<np;k++){const a=k/np*6.283+hash(ci,i)*2,r=R*e*(k%2?1:.62),px=x+Math.cos(a)*r,py=y+Math.sin(a)*r+v*v*6;ponto(c,px,py,v<.25?'#ffffff':k%2?cor:mix(cor,'#ffffff',.5));for(const z of [.88,.76])if(v<.75)ponto(c,x+Math.cos(a)*r*z,y+Math.sin(a)*r*z+v*v*5,cor);}c.globalAlpha=1;}}
+  function festaFundo(c,t){if(FESTA==='anonovo')fogos(c,t);if(!FESTA)return;
+    if(FESTA==='junina'||FESTA==='aniversario'||FESTA==='fauna'||FESTA==='carnaval')if(S.mar||S.hor>4)bandeirinhas(c,t);
+    const L=lugarFesta();if(!L)return;
+    if(FESTA==='natal')pinheiro(c,t,L);else if(FESTA==='junina'&&!S.mar)fogueira(c,t,L);else if(FESTA==='carnaval')tambor(c,t,L);else if(FESTA==='aniversario'||FESTA==='fauna'){bexigas(c,t,L);bolo(c,t,L);}}
+  function festaFrente(c,t){if(FESTA==='natal'||FESTA==='fauna')pisca(c,t);else if(FESTA==='carnaval'&&(S.mar||S.hor>4)){serpentinas(c,t);confete(c,t);}}
   /* pétalas, folhas ou neve */
   function cai(c,t){const cs=pal().cai;if(!cs||S.mar||S.hor<=4)return;const {W,H}=S,nv=ESTACAO==='inverno',mais=nv?({garoa:1.5,chuva:2.4,tempestade:3.6}[TEMPO]||1):1,vento=nv&&TEMPO==='tempestade'?16:0,n=Math.min(150*mais,Math.round(W*H/(nv?420:1300)*mais));
     for(let i=0;i<n;i++){const vy=(nv?9+hash(i,131)*9:5+hash(i,131)*6)*(vento?1.8:1),vx=(nv?1.5:4)+vento,x=Math.round(((hash(i,132)*W+t*vx+Math.sin(t*(nv?.7:1.3)+i)*(nv?2:5))%W+W)%W),y=Math.round((hash(i,133)*H+t*vy)%H);if(S.calma(x,y))continue;
@@ -353,12 +424,12 @@ function Cena(cv,cfg){
     for(const g of tufos){const s=Math.sin(t*1.7-g.x*.09+g.y*.03)>.45?1:0;c.fillStyle=g.c;c.fillRect(g.x,g.y-g.h+1,1,g.h-1);c.fillRect(g.x+s,g.y-g.h,1,1);}
     if(cfg.note)notebook(c,t);
     if(cfg.flor)flor(c,t);
-    quadroBichos(c,t);
+    const frente=S.port&&cfg.calma;if(!frente)festaFundo(c,t);quadroBichos(c,t);if(frente)festaFundo(c,t);
     if(cfg.cobra&&!S.mar&&ESTACAO!=='inverno')cobra(c,t,Math.round(H*(cfg.cobraY||.84)));
     // copa com balanço
     const sa=Math.round(Math.sin(t*.9)*1),sb=Math.round(Math.sin(t*.9+1.2)*1);
     if(copaA){c.drawImage(copaA,sa-mx,0);if(cfg.passaro)passaro(c,t);c.drawImage(copaB,sb-mx,0);}
-    cai(c,t);chuva(c,t);
+    cai(c,t);festaFrente(c,t);chuva(c,t);
     if(MODO==='noite'&&ESTACAO!=='inverno'&&!molhado())for(const f of vagalumes){const a=(Math.sin(t*2+f.f)+1)/2;if(a<.35)continue;const x=Math.round(f.x+Math.sin(t*.5+f.f)*6),y=Math.round(f.y+Math.cos(t*.4+f.f)*4);
       c.fillStyle=`rgba(227,194,122,${a*.25})`;c.fillRect(x-1,y-1,3,3);c.fillStyle=`rgba(255,236,170,${a})`;c.fillRect(x,y,1,1);}
     // bordas de pixel se desfazendo
@@ -430,10 +501,12 @@ addEventListener('pointermove',e=>{capa.S.mx=(e.clientX/innerWidth-.5);});
 const linhaSP=document.querySelector('#agora-sp');
 const FASES={noite:['noite','night'],aurora:['sol nascendo','sunrise'],dia:['dia','day'],poente:['pôr do sol','sunset']};
 const NOMES={limpo:['céu aberto','clear sky'],nublado:['nublado','cloudy'],garoa:['chuva leve','light rain'],chuva:['chuva','rain'],tempestade:['tempestade','thunderstorm']};
+const NOMEFESTA={natal:['Feliz Natal!','Merry Christmas!'],anonovo:['Feliz Ano‑Novo!','Happy New Year!'],carnaval:['é Carnaval!',"it's Carnival!"],junina:['festa junina','June festival'],aniversario:['hoje tem aniversário!',"it's a birthday!"]};
+function nomeFesta(i){if(FESTA!=='fauna')return NOMEFESTA[FESTA][i];const n=anosFauna();return i?'Code Fauna turns '+n+'!':'a Code Fauna faz '+n+(n>1?' anos!':' ano!');}
 let temTempo=TESTE.has('tempo');
 function conta(){if(!linhaSP)return;const d=agoraSP(),h=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
-  ['pt','en'].forEach((l,i)=>{linhaSP.dataset[l]=(i?'São Paulo now: ':'São Paulo agora: ')+h+' · '+FASES[FASE][i]+(temTempo?' · '+NOMES[TEMPO][i]:'');});linhaSP.textContent=linhaSP.dataset[en()?'en':'pt'];}
-function marca(){const b=document.body;b.classList.toggle('dia',MODO==='dia');b.classList.toggle('oceano',LUGAR==='oceano');b.dataset.estacao=ESTACAO;b.dataset.tempo=TEMPO;b.dataset.fase=FASE;
+  ['pt','en'].forEach((l,i)=>{linhaSP.dataset[l]=(i?'São Paulo now: ':'São Paulo agora: ')+h+' · '+FASES[FASE][i]+(temTempo?' · '+NOMES[TEMPO][i]:'')+(FESTA?' · '+nomeFesta(i):'');});linhaSP.textContent=linhaSP.dataset[en()?'en':'pt'];}
+function marca(){const b=document.body;b.classList.toggle('dia',MODO==='dia');b.classList.toggle('oceano',LUGAR==='oceano');b.dataset.estacao=ESTACAO;b.dataset.tempo=TEMPO;b.dataset.fase=FASE;b.dataset.festa=FESTA;
   const atual={lugar:LUGAR,estacao:ESTACAO};
   for(const k in atual)document.querySelectorAll('button[data-'+k+']').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[k]===atual[k])));conta();}
 function refaz(){marca();cenas.forEach(c=>c.monta());posPilha();if(reduz)cenas.forEach(c=>c.quadro(4));}
@@ -450,7 +523,7 @@ async function buscaTempo(){
   try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current=weather_code,cloud_cover',{signal:para.signal,credentials:'omit',referrerPolicy:'no-referrer'});
     if(!r.ok)return;const t=lerTempo((await r.json()).current);naSessao('code-fauna-tempo',JSON.stringify({t,em:Date.now()}));usaTempo(t);}catch(e){}finally{clearTimeout(lim);}}
 /* a cada minuto confere o sol; a cada 15, o tempo */
-let voltas=0;setInterval(()=>{if(document.hidden)return;const f=faseSP();if(f!==FASE){FASE=f;MODO=f==='noite'?'noite':'dia';refaz();}else conta();if(++voltas%15===0)buscaTempo();},6e4);
+let voltas=0;setInterval(()=>{if(document.hidden)return;const f=faseSP(),fe=festaSP();if(f!==FASE||fe!==FESTA){FASE=f;FESTA=fe;MODO=f==='noite'?'noite':'dia';refaz();}else conta();if(++voltas%15===0)buscaTempo();},6e4);
 marca();
 
 /* aparecer ao rolar, em cascata */
