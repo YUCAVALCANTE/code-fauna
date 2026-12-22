@@ -270,7 +270,7 @@ Só quando o MVP estiver completo, no ar e verificado:
 10.4 README do perfil (YUCAVALCANTE/YUCAVALCANTE, EN + pt-BR): linha do jogo na tabela da Code Fauna.
 10.5 Search Console: pedir indexação da URL do jogo.
 10.6 Saúde diária: o workflow "Saúde da coleção" do hub (.github/workflows/saude.yml, script
-    ferramentas/saude.py) confere todo dia cada jogo no ar (página e scripts abrem), os sites de
+    ferramentas/saude.py) confere todo dia cada jogo no ar (página, scripts e biblioteca de login abrem), os sites de
     ementa, o sitemap e o banco, com 3 tentativas antes de acusar erro. O jogo entra sozinho pela
     lista do gerador (passo 10.1); não crie checagem diária própria no repositório do jogo. Depois do
     lançamento, rode o workflow à mão (Actions → Saúde da coleção → Run workflow) e confira que o
