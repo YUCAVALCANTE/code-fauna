@@ -102,7 +102,7 @@ def conferir_pagina(grupo, nome, url, scripts=True):
             alvo = urljoin(url, src)
             if urlparse(alvo).netloc != host:
                 continue  # só os arquivos do próprio site
-            s, _ = baixar(alvo)
+            s, _ = baixar_script(alvo)
             if s != 200:
                 faltando.append(f"{src} ({s or 'erro de rede'})")
         if faltando:
