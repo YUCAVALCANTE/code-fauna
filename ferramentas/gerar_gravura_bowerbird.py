@@ -28,25 +28,26 @@ G.add("".join(f))
 
 # ---------- chão de folhas secas ----------
 G.chao(10, 330, 204, 50, PAPER, .4)
-chao = forma([(0, 206), (120, 198), (340, 202), (340, 230), (0, 230)], 4)
-G.fill(chao, "#6b5636", .6)
+chao = forma([(30, 212), (90, 200), (200, 198), (330, 204), (300, 220), (60, 222)], 8)
+G.fill(chao, "#6b5636", .7); G.pontilhado(chao, 160, lambda p: .6, op=.5); G.contorno(chao, .8, op=.6)
 
-# ---------- caramanchão: duas paredes de gravetos fincados, formando uma avenida ----------
-def parede(x0, x1, base, alto, inclina, op):
-    for k in range(int((x1 - x0) / 1.0)):
-        x = x0 + k * 1.0 + random.uniform(-.8, .8)
-        h = alto * (1 - ((x - (x0 + x1) / 2) / ((x1 - x0) / 1.6)) ** 2) + random.uniform(-6, 6)
-        top = (x + inclina * h / alto + random.uniform(-3, 3), base - h)
-        cor = GRAVETO if random.random() < .6 else GRAVETO_D
-        G.curva([(x, base + random.uniform(-1, 2)), ((x + top[0]) / 2 + random.uniform(-2, 2), (base + top[1]) / 2), top], random.uniform(.8, 1.4), cor, op)
-        G.curva([(x, base), ((x + top[0]) / 2, (base + top[1]) / 2), top], .35, INK, op * .7)
-# chão da avenida, forrado de palha
-G.add(f'<ellipse cx="270" cy="206" rx="40" ry="5" fill="{GRAVETO_D}" opacity=".8"/>')
-parede(226, 262, 206, 84, 16, .95)   # parede da esquerda, inclinada para dentro
-parede(280, 316, 206, 84, -16, .95)  # parede da direita
-for _ in range(14):  # gravetos atravessados
-    x = random.uniform(226, 312); y = random.uniform(140, 200)
-    G.traco([(x, y), (x + random.uniform(-14, 14), y + random.uniform(-4, 4))], .9, GRAVETO_D, .8)
+# ---------- caramanchão: avenida entre duas paredes de gravetos fincados, que se curvam uma para a outra ----------
+plat = forma([(196, 206), (230, 198), (300, 198), (334, 206), (300, 214), (220, 214)], 6)
+G.fill(plat, "#c8a95a", .85)  # tapete de palha clara na frente
+G.pelo(plat, 120, lambda p: random.choice((10, 170, 30)), (4, 9), w=.6, op=.7, cor="#8a6e34", curv=.1)
+G.add(f'<path d="M256,200 Q262,140 268,200Z" fill="#0f1628" opacity=".85"/>')  # o vão da avenida
+def parede(xs, base, alto, lado):
+    for k, x in enumerate(xs):
+        h = alto * (1 - ((k - len(xs) / 2) / (len(xs) / 1.3)) ** 2) + random.uniform(-6, 6)
+        topo = (x + lado * h * random.uniform(.22, .32), base - h)
+        cor = GRAVETO if k % 3 else GRAVETO_D
+        G.traco([(x, base + random.uniform(-1, 2)), topo], random.uniform(1.1, 1.7), cor, .95)
+        G.traco([(x + .6, base), (topo[0] + .6, topo[1])], .35, INK, .55)
+        if random.random() < .3:  # raminho
+            m = ((x + topo[0]) / 2, (base + topo[1]) / 2)
+            G.traco([m, (m[0] - lado * 6, m[1] - 7)], .7, cor, .9)
+parede([226 + k * 1.3 for k in range(24)], 202, 84, 1)    # parede esquerda, curvada para a direita
+parede([270 + k * 1.3 for k in range(24)], 202, 84, -1)   # parede direita, curvada para a esquerda
 
 # ---------- objetos azuis espalhados ----------
 def tampa(c, r):
@@ -60,25 +61,33 @@ for k in range(5):
     G.add(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="4" ry="2.2" fill="#5a8ff0" stroke="{INK}" stroke-width=".5" transform="rotate({a} {c[0]:.1f} {c[1]:.1f})"/>')
 G.add(f'<circle cx="240" cy="220" r="1.8" fill="{ACC}"/>')
 
-# ---------- a ave ----------
-cauda = forma([(150, 150), (164, 146), (204, 176), (198, 184), (176, 176)], 6)
+# ---------- a ave, de perfil, virada para a esquerda ----------
+G.add('<g transform="translate(0 16)">')
+cauda = forma([(160, 146), (170, 140), (214, 172), (210, 180), (196, 178)], 6)
 peca(G, cauda, PENA, pontos=40, contorno=1.0, cruzada=False)
-for k in range(4): G.curva([(160 + k * 2, 150 + k), (182 + k * 3, 166 + k * 3), (198, 178 + k)], .5, PENA_L, .7)
-for x in (122, 138):  # pernas
-    G.traco([(x, 168), (x - 2, 202)], 2.2, "#b9b47a"); G.traco([(x, 168), (x - 2, 202)], .5, INK, .6)
-    for d in (-160, -20, 20): r = math.radians(d); G.traco([(x - 2, 202), (x - 2 + 7 * math.cos(r), 202 + 3 * math.sin(r) + 2)], 1.1, "#8e8a58")
-corpo = forma([(96, 118), (112, 100), (140, 100), (164, 116), (170, 140), (158, 162), (132, 172), (108, 166), (94, 146)], 10)
-peca(G, corpo, PENA, PENA_L, pontos=160, brilho=forma([(108, 108), (132, 104), (140, 120), (112, 130)], 6))
-G.escamas(corpo, 5.6, 2.8, w=.6, op=.75, cor=PENA_L)
-asa = forma([(120, 118), (150, 112), (170, 132), (166, 154), (146, 164), (124, 150)], 8)
-G.fill(asa, "#181d3a")
-for k in range(5): G.curva([(128 + k * 6, 124 + k * 2), (150 + k * 3, 140 + k * 3), (160 + k, 158)], .6, PENA_L, .8)
-G.hachura(asa, -40, 1.8, luz(asa, (-.6, -.8)), .5, op=.5)
+for k in range(5): G.curva([(166 + k, 146 + k), (190 + k * 2, 162 + k * 2), (208 - k, 176 + k * .6)], .5, PENA_L, .75)
+G.add('</g>')
+for x in (124, 138):  # pernas claras, curtas
+    G.traco([(x, 176), (x - 3, 203)], 2.6, "#c8c48a"); G.traco([(x, 176), (x - 3, 203)], .5, INK, .6)
+    for d in (-165, -15, 10): r = math.radians(d); G.traco([(x - 3, 203), (x - 3 + 8 * math.cos(r), 203 + 2 * math.sin(r) + 1)], 1.2, "#9a9660")
+G.add('<g transform="translate(0 16)">')
+corpo = forma([(100, 112), (114, 100), (138, 98), (160, 108), (172, 126), (170, 146), (154, 160), (130, 166), (110, 160), (98, 142), (96, 126)], 10)
+sh = peca(G, corpo, PENA, pontos=140, contorno=None, fonte=(-.5, -.85))
+G.pelo(corpo, 160, lambda p: 200 + (p[1] - 130) * .4, (2, 4), w=.5, op=.6, cor=PENA_L)   # brilho acetinado das penas
+G.fill(forma([(108, 108), (130, 102), (146, 108), (128, 116), (108, 120)], 6), PENA_L, .45)
+G.contorno(corpo, 1.2)
+asa = forma([(120, 112), (150, 108), (172, 124), (196, 150), (186, 156), (158, 150), (128, 138)], 8)
+G.fill(asa, "#161b36")
+for k in range(6):  # bordas das rêmiges
+    G.curva([(132 + k * 6, 118 + k * 2), (158 + k * 4, 134 + k * 3), (184 + k * 1.5, 152)], .7, PENA_L, .8)
+G.escamas(forma([(122, 114), (148, 110), (156, 122), (130, 130)], 6), 4.4, 2.2, w=.6, op=.8, cor=PENA_L)
 G.contorno(asa, 1.0)
-cab = forma([(78, 96), (86, 80), (102, 74), (116, 82), (120, 98), (112, 112), (94, 116), (82, 110)], 10)
-peca(G, cab, PENA, PENA_L, pontos=60, cruzada=False, brilho=forma([(88, 84), (102, 78), (106, 90), (92, 94)], 6))
-G.escamas(cab, 4.2, 2.0, w=.5, op=.7, cor=PENA_L)
-G.add(f'<circle cx="94" cy="90" r="4.2" fill="#8fb4ff" stroke="{INK}" stroke-width=".8"/><circle cx="94" cy="90" r="2" fill="#0b1224"/><circle cx="93" cy="89" r=".8" fill="{PAPER}"/>')
-G.add(f'<path d="M80,92 Q70,94 64,99 Q72,102 82,100 Z" fill="#e7df9e" stroke="{INK}" stroke-width=".9"/><path d="M80,96 L66,99" stroke="{INK}" stroke-width=".5"/>')
+cab = forma([(80, 100), (86, 86), (100, 80), (114, 84), (120, 98), (114, 112), (98, 116), (84, 110)], 10)
+peca(G, cab, PENA, PENA_L, pontos=50, cruzada=False, contorno=1.1, brilho=forma([(88, 88), (100, 83), (106, 92), (92, 96)], 6))
+G.pelo(cab, 50, lambda p: 0, (1.5, 3), w=.45, op=.6, cor=PENA_L)
+G.add(f'<circle cx="94" cy="94" r="4.6" fill="#7b9cff" stroke="{INK}" stroke-width=".8"/><circle cx="94" cy="94" r="2.1" fill="#0b1224"/><circle cx="93" cy="93" r=".8" fill="{PAPER}"/>')
+G.add(f'<path d="M82,94 Q72,95 66,100 Q72,104 82,103 Z" fill="#e7df9e" stroke="{INK}" stroke-width=".9"/><path d="M81,99 L68,100" stroke="{INK}" stroke-width=".5"/>')
+
+G.add('</g>')
 
 G.salvar(OUT)
