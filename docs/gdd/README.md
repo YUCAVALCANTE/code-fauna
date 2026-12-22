@@ -30,3 +30,5 @@ Octopus.alg, Ant.api, Gecko.test, Orca.ml, Bison.sys, Falcon.cloud, Axolotl.dl, 
 ## Jogos que entraram na coleção em 22/12/2026
 
 Weaver.hub, Armadillo.ts, Turtle.geo e Meerkat.bot (Core Learning Games) e Bowerbird.viz e Centipede.chain (Studio Experiences) entraram no portfólio oficial com a [decisão 0031](../../decisoes/0031-colecao-com-39-jogos.md), com os números 34 a 39. Por enquanto têm só o GDD conceitual: não têm repositório, página nem ementa, e aparecem na página da coleção como "Em breve".
+
+Termite.cicd (Core Learning Game, nº 40) entrou com a [decisão 0032](../../decisoes/0032-colecao-com-40-jogos.md). Já tem repositório e site da ementa; o GDD também fica em `docs/gdd/` do [repositório do jogo](https://github.com/YUCAVALCANTE/termite-cicd), e as duas cópias mudam juntas.
