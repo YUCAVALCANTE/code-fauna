@@ -138,7 +138,7 @@ function Cena(cv,cfg){
   function monta(){
     const {W,H}=S,P=pal(),hor=Math.round(H*(cfg.hor??.62));
     // no celular, a área do texto fica calma: sem estrelas, nuvens, vagalumes nem árvore atrás das letras
-    const port=W<H*1.1;S.port=port;const calma=(x,y)=>cfg.calma&&port&&x>W*.04&&x<W*.96&&y>H*.15&&y<H*.88;S.calma=calma;anc.galho=null;
+    const port=W<H*(cfg.calma?.95:1.1);S.port=port;const calma=(x,y)=>cfg.calma&&port&&x>W*.04&&x<W*.96&&y>H*.15&&y<H*.88;S.calma=calma;anc.galho=null;
     S.hor=hor;S.mar=LUGAR==='oceano';
     bg=off(W,H);const b=bg.getContext('2d');
     hs=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)hs[y*W+x]=.55*hash(Math.floor(x/2)*1.3,Math.floor(y/2)*2.1)+.45*hash(x*1.7,y*2.3);
@@ -479,7 +479,7 @@ function evento(){const [pt,ing,txt]=EV[ei++%EV.length];const d=document.createE
   d.innerHTML='<span class="pt"></span><small></small> ';d.querySelector('small').textContent=en()?'Running':'Em andamento';d.append(txt);box.appendChild(d);
   setTimeout(()=>{d.classList.remove('rodando');d.querySelector('small').textContent=en()?ing:pt;},1300);
   const vs=[...box.children].filter(x=>!x.classList.contains('sai'));if(vs.length>(innerWidth<700?2:3)){const v=vs[0];v.classList.add('sai');setTimeout(()=>v.remove(),500);}}
-function posPilha(){const L=capa.anc.lap;if(!L||!box)return;const px=capa.S.px,sh=Math.round(L.w*.62);
+function posPilha(){const L=capa.anc.lap;if(!box)return;box.style.display=L?'':'none';if(!L)return;const px=capa.S.px,sh=Math.round(L.w*.62);
   box.style.left=Math.max(12,Math.min((L.x+L.w*.5)*px-box.offsetWidth*.5,innerWidth-box.offsetWidth-12))+'px';box.style.bottom=(cvCapa.clientHeight-(L.y-sh)*px+12)+'px';}
 if(box){evento();setTimeout(evento,500);setTimeout(evento,1000);if(!reduz)setInterval(evento,2600);}
 
