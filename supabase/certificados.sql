@@ -61,7 +61,7 @@ grant select on public.certificado_cursos to anon, authenticated;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values
   ('rs',  'HRS', 'Hermit.rs · Rust e engenharia de software', 'Hermit.rs · Rust and software engineering', 'progresso_rs',    'feitas',  null,        71),
   ('lab', 'SPL', 'Sepia.lab · Lógica, dados e IA',            'Sepia.lab · Logic, data and AI',            'progresso_sepia', 'missoes', 'concluida', 20),
-  ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript',         'Silk.web · HTML, CSS and JavaScript',       'progresso_web',   'done',    null,        76),
+  ('web', 'SWB', 'Silk.web · HTML, CSS e JavaScript',         'Silk.web · HTML, CSS and JavaScript',       'progresso_web',   'done',    null,        82),
   ('py',  'CPY', 'Coral.py · Python e dados',                 'Coral.py · Python and data',                'progresso',       'done',    null,        48),
   ('ux',  'MUX', 'Morpho.ux · UI e UX do zero',               'Morpho.ux · UI and UX from scratch',        'progresso_ux',    'missoes', 'concluida', 4),
   ('sql', 'MSQ', 'Mole.sql · Bancos de dados e SQL',          'Mole.sql · Databases and SQL',              'progresso_sql',   'missoes', 'concluida', 6),
