@@ -43,7 +43,7 @@ GAMES = [
      "Com a andorinha-do-mar Tern, você acompanha cada mensagem de ilha em ilha: descobre endereços, nomes e rotas, observa o tráfego e encontra, pelas evidências, onde a rede falhou.",
      "With Tern the tern, you follow every message from island to island: discover addresses, names and routes, watch the traffic and find, from the evidence, where the network failed."),
     ("mantis-sec", "Mantis.sec", "#15131c", "#6fe0a0", "#ece8f5", "Segurança cibernética defensiva", "Defensive cybersecurity",
-     "Protect what matters.", "louva-a-deus", "mantis", "Cyberpunk neon noir", "Neon noir cyberpunk", None,
+     "Protect what matters.", "louva-a-deus", "mantis", "Cyberpunk neon noir", "Neon noir cyberpunk", "/mantis-sec/",
      "Com o louva-a-deus Mantis, você investiga alertas em casos simulados: separa suspeita de evidência, protege acessos e dados e recupera o serviço depois de um incidente.",
      "With Mantis the mantis, you investigate alerts in simulated cases: tell suspicion from evidence, protect access and data, and restore the service after an incident."),
     ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
@@ -245,7 +245,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("mantis-sec", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("morpho-ux",)}
 
 LIVE = [g for g in GAMES if g[12]]
 EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
