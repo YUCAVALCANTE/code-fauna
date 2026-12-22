@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Gera img/jogos/arte/meerkat-bot-gravura.svg: um suricato (Suricata suricatta) de sentinela, em pé sobre as patas de
-trás, apoiado na cauda, no estilo das gravuras de história natural do século XIX, como a cobra-coral do Coral.py:
+"""Gera img/jogos/arte/meerkat-bot-gravura.svg: um suricato (Suricata suricatta) de sentinela, de perfil, em pé sobre as
+patas de trás, apoiado na cauda, no estilo das gravuras de história natural do século XIX, como a cobra-coral do Coral.py:
 contorno a traço, pelo em traços curtos, hachura no lado da sombra e pontilhado. Atrás, em creme e laranja, um balão
 de conversa, uma pilha de documentos e uma ferramenta ligados por fios: o assunto do jogo (aplicações de IA com busca
 em documentos e ferramentas). Paleta do Meerkat.bot. Desenho original, feito por código para ser reproduzível.
 Uso: python3 ferramentas/gerar_gravura_meerkat.py [saida.svg]"""
 import math, random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gravura_base import Gravura, forma, oval, catmull, luz, mascara, peca
+from gravura_base import Gravura, forma, oval, catmull, luz, mascara, peca, tubo
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "img/jogos/arte/meerkat-bot-gravura.svg"
 INK, PAPER, ACC = "#140e1c", "#fbf0e4", "#ff9a52"
@@ -31,50 +31,51 @@ G.fill(monte, "#8c6a3e"); G.hachura(monte, 10, 1.8, lambda p: 1 if p[1] > 222 el
 G.pontilhado(monte, 160, lambda p: .7, op=.5); G.contorno(monte, 1.0)
 G.chao(10, 300, 236, 30, PAPER, .4)
 
-# ---------- cauda: apoio de tripé, fina, com a ponta escura ----------
-cauda = forma([(150, 184), (160, 186), (178, 204), (196, 214), (210, 214), (210, 218), (192, 220), (172, 210), (152, 194)], 8)
-peca(G, cauda, PELO, pontos=50, contorno=1.0, cruzada=False)
-G.fill(forma([(196, 213), (212, 213), (212, 219), (196, 220)], 4), ESCURO); G.contorno(forma([(196, 213), (212, 213), (212, 219), (196, 220)], 4), .8)
+# ---------- cauda: sai do quadril, desce até o chão e serve de apoio (ponta escura) ----------
+cauda, _, _, _ = tubo([(166, 184), (184, 200), (204, 210), (232, 214), (252, 214)], [6, 5, 4, 3, 2])
+peca(G, cauda, PELO, pontos=40, contorno=1.0, cruzada=False)
+ponta, _, _, _ = tubo([(240, 214), (252, 214), (258, 214)], [2.6, 2.2, 1.4])
+G.fill(ponta, ESCURO); G.contorno(ponta, .8)
 
-# ---------- patas de trás ----------
-for x0, d in ((104, -1), (148, 1)):
-    pe = forma([(x0, 186), (x0 + 16, 186), (x0 + 18, 206), (x0 + 12 + d * 8, 214), (x0 - 4 + d * 8, 214), (x0 - 2, 200)], 6)
-    peca(G, pe, PELO, pontos=60, contorno=1.0, cruzada=False)
-    for k in range(4): G.traco([(x0 + d * 8 - 2 + k * 4, 212), (x0 + d * 8 - 3 + k * 4, 216)], 1, ESCURO)
+# ---------- corpo de perfil, em pé, virado para a esquerda ----------
+corpo = forma([(124, 70), (116, 96), (110, 136), (112, 172), (126, 196), (154, 200), (172, 184), (174, 148), (168, 104), (154, 74), (140, 62)], 10)
+peca(G, corpo, PELO, pelo=480, dir_pelo=lambda p: 95, comp=(3, 6), pontos=300, fonte=(-.8, -.5))
+barriga = forma([(122, 80), (134, 84), (136, 130), (134, 176), (124, 190), (114, 170), (113, 130), (117, 96)], 8)
+G.fill(barriga, PELO_L, .8); G.pelo(barriga, 90, lambda p: 92, (2, 4), w=.4, op=.45, cor=PELO_D)
+for k in range(7):  # faixas escuras atravessando o dorso
+    y = 98 + k * 12
+    G.curva([(170 - k * .3, y), (162, y + 3), (154, y + 4)], 1.1, PELO_D, .75)
 
-# ---------- corpo em pé ----------
-corpo = forma([(108, 92), (128, 80), (150, 84), (166, 108), (172, 150), (166, 186), (146, 200), (116, 200), (98, 184), (94, 146), (98, 112)], 10)
-peca(G, corpo, PELO, pelo=520, dir_pelo=lambda p: 92 + (p[0] - 132) * .6, comp=(3, 6), pontos=320)
-barriga = forma([(118, 104), (140, 102), (152, 130), (150, 176), (134, 192), (116, 180), (110, 140)], 8)
-G.fill(barriga, PELO_L, .75); G.pelo(barriga, 140, lambda p: 95, (2, 4), w=.4, op=.45, cor=PELO_D)
-# listras escuras nos flancos
-for k in range(5):
-    y = 112 + k * 14
-    G.curva([(98, y + 6), (104, y), (110, y - 2)], .9, PELO_D, .7)
-    G.curva([(168, y + 6), (162, y), (156, y - 2)], .9, PELO_D, .7)
+# ---------- perna de trás dobrada (coxa) e pé apoiado no chão ----------
+coxa = oval((150, 178), 22, 19, -20)
+peca(G, coxa, PELO, pelo=120, dir_pelo=lambda p: 110, comp=(2.5, 5), pontos=120, contorno=1.0, cruzada=False)
+pe = forma([(134, 194), (150, 196), (146, 206), (118, 210), (114, 206), (126, 200)], 6)
+peca(G, pe, PELO, pontos=40, contorno=1.0, cruzada=False)
+for k in range(4): G.traco([(116 + k * 3, 207), (112 + k * 3, 211)], .9, ESCURO)
 
-# ---------- braços dobrados na frente do peito ----------
-for s in (1, -1):
-    bx = 132 + s * 14
-    braco = forma([(bx - 7 * s, 104), (bx + 6 * s, 106), (bx + 6 * s, 126), (bx + 2 * s, 134), (bx - 8 * s, 132), (bx - 8 * s, 118)], 6)
-    peca(G, braco, PELO, pontos=40, contorno=1.0, cruzada=False)
-    for k in range(4): G.traco([(bx - 6 * s + k * 3 * s, 132), (bx - 6 * s + k * 3 * s, 138)], .9, ESCURO)
+# ---------- braços dobrados, com as mãos caídas na frente da barriga ----------
+for esp, larg, cor, dx in (([(126, 110), (118, 116), (106, 118), (99, 126)], [4.6, 4.2, 3.6, 2.8], PELO_D, -7),
+                           ([(139, 94), (134, 106), (128, 116), (114, 118), (106, 126)], [4.6, 5.6, 5, 3.8, 3], PELO, 0)):
+    braco, _, _, _ = tubo(esp, larg, 10)
+    braco = forma(braco[::3], 8)
+    peca(G, braco, cor, pontos=40, contorno=1.0, cruzada=False)
+    for k in range(4): G.traco([(101 + dx + k * 2.4, 128), (100 + dx + k * 2.4, 134)], .9, ESCURO)
+# ombro arredondado, sem emenda com o corpo
+ombro = oval((139, 94), 7.5, 6.5)
+G.fill(ombro, PELO); G.pelo(ombro, 25, lambda p: 95, (2, 4), w=.4, op=.5)
+G.curva([(132, 96), (134, 102), (133, 106)], .9, INK, .8)
 
-# ---------- cabeça: focinho pontudo, olheiras escuras, orelhas em meia-lua ----------
-for s in (1, -1):
-    o = oval((132 + s * 20, 46), 5, 6, 20 * s)
-    G.fill(o, ESCURO); G.contorno(o, .8)
-cab = forma([(110, 50), (118, 34), (132, 30), (146, 34), (154, 50), (150, 66), (140, 80), (132, 86), (124, 80), (114, 66)], 10)
-peca(G, cab, PELO, PELO_L, pelo=160, dir_pelo=lambda p: 90 + (p[0] - 132) * 2, comp=(2, 4), pontos=80, passo=1.8,
-     brilho=forma([(118, 40), (132, 34), (134, 50), (120, 54)], 6))
-G.fill(forma([(124, 60), (140, 60), (138, 76), (132, 84), (126, 76)], 6), PELO_L, .8)
-for s in (1, -1):
-    olheira = oval((132 + s * 9, 52), 6.5, 5, -18 * s)
-    G.fill(olheira, ESCURO)
-    G.add(f'<circle cx="{132 + s * 9:.1f}" cy="52" r="2.6" fill="#0a0604"/><circle cx="{131 + s * 9:.1f}" cy="51" r=".9" fill="{PAPER}"/>')
-G.add(f'<ellipse cx="132" cy="80" rx="3.6" ry="2.6" fill="{ESCURO}"/>')
-G.curva([(132, 83), (132, 86)], .7, INK, .8)
-G.curva([(128, 87), (132, 86), (136, 87)], .6, INK, .7)
-G.curva([(122, 34), (132, 31), (142, 34)], .7, PELO_D, .6)
+# ---------- cabeça de perfil: focinho fino e pontudo, olheira escura, orelha pequena ----------
+cab = forma([(92, 57), (100, 48), (114, 40), (128, 37), (141, 43), (146, 55), (140, 66), (126, 72), (110, 70), (97, 63)], 10)
+peca(G, cab, PELO, PELO_L, pelo=150, dir_pelo=lambda p: 180, comp=(2, 4), pontos=80, passo=1.8, fonte=(-.6, -.8),
+     brilho=forma([(108, 44), (126, 40), (128, 50), (110, 54)], 6))
+G.fill(forma([(96, 62), (112, 66), (126, 70), (110, 70)], 4), PELO_L, .8)
+olheira = oval((116, 51), 8, 5, -14)
+G.fill(olheira, ESCURO)
+G.add(f'<circle cx="117" cy="50.5" r="2.8" fill="#0a0604"/><circle cx="116" cy="49.5" r=".9" fill="{PAPER}"/>')
+G.add(f'<ellipse cx="92.5" cy="57.5" rx="3.4" ry="2.6" fill="{ESCURO}"/>')
+G.curva([(95, 61), (104, 64), (112, 64)], .6, INK, .7)
+orelha = forma([(134, 46), (140, 44), (142, 52), (137, 54)], 4)
+G.fill(orelha, ESCURO); G.contorno(orelha, .8)
 
 G.salvar(OUT)
