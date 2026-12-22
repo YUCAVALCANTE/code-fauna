@@ -591,7 +591,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
-<script src="js/cara-pixel.js?v=8" defer></script>
+<script src="js/cara-pixel.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>

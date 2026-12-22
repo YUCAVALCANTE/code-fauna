@@ -34,3 +34,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0027](0027-mantis-sec-casos-de-seguranca.md) | Mantis.sec jogável, com os casos de segurança da coleção como prática | Aprovada |
 | [0028](0028-estacoes-oceano-e-mascotes-em-pixel.md) | Estações, oceano e mascotes no cenário em pixel | Aprovada |
 | [0029](0029-cenario-no-ritmo-de-sao-paulo.md) | Cenário no ritmo de São Paulo: sol, estação e tempo reais | Aprovada |
+| [0030](0030-festas-do-ano-na-capa.md) | Festas do ano na capa: Natal, Ano-Novo, Carnaval, junina e aniversário | Aprovada |
