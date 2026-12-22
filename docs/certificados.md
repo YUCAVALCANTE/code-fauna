@@ -45,8 +45,8 @@ Já cadastrados:
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 4 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
-| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 6 missões `concluida = true` |
-| `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 6 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
+| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
+| `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 | `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |
 | `fin` (Fox.fin) | `FFN` | `progresso_fin.dados.missoes` com 8 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do fox-fin) |
@@ -135,7 +135,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
-| Nautilus.math (`math`) | 6 missões do MVP (lição, previsão, laboratório e transferência), cerca de 30 min cada | **3 horas** |
+| Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
 | Finch.stat (`stat`) | 8 missões dos mundos 01 a 04 (lição, previsão, bancada e caso novo), cerca de 30 min cada | **4 horas** |
 | Penguin.money (`money`) | 8 missões dos mundos 01 a 04 (lição, previsão, laboratório e caso novo), cerca de 30 min cada | **4 horas** |
 | Fox.fin (`fin`) | 8 missões dos mundos 01 a 04 com a duração que o próprio jogo mostra (176 min) ≈ 2,9 h | **3 horas** |
