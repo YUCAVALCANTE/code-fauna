@@ -40,7 +40,7 @@ Já cadastrados:
 
 | jogo | sigla | regra |
 | --- | --- | --- |
-| `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 71 missões |
+| `rs` (Hermit.rs) | `HRS` | `progresso_rs.dados.feitas` com 77 missões |
 | `lab` (Sepia.lab) | `SPL` | `progresso_sepia.dados.missoes` com 20 missões `concluida = true` (18 principais + 2 integradoras) |
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
@@ -132,7 +132,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Sepia.lab (`lab`) | 20 missões com a duração que o próprio jogo mostra (172 min) ≈ 2,9 h | **3 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
-| Hermit.rs (`rs`) | 71 missões com a fórmula de minutos do próprio jogo ≈ 9,3 h | **9 horas** |
+| Hermit.rs (`rs`) | 77 missões com a fórmula de minutos do próprio jogo ≈ 10,5 h | **10 horas** |
 | Morpho.ux (`ux`) | 4 missões com a duração que o próprio jogo mostra (66 min) ≈ 1,1 h | **1 hora** |
 | Mole.sql (`sql`) | 6 missões do MVP, estimativa da equipe do jogo | **2 horas** |
 | Nautilus.math (`math`) | 20 missões dos dez mundos (lição, previsão, laboratório e transferência), cerca de 30 min cada, mais o projeto final com relatório | **12 horas** |
