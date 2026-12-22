@@ -57,3 +57,13 @@ body.dia .hero h1,body.dia .hero .claim,body.dia .hero .sub{text-shadow:0 1px 2p
   .hero .strip{margin-bottom:96px}
   .hero h1,.hero .claim,.hero .sub{text-shadow:0 1px 2px rgba(5,12,8,.6)}
 }
+/* escolha do cenário na capa: lugar, hora do dia e estação */
+.cenario{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.cenario .modo{background:rgba(13,22,17,.55)}
+body.oceano .ev-pilha{display:none}
+body.oceano:not(.dia) .hero .veu{background:radial-gradient(52% 46% at 50% 48%,rgba(5,14,26,.66) 0%,rgba(5,14,26,.28) 60%,rgba(5,14,26,0) 100%),linear-gradient(rgba(5,14,26,.4),rgba(5,14,26,0) 22%)}
+@media(max-width:700px){.cenario{gap:6px;margin-top:16px}.cenario .modo button{padding:7px 9px;font-size:.75rem}
+  body.oceano:not(.dia) .hero .veu{background:linear-gradient(rgba(5,14,26,.35) 0%,rgba(5,14,26,.74) 17%,rgba(5,14,26,.74) 80%,rgba(5,14,26,0) 92%)}}
+/* textos pequenos do topo legíveis também nos cenários claros */
+body.dia .top .back,body.dia .top .links a,body.dia .corner{color:#fff;opacity:1;text-shadow:0 1px 2px rgba(6,24,48,.9),0 0 8px rgba(6,24,48,.75)}
+@media(min-width:701px){body.dia[data-estacao="inverno"] .hero .veu,body.dia[data-estacao="outono"] .hero .veu{background:radial-gradient(60% 54% at 50% 52%,rgba(10,38,72,.84) 0%,rgba(10,38,72,.56) 58%,rgba(10,38,72,0) 100%),linear-gradient(rgba(10,38,72,.4),rgba(10,38,72,0) 22%)}}
