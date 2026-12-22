@@ -15,6 +15,7 @@ Jogo novo entra sozinho: basta estar em GAMES/STUDIO (com link) ou em EMENTA no 
 """
 import base64, hashlib, json, os, re, runpy, sys, tempfile, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
 BASE = "https://yucavalcante.com"
@@ -136,8 +137,7 @@ def conferir_login(nome, url):
     Percorre os scripts da página, os módulos que eles importam e os que eles carregam depois."""
     st, txt = baixar(url)
     if st != 200:
-        anotar("Login", nome, False, f"{url} respondeu {st or 'erro de rede'}")
-        return
+        return nome, False, f"{url} respondeu {st or 'erro de rede'}"
     fila = [(urljoin(url, s), "a página", None) for s in re.findall(r'<script[^>]+src="([^"]+)"', txt)]
     vistos, problemas, biblioteca = set(), [], None
     while fila:
@@ -166,7 +166,7 @@ def conferir_login(nome, url):
             fila.append((a, arquivo, integridade.group(1) if integridade and "supabase" in a else None))
     if not biblioteca:
         problemas.append("não achei a biblioteca de login em nenhum script")
-    anotar("Login", nome, not problemas, "; ".join(problemas) if problemas else biblioteca)
+    return nome, not problemas, "; ".join(problemas) if problemas else biblioteca
 
 
 def conferir_rls(sb, cab):
@@ -208,8 +208,10 @@ def main():
 
     for g in jogos:
         conferir_pagina("Jogo no ar", g[1], BASE + g[12])
-    for g in jogos:
-        conferir_login(g[1], BASE + g[12])
+    # são centenas de arquivos pequenos: alguns jogos por vez, com o resultado na ordem da coleção
+    with ThreadPoolExecutor(6) as ex:
+        for r in ex.map(lambda g: conferir_login(g[1], BASE + g[12]), jogos):
+            anotar("Login", *r)
     for slug, nome in ementas:
         conferir_pagina("Ementa no ar", nome, f"{BASE}/{slug}/", scripts=False)
 
