@@ -85,8 +85,8 @@ STUDIO = [
     # nº 29 no portfólio oficial; desenvolvido como Studio (decisão 0022)
     ("squirrel-sheet", "Squirrel.sheet", "#23412f", "#e8875a", "#f6f0e1", "Planilhas (Excel e Google Planilhas)", "Spreadsheets (Excel and Google Sheets)",
      "Organize. Calculate. Discover.", "esquilo", "squirrel", "Papel quadriculado editorial", "Editorial graph paper", "/squirrel-sheet/",
-     "No armazém da esquilo Hazel, você monta planilhas de verdade: fórmulas que se atualizam sozinhas, o cifrão que segura uma célula, SOMA, MÉDIA, SE e os erros que a planilha usa para avisar. Do zero, para Excel e Google Planilhas.",
-     "In Hazel the squirrel's storehouse, you build real spreadsheets: formulas that update themselves, the dollar sign that locks a cell, SUM, AVERAGE, IF and the errors a sheet uses to warn you. From zero, for Excel and Google Sheets."),
+     "No armazém da esquilo Hazel, você monta planilhas de verdade, do zero ao projeto final: fórmulas e o cifrão, SE, SOMASES, PROCX, matrizes dinâmicas, tabela dinâmica, gráficos honestos, Power Query, auditoria e automação. Para Excel e Google Planilhas.",
+     "In Hazel the squirrel's storehouse, you build real spreadsheets, from zero to the final project: formulas and the dollar sign, IF, SUMIFS, XLOOKUP, dynamic arrays, pivot tables, honest charts, Power Query, auditing and automation. For Excel and Google Sheets."),
     # nº 33 no portfólio oficial; desenvolvido a partir da decisão 0016
     ("penguin-money", "Penguin.money", "#14324a", "#e8a33d", "#eef5f8", "Educação financeira", "Financial literacy",
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
