@@ -156,14 +156,42 @@ FUTUROS = [
      "Plan. Improve. Deliver.", "lontra", "otter",
      "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
      "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
+    # jogos que entraram com a decisão 0031 (só o GDD por enquanto, sem repositório nem ementa)
+    ("weaver-hub", "Weaver.hub", "#2b2418", "#d9a55b", "#f5ecd9", "GitHub, versionamento e colaboração", "GitHub, version control and collaboration",
+     "Build together.", "pássaro tecelão", "weaver bird",
+     "Issues, pull requests, revisão de código, Pages e Actions, tecendo um ninho coletivo em que cada contribuição é rastreável e respeitosa.",
+     "Issues, pull requests, code review, Pages and Actions, weaving a shared nest where every contribution is traceable and respectful."),
+    ("armadillo-ts", "Armadillo.ts", "#1b2440", "#e8b04a", "#f3f0fa", "TypeScript e React", "TypeScript and React",
+     "Shape it. Trust it.", "tatu-bola", "three-banded armadillo",
+     "Tipos, interfaces, genéricos e componentes React, encaixando cada peça do vitral só quando o contrato combina.",
+     "Types, interfaces, generics and React components, fitting each piece of stained glass only when the contract matches."),
+    ("turtle-geo", "Turtle.geo", "#201c17", "#e4704f", "#f4ecde", "Geoespacial com Python", "Geospatial with Python",
+     "Read the map. Code the world.", "tartaruga marinha", "sea turtle",
+     "Coordenadas, projeções, camadas e análise espacial em Python, mapeando o Brasil sem confundir mapa bonito com conclusão válida.",
+     "Coordinates, projections, layers and spatial analysis in Python, mapping Brazil without mistaking a pretty map for a valid conclusion."),
+    ("meerkat-bot", "Meerkat.bot", "#2a1f3a", "#ff9a52", "#fbf0e4", "Aplicações de IA, RAG e agentes", "AI applications, RAG and agents",
+     "Build it. Watch it.", "suricato", "meerkat",
+     "Contexto, recuperação de documentos, ferramentas e agentes, montando assistentes de IA confiáveis num simulador seguro.",
+     "Context, document retrieval, tools and agents, building trustworthy AI assistants in a safe simulator."),
+    ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
+     "See it. Show it. Mean it.", "bowerbird", "bowerbird",
+     "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
+     "Choosing shape, scale and colour to answer a question, and taking apart misleading charts, without relying on any tool."),
+    ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
+     "Every link remembers.", "centopeia", "centipede",
+     "O que uma blockchain garante e o que não garante, com casos reais no Brasil e no mundo, para decidir quando ela faz sentido.",
+     "What a blockchain guarantees and what it doesn't, with real cases in Brazil and abroad, to decide when it makes sense."),
 ]
 
-# Categoria no portfólio de 33 jogos (decisão 0012): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"}
+# Categoria no portfólio de 39 jogos (decisões 0012 e 0031): os demais futuros são Core Learning Games
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz", "centipede-chain"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
                 "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops"}
+
+# Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
+SO_GDD = {"weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz", "centipede-chain"}
 
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
@@ -183,6 +211,12 @@ ESTILO_FUT = {
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
     "capybara-digital": ("Cozy game brasileiro", "Brazilian cozy game"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
+    "weaver-hub": ("Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion"),
+    "armadillo-ts": ("Vitral artesanal", "Handcrafted stained glass"),
+    "turtle-geo": ("Xilogravura de cordel", "Cordel woodcut"),
+    "meerkat-bot": ("Serigrafia em camadas", "Layered screen printing"),
+    "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
+    "centipede-chain": ("Painel de azulejos azuis e brancos", "Blue and white tile panel"),
 }
 
 def pfut(f):
@@ -215,16 +249,19 @@ G = {g[0]: g for g in GAMES + STUDIO}
 FUT = {f[0] for f in FUTUROS}
 for f in FUTUROS:
     G[f[0]] = (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9], "", "", None, f[10], f[11])
-# Portfólio oficial (decisão 0013): 33 jogos = 23 Core Learning Games em 5 trilhas (01–23) + 10 Studio Experiences (24–33)
+# Portfólio oficial (decisões 0013 e 0031): 39 jogos = 27 Core Learning Games em 5 trilhas + 12 Studio Experiences.
+# Os 33 primeiros mantêm o número (01–23 Core, 24–33 Studio); os que entraram depois continuam a contagem (34–39).
 PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "coral-py", "silk-web", "hermit-rs", "ant-api", "gecko-test", "heron-arch", "koala-app",
              "sepia-lab", "mole-sql", "beaver-flow", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
              "raven-sh", "tern-net", "mantis-sec", "falcon-cloud",
              "firefly-ino",
-             "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money"]
+             "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
+             "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
+             "bowerbird-viz", "centipede-chain"]
 NUM = {sl: k + 1 for k, sl in enumerate(PORTFOLIO)}
-N_CORE, N_STUDIO = 23, 10
-STUDIO_ALL = PORTFOLIO[N_CORE:]
+STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
+N_CORE, N_STUDIO = len(PORTFOLIO) - len(STUDIO_ALL), len(STUDIO_ALL)
 STUDIO_FUT = {sl for sl in STUDIO_ALL if sl not in {g[0] for g in STUDIO}}
 GAMES.sort(key=lambda g: NUM[g[0]])
 def icone(sl):
@@ -249,8 +286,10 @@ EMENTA = {s: f"/{s}/" for s in ("morpho-ux",)}
 
 LIVE = [g for g in GAMES if g[12]]
 EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
-FUT_CORE = sorted((pfut(f) for f in FUTUROS if f[0] in SITE_PROPRIO and f[0] not in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
-FUT_STUDIO = sorted((pfut(f) for f in FUTUROS if f[0] in SITE_PROPRIO and f[0] in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
+# futuros que estão no portfólio e ainda não começaram: com site da ementa ("Ver ementa") ou só com o GDD ("Em breve")
+_FUT_VIS = [f for f in FUTUROS if f[0] in SITE_PROPRIO or f[0] in SO_GDD]
+FUT_CORE = sorted((pfut(f) for f in _FUT_VIS if f[0] not in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
+FUT_STUDIO = sorted((pfut(f) for f in _FUT_VIS if f[0] in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
 LIVE_STUDIO = [g for g in STUDIO if g[12]]
 # Studio: os que estão no ar primeiro, depois os que já têm ementa, dois por linha (pedido do usuário, 13/12)
 STUDIO_GRADE = sorted(STUDIO, key=lambda g: NUM[g[0]]) + FUT_STUDIO
@@ -331,11 +370,11 @@ TRACKS = [
     ("02", "Engenharia de software", "Software engineering",
      "Da primeira linha ao produto: linguagens, web, APIs, testes, arquitetura e apps.",
      "From the first line to the product: languages, web, APIs, tests, architecture and apps.",
-     [["coral-py"], ["silk-web"], ["hermit-rs"], ["ant-api"], ["gecko-test"], ["heron-arch"], ["koala-app"]], [], "", ""),
+     [["coral-py"], ["silk-web"], ["armadillo-ts"], ["hermit-rs"], ["ant-api"], ["gecko-test"], ["heron-arch"], ["koala-app"], ["weaver-hub"]], [], "", ""),
     ("03", "Dados e inteligência artificial", "Data and AI",
      "Perguntar, guardar, mover e modelar dados, até levar a IA à produção com governança.",
      "Ask, store, move and model data, all the way to AI in production with governance.",
-     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["elephant-gov"]], [], "", ""),
+     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"], ["elephant-gov"]], [], "", ""),
     ("04", "Infraestrutura e segurança", "Infrastructure and security",
      "Do terminal à nuvem: sistemas, redes, defesa e serviços que continuam de pé.",
      "From the terminal to the cloud: systems, networks, defense and services that stay up.",
@@ -352,12 +391,12 @@ RESUMO = {
            "Thinking in steps and what each one costs, the math behind data and AI (sets, vectors, matrices, graphs), statistics to handle uncertainty and how bits become a processor.",
            "A uma base que serve a todas as outras trilhas: entender por que o código funciona, e não só que funciona.",
            "A foundation for every other track: understanding why code works, not just that it does."),
-    "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, Rust e segurança de memória, APIs, testes, arquitetura e apps para celular.",
-           "Programming in Python, building pages with HTML, CSS and JavaScript, Rust and memory safety, APIs, testing, architecture and mobile apps.",
+    "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, TypeScript e React, Rust e segurança de memória, APIs, testes, arquitetura, apps para celular e colaboração no GitHub.",
+           "Programming in Python, building pages with HTML, CSS and JavaScript, TypeScript and React, Rust and memory safety, APIs, testing, architecture, mobile apps and collaborating on GitHub.",
            "A criar, testar e entregar um software completo, do primeiro script a um app no celular.",
            "Building, testing and shipping complete software, from your first script to a phone app."),
-    "03": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, treinar modelos de machine learning e redes neurais, levá-los à produção e governar os dados.",
-           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, training machine learning models and neural networks, taking them to production and governing the data.",
+    "03": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python, treinar modelos de machine learning e redes neurais, levá-los à produção, construir aplicações de IA e governar os dados.",
+           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python, training machine learning models and neural networks, taking them to production, building AI applications and governing the data.",
            "A transformar dados brutos em decisões e em IA confiável rodando em produção.",
            "Turning raw data into decisions and trustworthy AI running in production."),
     "04": ("Terminal Linux e Git, como as redes levam cada mensagem, defesa contra ataques e resposta a incidentes, nuvem e sistemas distribuídos.",
@@ -369,9 +408,9 @@ RESUMO = {
            "A tirar o código da tela e criar objetos que medem, acendem, se movem e conversam entre si.",
            "Taking code off the screen to build objects that measure, light up, move and talk to each other."),
 }
-# números por extenso para as contagens calculadas a partir dos dados (até os 23 jogos das trilhas)
-NUM_PT = {k + 1: v for k, v in enumerate(['Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezesseis', 'Dezessete', 'Dezoito', 'Dezenove', 'Vinte', 'Vinte e um', 'Vinte e dois', 'Vinte e três'])}
-NUM_EN = {k + 1: v for k, v in enumerate(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three'])}
+# números por extenso para as contagens calculadas a partir dos dados (até os 27 jogos das trilhas)
+NUM_PT = {k + 1: v for k, v in enumerate(['Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezesseis', 'Dezessete', 'Dezoito', 'Dezenove', 'Vinte', 'Vinte e um', 'Vinte e dois', 'Vinte e três', 'Vinte e quatro', 'Vinte e cinco', 'Vinte e seis', 'Vinte e sete'])}
+NUM_EN = {k + 1: v for k, v in enumerate(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven'])}
 
 SCENES = {
 "floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -524,12 +563,12 @@ DOCS = [
     ("https://github.com/YUCAVALCANTE/code-fauna/issues", "Sugerir ou relatar", "Suggest or report", "Issues da coleção no GitHub", "Collection issues on GitHub"),
 ]
 
-# capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 33 jogos)
+# capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 39 jogos)
 TAG = {"grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
 _ICON = {"01": "octopus-alg", "02": "coral-py", "03": "sepia-lab", "04": "raven-sh", "05": "firefly-ino"}
 icons_strip = "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS) + \
     "".join(f'<a class="atalho atalho-tematica" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><span class="atalho-n">{TNO[t[0]]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TEMATICAS) + \
-    f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+10</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
+    f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+12</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
 
 import json as _json
 _BASE = "https://yucavalcante.com"
@@ -561,10 +600,10 @@ page = f'''<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
-<meta name="description" content="Code Fauna: 33 jogos gratuitos, bilíngues e open source para aprender tecnologia, dos fundamentos à IA, da programação à infraestrutura e à eletrônica.">
+<meta name="description" content="Code Fauna: 39 jogos gratuitos, bilíngues e open source para aprender tecnologia, dos fundamentos à IA, da programação à infraestrutura e à eletrônica.">
 <meta name="theme-color" content="#0d1611">
 <meta property="og:title" content="Code Fauna">
-<meta property="og:description" content="Different worlds. Different languages. One journey. 33 jogos gratuitos e open source para aprender tecnologia.">
+<meta property="og:description" content="Different worlds. Different languages. One journey. 39 jogos gratuitos e open source para aprender tecnologia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yucavalcante.com/code-fauna/">
 <meta property="og:site_name" content="Code Fauna">
@@ -617,13 +656,13 @@ page = f'''<!doctype html>
       </div>
     </div>
   </nav>
-  <div class="corner tl">Nº 01 — 33</div>
+  <div class="corner tl">Nº 01 — 39</div>
   <div class="corner tr" data-pt="Edição 2026 · PT / EN" data-en="2026 edition · PT / EN">Edição 2026 · PT / EN</div>
   <div class="hero-in">
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("33 jogos gratuitos e open source para aprender tecnologia jogando: 23 em cinco trilhas e 10 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "33 free, open source games to learn tech by playing: 23 across five tracks and 10 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("39 jogos gratuitos e open source para aprender tecnologia jogando: 27 em cinco trilhas e 12 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "39 free, open source games to learn tech by playing: 27 across five tracks and 12 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
@@ -665,7 +704,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 23 jogos principais estão em cinco trilhas, numerados de 01 a 23. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 23 core games sit in five tracks, numbered 01 to 23. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      {T("Os 27 jogos principais estão em cinco trilhas. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 27 core games sit in five tracks. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
       <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
@@ -683,11 +722,11 @@ page = f'''<!doctype html>
   <section id="jogos" class="games" aria-labelledby="t-jogos">
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="33 jogos, dois jeitos de aprender." data-en="33 games, two ways to learn.">33 jogos, dois jeitos de aprender.</h2>
-      {T(f"São 23 cursos profissionais de tecnologia, organizados nas cinco trilhas, e 10 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada.", f"There are 23 professional tech courses, organised in the five tracks, and 10 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus online.", "p", "note")}
+      <h2 id="t-jogos" class="display" data-pt="39 jogos, dois jeitos de aprender." data-en="39 games, two ways to learn.">39 jogos, dois jeitos de aprender.</h2>
+      {T(f"São 27 cursos profissionais de tecnologia, organizados nas cinco trilhas, e 12 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are 27 professional tech courses, organised in the five tracks, and 12 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
       <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
-        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">23</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas cinco trilhas" data-en="Programming, data, infrastructure and electronics, in the five tracks">Programação, dados, infraestrutura e eletrônica, nas cinco trilhas</small></span></button>
-        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">10</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos" data-en="Design, product, finance, spreadsheets and everyday AI, no prerequisites">Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">27</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas cinco trilhas" data-en="Programming, data, infrastructure and electronics, in the five tracks">Programação, dados, infraestrutura e eletrônica, nas cinco trilhas</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">12</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos" data-en="Design, product, finance, spreadsheets and everyday AI, no prerequisites">Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos</small></span></button>
       </div>
       <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
         <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
@@ -696,8 +735,8 @@ page = f'''<!doctype html>
       </div>
       <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
         <div class="grupo-h">
-          <span class="grupo-n">+10</span>
-          <div>{T("Studio Experiences", "Studio Experiences", "h3")}{T(f"Fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 10 no ar.", f"Outside the tracks and with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 10 live.", "p")}</div>
+          <span class="grupo-n">+12</span>
+          <div>{T("Studio Experiences", "Studio Experiences", "h3")}{T(f"Fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 12 no ar.", f"Outside the tracks and with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 12 live.", "p")}</div>
         </div>
         <div class="posters-big">
 {chr(10).join(poster(0, g, True, wide=(len(STUDIO_GRADE) % 2 == 1 and g is STUDIO_GRADE[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO_GRADE)}

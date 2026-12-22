@@ -48,7 +48,7 @@ O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mes
 
 O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
-A coleção está planejada com 33 jogos (23 Core Learning Games e 10 Studio Experiences). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
+A coleção está planejada com 39 jogos (27 Core Learning Games e 12 Studio Experiences; os seis últimos entraram com a [decisão 0031](../decisoes/0031-colecao-com-39-jogos.md)). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
 
 ## Histórico
 
