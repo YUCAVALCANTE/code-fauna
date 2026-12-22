@@ -73,7 +73,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('fin', 'FFN', 'Fox.fin · Modelagem financeira',            'Fox.fin · Financial modelling',             'progresso_fin',   'missoes', 'concluida', 40),
   ('sheet','SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 70),
   ('bi',  'OBI', 'Owl.bi · Business Intelligence e modelagem de dados', 'Owl.bi · Business Intelligence and data modeling', 'progresso_bi', 'licoes', 'concluida', 60),
-  ('flow','BFL', 'Beaver.flow · Engenharia de dados',         'Beaver.flow · Data engineering',            'progresso_flow',  'missoes', 'concluida', 21)
+  ('flow','BFL', 'Beaver.flow · Engenharia de dados',         'Beaver.flow · Data engineering',            'progresso_flow',  'missoes', 'concluida', 21),
+  ('net', 'TNT', 'Tern.net · Redes de computadores',          'Tern.net · Computer networks',              'progresso_net',   'missoes', 'concluida', 21)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

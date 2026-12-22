@@ -39,7 +39,7 @@ GAMES = [
      "Com o corvo Raven, você reativa sistemas pelo terminal: inspeciona antes de mudar, versiona com Git, resolve conflitos e publica em simulação, sem tocar no seu computador.",
      "With Raven the raven, you bring systems back through the terminal: inspect before changing, version with Git, resolve conflicts and ship in a simulation, without touching your own computer."),
     ("tern-net", "Tern.net", "#1f5fa8", "#f2c230", "#ffffff", "Redes de computadores", "Computer networks",
-     "Everything is connected.", "andorinha-do-mar", "tern", "Minimalismo geométrico", "Geometric minimalism", None,
+     "Everything is connected.", "andorinha-do-mar", "tern", "Minimalismo geométrico", "Geometric minimalism", "/tern-net/",
      "Com a andorinha-do-mar Tern, você acompanha cada mensagem de ilha em ilha: descobre endereços, nomes e rotas, observa o tráfego e encontra, pelas evidências, onde a rede falhou.",
      "With Tern the tern, you follow every message from island to island: discover addresses, names and routes, watch the traffic and find, from the evidence, where the network failed."),
     ("mantis-sec", "Mantis.sec", "#15131c", "#6fe0a0", "#ece8f5", "Segurança cibernética defensiva", "Defensive cybersecurity",
@@ -245,7 +245,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("tern-net", "mantis-sec", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("mantis-sec", "morpho-ux")}
 
 LIVE = [g for g in GAMES if g[12]]
 EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
