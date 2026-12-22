@@ -1,16 +1,35 @@
 /* Code Fauna · cenário em pixel art desenhado por código: capa animada, bordas que se desfazem,
    faixa de floresta, grama do rodapé, cartões de evento, entrada em cascata e a escolha do cenário
-   (floresta ou oceano, dia ou noite, quatro estações). Os mascotes vêm de js/bichos-pixel.js.
+   (floresta ou oceano e as quatro estações). O dia, a noite, a estação inicial e o tempo (nuvens,
+   chuva, tempestade) seguem São Paulo. Os mascotes vêm de js/bichos-pixel.js.
+   Para testar: ?hora=18:40&tempo=limpo|nublado|garoa|chuva|tempestade
    Respeita "reduzir movimento": desenha uma vez e não anima. */
 (()=>{
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const guardado=(()=>{try{return JSON.parse(localStorage.getItem('code-fauna-cenario'))||{};}catch(e){return {};}})();
 const uma=(v,op,padrao)=>op.includes(v)?v:padrao;
-/* sem escolha salva, vale a estação de agora no Brasil */
-function estacaoDeHoje(){const d=new Date(),n=(d.getMonth()+1)*100+d.getDate();return n>=1221||n<320?'verao':n<621?'outono':n<922?'inverno':'primavera';}
-let MODO=uma(guardado.modo,['dia','noite'],'noite');
+const naSessao=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;};
+/* ---------- São Paulo: hora, sol, estação e tempo ---------- */
+const TESTE=new URLSearchParams(location.search);
+const TEMPOS=['limpo','nublado','garoa','chuva','tempestade'];
+/* relógio de São Paulo (UTC-3 o ano todo): use os métodos getUTC* */
+function agoraSP(){const d=new Date(Date.now()-108e5),h=/^(\d{1,2}):(\d{2})$/.exec(TESTE.get('hora')||'');if(h)d.setUTCHours(+h[1],+h[2],0);return d;}
+/* nascer e pôr do sol na cidade, em minutos do dia (fórmula da NOAA) */
+function solSP(d){const lat=-23.55*Math.PI/180,lon=-46.63,dia=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,1))/864e5,g=2*Math.PI/365*dia;
+  const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  const ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI,meio=720-4*lon-eq-180;
+  return {nasce:meio-4*ha,poe:meio+4*ha};}
+/* aurora e poente duram um pouco antes e depois do horário exato */
+function faseSP(){const d=agoraSP(),m=d.getUTCHours()*60+d.getUTCMinutes(),{nasce,poe}=solSP(d);return m<nasce-20||m>=poe+20?'noite':m<nasce+35?'aurora':m>=poe-35?'poente':'dia';}
+function estacaoSP(){const d=agoraSP(),n=(d.getUTCMonth()+1)*100+d.getUTCDate();return n>=1221||n<320?'verao':n<621?'outono':n<922?'inverno':'primavera';}
+let FASE=faseSP();
+let MODO=FASE==='noite'?'noite':'dia';
 let LUGAR=uma(guardado.lugar,['floresta','oceano'],'floresta');
-let ESTACAO=uma(guardado.estacao,['primavera','verao','outono','inverno'],estacaoDeHoje());
+let ESTACAO=uma(naSessao('code-fauna-estacao'),['primavera','verao','outono','inverno'],estacaoSP());
+let TEMPO=uma(TESTE.get('tempo'),TEMPOS,'limpo');
+const coberto=()=>TEMPO!=='limpo';
+const molhado=()=>TEMPO==='garoa'||TEMPO==='chuva'||TEMPO==='tempestade';
 /* ---------- ruído e utilidades ---------- */
 const fr=v=>v-Math.floor(v);
 const hash=(x,y)=>fr(Math.sin(x*127.1+y*311.7)*43758.5453);
@@ -54,9 +73,16 @@ const MAR={
 };
 const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const mix=(a,b,k)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('');};
-function mar(){const m=MAR[ESTACAO],n=MODO==='noite',e=(l,k)=>n?l.map(c=>mix(c,'#050d18',k)):l;
+const CEU={aurora:['#4a5fa0','#8a74ac','#d78f9c','#f3b58a','#fbdca0'],poente:['#37427f','#745495','#c4627c','#ee8f58','#f8c878']};
+const CINZA={nublado:.78,garoa:.84,chuva:.9,tempestade:.95};
+function mar(){const m=MAR[ESTACAO],n=MODO==='noite',k=(CINZA[TEMPO]||0)*.5,e=(l,q)=>l.map(c=>{if(k)c=mix(c,'#3d5563',k);return n?mix(c,'#050d18',q):c;});
   return {agua:e(m.agua,.76),coral:e(m.coral,.5),alga:e(m.alga,.6),areia:e(ESTACAO==='inverno'?['#93a3ad','#b4c1c8','#d0dade','#e8eef0']:['#9a8f62','#b8a975','#d3c18c','#e9d9a6'],.72)};}
-function pal(){const P={...PAL[MODO],...EST[ESTACAO][MODO]};if(LUGAR==='oceano'){const a=mar().alga;P.grass=[a[0],a[0],a[1],a[2],a[2]];}return P;}
+function pal(){const P={...PAL[MODO],...EST[ESTACAO][MODO]};
+  if(CEU[FASE])P.sky=CEU[FASE];
+  if(coberto()){const n=MODO==='noite',k=CINZA[TEMPO],f=TEMPO==='tempestade',ceu=n?(f?'#070a10':'#12181d'):(f?'#4b5661':'#8b98a3'),nv=n?(f?'#141a22':'#29313a'):(f?'#5d6872':'#b4bec6');
+    P.sky=P.sky.map(c=>mix(c,ceu,k));P.cloud=P.cloud.map((c,i)=>mix(c,mix(nv,'#000000',i*.09),k));P.star=null;
+    const e=n?.12:k*.3;for(const x of ['far','line','leaf','grass','clover','path'])P[x]=P[x].map(c=>mix(c,n?'#05090d':'#34434c',e));}
+  if(LUGAR==='oceano'){const a=mar().alga;P.grass=[a[0],a[0],a[1],a[2],a[2]];}return P;}
 
 /* desenha bolhas (copas e nuvens) com sombreado por luz e ruído */
 function blobs(ctx,W,H,circles,cols,opt={}){
@@ -105,7 +131,7 @@ function Cena(cv,cfg){
     }
     if(P.star&&cfg.lua!==false){const lx=Math.round(W*(port&&cfg.calma?.86:cfg.arvore==='esq'?.8:.62)),ly=Math.round(port&&cfg.calma?H*.09:hor*.25),lr=Math.max(3,Math.round(W*.018));
       for(let y=-lr;y<=lr;y++)for(let x=-lr;x<=lr;x++){if(x*x+y*y<=lr*lr){b.fillStyle=(x-lr*.3)**2+(y+lr*.2)**2<(lr*.45)**2?'#d9cfb4':'#f3ead2';b.fillRect(lx+x,ly+y,1,1);}}}
-    if(!P.star&&hor>4&&cfg.lua!==false){const so=ESTACAO==='verao'?1.35:ESTACAO==='inverno'?.8:1,sr=Math.max(4,Math.round(W*.02*so)),sx=Math.round(W*(port&&cfg.calma?.86:cfg.arvore==='esq'?.8:.62)),sy=Math.round(port&&cfg.calma?H*.09:hor*.22);
+    if(MODO==='dia'&&!coberto()&&hor>4&&cfg.lua!==false){const so=ESTACAO==='verao'?1.35:ESTACAO==='inverno'?.8:1,sr=Math.max(4,Math.round(W*.02*so)),sx=Math.round(W*(port&&cfg.calma?.86:cfg.arvore==='esq'?(FASE==='dia'?.8:.865):.62)),sy=Math.round(port&&cfg.calma?H*.09:hor*(FASE==='dia'?.22:.62));
       for(let y=-sr*2;y<=sr*2;y++)for(let x=-sr*2;x<=sr*2;x++){const d=Math.hypot(x,y)/sr;if(d<=1)b.fillStyle=d<.7?'#fff6cf':'#ffe08a';else if(d<1.9&&(1.9-d)*.45>bay(sx+x,sy+y)+.5)b.fillStyle='#ffeeb0';else continue;b.fillRect(sx+x,sy+y,1,1);}}
     if(hor>4){
       // morros distantes
@@ -157,7 +183,7 @@ function Cena(cv,cfg){
       const Pd={...P.leaf};blobs(copaA.getContext('2d'),W,H,ca,P.leaf.slice(0,4));blobs(copaB.getContext('2d'),W,H,cb,P.leaf);
     }
     // nuvens
-    nuvens=[];const nn=cfg.nuvens??(MODO==='noite'?3:5);
+    nuvens=[];const nn=(cfg.nuvens??(MODO==='noite'?3:5))+(coberto()&&cfg.nuvens!==0?(TEMPO==='nublado'?5:7):0);
     for(let i=0;i<nn;i++){const w=Math.round(W*(.14+hash(i,31)*.14)),h=Math.round(w*.45),c=off(w+2,h+2);const cs=[];
       for(let k=0;k<6;k++)cs.push({x:w*(.15+k*.14)+(hash(i,k)-.5)*w*.1,y:h*(.62-Math.sin(k/5*Math.PI)*.32),r:h*(.28+Math.sin(k/5*Math.PI)*.22)});
       blobs(c.getContext('2d'),w+2,h+2,cs,P.cloud,{cloud:1,jag:.08});
@@ -177,11 +203,11 @@ function Cena(cv,cfg){
     const {W,H}=S;M=mar();anc.lap=null;anc.galho=null;copaA=copaB=null;tufos=[];nuvens=[];vagalumes=[];algas=[];cardumes=[];
     const raso=cfg.hor===0,sup=cfg.calma?Math.round(H*(S.port?.075:.1)):-1,chao=raso?0:Math.round(H*(cfg.calma&&S.port?.9:.84));S.sup=sup;S.chao=chao;
     if(sup>0)for(let y=0;y<sup+3;y++)for(let x=0;x<W;x++){const i=cl(Math.floor(y/sup*3+1.5+bay(x,y)*.7),0,P.sky.length-1);b.fillStyle=P.sky[i];b.fillRect(x,y,1,1);if(P.star&&hash(x,y)>.985){b.fillStyle=P.star;b.fillRect(x,y,1,1);}}
-    if(sup>0){const r=Math.max(3,Math.round(W*.014)),ax=Math.round(W*.84),ay=Math.round(sup*.5);b.fillStyle=P.star?'#f3ead2':'#ffe9a0';for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)b.fillRect(ax+x,ay+y,1,1);}
+    if(sup>0&&!coberto()){const r=Math.max(3,Math.round(W*.014)),ax=Math.round(W*.84),ay=Math.round(sup*.5);b.fillStyle=P.star?'#f3ead2':'#ffe9a0';for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)b.fillRect(ax+x,ay+y,1,1);}
     const y0=Math.max(0,sup);
     for(let y=y0;y<H;y++)for(let x=0;x<W;x++){const t=(y-y0)/Math.max(1,H-y0);
       const i=cl(Math.floor(t*5.2+bay(x,y)*.8+(vn(x/14,y/9)-.5)*.5),0,4);b.fillStyle=M.agua[i];b.fillRect(x,y,1,1);
-      if(MODO==='dia'&&!raso){const raio=vn((x+y*.55)/9,3);if(raio>.66&&(raio-.66)*2.4*(1-t*1.3)>bay(x,y)+.5){b.fillStyle=mix(M.agua[i],'#ffffff',.22);b.fillRect(x,y,1,1);}}}
+      if(MODO==='dia'&&!raso&&!coberto()){const raio=vn((x+y*.55)/9,3);if(raio>.66&&(raio-.66)*2.4*(1-t*1.3)>bay(x,y)+.5){b.fillStyle=mix(M.agua[i],'#ffffff',.22);b.fillRect(x,y,1,1);}}}
     // rochas ao fundo e areia
     if(!raso)for(let x=0;x<W;x++){const h=chao-Math.round(H*(.03+.13*Math.pow(vn(x/19,4),2))+2*vn(x/3,8));for(let y=h;y<chao+4;y++){b.fillStyle=mix(M.agua[4],MODO==='dia'?'#062b4a':'#02060c',(y-h)<2?.18:.38);b.fillRect(x,y,1,1);}}
     for(let x=0;x<W;x++){const h=raso?0:chao+Math.round(3*vn(x/17,2));for(let y=h;y<H;y++){const t=(y-h)/Math.max(1,H-h),v=.95-t*.6+(vn(x/6,y/2)-.5)*.8+bay(x,y)*.25;b.fillStyle=M.areia[cl(Math.floor(v*4),0,3)];b.fillRect(x,y,1,1);}}
@@ -228,7 +254,7 @@ function Cena(cv,cfg){
     const E=ELENCO[LUGAR];const add=(tipo,lista,ys)=>{filas[tipo]={lista,i:cfg.desloc||0};ys.forEach((y,i)=>{const b={tipo,y,dir:hash(i+tipo.length,121+(cfg.desloc||0))>.5?1:-1,x:W*((i+.5+(hash(i,122)-.5)*.6)/ys.length),f:hash(i,123)*6};proximo(b);bichos.push(b);});};
     if(LUGAR==='floresta'){if(hor<=4)return;
       add('chao',E.chao[ESTACAO],cfg.calma&&cel?[H*.9,H*.935]:cel?[hor+(H-hor)*.3,hor+(H-hor)*.62]:[.2,.36,.52,.68].slice(0,d).map(k=>hor+(H-hor)*k));
-      add('ar',E.ar[ESTACAO],cfg.calma&&cel?[H*.1]:[hor*.3,hor*.5,hor*.68]);
+      add('ar',molhado()?E.ar[ESTACAO].filter(n=>n!=='abelha'&&n!=='morpho'):E.ar[ESTACAO],cfg.calma&&cel?[H*.1]:[hor*.3,hor*.5,hor*.68]);
     }else{const chao=S.chao;if(!chao)return;
       add('chao',E.chao,[cfg.calma&&cel?H*.935:chao+(H-chao)*.42]);
       add('nado',ESTACAO==='inverno'?E.nadoFrio:E.nado,cfg.calma&&cel?[H*.885]:cel?[H*.3,H*.6]:[H*.3,H*.48,H*.62,H*.75].slice(0,d));
@@ -247,9 +273,26 @@ function Cena(cv,cfg){
     // a aranha desce pelo fio, do galho
     if(anc.galho&&cfg.calma&&ESTACAO!=='inverno'){const im=folha('aranha',0,false),gx=anc.galho.x-5,y=Math.round(anc.galho.y+9+Math.sin(t*.5)*6);c.fillStyle='rgba(240,240,250,.5)';c.fillRect(gx,anc.galho.y+2,1,y-anc.galho.y-2);c.drawImage(im,gx-6,y);}
   }
+  /* chuva (no inverno do cenário ela vira neve) e raios da tempestade */
+  function chuva(c,t){
+    if(!molhado())return;const {W,H,hor}=S,fim=S.mar?S.sup:H;if(S.mar?S.sup<=0:hor<=4)return;
+    const forte=TEMPO==='tempestade',leve=TEMPO==='garoa',noite=MODO==='noite';
+    if(!(ESTACAO==='inverno'&&!S.mar)){
+      const n=Math.round(W*fim/(leve?620:forte?170:260)),comp=leve?2:forte?6:4,vy=leve?55:forte?150:105,inc=leve?.08:forte?.42:.2;
+      for(let i=0;i<n;i++){const v=vy*(.8+hash(i,141)*.4),y=(hash(i,142)*(fim+comp)+t*v)%(fim+comp),x=((hash(i,143)*W-y*inc)%W+W)%W,X=Math.round(x),Y=Math.round(y);if(S.calma(X,Y))continue;
+        c.fillStyle=noite?'rgba(150,180,210,'+(leve?.35:.45)+')':'rgba(222,236,247,'+(leve?.5:.62)+')';if(noMeio(X,Y))c.globalAlpha=.4;
+        for(let k=0;k<comp&&Y-k>=0&&Y-k<fim;k++)c.fillRect(Math.round(x+k*inc),Y-k,1,1);c.globalAlpha=1;}
+      // respingos no chão ou na água
+      const m=Math.round(W/(leve?14:6));for(let i=0;i<m;i++){const q=Math.floor(t*5+hash(i,144)*5),x=Math.round(hash(i,q%97+150)*W),y=S.mar?fim:Math.round(hor+3+hash(i,q%89+260)*(H-hor-3));if(S.calma(x,y))continue;
+        c.fillStyle=noite?'rgba(150,180,210,.5)':'rgba(235,244,250,.75)';c.fillRect(x-1,y,1,1);c.fillRect(x+1,y,1,1);if(q%2)c.fillRect(x,y-1,1,1);}}
+    // um raio a cada 9 segundos, com clarão suave; nunca pisca em sequência
+    if(forte&&!reduz){const ci=Math.floor(t/9),d=t-ci*9-hash(ci,171)*4-1;if(d>0&&d<.45){c.fillStyle='rgba(225,235,255,'+(.22*(1-d/.45))+')';c.fillRect(0,0,W,S.mar?H:hor);
+      if(d<.28){const lim=S.mar?S.sup:hor;let x=W*(hash(ci,172)>.5?.86+hash(ci,173)*.1:.03+hash(ci,173)*.13);if(S.port)x=W*(.3+hash(ci,173)*.5);const base=S.port&&cfg.calma?H*.14:lim;c.fillStyle='#fff7d6';
+        for(let y=0;y<base;y++){x+=(hash(Math.floor(y/3),ci+180)-.5)*2.4;c.fillRect(Math.round(x),y,y<base*.5?2:1,1);}}}}
+  }
   /* pétalas, folhas ou neve */
-  function cai(c,t){const cs=pal().cai;if(!cs||S.mar||S.hor<=4)return;const {W,H}=S,nv=ESTACAO==='inverno',n=Math.min(150,Math.round(W*H/(nv?420:1300)));
-    for(let i=0;i<n;i++){const vy=nv?9+hash(i,131)*9:5+hash(i,131)*6,vx=nv?1.5:4,x=Math.round(((hash(i,132)*W+t*vx+Math.sin(t*(nv?.7:1.3)+i)*(nv?2:5))%W+W)%W),y=Math.round((hash(i,133)*H+t*vy)%H);if(S.calma(x,y))continue;
+  function cai(c,t){const cs=pal().cai;if(!cs||S.mar||S.hor<=4)return;const {W,H}=S,nv=ESTACAO==='inverno',mais=nv?({garoa:1.5,chuva:2.4,tempestade:3.6}[TEMPO]||1):1,vento=nv&&TEMPO==='tempestade'?16:0,n=Math.min(150*mais,Math.round(W*H/(nv?420:1300)*mais));
+    for(let i=0;i<n;i++){const vy=(nv?9+hash(i,131)*9:5+hash(i,131)*6)*(vento?1.8:1),vx=(nv?1.5:4)+vento,x=Math.round(((hash(i,132)*W+t*vx+Math.sin(t*(nv?.7:1.3)+i)*(nv?2:5))%W+W)%W),y=Math.round((hash(i,133)*H+t*vy)%H);if(S.calma(x,y))continue;
       c.fillStyle=cs[i%cs.length];if(noMeio(x,y))c.globalAlpha=.45;c.fillRect(x,y,nv?(hash(i,134)>.8?2:1):1+(Math.floor(t*3+i)%2),nv&&hash(i,134)>.8?2:1);c.globalAlpha=1;}}
   const CODIGO=[[['#e3c27a',5],['#cfe9ff',8]],[['#9fe0f0',3],['#ffffff',6],['#f2a7a7',4]],[['#7a8a80',9]],[['#e3c27a',3],['#b9d7a6',10]],[['#ffffff',4],['#9fe0f0',5]],[['#c9b8ff',7],['#ffffff',3]]];
   function notebook(c,t){
@@ -300,7 +343,7 @@ function Cena(cv,cfg){
     S.t=t;const {W,H,hor}=S;const c=ctx;c.clearRect(0,0,W,H);c.drawImage(bg,0,0);
     const mx=Math.round(S.mx*2);
     for(const n of nuvens){if(!reduz)n.x+=n.v*.016*(cfg.vel||1);if(n.x>W+10)n.x=-n.c.width-5;const cx=(n.x+n.c.width/2)/W;const meio=cfg.calma&&!S.port&&cx>.22&&cx<.78;if(meio)c.globalAlpha=.3;c.drawImage(n.c,Math.round(n.x+mx*n.z),n.y);c.globalAlpha=1;}
-    if(cfg.borb&&!S.mar&&ESTACAO!=='inverno')borboleta(c,t,W*(.5+Math.sin(t*.25)*.28),S.port&&cfg.calma?H*(.92+Math.sin(t*.8)*.02):hor*(.75+Math.sin(t*.8)*.18));
+    if(cfg.borb&&!S.mar&&ESTACAO!=='inverno'&&!molhado())borboleta(c,t,W*(.5+Math.sin(t*.25)*.28),S.port&&cfg.calma?H*(.92+Math.sin(t*.8)*.02):hor*(.75+Math.sin(t*.8)*.18));
     if(S.mar)quadroMar(c,t);
     // tufos balançando
     for(const g of tufos){const s=Math.sin(t*1.7-g.x*.09+g.y*.03)>.45?1:0;c.fillStyle=g.c;c.fillRect(g.x,g.y-g.h+1,1,g.h-1);c.fillRect(g.x+s,g.y-g.h,1,1);}
@@ -311,8 +354,8 @@ function Cena(cv,cfg){
     // copa com balanço
     const sa=Math.round(Math.sin(t*.9)*1),sb=Math.round(Math.sin(t*.9+1.2)*1);
     if(copaA){c.drawImage(copaA,sa-mx,0);if(cfg.passaro)passaro(c,t);c.drawImage(copaB,sb-mx,0);}
-    cai(c,t);
-    if(MODO==='noite'&&ESTACAO!=='inverno')for(const f of vagalumes){const a=(Math.sin(t*2+f.f)+1)/2;if(a<.35)continue;const x=Math.round(f.x+Math.sin(t*.5+f.f)*6),y=Math.round(f.y+Math.cos(t*.4+f.f)*4);
+    cai(c,t);chuva(c,t);
+    if(MODO==='noite'&&ESTACAO!=='inverno'&&!molhado())for(const f of vagalumes){const a=(Math.sin(t*2+f.f)+1)/2;if(a<.35)continue;const x=Math.round(f.x+Math.sin(t*.5+f.f)*6),y=Math.round(f.y+Math.cos(t*.4+f.f)*4);
       c.fillStyle=`rgba(227,194,122,${a*.25})`;c.fillRect(x-1,y-1,3,3);c.fillStyle=`rgba(255,236,170,${a})`;c.fillRect(x,y,1,1);}
     // bordas de pixel se desfazendo
     const eb=cfg.baixo?cfg.baixo+(S.port&&cfg.calma?0:S.prog*(cfg.baixoVel||1.1)):0,et=cfg.cima?cfg.cima+(cfg.cimaProg?S.prog2:0):0;
@@ -378,14 +421,32 @@ function laco(ms){requestAnimationFrame(laco);if(ms-ult<33)return;ult=ms;const t
     if(vis.has(c.cv))c.quadro(t);}}
 addEventListener('pointermove',e=>{capa.S.mx=(e.clientX/innerWidth-.5);});
 
-/* escolha do cenário: lugar, dia ou noite e estação; fica guardada no próprio navegador */
-function marca(){document.body.classList.toggle('dia',MODO==='dia');document.body.classList.toggle('oceano',LUGAR==='oceano');document.body.dataset.estacao=ESTACAO;
-  const atual={modo:MODO,lugar:LUGAR,estacao:ESTACAO};
-  for(const k in atual)document.querySelectorAll('[data-'+k+']').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset[k]===atual[k]));});}
-function escolhe(k,v){if(k==='modo')MODO=v;else if(k==='lugar')LUGAR=v;else ESTACAO=v;marca();
-  try{localStorage.setItem('code-fauna-cenario',JSON.stringify({modo:MODO,lugar:LUGAR,estacao:ESTACAO}));}catch(e){}
-  cenas.forEach(c=>c.monta());posPilha();if(reduz)cenas.forEach(c=>c.quadro(4));}
-for(const k of ['modo','lugar','estacao'])document.querySelectorAll('button[data-'+k+']').forEach(b=>b.addEventListener('click',()=>escolhe(k,b.dataset[k])));
+/* escolha do cenário: o lugar fica guardado no navegador; a estação vale até fechar a aba,
+   para a próxima visita começar de novo na estação de São Paulo */
+const linhaSP=document.querySelector('#agora-sp');
+const FASES={noite:['noite','night'],aurora:['sol nascendo','sunrise'],dia:['dia','day'],poente:['pôr do sol','sunset']};
+const NOMES={limpo:['céu aberto','clear sky'],nublado:['nublado','cloudy'],garoa:['chuva leve','light rain'],chuva:['chuva','rain'],tempestade:['tempestade','thunderstorm']};
+let temTempo=TESTE.has('tempo');
+function conta(){if(!linhaSP)return;const d=agoraSP(),h=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
+  ['pt','en'].forEach((l,i)=>{linhaSP.dataset[l]=(i?'São Paulo now: ':'São Paulo agora: ')+h+' · '+FASES[FASE][i]+(temTempo?' · '+NOMES[TEMPO][i]:'');});linhaSP.textContent=linhaSP.dataset[en()?'en':'pt'];}
+function marca(){const b=document.body;b.classList.toggle('dia',MODO==='dia');b.classList.toggle('oceano',LUGAR==='oceano');b.dataset.estacao=ESTACAO;b.dataset.tempo=TEMPO;b.dataset.fase=FASE;
+  const atual={lugar:LUGAR,estacao:ESTACAO};
+  for(const k in atual)document.querySelectorAll('button[data-'+k+']').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[k]===atual[k])));conta();}
+function refaz(){marca();cenas.forEach(c=>c.monta());posPilha();if(reduz)cenas.forEach(c=>c.quadro(4));}
+function escolhe(k,v){if(k==='lugar'){LUGAR=v;try{localStorage.setItem('code-fauna-cenario',JSON.stringify({lugar:LUGAR}));}catch(e){}}else{ESTACAO=v;naSessao('code-fauna-estacao',v);}refaz();}
+for(const k of ['lugar','estacao'])document.querySelectorAll('button[data-'+k+']').forEach(b=>b.addEventListener('click',()=>escolhe(k,b.dataset[k])));
+
+/* tempo em São Paulo agora (Open-Meteo, sem chave). Sem resposta, o céu fica aberto. */
+function lerTempo(c){const w=c.weather_code;if(w>=95)return 'tempestade';if([63,65,66,67,73,75,81,82,86].includes(w))return 'chuva';if(w>=51)return 'garoa';return w>=3||c.cloud_cover>80?'nublado':'limpo';}
+function usaTempo(t){temTempo=true;if(t===TEMPO){conta();return;}TEMPO=t;refaz();}
+async function buscaTempo(){
+  if(TESTE.has('tempo'))return;
+  try{const g=JSON.parse(naSessao('code-fauna-tempo')||'null');if(g&&Date.now()-g.em<6e5&&TEMPOS.includes(g.t)){usaTempo(g.t);return;}}catch(e){}
+  const para=new AbortController(),lim=setTimeout(()=>para.abort(),8000);
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current=weather_code,cloud_cover',{signal:para.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!r.ok)return;const t=lerTempo((await r.json()).current);naSessao('code-fauna-tempo',JSON.stringify({t,em:Date.now()}));usaTempo(t);}catch(e){}finally{clearTimeout(lim);}}
+/* a cada minuto confere o sol; a cada 15, o tempo */
+let voltas=0;setInterval(()=>{if(document.hidden)return;const f=faseSP();if(f!==FASE){FASE=f;MODO=f==='noite'?'noite':'dia';refaz();}else conta();if(++voltas%15===0)buscaTempo();},6e4);
 marca();
 
 /* aparecer ao rolar, em cascata */
@@ -397,4 +458,5 @@ els.forEach((el,i)=>{el.classList.add('rv');const irm=[...el.parentElement.child
 tamTudo();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(tamTudo,150);});
 if(document.fonts)document.fonts.ready.then(posPilha);
 if(reduz)cenas.forEach(c=>c.quadro(4));else requestAnimationFrame(laco);
+buscaTempo();
 })();

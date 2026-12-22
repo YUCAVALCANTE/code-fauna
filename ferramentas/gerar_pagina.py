@@ -588,10 +588,10 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/code-fauna.css?v=20">
-<link rel="stylesheet" href="css/cara-pixel.css?v=5">
+<link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=1" defer></script>
-<script src="js/cara-pixel.js?v=5" defer></script>
+<script src="js/cara-pixel.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
@@ -627,8 +627,8 @@ page = f'''<!doctype html>
     <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
-      <div class="modo" role="group" aria-label="Hora do dia / Time of day" data-aria-pt="Hora do dia" data-aria-en="Time of day"><button type="button" data-modo="dia" aria-pressed="false" data-pt="Dia" data-en="Day">Dia</button><button type="button" data-modo="noite" aria-pressed="false" data-pt="Noite" data-en="Night">Noite</button></div>
       <div class="modo" role="group" aria-label="Estação do ano / Season" data-aria-pt="Estação do ano" data-aria-en="Season"><button type="button" data-estacao="primavera" aria-pressed="false" data-pt="Primavera" data-en="Spring">Primavera</button><button type="button" data-estacao="verao" aria-pressed="false" data-pt="Verão" data-en="Summer">Verão</button><button type="button" data-estacao="outono" aria-pressed="false" data-pt="Outono" data-en="Autumn">Outono</button><button type="button" data-estacao="inverno" aria-pressed="false" data-pt="Inverno" data-en="Winter">Inverno</button></div>
+      <p class="agora-sp"><span id="agora-sp" data-pt="No ritmo de São Paulo" data-en="In step with São Paulo">No ritmo de São Paulo</span></p>
     </div>
   </div>
   <nav class="strip" aria-label="Trilhas da coleção">{icons_strip}</nav>
@@ -729,6 +729,7 @@ page = f'''<!doctype html>
     </ul>
     <p class="foot-note foot-links"><a href="validar/">{T("Validar um certificado", "Validate a certificate", "span")}</a><a href="privacidade/">{T("Privacidade", "Privacy", "span")}</a><a href="termos/">{T("Termos de uso", "Terms of use", "span")}</a></p>
     {T("Code Fauna é um projeto independente de Yury Cavalcante.", "Code Fauna is an independent project by Yury Cavalcante.", "p", "foot-note")}
+    <p class="foot-note">{T("Tempo em São Paulo:", "Weather in São Paulo:", "span")} <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
   </div>
   <div class="grama-fim" aria-hidden="true"><canvas class="px"></canvas></div>
 </footer>
@@ -833,7 +834,7 @@ _hashes = " ".join("'sha256-" + _b64.b64encode(_hl.sha256(m.encode()).digest()).
                    for m in _re.findall(r"<script>(.*?)</script>", page, _re.S))
 CSP = ("default-src 'self'; script-src 'self' " + _hashes + "; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-       "img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; "
+       "img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.open-meteo.com; "
        "object-src 'none'; base-uri 'self'; form-action 'none'")
 page = page.replace("__CSP__", CSP, 1)
 open(OUT, "w").write(page)
