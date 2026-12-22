@@ -20,4 +20,4 @@ O Penguin.money estava no ar desde 13/12/2026 como MVP: mundos 01 a 04 (Budget, 
 
 - Quem já tinha o certificado de 8 missões continua com o código válido; um certificado novo só sai com as 28 missões.
 - O `esquema.sql` do penguin-money e o `certificados.sql` do hub precisam ser rodados de novo no Supabase.
-- As 22 URLs de aula novas entram no sitemap do site.
+- As 20 URLs de aula novas entram no sitemap do site.
