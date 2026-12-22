@@ -27,7 +27,7 @@ GAMES = [
      "Numa comunidade subterrânea de câmaras conectadas, você e a toupeira Mole recuperam registros perdidos com SQL de verdade, rodando no navegador.",
      "In an underground community of connected chambers, you and Mole the mole recover lost records with real SQL, running in the browser."),
     ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
-     "Build the flow.", "castor", "beaver", "Diorama 3D", "3D diorama", None,
+     "Build the flow.", "castor", "beaver", "Diorama 3D", "3D diorama", "/beaver-flow/",
      "Ao lado do castor Beaver, você conecta fontes, trata dados em camadas e rastreia falhas até o pipeline entregar números confiáveis. Terminar sem erro não basta: tem que estar certo.",
      "Alongside Beaver the beaver, you connect sources, clean data in layers and trace failures until the pipeline delivers numbers you can trust. Finishing without errors is not enough: it has to be right."),
     ("hermit-rs", "Hermit.rs", "#212833", "#ecc482", "#f5efe6", "Rust e engenharia de software", "Rust and software engineering",
@@ -245,7 +245,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
     ART_TAM[_s] = _t
 
 # Jogos que ainda não são jogáveis, mas já têm site próprio com a ementa (yucavalcante.com/<repo>/)
-EMENTA = {s: f"/{s}/" for s in ("beaver-flow", "tern-net", "mantis-sec", "morpho-ux")}
+EMENTA = {s: f"/{s}/" for s in ("tern-net", "mantis-sec", "morpho-ux")}
 
 LIVE = [g for g in GAMES if g[12]]
 EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
