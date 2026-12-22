@@ -264,7 +264,7 @@ Só quando o MVP estiver completo, no ar e verificado:
     Não use cartoon nem o estilo visual do próprio jogo; o ícone pequeno continua o do jogo. Crie
     ferramentas/gerar_gravura_<jogo>.py importando ferramentas/gravura_base.py (veja os geradores
     existentes), grave em img/jogos/arte/<slug>-gravura.svg e ponha o tamanho em ART_TAM.
-10.2 Privacidade do hub: atualizar a tabela "o que cada jogo usa" (login, métricas, armazenamento).
+10.2 Privacidade e termos do hub: depois de pôr o link do jogo no gerador, rode python3 ferramentas/gerar_privacidade.py (a tabela "o que cada jogo usa" e a lista dos termos saem do gerador; o CI "Páginas legais" falha se esquecer). Se o jogo não usar login, métricas ou certificado, registre a exceção em EXCECOES.
 10.3 Site yucavalcante.github.io: item no bloco #code-fauna com "Jogar", selos de contagem, textos
     EN em i18n.js (subir ?v=), URLs do jogo e das aulas no sitemap.xml.
 10.4 README do perfil (YUCAVALCANTE/YUCAVALCANTE, EN + pt-BR): linha do jogo na tabela da Code Fauna.

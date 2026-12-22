@@ -1,0 +1,16 @@
+# Confere se a privacidade e os termos listam todos os jogos no ar (lista lida de ferramentas/gerar_pagina.py).
+# Se falhar, rode: python3 ferramentas/gerar_privacidade.py
+name: Páginas legais
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lista-de-jogos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir lista de jogos na privacidade e nos termos
+        run: python3 ferramentas/gerar_privacidade.py --conferir
