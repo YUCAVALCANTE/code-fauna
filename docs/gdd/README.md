@@ -26,3 +26,7 @@ Mudanças de escopo, arquitetura ou identidade que uma versão nova trouxer tamb
 ## Jogos com GDD e ainda sem desenvolvimento
 
 Octopus.alg, Ant.api, Gecko.test, Orca.ml, Bison.sys, Falcon.cloud, Axolotl.dl, Raccoon.ml, Elephant.gov, Firefly.ino, Heron.arch, Koala.app, Chameleon.product, Owl.bi, Fox.fin, Capybara.digital, Honeybee.auto, Lynx.ai, Otter.ops, Penguin.money e Squirrel.sheet têm só o GDD conceitual e um repositório privado reservado. Ainda não têm página própria: na página da coleção aparecem só como cartões pequenos em "O que vem aí", sem link (veja a [decisão 0012](../../decisoes/0012-colecao-planejada-com-31-jogos.md)).
+
+## GDDs recebidos em 22/12/2026
+
+Weaver.hub, Armadillo.ts, Turtle.geo e Meerkat.bot (propostos para a coleção principal) e Bowerbird.viz e Centipede.chain (propostos para o Studio) têm só o GDD conceitual guardado aqui. Ainda não fazem parte da coleção oficial de 33 jogos: a entrada deles depende de uma decisão própria em [`decisoes/`](../../decisoes/README.md). Não têm repositório, página nem ementa.
