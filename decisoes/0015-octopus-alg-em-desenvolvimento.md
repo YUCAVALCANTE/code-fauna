@@ -23,3 +23,10 @@ A decisão 0012 guardou 21 jogos só com o GDD conceitual, sem página nem ement
 - A página da coleção conta mais um jogo no ar; o cartão de "O que vem aí" do Octopus.alg sai e a trilha 01 fica com os quatro jogos no ar.
 - Ao acrescentar lições, o mínimo do certificado (certificado_cursos.minimo) e a carga horária sobem juntos.
 - Os demais jogos da decisão 0012 continuam só com o GDD até ganharem decisão própria.
+
+## Atualização · 22/12/2026: os 12 mundos jogáveis
+
+A pedido de Yury Cavalcante ("pode finalizar esses"), os mundos 05 a 12 deixaram de ser "em breve" (octopus-alg PR 9). O curso passa a ter 48 lições e 12 desafios, na sequência do GDD: 05 Pilhas e filas, 06 Consulta (hash), 07 Ordenação, 08 Recursão, 09 Árvores, 10 Grafos, 11 Estratégias e 12 Prova. Cada mundo é uma zona mais funda do arquivo submerso (das Torres de coral à Fossa) e trouxe bancadas novas: pilha e fila, hash, barras, intercalar, percurso em árvores e grafos e mochila.
+
+- **Certificado:** mínimo de certificado_cursos para 'alg' sobe de 20 para 60 (supabase/certificados.sql); carga horária de 5 h para 16 h (CARGA em js/certificado.js).
+- **SEO:** 48 aulas abertas (antes 16); as 32 URLs novas entram no sitemap do site.
