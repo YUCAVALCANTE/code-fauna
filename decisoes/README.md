@@ -25,7 +25,7 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0017](0017-fox-fin-em-desenvolvimento.md) | Fox.fin sai da fila de GDD e começa a ser desenvolvido (MVP em dois lotes) | Aprovada |
 | [0019](0019-ementas-dos-jogos-futuros.md) | Ementa pública para os jogos que ainda só têm GDD | Aprovada |
 | [0020](0020-contagem-de-visitas.md) | Contagem anônima de visitas com GoatCounter | Aprovada |
-| [0021](0021-trilha-tematica-matematica-e-financas.md) | Trilha temática Matemática e Finanças | Aprovada |
+| [0021](0021-trilha-tematica-matematica-e-financas.md) | Trilha temática Matemática e Finanças | Revisada pela 0034 |
 | [0022](0022-squirrel-sheet-em-desenvolvimento.md) | Squirrel.sheet sai da fila de GDD e entra no ar | Aprovada |
 | [0023](0023-owl-bi-em-desenvolvimento.md) | Owl.bi sai da fila de GDD e entra no ar | Aprovada |
 | [0024](0024-especies-dos-personagens-do-mole-sql.md) | Espécies da Luma (vaga-lume) e do Flint (tatu) no Mole.sql | Aprovada |
@@ -37,4 +37,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0030](0030-festas-do-ano-na-capa.md) | Festas do ano na capa: Natal, Ano-Novo, Carnaval, junina e aniversário | Aprovada |
 | [0031](0031-colecao-com-39-jogos.md) | Coleção com 39 jogos: Weaver.hub, Armadillo.ts, Turtle.geo, Meerkat.bot, Bowerbird.viz e Centipede.chain | Aprovada |
 | [0032](0032-colecao-com-40-jogos.md) | Coleção com 40 jogos: Termite.cicd | Aprovada |
-| [0033](0033-seis-trilhas-e-colecao-fechada-em-40.md) | Seis trilhas e coleção fechada em 40 jogos | Aprovada |
+| [0033](0033-seis-trilhas-e-colecao-fechada-em-40.md) | Seis trilhas e coleção fechada em 40 jogos | Aprovada, revisada pela 0034 |
+| [0034](0034-dez-trilhas.md) | Dez trilhas: os 12 Studio ganham quatro trilhas | Aprovada |

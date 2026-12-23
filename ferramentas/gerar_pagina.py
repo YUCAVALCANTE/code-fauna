@@ -190,7 +190,7 @@ FUTUROS = [
      "Contexto, recuperação de documentos, ferramentas e agentes, montando assistentes de IA confiáveis num simulador seguro.",
      "Context, document retrieval, tools and agents, building trustworthy AI assistants in a safe simulator."),
     ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
-     "See it. Show it. Mean it.", "bowerbird", "bowerbird",
+     "See it. Show it. Mean it.", "pássaro-caramanchão", "bowerbird",
      "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
      "Choosing shape, scale and colour to answer a question, and taking apart misleading charts, without relying on any tool."),
 ]
@@ -255,7 +255,7 @@ G = {g[0]: g for g in GAMES + STUDIO}
 FUT = {f[0] for f in FUTUROS}
 for f in FUTUROS:
     G[f[0]] = (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9], "", "", None, f[10], f[11])
-# Portfólio oficial (decisões 0013, 0031 e 0032): 40 jogos = 28 Core Learning Games em 6 trilhas + 12 Studio Experiences.
+# Portfólio oficial (decisões 0013, 0031, 0032 e 0034): 40 jogos = 28 Core Learning Games em 6 trilhas + 12 Studio Experiences em 4 trilhas.
 # Os 33 primeiros mantêm o número (01–23 Core, 24–33 Studio); os que entraram depois continuam a contagem (34–40).
 PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "coral-py", "silk-web", "hermit-rs", "ant-api", "gecko-test", "heron-arch", "koala-app",
@@ -322,7 +322,7 @@ def poster(i, g, big=False, wide=False, no=None):
     return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
         <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
         <img class="icon" src="{icone(slug)}" alt="" width="64" height="64" loading="lazy">
-        <h3>{name.replace(".", "<wbr>.")}</h3>
+        <h3>{name.replace(".", ".<wbr>")}</h3>
         <p class="slogan" lang="en">{slogan}</p>
         {desc}
         <dl class="meta">
@@ -390,12 +390,33 @@ TRACKS = [
     ("05", "Inteligência artificial", "Artificial intelligence",
      "Do modelo clássico às redes neurais, à produção e a aplicações de IA que dá para confiar.",
      "From classic models to neural networks, production and AI applications you can trust.",
-     [["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"]], ["lynx-ai"], "Combina com", "Pairs with"),
+     [["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"]], [], "", ""),
     ("06", "Infraestrutura, segurança e dispositivos", "Infrastructure, security and devices",
      "Do terminal à nuvem e ao circuito: sistemas, redes, defesa e objetos conectados.",
      "From the terminal to the cloud and the circuit board: systems, networks, defense and connected things.",
      [["raven-sh"], ["tern-net"], ["mantis-sec"], ["falcon-cloud"], ["firefly-ino"]], [], "", ""),
 ]
+# Trilhas das Studio Experiences (decisão 0034): os 12 Studio em quatro trilhas de três, do mais fácil ao mais avançado.
+# Continuam sem pré-requisitos; a trilha só sugere uma ordem.
+TRACKS_STUDIO = [
+    ("07", "Trabalho digital", "Digital work",
+     "O computador a seu favor: do básico do dia a dia à IA no trabalho e às tarefas que se fazem sozinhas.",
+     "Make the computer work for you: from everyday basics to AI at work and tasks that run themselves.",
+     [["capybara-digital"], ["lynx-ai"], ["honeybee-auto"]], [], "", ""),
+    ("08", "Análise e visualização", "Analysis and visualization",
+     "Da planilha ao painel: organizar números, mostrar o que eles dizem e acompanhar o que importa.",
+     "From spreadsheet to dashboard: organise numbers, show what they say and track what matters.",
+     [["squirrel-sheet"], ["bowerbird-viz"], ["owl-bi"]], [], "", ""),
+    ("09", "Produto e design", "Product and design",
+     "Da tela ao lançamento: desenhar para pessoas, decidir o que construir e levar o projeto até o fim.",
+     "From screen to launch: design for people, decide what to build and see the project through.",
+     [["morpho-ux"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
+    ("10", "Finanças", "Finance",
+     "Do seu dinheiro ao das empresas e às novas formas de registrar valor.",
+     "From your own money to company finance and new ways of recording value.",
+     [["penguin-money"], ["fox-fin"], ["centipede-chain"]], [], "", ""),
+]
+TODAS = TRACKS + TRACKS_STUDIO
 
 
 RESUMO = {
@@ -489,17 +510,54 @@ SCENES["circuito"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAs
   <path d="M0 300 L0 250 C120 235 210 255 330 242 S560 228 700 246 S980 232 1200 244 L1200 300Z" fill="#0d1f13"/>
   <g fill="#0a1a10">FERNS</g>
 </svg>"""
-SCENES["grafico"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <pattern id="quad" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#f2c76b" stroke-opacity=".08" stroke-width="1"/></pattern>
-    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c76b" stop-opacity=".28"/><stop offset="1" stop-color="#f2c76b" stop-opacity="0"/></linearGradient>
-  </defs>
-  <rect width="1200" height="300" fill="url(#quad)"/>
-  
-  <path class="eixos" d="M740 196 V288 H1030" fill="none" stroke="#f2c76b" stroke-opacity=".45" stroke-width="1.5"/><g stroke="#f2c76b" stroke-opacity=".3" stroke-width="1"><path d="M736 220 h8 M736 244 h8 M736 268 h8 M820 284 v8 M900 284 v8 M980 284 v8"/></g>
-  <path class="curva" d="M760 274 C810 272 840 262 880 258 S950 236 1000 214" fill="none" stroke="#f2c76b" stroke-width="3" stroke-linecap="round" pathLength="1"/>
-  <g class="pontos" fill="#f2c76b"><circle cx="760" cy="274" r="5"/><circle cx="880" cy="258" r="5"/><circle cx="1000" cy="214" r="7"/></g>
-  <g class="simbolos" fill="#f2c76b" fill-opacity=".22" font-family="Georgia, serif" font-size="34">SIMBOLOS</g>
+import random as _r
+LIVRO = [("c", "2.500"), ("d", "1.200"), ("c", "2.230"), ("d", "980"), ("d", "1.300")]
+def _livro():
+    rr = _r.Random(5)
+    pauta = "".join(f'<path d="M560 {y} H1040"/>' for y in range(230, 348, 13))
+    cols = '<path d="M880 212 V350 M960 212 V350"/><path d="M560 212 H1040" stroke-width="2"/>'
+    lanc = []
+    for k, (tp, val) in enumerate(LIVRO):
+        y = 241 + k * 13
+        x_ = 610 + rr.randint(0, 10)
+        for _ in range(rr.randint(2, 3)):
+            ln = rr.randint(26, 70); lanc.append(f'<path d="M{x_} {y - 4} h{ln}" class="desc"/>'); x_ += ln + rr.randint(6, 10)
+        xv = 950 if tp == "d" else 1030
+        lanc.append(f'<text x="{xv}" y="{y}" text-anchor="end" class="{"deb" if tp == "d" else "cred"}">{val}</text>')
+    return pauta, cols, "".join(lanc)
+_pauta, _cols, _lanc = _livro()
+def _moedas(x, y, n, rx=15, ry=5):
+    """Pilha de moedas douradas: borda escura, face clara no topo e um brilho."""
+    p_ = "".join(f'<path d="M{x - rx} {y - k * ry:.1f} v{-ry * .8:.1f} a{rx} {ry} 0 0 0 {2 * rx} 0 v{ry * .8:.1f} a{rx} {ry} 0 0 1 {-2 * rx} 0Z" fill="#c98f22" stroke="#7a5310" stroke-width=".8"/>' for k in range(n))
+    t = y - (n - 1) * ry - ry * .8
+    return (p_ + f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx}" ry="{ry}" fill="#f3c94e" stroke="#7a5310" stroke-width=".8"/>'
+            f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx * .62:.1f}" ry="{ry * .6:.1f}" fill="none" stroke="#b07a1a" stroke-width=".8"/>'
+            f'<path d="M{x - rx * .5:.1f} {t - ry * .35:.1f} q{rx * .3:.1f} -{ry * .3:.1f} {rx * .6:.1f} -{ry * .2:.1f}" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round"/>')
+SCENES["grafico"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="gf-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd99a" stop-opacity=".5"/><stop offset=".5" stop-color="#ffc878" stop-opacity=".16"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gf-mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a30"/><stop offset="1" stop-color="#2e2016"/></linearGradient>
+  <linearGradient id="gf-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd99a" stop-opacity="0"/><stop offset="1" stop-color="#ffd99a" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="gf-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient><mask id="gf-mask"><rect x="440" width="760" height="300" fill="url(#gf-fade)"/></mask></defs>
+  <g class="perto">
+    <g mask="url(#gf-mask)"><path d="M470 300 L540 214 H1200 V300Z" fill="url(#gf-mesa)"/><path d="M540 214 H1200" stroke="#8a6440" stroke-width="2"/></g>
+    <path d="M640 120 L520 300 H1100 L940 120Z" fill="url(#gf-cone)" opacity=".6"/>
+    <ellipse cx="790" cy="256" rx="280" ry="70" fill="url(#gf-luz)"/>
+    <g transform="translate(790 236) scale(.62) translate(-800 -276) rotate(-1.2 800 276)">
+      <rect x="566" y="214" width="474" height="140" rx="4" fill="#0b0a08" opacity=".45" transform="translate(7 7)"/>
+      <rect x="572" y="210" width="466" height="142" rx="4" fill="#d9ccb0" transform="rotate(2 800 280)"/>
+      <rect x="560" y="200" width="480" height="152" rx="4" fill="#e9dfc4"/>
+      <g fill="none" stroke="#9cb4d6" stroke-width="1">{_pauta}</g>
+      <path d="M598 200 V352" stroke="#d6483a" stroke-width="1.6"/>
+      <g fill="none" stroke="#9cb4d6" stroke-width="1.2">{_cols}</g>
+      <g font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2" fill="#3a4a66"><text x="608" y="224">HISTÓRICO</text><text x="890" y="224">DÉBITO</text><text x="970" y="224">CRÉDITO</text><text x="870" y="320" text-anchor="end">TOTAL</text><text x="870" y="340" text-anchor="end">SALDO</text></g>
+      <g class="lancamentos" fill="none" stroke-width="2.4" stroke-linecap="round" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600">{_lanc}</g>
+      <path d="M888 308 h66 M968 308 h66" stroke="#3a4a66" stroke-width="1"/>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700"><text x="950" y="320" text-anchor="end" fill="#c23a2c">3.480</text><text x="1030" y="320" text-anchor="end" fill="#1f8a52">4.730</text></g>
+      <path d="M888 324 h66 M968 324 h66" stroke="#3a4a66" stroke-width="1.4"/><path d="M888 327 h66 M968 327 h66" stroke="#3a4a66" stroke-width="1"/>
+      <g class="saldo"><ellipse cx="1004" cy="337" rx="30" ry="9.5" fill="none" stroke="#d6483a" stroke-width="2" transform="rotate(-4 1004 337)"/><text x="1004" y="341" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1f8a52">1.250</text></g>
+    </g>
+    <g class="moedas-pilha"><ellipse cx="578" cy="291" rx="44" ry="6" fill="#120c08" opacity=".45"/>{_moedas(564, 288, 6, 14, 4.6)}{_moedas(596, 290, 3, 12, 4)}</g>
+  </g>
 </svg>"""
 import random as _r
 _r.seed(7)
@@ -553,31 +611,300 @@ SCENES["savana"] = (SCENES["savana"]
 SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.choice([_r.uniform(4, 26), _r.uniform(140, 172)]):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
 SCENES["circuito"] = (SCENES["circuito"]
     .replace("FERNS", "".join(f'<path d="M{x} 300 q-14 -40 -2 -78 q6 36 4 78z"/><path d="M{x + 10} 300 q10 -34 28 -56 q-12 30 -18 56z"/>' for x in (40, 130, 260, 1120, 1170))))
-# Trilhas temáticas: cruzam as trilhas oficiais sem tirar nenhum jogo do lugar (decisão 0021)
-TEMATICAS = [
-    ("mf", "Matemática e Finanças", "Math and Finance",
-     "Para quem gosta de números: da matemática e da estatística ao dinheiro do dia a dia e às finanças das empresas.",
-     "For people who like numbers: from math and statistics to everyday money and company finance.",
-     [["nautilus-math"], ["finch-stat"], ["penguin-money"], ["fox-fin"]], ["squirrel-sheet"], "Ferramenta de apoio", "Support tool"),
-]
-RESUMO["mf"] = ("Conjuntos, vetores, matrizes e grafos; estatística para medir incerteza; juros, orçamento, crédito e investimento; e, por fim, demonstrações financeiras, fluxo de caixa e valuation.",
-                "Sets, vectors, matrices and graphs; statistics to measure uncertainty; interest, budgeting, credit and investing; and finally financial statements, cash flow and valuation.",
-                "A decidir com números, da sua vida financeira ao valor de uma empresa, com planilhas como ferramenta de trabalho.",
-                "Deciding with numbers, from your own finances to what a company is worth, with spreadsheets as a working tool.")
-TNO = {"mf": "∑"}
-SCENES["grafico"] = (SCENES["grafico"]
-    .replace("SIMBOLOS", "".join(f'<text x="{x}" y="{y}" style="--sd:{-k * 1.4:.1f}s">{c}</text>' for k, (x, y, c) in enumerate([(470, 80, "∑"), (640, 60, "π"), (1080, 170, "R$"), (1150, 260, "√")]))))
-THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("savana", "Savana dourada", "Golden savanna"), "04": ("oceano", "Oceano", "Ocean"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "06": ("campo", "Campo ao entardecer", "Meadow at dusk"), "mf": ("grafico", "Trilha temática · cruza as oficiais", "Theme track · crosses the official ones")}
 
-POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE}
+# Cenários das trilhas Studio (decisão 0034)
+def _predios(n, x0, x1, hmin, hmax, cor, janelas, seed):
+    rr = _r.Random(seed); x = x0; out = []; jan = []
+    while x < x1:
+        w = rr.choice([34, 42, 50, 58]); h = rr.uniform(hmin, hmax); y = 300 - h
+        out.append(f'<rect x="{x}" y="{y:.0f}" width="{w}" height="{h:.0f}"/>')
+        if rr.random() < .3: out.append(f'<rect x="{x + w / 2 - 2:.0f}" y="{y - 14:.0f}" width="4" height="14"/>')
+        if janelas:
+            for jy in range(int(y) + 10, 286, 16):
+                for jx in range(x + 7, x + w - 9, 12):
+                    if rr.random() < .2:
+                        tela = rr.random() < .7
+                        jan.append(f'<rect class="{"tela" if tela else "luz"}" x="{jx}" y="{jy}" width="6" height="7" style="--wd:{-rr.uniform(0, 9):.1f}s;--wt:{rr.uniform(5, 11):.1f}s"/>')
+        if janelas and w >= 42 and h > 50 and rr.random() < .55:
+            mx, my = x + 8, int(y) + 12
+            jan.append(f'<g class="monitor"><rect x="{mx - 1}" y="{my - 1}" width="22" height="16" rx="2" fill="#e8f6ff"/><rect x="{mx + 1}" y="{my + 3}" width="18" height="10" fill="#4fb3f0"/><path d="M{mx + 3} {my + 6} h7 M{mx + 3} {my + 9} h11" stroke="#e8f6ff" stroke-width="1.3"/><circle cx="{mx + 17}" cy="{my + 1}" r=".9" fill="#ff8a6a"/></g>')
+        x += w + rr.choice([0, 2, 4])
+    return "".join(out), "".join(jan)
+_far, _ = _predios(0, 540, 1200, 50, 120, "", False, 3)
+_near, _jan = _predios(0, 560, 1200, 30, 92, "", True, 11)
+_cel_p, _cel_j = _predios(0, 520, 690, 14, 34, "", True, 21)
+def _antena(x, y, k):
+    return (f'<path d="M{x} {y} v-26" stroke="#2f2444" stroke-width="2.4"/><path d="M{x - 6} {y - 12} h12 M{x - 4} {y - 19} h8" stroke="#2f2444" stroke-width="1.6"/><circle class="pisca" cx="{x}" cy="{y - 27}" r="3" fill="#ff8a6a" style="--pd:{-k * .9:.1f}s"/>'
+            f'<g class="wifi" fill="none" stroke="#9fd8ff" stroke-width="2.2" stroke-linecap="round" style="--pd:{-k * .9:.1f}s"><path d="M{x - 6} {y - 33} q6 -6 12 0"/><path d="M{x - 11} {y - 38} q11 -10 22 0"/></g>')
+def _mastro(x, y, k):
+    return f'<path d="M{x} {y} v-24" stroke="#2f2444" stroke-width="2.4"/><circle class="pisca" cx="{x}" cy="{y - 25}" r="3" fill="#ff8a6a" style="--pd:{-k * .9:.1f}s"/>'
+def _cabo(x1, y1, x2, y2, k):
+    mx, my = (x1 + x2) / 2, max(y1, y2) + 26
+    d = f"M{x1} {y1} Q{mx} {my} {x2} {y2}"
+    return (f'<path d="{d}" fill="none" stroke="#2f2444" stroke-width="1.6"/>'
+            + "".join(f'<circle class="pacote" r="2.4" fill="#d6f2ff" style="offset-path:path(\'{d}\');--pd:{-k * 1.3 - j * 1.07:.2f}s"/>' for j in range(3)))
+SCENES["cidade"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="cd-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08a" stop-opacity="0"/><stop offset=".4" stop-color="#ffa982" stop-opacity=".4"/><stop offset=".7" stop-color="#f5b08e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd2a6" stop-opacity=".75"/></linearGradient>
+    <radialGradient id="cd-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8" stop-opacity="1"/><stop offset=".35" stop-color="#ffc48a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cd-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="cd-mask"><rect x="520" width="680" height="300" fill="url(#cd-fade)"/></mask>
+    <mask id="cd-mask-ceu"><rect x="480" width="720" height="300" fill="url(#cd-fade)"/></mask>
+  </defs>
+  <rect y="0" width="1200" height="300" fill="url(#cd-ceu)" mask="url(#cd-mask-ceu)"/>
+  <g class="perto">
+    <circle class="sun-glow cd-glow" cx="900" cy="196" r="230" fill="url(#cd-sol)"/>
+    <circle cx="900" cy="196" r="30" fill="#fff4d6"/>
+    
+    <g mask="url(#cd-mask)"><g fill="#7a5a86">{_far}</g><g fill="#33284a">{_near}</g><g class="janelas">{_jan}</g></g>
+    {_cabo(780, 205, 990, 209, 0)}<g mask="url(#cd-mask)"><rect x="520" y="286" width="680" height="4" fill="#6a5680"/><rect x="520" y="290" width="680" height="10" fill="#1e1630"/><path d="M520 295 H1200" stroke="#ffd89a" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="14 12"/></g>{_antena(780, 232, 0)}{_antena(990, 236, 1)}
+  </g>
+</svg>"""
+def _arvore(x, y, h, ang, prof, rr, out):
+    import math
+    x2 = x + h * math.cos(ang); y2 = y - h * math.sin(ang)
+    out.append(f'<path d="M{x:.1f} {y:.1f} L{x2:.1f} {y2:.1f}" stroke-width="{max(1, prof * 1.6):.1f}"/>')
+    if prof > 0:
+        for d in (-.42, .38) if prof > 2 else (-.5, .05, .5):
+            _arvore(x2, y2, h * rr.uniform(.62, .78), ang + d + rr.uniform(-.12, .12), prof - 1, rr, out)
+def _arv(x, y, h, seed, copa=True):
+    rr = _r.Random(seed); out = []
+    _arvore(x, y, h * .42, 1.57 + rr.uniform(-.05, .05), 5, rr, out)
+    tr = "".join(out)
+    if not copa: return tr, ""
+    import re as _re
+    pts = [(float(a_), float(b_)) for a_, b_ in _re.findall(r'L([\d.]+) ([\d.]+)"', tr)]
+    pts = [p_ for p_ in pts if p_[1] < y - h * .45]
+    fol = "".join(f'<ellipse cx="{px + rr.uniform(-9, 9):.0f}" cy="{py + rr.uniform(-7, 7):.0f}" rx="{rr.uniform(3.5, 6):.1f}" ry="{rr.uniform(2, 3.4):.1f}" transform="rotate({rr.uniform(-50, 50):.0f} {px:.0f} {py:.0f})" fill="{rr.choice(["#e0782e", "#c9531f", "#e9a23b", "#f2c14e", "#d8662a"])}"/>' for px, py in pts for _ in range(3))
+    return tr, fol
+def _par(x, y, h, seed, cor):
+    tr, fol = _arv(x, y, h, seed)
+    return f'<g stroke="{cor}" stroke-linecap="round" fill="none">{tr}</g><g class="copa" style="--cd:{-seed * .8:.1f}s">{fol}</g>'
+def _folha(x, y, L, ang, cor):
+    """Folha de outono: lâmina pontuda, pecíolo e nervura central escura."""
+    import math
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def P(u, v): return f"{x + u * c - v * s_:.1f} {y + u * s_ + v * c:.1f}"
+    w = L * .3
+    return (f'<path d="M{P(-L / 2, 0)} Q{P(-L * .1, -w)} {P(L / 2, 0)} Q{P(-L * .1, w)} {P(-L / 2, 0)}Z" fill="{cor}"/>'
+            f'<path d="M{P(-L / 2 - L * .18, 0)} L{P(L * .42, 0)}" stroke="#6a2a10" stroke-opacity=".7" stroke-width="{max(.8, L * .07):.1f}"/>')
+def _barras(x0, y, alturas, seed, lw=22, gap=10, eixo=True):
+    """Histograma de folhas: folhas soltas e inclinadas empilhadas em colunas, com eixos e marcas como um gráfico."""
+    rr = _r.Random(seed); out = []
+    cores = ["#e0782e", "#c9531f", "#e9a23b", "#b8441a", "#f2c14e", "#9a3a14"]
+    L = lw * .62; passo = L * .42
+    for k, hh in enumerate(alturas):
+        cx = x0 + k * (lw + gap)
+        for j in range(max(1, int(hh / passo))):
+            for i in (0, 1, 2):
+                lx = cx + lw * (.24 + .26 * i) + rr.uniform(-1, 1); ly = y - L * .3 - j * passo + rr.uniform(-1, 1)
+                out.append(_folha(lx, ly, L * rr.uniform(.75, 1.05), rr.uniform(-18, 18) + rr.choice((0, 180)), rr.choice(cores)))
+        topo = y - L * .3 - (max(1, int(hh / passo)) - 1) * passo - L * .22
+        out.append(_folha(cx + lw * .5 + rr.uniform(-2, 2), topo - 1, L * .9, rr.uniform(-10, 10), rr.choice(cores)))
+    fim = x0 + len(alturas) * (lw + gap) - gap + 2
+    if eixo:
+        top = y - max(alturas) - 2
+        ticks = "".join(f'<path d="M{x0 - 10} {y - t} h-4"/>' for t in sorted(set(alturas)))
+        ax = ""
+    else:
+        ax = ""
+    if eixo:
+        ax += f'<g stroke="#f6d39a" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M{x0 - 10} {top} V{y} H{fim}"/>{ticks}</g>'
+    return ax + "".join(out)
+SCENES["outono"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="ou-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd59a" stop-opacity=".8"/><stop offset="1" stop-color="#f3a35b" stop-opacity="0"/></radialGradient></defs>
+  <circle class="sun-glow ou-glow" cx="728" cy="214" r="170" fill="url(#ou-sol)"/>
+  <circle class="perto" cx="728" cy="214" r="17" fill="#ffe2b0" opacity=".95"/>
+  <path class="perto" d="M0 300 L0 236 C200 222 420 244 640 230 S1000 214 1200 228 L1200 300Z" fill="#8a5224"/>
+  <g class="perto">{_par(640, 268, 78, 2, "#3a1e0c")}{_par(960, 266, 66, 4, "#3a1e0c")}{_par(560, 268, 50, 7, "#3a1e0c")}</g>
+  <path class="perto" d="M0 300 L0 262 C240 254 460 270 720 260 S1020 252 1200 260 L1200 300Z" fill="#5a3016"/>
+  <path d="M0 300 L0 284 C260 280 520 290 780 284 S1060 280 1200 286 L1200 300Z" fill="#3a1e0c"/>
+  <g class="perto"><g class="barras-folhas">{_barras(780, 290, (22, 46, 76, 60, 34), 9)}</g></g>
+</svg>"""
+def _folha_bananeira(x, y, comp, ang, cor, nerv):
+    """Folha longa de bananeira, com nervura central e rasgos laterais."""
+    import math
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def pt(u, v): return f"{x + u * c - v * s_:.1f} {y - (u * s_ + v * c):.1f}"
+    w = comp * .2
+    d = f"M{pt(0, 0)} C{pt(comp * .3, w)} {pt(comp * .75, w * 1.05)} {pt(comp, 0)} C{pt(comp * .75, -w * 1.05)} {pt(comp * .3, -w)} {pt(0, 0)}Z"
+    rasgos = "".join(f'<path d="M{pt(comp * t, 0)} L{pt(comp * (t + .07), w * k * .95)}"/>' for t, k in ((.3, 1), (.48, -1), (.62, 1), (.74, -1)))
+    return f'<path d="{d}" fill="{cor}"/><g stroke="{nerv}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M{pt(0, 0)} L{pt(comp * .96, 0)}"/>{rasgos}</g>'
+def _estufa(x0, x1, y, h, sw=2.4, baias=2):
+    """Estufa de vidro: baias em arco alto, montantes verticais, vidro com reflexo e gotas de condensação."""
+    w = (x1 - x0) / baias; rr = _r.Random(int(x0)); ombro = y - h * .55
+    vidro = "".join(f'<path d="M{x0 + k * w:.0f} {ombro:.0f} Q{x0 + k * w + w / 2:.0f} {y - h * 1.18:.0f} {x0 + (k + 1) * w:.0f} {ombro:.0f} V{y} H{x0 + k * w:.0f}Z"/>' for k in range(baias))
+    arcos = "".join(f'<path d="M{x0 + k * w:.0f} {y} V{ombro:.0f} Q{x0 + k * w + w / 2:.0f} {y - h * 1.18:.0f} {x0 + (k + 1) * w:.0f} {ombro:.0f} V{y}"/>' for k in range(baias))
+    mont = "".join(f'<path d="M{x0 + k * w + w * f:.0f} {y} V{ombro - (h * .4) * (1 - (2 * f - 1) ** 2):.0f}"/>' for k in range(baias) for f in (.25, .5, .75))
+    trav = f'<path d="M{x0} {y - h * .28:.0f} H{x1}"/>'
+    refl = ""
+    gotas = "".join(f'<circle cx="{rr.uniform(x0 + 6, x1 - 6):.0f}" cy="{rr.uniform(ombro, y - 8):.0f}" r="{rr.uniform(.8, 1.6):.1f}"/>' for _ in range(int((x1 - x0) / 10)))
+    return (f'<g class="estufa"><g fill="#d8fff0" fill-opacity=".14">{vidro}</g>'
+            f'<g fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-linecap="round">{refl}</g>'
+            f'<g fill="#e8fff6" fill-opacity=".35">{gotas}</g>'
+            f'<g fill="none" stroke="#d8f5e4" stroke-opacity=".55" stroke-width="{sw}" stroke-linejoin="round">{arcos}{trav}</g>'
+            f'<g fill="none" stroke="#d8f5e4" stroke-opacity=".3" stroke-width="{sw * .6:.1f}">{mont}</g></g>')
+def _monstera(x, y, comp, ang, cor, fundo, haste="#2f7a50", seed=1, haste_f=.55, jovem=False):
+    """Folha de costela-de-adão: coração com dois lobos na base, fendas fundas do contorno até perto da nervura, e furos."""
+    import math
+    rr = _r.Random(seed)
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    hx, hy = x, y
+    bx, by = x + comp * haste_f * c, y - comp * haste_f * s_
+    def pt(u, v): return (bx + u * c - v * s_, by - (u * s_ + v * c))
+    P = lambda u, v: "%.1f %.1f" % pt(u, v)
+    L = comp; W = comp * .52
+    contorno = (f"M{P(0, 0)} C{P(-L * .18, W * .5)} {P(L * .05, W * 1.05)} {P(L * .45, W * .98)} "
+                f"C{P(L * .8, W * .9)} {P(L * 1.02, W * .35)} {P(L, 0)} "
+                f"C{P(L * 1.02, -W * .35)} {P(L * .8, -W * .9)} {P(L * .45, -W * .98)} "
+                f"C{P(L * .05, -W * 1.05)} {P(-L * .18, -W * .5)} {P(0, 0)}Z")
+    fendas = []
+    for t in (() if jovem else (.22, .42, .62, .8)):
+        for k in (1, -1):
+            ew = W * (1 - ((t - .45) / .62) ** 2) * .98
+            fendas.append(f'<path d="M{P(L * t, ew * k * 1.08)} L{P(L * (t + .02), ew * k * .32)} L{P(L * (t + .08), ew * k * 1.08)}Z"/>')
+    furos = "".join(f'<ellipse cx="{pt(L * t, W * .2 * k)[0]:.1f}" cy="{pt(L * t, W * .2 * k)[1]:.1f}" rx="{L * .045:.1f}" ry="{L * .028:.1f}" transform="rotate({-ang:.0f} {pt(L * t, W * .2 * k)[0]:.1f} {pt(L * t, W * .2 * k)[1]:.1f})"/>' for t, k in (() if jovem else ((.3, 1), (.62, -1))))
+    return (f'<path d="M{hx:.1f} {hy:.1f} Q{(hx + bx) / 2 + 6:.1f} {(hy + by) / 2:.1f} {bx:.1f} {by:.1f}" stroke="{haste}" stroke-width="2.6" fill="none"/>'
+            f'<path d="{contorno}" fill="{cor}"/><g fill="{fundo}">{"".join(fendas)}{furos}</g>'
+            f'<path d="M{P(0, 0)} Q{P(L * .5, W * .06)} {P(L * .95, 0)}" stroke="#1f6a44" stroke-width="1.4" fill="none"/>')
+def _heliconia(x, y, alt, seed=1):
+    """Helicônia (bico-de-papagaio): haste e brácteas vermelhas com ponta amarela, em zigue-zague."""
+    rr = _r.Random(seed); out = [f'<path d="M{x} {y} Q{x + 4} {y - alt * .6:.0f} {x + 2} {y - alt}" stroke="#2f7a50" stroke-width="2.4" fill="none"/>']
+    for k in range(5):
+        yy = y - alt * .45 - k * alt * .12; lado = 1 if k % 2 else -1; xx = x + 2 + lado * 2
+        out.append(f'<path d="M{xx} {yy:.0f} q{lado * 14} -2 {lado * 18} -12 q{-lado * 8} 6 {-lado * 18} 4Z" fill="#e8453c"/><path d="M{xx + lado * 15} {yy - 9:.0f} l{lado * 3} -3" stroke="#ffd25a" stroke-width="2.4" stroke-linecap="round"/>')
+    return "".join(out)
+def _hibisco(x, y, r, cor="#e8453c"):
+    """Flor de hibisco: cinco pétalas largas e o estame amarelo saindo do centro."""
+    pet = "".join(f'<ellipse cx="{x}" cy="{y - r * .55:.1f}" rx="{r * .48:.1f}" ry="{r * .62:.1f}" transform="rotate({k * 72} {x} {y})"/>' for k in range(5))
+    return f'<g fill="{cor}">{pet}</g><circle cx="{x}" cy="{y}" r="{r * .22:.1f}" fill="#7a1a1a"/><path d="M{x} {y} l{r * .5:.1f} {-r * .7:.1f}" stroke="#ffd25a" stroke-width="{max(1, r * .12):.1f}" stroke-linecap="round"/>'
+def _etiqueta(x, y, txt, esc=1):
+    """Plaquinha de canteiro na estaca, com a etapa do produto escrita."""
+    w = (8 + len(txt) * 5.6) * esc; h = 13 * esc
+    return (f'<path d="M{x} {y} V{y - 22 * esc:.0f}" stroke="#c9a77a" stroke-width="{1.8 * esc:.1f}"/>'
+            f'<rect x="{x - w / 2:.1f}" y="{y - 22 * esc - h:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{2 * esc:.1f}" fill="#f6f1e2"/>'
+            f'<text x="{x}" y="{y - 22 * esc - h * .28:.1f}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="{8.5 * esc:.1f}" font-weight="700" letter-spacing=".6" fill="#14504a">{txt}</text>')
+def _cipo(x, y0, y1, seed):
+    """Cipó pendurado com folhas em coração, entrando pelo alto do cartão."""
+    rr = _r.Random(seed); out = [f'<path d="M{x} {y0} C{x - 8} {(y0 + y1) / 3:.0f} {x + 8} {(y0 + y1) * 2 / 3:.0f} {x} {y1}" stroke="#2f7a50" stroke-width="1.8" fill="none"/>']
+    for k in range(int((y1 - y0) / 14)):
+        yy = y0 + 10 + k * 14; lado = 1 if k % 2 else -1
+        out.append(f'<path d="M{x} {yy} q{lado * 8} -8 {lado * 14} 0 q{-lado * 6} 8 {-lado * 14} 0Z" fill="{rr.choice(["#3f9a62", "#5bbf7e", "#2f7a50"])}"/>')
+    return "".join(out)
+def _planta(x, y, n, alt, cor, nerv, seed):
+    """Planta em etapas (muda, broto, touceira): n folhas de bananeira abrindo em leque."""
+    rr = _r.Random(seed); angs = [90] if n == 1 else [60 + 60 * k / (n - 1) for k in range(n)]
+    return "".join(_folha_bananeira(x + rr.uniform(-3, 3), y, alt * rr.uniform(.85, 1.05), a_ + rr.uniform(-6, 6), cor, nerv) for a_ in angs)
+SCENES["jardim"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="jd-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".42"/><stop offset=".5" stop-color="#d8f0a0" stop-opacity=".14"/><stop offset="1" stop-color="#e6ffb8" stop-opacity="0"/></radialGradient></defs>
+  <circle class="sun-glow jd-glow" cx="860" cy="120" r="280" fill="url(#jd-luz)"/>
+  <g class="perto">
+    {_estufa(600, 1010, 280, 124)}
+    <path d="M604 270 H1006 V300 H604Z" fill="#4a2e1c"/><path d="M604 270 H1006" stroke="#6b4428" stroke-width="2"/>
+    <g fill="#2e1c10">{"".join(f'<circle cx="{620 + k * 23}" cy="{275 + (k % 3)}" r="1.4"/>' for k in range(17))}</g>
+    <g class="folhas-fundo">{_planta(668, 271, 2, 22, "#a6ecbc", "#4fb377", 1)}{_etiqueta(640, 272, "MVP")}</g>
+    <g class="folhas-fundo">{_monstera(792, 271, 26, 130, "#5fc488", "#14504a", seed=7, haste_f=.6, jovem=True)}{_monstera(800, 271, 30, 92, "#6ccf94", "#14504a", seed=8, haste_f=.7, jovem=True)}{_monstera(808, 271, 24, 52, "#5fc488", "#14504a", seed=9, haste_f=.6, jovem=True)}{_etiqueta(752, 272, "BETA")}</g>
+    <g class="folhas-perto"><path d="M960 271 Q966 240 978 216" stroke="#2f7a50" stroke-width="2.4" fill="none"/><path d="M966 246 q10 -6 14 2 q-8 4 -14 -2Z M970 232 q-10 -4 -13 3 q8 3 13 -3Z" fill="#3aa86a"/><path d="M974 222 l4 -6 l4 6Z" fill="#2f7a50"/>{_hibisco(978, 210, 8)}{_monstera(930, 271, 40, 140, "#3aa86a", "#14504a", seed=4, haste_f=.25)}{_monstera(940, 271, 52, 96, "#46b878", "#14504a", seed=5, haste_f=.3)}{_monstera(952, 271, 36, 48, "#58c286", "#14504a", seed=6, haste_f=.25)}{_etiqueta(872, 272, "1.0")}</g>
+  </g>
+</svg>"""
+RESUMO.update({
+    "07": ("Usar o computador e a internet com segurança, organizar arquivos e contas, usar IA no trabalho com bons pedidos e conferência, e automatizar tarefas repetidas sem programar.",
+           "Using the computer and the internet safely, organising files and accounts, using AI at work with good prompts and checking, and automating repeated tasks without coding.",
+           "A trabalhar com mais autonomia e menos tarefa manual, sabendo quando confiar na máquina.",
+           "Working more independently and with less manual work, knowing when to trust the machine."),
+    "08": ("Montar planilhas que não quebram, escolher a visualização que conta a história certa sem enganar, e modelar dados e indicadores em painéis de BI.",
+           "Building spreadsheets that don't break, choosing the chart that tells the right story without misleading, and modelling data and indicators in BI dashboards.",
+           "A transformar números soltos em respostas que outras pessoas entendem e usam.",
+           "Turning loose numbers into answers other people understand and use."),
+    "09": ("Pesquisar pessoas e desenhar interfaces, testar protótipos, priorizar o que construir com métricas de produto, e planejar e acompanhar projetos com prazos e riscos.",
+           "Researching people and designing interfaces, testing prototypes, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
+           "A levar uma ideia do rascunho à entrega, com usuário no centro e projeto sob controle.",
+           "Taking an idea from sketch to delivery, with the user at the centre and the project under control."),
+    "10": ("Orçamento, juros, crédito e investimento; demonstrações financeiras, fluxo de caixa e valuation; e o que uma blockchain garante e o que não garante.",
+           "Budgeting, interest, credit and investing; financial statements, cash flow and valuation; and what a blockchain guarantees and what it doesn't.",
+           "A decidir com números, da sua vida financeira ao valor de uma empresa, sem cair em promessa fácil.",
+           "Deciding with numbers, from your own finances to what a company is worth, without falling for easy promises."),
+})
+TNO = {}
+THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("savana", "Savana dourada", "Golden savanna"), "04": ("oceano", "Oceano", "Ocean"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "06": ("campo", "Campo ao entardecer", "Meadow at dusk"), "07": ("cidade", "Cidade amanhecendo", "City at dawn"), "08": ("outono", "Bosque de outono", "Autumn woods"), "09": ("jardim", "Estufa tropical", "Tropical greenhouse"), "10": ("grafico", "Livro-caixa", "Ledger")}
+
+POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE + STUDIO_GRADE}
+def _cena_cel_cidade():
+    rr = _r.Random(21); out = []; tops = []
+    xs = [(14, 40, 44), (54, 30, 30), (84, 46, 64), (130, 34, 40), (164, 52, 72), (216, 36, 46), (252, 42, 58), (294, 52, 38)]
+    for x, w, h in xs:
+        tops.append(f'<rect x="{x}" y="{96 - h}" width="{w}" height="{h}" fill="#33284a"/>')
+        for yy in range(96 - h + 6, 92, 9):
+            for xx in range(x + 5, x + w - 5, 9):
+                if rr.random() < .45: out.append(f'<rect class="{"tela" if rr.random() < .4 else "luz"}" x="{xx}" y="{yy}" width="4" height="4"/>')
+    cab = _cabo(110, 32, 190, 24, 0) + _cabo(190, 24, 280, 38, 1)
+    ant = (f'<path d="M110 32 v-12 M190 24 v-14 M280 38 v-12" stroke="#2f2444" stroke-width="2"/>'
+           f'<circle class="pisca" cx="190" cy="9" r="2.2" fill="#ff8a6a"/><g class="wifi" fill="none" stroke="#9fd8ff" stroke-width="1.6" stroke-linecap="round"><path d="M185 4 q5 -5 10 0"/></g>')
+    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="cc-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08a" stop-opacity=".15"/><stop offset="1" stop-color="#ffd2a0" stop-opacity=".9"/></linearGradient><radialGradient id="cc-sol"><stop offset="0" stop-color="#ffd08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffc48a" stop-opacity="0"/></radialGradient></defs>'
+            '<rect width="360" height="96" fill="url(#cc-ceu)"/><circle cx="236" cy="50" r="46" fill="url(#cc-sol)"/><circle cx="236" cy="50" r="17" fill="#ffe7b0"/>'
+            f'{"".join(tops)}<g class="janelas">{"".join(out)}</g>{cab}{ant}</svg>')
+def _cena_cel_outono():
+    folhas = "".join(f'<path d="M{x} {y} q4 -4 8 0 q-4 4 -8 0Z" fill="{c}" transform="rotate({a} {x} {y})"/>' for x, y, c, a in ((150, 20, "#e0782e", 20), (300, 30, "#e9a23b", -30), (120, 50, "#c9531f", 40)))
+    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">'
+            ''
+            '<path d="M0 96 V80 C80 74 200 84 360 76 V96Z" fill="#5a3016"/>'
+            f'{_par(112, 88, 56, 2, "#3a1e0c")}<g>{_barras(196, 88, (16, 36, 56, 28), 9, 20, 8)}</g>{folhas}'
+            '<path d="M0 96 V88 C120 86 240 90 360 87 V96Z" fill="#3a1e0c"/></svg>')
+def _cena_cel_jardim():
+    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">'
+            
+            f'{_estufa(28, 332, 82, 58, 1.8, 2)}'
+            '<path d="M24 80 H336 V96 H24Z" fill="#4a2e1c"/><path d="M24 80 H336" stroke="#6b4428" stroke-width="1.6"/>'
+            f'{_planta(96, 81, 2, 14, "#a6ecbc", "#4fb377", 1)}{_etiqueta(66, 82, "MVP", .9)}{_monstera(180, 81, 18, 126, "#5fc488", "#14504a", seed=7, haste_f=.6, jovem=True)}{_monstera(186, 81, 21, 90, "#6ccf94", "#14504a", seed=8, haste_f=.7, jovem=True)}{_monstera(192, 81, 17, 54, "#5fc488", "#14504a", seed=9, haste_f=.6, jovem=True)}{_etiqueta(150, 82, "BETA", .9)}'
+            f'{_monstera(276, 81, 30, 122, "#46b878", "#14504a", seed=4)}{_monstera(290, 81, 33, 66, "#3aa86a", "#14504a", seed=5)}<path d="M300 81 Q306 64 318 52" stroke="#2f7a50" stroke-width="2" fill="none"/><path d="M306 66 q8 -5 11 2 q-6 3 -11 -2Z" fill="#3aa86a"/>{_hibisco(319, 47, 9)}{_etiqueta(236, 82, "1.0", .9)}'
+            '</svg>')
+def _cena_cel_grafico():
+    f = 'font-family="Inter, system-ui, sans-serif"'
+    linhas = "".join(f'<path d="M22 {y} H292"/>' for y in range(32, 122, 11))
+    lanc = ""
+    for k, (tp, val) in enumerate(LIVRO):
+        y = 42 + k * 11
+        lanc += f'<path d="M{64 + (k * 13) % 14} {y - 4} h{36 + (k * 17) % 30} m6 0 h{20 + (k * 11) % 24}" stroke="#7d8aa3" stroke-width="2" stroke-linecap="round"/>'
+        lanc += f'<text x="{240 if tp == "d" else 288}" y="{y}" text-anchor="end" {f} font-size="8" font-weight="600" fill="{"#c23a2c" if tp == "d" else "#1f8a52"}">{val}</text>'
+    return ('<svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="cg-luz"><stop offset="0" stop-color="#ffd99a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="cg-mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a30"/><stop offset="1" stop-color="#2e2016"/></linearGradient></defs>'
+            '<path d="M0 140 L0 70 H360 V140Z" fill="url(#cg-mesa)"/><path d="M0 70 H360" stroke="#8a6440" stroke-width="1.6"/><ellipse cx="170" cy="80" rx="200" ry="70" fill="url(#cg-luz)"/>'
+            '<g transform="rotate(-1 160 66)"><rect x="28" y="10" width="270" height="118" rx="4" fill="#0b0a08" opacity=".45"/><rect x="22" y="6" width="272" height="118" rx="4" fill="#e9dfc4"/>'
+            f'<g fill="none" stroke="#9cb4d6" stroke-width=".8">{linhas}</g><path d="M56 8 V120" stroke="#d6483a" stroke-width="1.4"/><path d="M196 20 V120 M246 20 V120" stroke="#9cb4d6" stroke-width="1"/>'
+            f'<g {f} font-size="7.5" font-weight="600" letter-spacing=".8" fill="#3a4a66"><text x="64" y="26">HISTÓRICO</text><text x="200" y="26">DÉBITO</text><text x="250" y="26">CRÉDITO</text><text x="190" y="100" text-anchor="end">TOTAL</text><text x="190" y="118" text-anchor="end">SALDO</text></g>'
+            f'{lanc}'
+            f'<g {f} font-size="9.5" font-weight="700"><text x="240" y="100" text-anchor="end" fill="#c23a2c">3.480</text><text x="290" y="100" text-anchor="end" fill="#1f8a52">4.730</text></g>'
+            '<path d="M200 90 h42 M250 90 h42" stroke="#3a4a66" stroke-width=".8"/><path d="M200 103 h42 M250 103 h42" stroke="#3a4a66" stroke-width="1.2"/><path d="M200 106 h42 M250 106 h42" stroke="#3a4a66" stroke-width=".8"/>'
+            f'<ellipse cx="268" cy="115" rx="23" ry="7.5" fill="none" stroke="#d6483a" stroke-width="1.6" transform="rotate(-4 268 115)"/><text x="268" y="119" text-anchor="middle" {f} font-size="9.5" font-weight="700" fill="#1f8a52">1.250</text></g>'
+            f'<ellipse cx="318" cy="124" rx="18" ry="3.5" fill="#120c08" opacity=".45"/>{_moedas(316, 122, 5, 12, 4)}</svg>')
+CENA_CEL = {"cidade": _cena_cel_cidade(), "outono": _cena_cel_outono(), "jardim": _cena_cel_jardim(), "grafico": _cena_cel_grafico()}
+
+def _motivo(th):
+    """Pequeno motivo do cenário da trilha, para o cabeçalho do grupo na coleção."""
+    m = {
+        "ceu": '<g fill="#fff"><circle cx="20" cy="12" r="1.6"/><circle cx="48" cy="26" r="1.2"/><circle cx="80" cy="10" r="1.8"/><circle cx="104" cy="30" r="1.2"/><circle cx="126" cy="16" r="1.5"/></g><path d="M20 12 L48 26 L80 10" stroke="#fff" stroke-opacity=".4" fill="none"/>',
+        "floresta": '<g fill="#2f5a3a">' + "".join(f'<path d="M{x} 44 l10 -{h} l10 {h}Z"/>' for x, h in ((10, 26), (34, 34), (60, 22), (84, 30), (110, 24))) + '</g>',
+        "savana": '<path d="M30 44 V26 M30 26 q-24 -4 -26 -8 h52 q-2 4 -26 8" stroke="#4e3714" stroke-width="3" fill="#6b4c1e"/><circle cx="112" cy="16" r="9" fill="#f2c14e"/>',
+        "oceano": '<g fill="none" stroke="#7fd0e6" stroke-width="2" stroke-linecap="round"><path d="M4 22 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0"/><path d="M4 34 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0" stroke-opacity=".5"/></g>',
+        "circuito": '<g fill="#d8ff8a">' + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" opacity="{o}"/>' for x, y, o in ((16, 20, .9), (40, 34, .6), (66, 14, .8), (92, 30, .5), (118, 18, .9))) + '</g>',
+        "campo": '<g stroke="#c98a7a" stroke-width="2" stroke-linecap="round">' + "".join(f'<path d="M{x} 44 q2 -10 {(-1) ** x * 4} -{14 + x % 9}"/>' for x in range(8, 136, 9)) + '</g>',
+        "cidade": '<circle cx="94" cy="30" r="10" fill="#ffd9a0"/><g fill="#33284a">' + "".join(f'<rect x="{x}" y="{44 - h}" width="{w}" height="{h}"/>' for x, w, h in ((8, 18, 18), (28, 14, 28), (44, 20, 22), (66, 16, 34), (84, 22, 20), (108, 18, 28))) + '</g><g fill="#9fd8ff"><rect x="70" y="16" width="3" height="3"/><rect x="48" y="28" width="3" height="3"/><rect x="112" y="22" width="3" height="3"/></g><path d="M74 10 v-6" stroke="#33284a" stroke-width="2"/>',
+        "outono": '<g fill="#3a1e0c"><path d="M18 44 V30" stroke="#3a1e0c" stroke-width="3"/></g><g fill="#e0782e"><circle cx="12" cy="24" r="8"/><circle cx="24" cy="22" r="9"/><circle cx="18" cy="14" r="8" fill="#e9a23b"/></g>' + "".join(f'<path d="M{42 + k * 22} 44 V{44 - h + 4} q8 -8 16 0 V44Z" fill="{c}"/>' for k, (h, c) in enumerate(((12, "#c9531f"), (24, "#e0782e"), (34, "#e9a23b"), (18, "#d8662a")))) + '<path d="M36 8 V45 H132" stroke="#f6d39a" stroke-width="1.6" fill="none"/>',
+        "jardim": '<path d="M14 40 V24 Q70 -2 126 24 V40" fill="#d8fff0" fill-opacity=".1" stroke="#d8f5e4" stroke-opacity=".7" stroke-width="1.6"/><path d="M14 24 H126 M42 40 V12 M70 40 V8 M98 40 V12" stroke="#d8f5e4" stroke-opacity=".35"/><rect x="8" y="38" width="124" height="8" fill="#4a2e1c"/>' + _planta(40, 39, 2, 12, "#a6ecbc", "#4fb377", 1) + _planta(70, 39, 3, 18, "#5fc488", "#2f7a50", 2) + _planta(102, 39, 4, 26, "#3aa86a", "#246240", 3) + _hibisco(112, 18, 4),
+        "grafico": f'<rect x="6" y="4" width="128" height="40" rx="3" fill="#f3ead2"/><path d="M22 4 V44" stroke="#d6483a" stroke-width="1.4"/><g stroke="#9cb4d6"><path d="M6 16 H134 M6 26 H134 M6 36 H134"/></g><path d="M30 21 h40" stroke="#7d8aa3" stroke-width="2"/><path d="M96 21 h16" stroke="#c23a2c" stroke-width="2"/><path d="M30 31 h30" stroke="#7d8aa3" stroke-width="2"/><path d="M112 31 h16" stroke="#1f8a52" stroke-width="2"/><ellipse cx="116" cy="40" rx="14" ry="4" fill="none" stroke="#d6483a" stroke-width="1.4"/>{_moedas(12, 44, 2, 7, 2.6)}',
+    }[th]
+    return f'<svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true">{m}</svg>'
+
 def grupo_core(t):
     gs = [POR_SLUG[sl[0]] for sl in t[5]]
     nl = sum(1 for g in gs if g[12])
-    st = (f"{nl} de {len(gs)} no ar", f"{nl} of {len(gs)} live") if len(gs) > 1 else (("No ar", "Live") if nl else ("Ementa no ar", "Syllabus live"))
-    cards = chr(10).join(poster(NUM[g[0]], g, True, wide=(len(gs) % 2 == 1 and g is gs[-1])) for g in gs)
-    return f'''        <div class="grupo" id="grupo-{t[0]}">
-          <div class="grupo-h"><span class="grupo-n">{t[0]}</span><div>{T(t[1], t[2], "h3")}{T(st[0], st[1], "p")}</div></div>
-          <div class="posters-big">
+    n = len(gs); jp, je = (f"{n} jogos", f"{n} games") if n > 1 else ("1 jogo", "1 game")
+    st = (f"{jp} · {nl} no ar", f"{je} · {nl} live") if nl else (f"{jp} · ementas no ar", f"{je} · syllabi online")
+    studio = t in TRACKS_STUDIO
+    cards = chr(10).join(poster(NUM[g[0]], g, True, wide=(not studio and len(gs) % 2 == 1 and g is gs[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio" if studio else None) for g in gs)
+    return f'''        <div class="grupo grupo-{THEME[t[0]][0]}" id="grupo-{t[0]}" style="--tc:{TAG[THEME[t[0]][0]]}">
+          <div class="grupo-h"><span class="grupo-n">{t[0]}</span><div>{T(t[1], t[2], "h3")}{T(st[0], st[1], "p")}</div>{_motivo(THEME[t[0]][0])}</div>
+          <div class="posters-big{' tres' if studio else ''}">
 {cards}
           </div>
         </div>'''
@@ -591,10 +918,13 @@ def track(t):
     bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
     motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
     flies = "".join(f'<b style="--x:{(k * 23 + 5) % 100}%;--y:{(k * 41) % 70 + 12}%;--t:{5 + (k * 3) % 5}s;--dl:{-(k * 1.1):.1f}s"></b>' for k in range(16)) if th == "circuito" else ""
+    leaves = "".join(f'<i style="--x:{(56, 60, 77, 80, 86, 90)[k % 6]}%;--t:{9 + (k * 5) % 6}s;--dl:{-(k * 1.6):.1f}s;--c:{("#e0782e", "#e9a23b", "#c9531f")[k % 3]}"></i>' for k in range(8)) if th == "outono" else ""
+    borb = ""
     return f'''      <li class="track theme-{th}" id="trilha-{num}">
-        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}</div></div>
+        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}{leaves}{borb}</div></div>
         <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}</p></div></div>
         <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
+        {f'<div class="cena-cel" aria-hidden="true">{CENA_CEL[th]}</div>' if th in CENA_CEL else ""}
         {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
 
@@ -621,11 +951,10 @@ DOCS = [
 ]
 
 # capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 40 jogos)
-TAG = {"savana": "#f0c27a", "grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
-_ICON = {"01": "octopus-alg", "02": "coral-py", "03": "weaver-hub", "04": "sepia-lab", "05": "axolotl-dl", "06": "raven-sh"}
+TAG = {"cidade": "#ffc2a8", "outono": "#f3b26b", "jardim": "#a8e6c4", "savana": "#f0c27a", "grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
+_ICON = {"01": "octopus-alg", "02": "coral-py", "03": "weaver-hub", "04": "sepia-lab", "05": "axolotl-dl", "06": "raven-sh", "07": "capybara-digital", "08": "squirrel-sheet", "09": "morpho-ux", "10": "penguin-money"}
 icons_strip = "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS) + \
-    "".join(f'<a class="atalho atalho-tematica" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><span class="atalho-n">{TNO[t[0]]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TEMATICAS) + \
-    f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+12</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
+    "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS_STUDIO)
 
 import json as _json
 _BASE = "https://yucavalcante.com"
@@ -719,7 +1048,7 @@ page = f'''<!doctype html>
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("40 jogos gratuitos e open source para aprender tecnologia jogando: 28 em seis trilhas e 12 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "40 free, open source games to learn tech by playing: 28 across six tracks and 12 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("40 jogos gratuitos e open source para aprender tecnologia jogando, em dez trilhas: 28 cursos profissionais e 12 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "40 free, open source games to learn tech by playing, in ten tracks: 28 professional courses and 12 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
@@ -761,17 +1090,16 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 28 jogos principais estão em seis trilhas. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 28 core games sit in six tracks. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      {T("Os 40 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 40 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
       <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
       </ol>
-      {T("Trilhas temáticas", "Theme tracks", "h3", "sub-h tematicas-h")}
-      {T("Caminhos que cruzam as trilhas oficiais, sem tirar nenhum jogo do lugar. Cada jogo continua com o número e a trilha dele.", "Paths that cross the official tracks without moving any game. Each game keeps its own number and track.", "p", "note")}
+      {T("Trilhas Studio", "Studio tracks", "h3", "sub-h tematicas-h")}
+      {T("Experiências mais curtas e sem pré-requisitos, para o dia a dia e o trabalho. Dá para jogar antes, durante ou depois dos cursos.", "Shorter experiences with no prerequisites, for everyday life and work. Play them before, during or after the courses.", "p", "note")}
       <ol class="tracks tematicas">
-{chr(10).join(track(t) for t in TEMATICAS)}
+{chr(10).join(track(t) for t in TRACKS_STUDIO)}
       </ol>
-      <p class="extra tracks-studio">{T("Studio Experiences, fora das trilhas e sem pré-requisitos:", "Studio Experiences, outside the tracks and with no prerequisites:", "span")}{"".join(f'<a class="chip{" live" if G[sl][12] else " por-vir"}" href="#{"studio" if G[sl][12] else sl}" style="--c:{G[sl][3]}"><img src="{icone(sl)}" alt="" width="18" height="18">{G[sl][1]}</a>' for sl in STUDIO_ALL if sl in G)}</p>
     </div>
   </section>
 
@@ -780,10 +1108,10 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="40 jogos, dois jeitos de aprender." data-en="40 games, two ways to learn.">40 jogos, dois jeitos de aprender.</h2>
-      {T(f"São 28 cursos profissionais de tecnologia, organizados nas seis trilhas, e 12 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are 28 professional tech courses, organised in the six tracks, and 12 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
+      {T(f"São 28 cursos profissionais de tecnologia, em seis trilhas, e 12 experiências Studio, mais curtas e sem pré-requisitos, em quatro trilhas. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are 28 professional tech courses, in six tracks, and 12 Studio experiences, shorter and with no prerequisites, in four tracks. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
       <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
         <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">28</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
-        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">12</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos" data-en="Design, product, finance, spreadsheets and everyday AI, no prerequisites">Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">12</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio" data-en="Digital work, analysis, product and finance, in the four Studio tracks">Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio</small></span></button>
       </div>
       <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
         <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
@@ -792,12 +1120,10 @@ page = f'''<!doctype html>
       </div>
       <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
         <div class="grupo-h">
-          <span class="grupo-n">+12</span>
-          <div>{T("Studio Experiences", "Studio Experiences", "h3")}{T(f"Fora das trilhas e sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 12 no ar.", f"Outside the tracks and with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 12 live.", "p")}</div>
+          <div>{T("Experiências Studio", "Studio Experiences", "h3")}{T(f"Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 12 no ar.", f"Four tracks of their own, with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 12 live.", "p")}</div>
         </div>
-        <div class="posters-big">
-{chr(10).join(poster(0, g, True, wide=(len(STUDIO_GRADE) % 2 == 1 and g is STUDIO_GRADE[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio") for g in STUDIO_GRADE)}
-        </div>
+        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track">{"".join(f'<a href="#grupo-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><b>{t[0]}</b>{T(t[1], t[2], "span")}</a>' for t in TRACKS_STUDIO)}</nav>
+{chr(10).join(grupo_core(t) for t in TRACKS_STUDIO)}
       </div>
     </div>
   </section>
@@ -831,6 +1157,23 @@ page = f'''<!doctype html>
 </footer>
 
 <script>
+  (function () {{
+    var hs = document.querySelectorAll('.painel .grupo > .grupo-h');
+    if (hs.length) {{
+      var abas = document.querySelector('.abas');
+      var tick = function () {{
+        var lim = abas.getBoundingClientRect().bottom;
+        hs.forEach(function (h) {{
+          var r = h.getBoundingClientRect();
+          var sai = lim - r.top;
+          var op = sai > 1 ? Math.max(0, 1 - sai / (r.height * .3)).toFixed(2) : '';
+          for (var i = 0; i < h.children.length; i++) h.children[i].style.opacity = op;
+          h.style.setProperty('--fx', op === '' ? 1 : op);
+        }});
+      }};
+      addEventListener('scroll', tick, {{ passive: true }}); addEventListener('resize', tick); tick();
+    }}
+  }})();
   (function () {{
     var KEY = 'code-fauna-idioma';
     function set(lang) {{

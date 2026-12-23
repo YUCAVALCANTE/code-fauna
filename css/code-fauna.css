@@ -313,6 +313,9 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .theme-ceu .stars, .track .particles { display: none; }
   .theme-savana .perto { display: none; }
   .theme-savana .so-cel { display: inline; }
+  .theme-cidade .perto, .theme-outono .perto { display: none; }
+  .theme-cidade .so-cel, .theme-outono .so-cel, .theme-grafico .so-cel { display: inline; }
+  .theme-jardim .estufa { display: none; }
   .door { margin-top: 22px; }
   .door-label { left: 10px; transform: none; }
   .stop { flex-direction: row; gap: 12px; }
@@ -368,10 +371,10 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 
 /* trilha temática Matemática e Finanças (decisão 0021): papel quadriculado, curva que sobe e moedas */
 .tematicas-h { margin-top: 44px; }
-.tracks.tematicas .track { border-style: dashed; }
-.track.theme-grafico { background: linear-gradient(160deg, #10302d 0%, #1d2f25 55%, #3a3018 100%); --fade: rgba(16,44,40,.94); --tag: #f2c76b; border-color: rgba(242,199,107,.35); }
-.theme-grafico .ring { background: #13302b; } .theme-grafico .door { background: rgba(12,32,28,.55); }
-.theme-grafico .tno { font-size: 2.8rem; }
+
+.track.theme-grafico { background: linear-gradient(170deg, #17223a 0%, #1b2945 60%, #1f2f4d 100%); --fade: rgba(22,32,56,.95); --tag: #f2c76b; border-color: rgba(242,199,107,.35); }
+.theme-grafico .ring { background: #15203a; } .theme-grafico .door { background: rgba(14,22,40,.55); }
+
 .curva { stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(242,199,107,.5)); }
 .eixos, .eixos + g { opacity: 0; transition: opacity .8s .2s; } .track.in .eixos, .track.in .eixos + g { opacity: 1; }
 .track.in .curva { stroke-dashoffset: 0; transition: stroke-dashoffset 3s cubic-bezier(.45,.05,.2,1) .4s; }
@@ -429,3 +432,70 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .ir-trilha a { flex: none; }
   .painel .grupo, .painel .poster { scroll-margin-top: 90px; }
 }
+/* trilhas Studio (decisão 0034): cidade amanhecendo, bosque de outono e jardim tropical; Finanças fica com o papel quadriculado */
+.track.theme-cidade { background: linear-gradient(180deg, #2a2142 0%, #4a3158 55%, #7a4a62 100%); --fade: rgba(38,28,58,.94); --tag: #ffc2a8; border-color: rgba(255,194,168,.22); }
+.theme-cidade .ring { background: #2a2140; } .theme-cidade .door { background: rgba(30,22,46,.55); }
+.cd-glow { transform-origin: 900px 210px; } .ou-glow { transform-origin: 1040px 150px; } .jd-glow { transform-origin: 880px 60px; }
+.janelas rect { opacity: .25; animation: janela var(--wt) ease-in-out var(--wd) infinite; }
+.janelas .luz { fill: #ffd89a; } .janelas .tela { fill: #9fd8ff; filter: drop-shadow(0 0 3px rgba(159,216,255,.8)); }
+.pisca { animation: pisca 2.4s ease-in-out var(--pd) infinite; } @keyframes pisca { 0%, 60%, 100% { opacity: .3; } 70%, 90% { opacity: 1; } }
+.wifi path { opacity: .2; animation: wifi 3s ease-out var(--pd) infinite; } .wifi path + path { animation-delay: calc(var(--pd) + .4s); }
+@keyframes wifi { 0%, 100% { opacity: .1; } 40% { opacity: .9; } }
+.cd-glow-cel { transform-origin: 650px 246px; }
+.theme-cidade .so-cel, .theme-outono .so-cel, .theme-grafico .so-cel, .theme-jardim .so-cel { display: none; }
+@keyframes janela { 0%, 30% { opacity: .2; } 45%, 85% { opacity: .95; } 100% { opacity: .2; } }
+.track.theme-outono { background: linear-gradient(180deg, #3b2414 0%, #5a3519 55%, #7c4b20 100%); --fade: rgba(52,32,16,.94); --tag: #f3b26b; border-color: rgba(243,178,107,.22); }
+.theme-outono .ring { background: #34200f; } .theme-outono .door { background: rgba(40,24,10,.55); }
+.theme-outono .particles i { position: absolute; left: var(--x); top: -14px; width: 9px; height: 5px; border-radius: 60% 0; background: var(--c); opacity: 0; animation: cai var(--t) linear var(--dl) infinite; }
+@keyframes cai { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; } 50% { transform: translate(-40px, 150px) rotate(220deg); } 90% { opacity: .8; } 100% { transform: translate(10px, 320px) rotate(420deg); opacity: 0; } }
+.track.theme-jardim { background: linear-gradient(180deg, #0f4a44 0%, #14504a 55%, #1d5a44 100%); --fade: rgba(14,52,56,.94); --tag: #a8e6c4; border-color: rgba(168,230,196,.2); }
+.theme-jardim .ring { background: #0e3034; } .theme-jardim .door { background: rgba(10,36,38,.55); }
+.folhas-perto, .folhas-fundo { transform-origin: 800px 300px; animation: brisa 9s ease-in-out infinite alternate; }
+.folhas-fundo { animation-duration: 12s; animation-delay: -4s; }
+@keyframes brisa { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+.theme-jardim .particles b { position: absolute; left: var(--x); top: var(--y); width: 20px; height: 16px; animation: voa var(--t) ease-in-out var(--dl) infinite alternate; }
+.theme-jardim .particles b { width: 24px; height: 20px; }
+.theme-jardim .particles svg { width: 100%; height: 100%; fill: #5ab8e6; filter: drop-shadow(0 0 5px rgba(90,184,230,.55)); overflow: visible; }
+.theme-jardim .particles .asa-e { transform-origin: 12px 10px; animation: asa .42s ease-in-out infinite alternate; } .theme-jardim .particles .asa-d { transform-origin: 12px 10px; animation: asa .42s ease-in-out infinite alternate; }
+@keyframes asa { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
+.copa ellipse { animation: copa 5s ease-in-out var(--cd) infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes copa { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes voa { 0% { transform: translate(0, 0); } 50% { transform: translate(40px, -18px); } 100% { transform: translate(-30px, 10px); } }
+@media (prefers-reduced-motion: reduce) { .janelas rect { opacity: .7; } }
+/* Studio na coleção: três por linha, um grupo por trilha */
+@media (min-width: 1001px) { .posters-big.tres { grid-template-columns: repeat(3, 1fr); } .posters-big.tres .poster.big h3 { font-size: clamp(2rem, 2.7vw, 2.6rem); } .posters-big.tres .poster.big .art { width: min(46%, 190px); } }
+@media (min-width: 761px) and (max-width: 1000px) { .posters-big.tres .poster:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .theme-cidade .so-cel, .theme-outono .so-cel, .theme-jardim .so-cel { display: inline; } .theme-cidade .perto, .theme-outono .perto, .theme-jardim .perto, .theme-grafico .perto { display: none; } }
+/* coleção: cada grupo leva a cor da trilha; Studio em três colunas com legendas empilhadas */
+.grupo[style*="--tc"] .grupo-n { color: var(--tc); } .grupo[style*="--tc"] .grupo-h { border-bottom-color: color-mix(in srgb, var(--tc) 45%, transparent); }
+.grupo[style*="--tc"] .poster.big { box-shadow: inset 0 3px 0 var(--tc); }
+.posters-big.tres .meta div { display: grid; gap: 1px; } .posters-big.tres .meta dd { text-align: left; }
+.posters-big.tres .poster.big .art { top: 66px; max-height: 118px; }
+.abas { box-shadow: -100vmax 0 0 var(--night), 100vmax 0 0 var(--night); clip-path: inset(0 -100vmax 0 -100vmax); }
+#studio, #core, .grupo { scroll-margin-top: 110px; }
+@media (max-width: 760px) { .ir-trilha { -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent 96%); mask-image: linear-gradient(90deg, #000 68%, transparent 96%); padding-right: 48px; } }
+.lancamentos .desc { stroke: #7d8aa3; } .lancamentos text.deb { fill: #c23a2c; stroke: none; } .lancamentos text.cred { fill: #1f8a52; stroke: none; }
+.lancamentos path { stroke-dasharray: 200; stroke-dashoffset: 200; } .track.in .lancamentos path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease-out; }
+.track.in .lancamentos path:nth-child(n+6) { transition-delay: .4s; } .track.in .lancamentos path:nth-child(n+12) { transition-delay: .8s; } .track.in .lancamentos path:nth-child(n+18) { transition-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .lancamentos path { stroke-dashoffset: 0; } }
+.theme-grafico .so-cel { display: none; }
+@media (max-width: 760px) { .theme-grafico .so-cel { display: inline; } .theme-jardim .so-cel { display: inline; } }
+.theme-jardim .so-cel .estufa { display: inline; }
+.pacote { offset-distance: 0%; animation: pacote 3.2s linear var(--pd) infinite; } @keyframes pacote { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pacote { animation: none; offset-distance: 50%; } }
+.wifi path { opacity: .5; } @keyframes wifi { 0%, 100% { opacity: .5; } 40% { opacity: 1; } }
+.posters-big.tres .poster.big .meta { margin-top: 6px; } .posters-big.tres .poster.big .poster-actions { margin-top: auto; padding-top: 10px; }
+/* cabeçalho de cada trilha nas abas: fica preso sob a barra das abas e repete as cores e um motivo do cenário da trilha */
+.painel .grupo > .grupo-h { position: sticky; top: var(--abas-h, 108px); z-index: 4; align-items: center; padding: 16px 16px 12px; border: 0; border-radius: 0 0 14px 14px; background: linear-gradient(90deg, rgba(10,14,12,.55), rgba(10,14,12,0) 70%), var(--gh, var(--night)); box-shadow: 0 10px 14px -10px rgba(0,0,0,.7); }
+.grupo-motivo { margin-left: auto; width: 140px; height: 48px; flex: none; }
+@media (max-width: 760px) { .painel .grupo > .grupo-h { --abas-h: 72px; padding: 10px 12px; } .grupo-motivo { width: 90px; height: 31px; } .ir-trilha { flex-wrap: wrap !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
+.grupo-ceu { --gh: linear-gradient(180deg, #1d1f44, #14152e); } .grupo-floresta { --gh: linear-gradient(180deg, #1c3526, #142a1d); }
+.grupo-savana { --gh: linear-gradient(180deg, #4e3714, #8a6428); } .grupo-oceano { --gh: linear-gradient(180deg, #123b52, #0d2a3c); }
+.grupo-circuito { --gh: linear-gradient(180deg, #1f4a2a, #0b1a10); } .grupo-campo { --gh: linear-gradient(180deg, #4a2a4a, #8a4e4a); }
+.grupo-cidade { --gh: linear-gradient(180deg, #4a3158, #c98a7a); } .grupo-outono { --gh: linear-gradient(180deg, #5a3519, #c26a28); }
+.grupo-jardim { --gh: linear-gradient(180deg, #14504a, #2a7a52); } .grupo-grafico { --gh: linear-gradient(90deg, #22355c, #5a3e28); }
+.cena-cel { display: none; }
+@media (max-width: 760px) { .cena-cel { display: block; margin: 6px -22px -22px; overflow: hidden; border-radius: 0 0 19px 19px; position: relative; z-index: 1; } .cena-cel svg { display: block; width: 100%; height: auto; } .cena-cel .estufa { display: inline; } }
+.painel .grupo > .grupo-h::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 30px; background: linear-gradient(var(--night) 30%, transparent); pointer-events: none; }
+@media (max-width: 760px) { .painel .grupo > .grupo-h { padding: 10px 12px 8px; } .painel .grupo > .grupo-h p { display: none; } .painel .grupo > .grupo-h h3 { font-size: .9rem; white-space: nowrap; } .painel .grupo > .grupo-h > div { min-width: 0; } .grupo-motivo { width: 76px; height: 26px; } }
+@media (max-width: 760px) { .theme-cidade .scene-art { opacity: .5; } }
+@media (max-width: 760px) { .cena-cel .janelas rect { opacity: .9; animation: none; } }
