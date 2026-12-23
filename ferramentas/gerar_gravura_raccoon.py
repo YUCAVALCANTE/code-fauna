@@ -56,8 +56,8 @@ G.add(f'<g fill="none" stroke="{AMBAR}" stroke-width="1.1" opacity=".85" {M}>' +
 G.add(f'<path d="{line(catmull([(22, 18), (56, 38), (92, 62), (128, 86)], 8))}" fill="none" stroke="{AMBAR}" stroke-width="1.3" stroke-dasharray="4 3" opacity=".8" {M}/>')
 
 # ---------- chão de lama na beira do mangue ----------
-G.chao(14, 322, 233, 46, PAPER, .45)
-lama = forma([(70, 237), (130, 230), (200, 229), (262, 229), (322, 233), (318, 243), (240, 245), (140, 244), (76, 243)], 8)
+G.chao(14, 292, 233, 46, PAPER, .45)
+lama = forma([(70, 237), (130, 230), (200, 229), (262, 229), (298, 233), (294, 243), (240, 245), (140, 244), (76, 243)], 8)
 G.hachura(lama, 0, 1.6, lambda q: 1, .5, op=.35, w=.45, cor=PAPER)
 
 # daqui em diante o bicho e o caranguejo são desenhados virados para a esquerda e espelhados no fim
@@ -102,9 +102,8 @@ franja([(296, 166), (304, 184), (306, 196)], 14, (2, 4), 10)
 G.contorno(cauda, 1.1)
 
 
-def mao(x, y, comp, op=1, cor="#4a403a"):
+def mao(x, y, comp, op=1, cor="#4a403a", pele="#8b7b70"):
     """Mão ou pé nu (pelo curtíssimo, pele escura), espalmado no chão, com cinco dedos compridos abertos em leque para a frente."""
-    pele = "#8b7b70"
     palma = forma([(x + comp * .3, y - 6), (x + comp * .36, y - 1), (x + comp * .02, y + 1), (x - comp * .1, y - 2), (x - comp * .02, y - 6)], 5)
     G.fill(palma, cor, op); G.contorno(palma, .7)
     base = (x - comp * .1, y - 2.5)
@@ -141,7 +140,7 @@ perna([(118, 150), (134, 150), (139, 170), (134, 184), (130, 204), (132, 212), (
 mao(127, 229, 20, .95, "#3a312c")
 perna([(208, 150), (232, 148), (242, 182), (248, 202), (237, 225), (226, 225), (234, 205), (222, 186), (210, 170)], PELO_D, .97, escuro=True,
       lados=[[(238, 166), (242, 182), (248, 202), (237, 225)], [(212, 170), (222, 186), (234, 205), (226, 225)]])
-mao(232, 231, 22, .95, "#2e2723")
+mao(232, 231, 22, .95, "#2e2723", pele="#4f433c")
 
 # ---------- corpo: costas arqueadas, anca mais alta que o ombro ----------
 corpo = forma([(98, 140), (114, 124), (140, 112), (170, 102), (200, 100), (224, 110), (236, 132), (232, 154), (212, 166), (176, 170), (140, 168), (114, 160)], 8)
@@ -164,7 +163,7 @@ G.curva([(126, 176), (130, 180), (126, 184)], .7, INK, .7)
 # coxa e escápula marcadas só pela hachura, dentro do corpo
 volume(corpo, [[(196 + k * 4, 118 + k), (214 + k * 2, 138), (222 + k, 164)] for k in range(6)], .35)
 volume(corpo, [[(108 + k * 3, 136), (120 + k * 2, 148), (124 + k, 164)] for k in range(5)], .3)
-mao(224, 231, 22)
+mao(224, 231, 22, pele="#5e5048")
 
 # ---------- cabeça: focinho curto, máscara estreita que some atrás do olho ----------
 cab = forma([(56, 176), (60, 164), (70, 150), (84, 136), (100, 128), (114, 134), (120, 150), (112, 164), (94, 172), (72, 178)], 8)

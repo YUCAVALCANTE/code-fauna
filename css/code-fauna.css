@@ -80,7 +80,6 @@ section { padding: 110px 0; }
 .posters-big { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
 .posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .poster { position: relative; background: var(--bg); color: var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; min-height: 380px; isolation: isolate; transition: transform .25s; }
-.poster::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: var(--acc); opacity: .14; z-index: -1; }
 .poster:hover { transform: translateY(-4px); }
 .poster-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
 .pill { letter-spacing: .04em; text-transform: none; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; opacity: .9; }
@@ -100,11 +99,13 @@ section { padding: 110px 0; }
 .poster.big { min-height: 460px; padding: 30px; }
 .poster.big .icon { width: 88px; height: 88px; border-radius: 22px; }
 .poster.big h3 { font-size: clamp(2.8rem, 5vw, 4.2rem); }
-.poster.big::after { width: 360px; height: 360px; right: -90px; bottom: -120px; }
 .poster .art { position: absolute; right: 6px; top: 52px; width: min(42%, 250px); height: auto; z-index: -1; pointer-events: none; }
 .poster.big .art-sepia-lab, .poster.big .art-hermit-rs { width: min(52%, 320px); top: 56px; right: 10px; }
 /* o nome comprido do Nautilus.math ocupa a largura toda: a gravura fica no alto, ao lado do ícone, sem cobrir o título */
 .poster.big .art-nautilus-math { width: auto; height: 172px; max-width: 56%; object-fit: contain; object-position: right top; top: 34px; right: 22px; }
+/* a gravura do Raccoon.ml fica longe do título e com as patas do caranguejo na margem do pôster; no celular, abaixo do selo "Jogar agora" */
+.poster.big .art-raccoon-ml { width: min(38.6%, 230px); top: 22px; right: 23px; }
+@media (max-width: 760px) { .poster.big .art-raccoon-ml { width: min(39.5%, 235px); top: 70px; right: 24px; } }
 .poster:not(.big) { min-height: 420px; padding: 26px; }
 .poster:not(.big) .art { width: auto; height: 116px; max-width: 60%; object-fit: contain; object-position: right top; right: 16px; top: 52px; opacity: .95; }
 .poster.wide { grid-column: 1 / -1; min-height: 380px; }
