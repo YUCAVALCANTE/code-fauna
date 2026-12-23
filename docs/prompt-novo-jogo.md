@@ -40,6 +40,14 @@ verdade antes de seguir. Escreva sempre em português.
   numerada em decisoes/ no hub (YUCAVALCANTE/code-fauna), com situação anterior, proposta,
   alternativas, justificativa e impactos, e entra na tabela de decisoes/README.md. Nada silencioso.
 - Salve na memória do projeto (arquivo <slug>.md) o estado e as decisões a cada etapa.
+- TRÊS PAPÉIS JUNTOS DESDE O INÍCIO: designer, desenvolvedor e crítico. O designer cuida da arte
+  e das telas, o desenvolvedor monta o jogo e o crítico olha o resultado com olhos de quem não fez.
+  O crítico é um subagente novo, sem a explicação de quem fez: recebe SÓ as capturas (computador e
+  celular) e a técnica de arte do GDD, e responde com franqueza: está feio, estranho ou não tem a
+  ver com o jogo? O bicho é genérico? A anatomia faz sentido? Algo começa ou termina do nada?
+  Parece com outro jogo? Reprovou = refazer e passar pelo crítico de novo. Ele avalia a amostra
+  (passo 4.0) e depois o jogo montado (mapa, lição, pergunta, celular), antes de cada publicação.
+  No chat, diga o que o crítico reprovou e o que foi refeito.
 
 ========================================================================
 1. ENTENDER O JOGO E A DIDÁTICA
@@ -100,6 +108,12 @@ e ver o mapa com todos os mundos.
 ========================================================================
 4. ARTE, MASCOTE, SONS E GAMIFICAÇÃO
 ========================================================================
+4.0 Antes de desenhar a série, pesquise referências visuais do estilo e faça UMA amostra:
+    cena + 3 bichos + 1 tela de pergunta, num MATERIAL real tirado da técnica do GDD (textura,
+    borda irregular, o defeito do material), com a ESPÉCIE real nomeada e anatomia dela, 5 ou 6
+    cores do material e uma cena que conte o assunto. Ajudantes são bichos do mesmo mundo, na
+    mesma técnica, e a técnica vale também nas telas de dentro (mapa, lição, pergunta, botões).
+    A amostra passa pelo crítico (passo 0) e só depois vai para mim; monte o resto só com o meu ok.
 4.1 Identidade visual do GDD: paleta, fontes (locais, sem CDN), estética. Confira o contraste
     (texto ≥ 4,5:1); se uma cor do GDD não passa em texto, crie uma variante escura só para texto
     e use a pura em gráficos e enfeites.
@@ -111,8 +125,8 @@ e ver o mapa com todos os mundos.
 4.4 Movimento: pausa disponível e respeito a "reduzir movimento" do sistema (sem animações grandes).
 4.5 Gamificação: XP por lição, níveis, sequência de dias, meta do dia/semana, conquistas
     (6 ou mais), revisão espaçada (Leitner) dos conceitos já vistos, coleção/caderno de conceitos.
-Pronto quando: screenshots no chat da capa, do mapa, de uma lição e de uma comemoração,
-no computador e no celular.
+Pronto quando: a amostra foi aprovada pelo crítico e por mim, e o crítico aprovou as capturas da
+capa, do mapa, de uma lição e de uma comemoração, no computador e no celular, que vão no chat.
 
 ========================================================================
 5. BILÍNGUE PT/EN E PADRÕES COMUNS
@@ -283,6 +297,7 @@ no sitemap e o jogo aparece verde na "Saúde da coleção".
 ========================================================================
 11. ENTREGA
 ========================================================================
+- Nada vai ao ar sem o crítico ter aprovado as capturas daquela etapa.
 - Um PR por etapa grande (ex.: site-inicial, mvp-jogavel, mascote-animado, conta-e-certificado,
   lancamento), cada um com descrição completa e prints.
 - Prévias (prints, bundle) em /mnt/project-files/<slug>/.
