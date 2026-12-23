@@ -70,6 +70,11 @@ GAMES = [
      "Build trust in information.", "elefante", "elephant", "Encadernação em couro e ouro", "Gold-tooled leather binding", "/elephant-gov/",
      "No Arquivo Atlas, a elefanta Elephant ajuda você a deixar os números confiáveis: dono e guardião, catálogo e glossário, regras de qualidade, dados mestres, linhagem, LGPD, controle de acesso e a governança dos modelos de IA. São 12 mundos, 36 casos e um projeto final, do zero.",
      "In the Atlas Archive, Elephant helps you make numbers trustworthy: owners and stewards, catalogue and glossary, quality rules, master data, lineage, privacy law, access control and AI model governance. 12 worlds, 36 cases and a final project, from zero."),
+    # nº 22 no portfólio oficial; jogável com os 12 mundos desde 23/12/2026
+    ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
+     "Think beyond one machine.", "falcão-peregrino", "peregrine falcon", "Origami de papel dobrado", "Folded-paper origami", "/falcon-cloud/",
+     "Com o falcão Falcon, você mantém o Arquipélago Cirrus de pé quando uma ilha inteira cai: modelos de serviço, zonas e regiões, escala, partição e consistência, SLO, backup, incidentes, custo e segurança, em 12 mundos com simulações e um projeto final.",
+     "With Falcon the falcon, you keep the Cirrus Archipelago running when a whole island falls: service models, zones and regions, scaling, partitions and consistency, SLOs, backups, incidents, cost and security, in 12 worlds with simulations and a final project."),
     # nº 36 no portfólio oficial; jogável com os 10 mundos desde 23/12/2026
     ("turtle-geo", "Turtle.geo", "#201c17", "#e4704f", "#f4ecde", "Geoespacial com Python", "Geospatial with Python",
      "Read the map. Code the world.", "tartaruga marinha", "sea turtle", "Xilogravura de cordel", "Cordel woodcut", "/turtle-geo/",
@@ -128,10 +133,6 @@ FUTUROS = [
      "From models to production.", "orca", "orca",
      "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
      "Data, experiments, versions and monitoring, to take models and LLMs to production without losing trust."),
-    ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
-     "Think beyond one machine.", "falcão", "falcon",
-     "Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.",
-     "Compute, storage, networking and resilience, to keep services running across islands with failures and a tight budget."),
     ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
@@ -196,7 +197,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml",
-                "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
+                "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "weaver-hub", "armadillo-ts", "meerkat-bot", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -211,7 +212,6 @@ ESTILO_FUT = {
     "raccoon-ml": ("Colagem científica", "Scientific collage"),
     "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
-    "falcon-cloud": ("Ilhas flutuantes futuristas", "Futuristic floating islands"),
     "firefly-ino": ("Dioramas eletrônicos em neon orgânico", "Electronic dioramas in organic neon"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
