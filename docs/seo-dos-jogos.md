@@ -44,6 +44,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Squirrel.sheet | curso de Excel grátis | aprender Excel do zero, fórmulas do Excel, PROCV e SE, Google Planilhas para iniciantes | Curso de Excel grátis do zero · Squirrel.sheet |
 | Owl.bi | curso de BI grátis | curso de Power BI grátis, modelagem de dados, esquema estrela, tabela fato e dimensão, medidas DAX, KPI e métricas | Curso de BI grátis: Power BI, modelagem e métricas · Owl.bi |
 | Termite.cicd | curso de DevOps grátis | curso de CI/CD grátis, Docker e Kubernetes para iniciantes, GitHub Actions do zero, Terraform para iniciantes | Curso de DevOps e CI/CD grátis, jogando · Termite.cicd |
+| Centipede.chain | curso de blockchain grátis | o que é blockchain, blockchain para iniciantes, como funciona a blockchain, hash e consenso, contrato inteligente, quando usar blockchain | Curso de blockchain grátis, jogando · Centipede.chain |
 
 Os títulos em inglês seguem a mesma ideia ("Free Python course, learn by playing · Coral.py") na versão EN, quando houver URL própria para ela.
 

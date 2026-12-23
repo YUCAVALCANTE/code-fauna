@@ -97,6 +97,11 @@ STUDIO = [
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
      "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros, sair das dívidas, se proteger de golpes, comparar investimentos, entender impostos e planejar a aposentadoria. São 14 mundos e um projeto final. Do zero, sem aconselhamento de investimento.",
      "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand interest, get out of debt, spot scams, compare investments, understand taxes and plan for retirement. 14 worlds and a final project. From zero, with no investment advice."),
+    # nº 39 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
+    ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
+     "Every link remembers.", "centopeia", "centipede", "Painel de azulejos azuis e brancos", "Blue and white tile panel", "/centipede-chain/",
+     "Em Vila Azulejo, a centopeia Centipede guarda a história da vila em peças de azulejo, e cada peça leva a marca da anterior. Você aprende o que uma blockchain garante e o que não garante: registros, hash, blocos, rede, consenso, carteiras, contratos e casos reais no Brasil e no mundo. São 10 mundos, sem programar e sem dinheiro de verdade.",
+     "In Tile Village, Centipede keeps the village's history in tiles, and each tile carries the mark of the one before. You learn what a blockchain guarantees and what it doesn't: ledgers, hashes, blocks, networks, consensus, wallets, contracts and real cases in Brazil and abroad. 10 worlds, no coding and no real money."),
 ]
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
@@ -182,19 +187,15 @@ FUTUROS = [
      "See it. Show it. Mean it.", "bowerbird", "bowerbird",
      "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
      "Choosing shape, scale and colour to answer a question, and taking apart misleading charts, without relying on any tool."),
-    ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
-     "Every link remembers.", "centopeia", "centipede",
-     "O que uma blockchain garante e o que não garante, com casos reais no Brasil e no mundo, para decidir quando ela faz sentido.",
-     "What a blockchain guarantees and what it doesn't, with real cases in Brazil and abroad, to decide when it makes sense."),
 ]
 
 # Categoria no portfólio de 40 jogos (decisões 0012, 0031 e 0032): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz", "centipede-chain"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
                 "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz", "centipede-chain"}
+                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -222,7 +223,6 @@ ESTILO_FUT = {
     "turtle-geo": ("Xilogravura de cordel", "Cordel woodcut"),
     "meerkat-bot": ("Serigrafia em camadas", "Layered screen printing"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
-    "centipede-chain": ("Painel de azulejos azuis e brancos", "Blue and white tile panel"),
 }
 
 def pfut(f):
