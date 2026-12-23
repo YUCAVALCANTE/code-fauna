@@ -65,6 +65,11 @@ GAMES = [
      "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
      "Do recife à fossa, no arquivo submerso do polvo Octo: passos, custo, vetores, busca, pilhas, hash, ordenação, recursão, árvores, grafos e estratégias, em 12 mundos. Do zero, sem programar.",
      "From reef to trench, in Octo the octopus's sunken archive: steps, cost, arrays, search, stacks, hashing, sorting, recursion, trees, graphs and strategies, in 12 worlds. From zero, no coding."),
+    # nº 18 no portfólio oficial; jogável com os 12 mundos desde 23/12/2026
+    ("elephant-gov", "Elephant.gov", "#16352a", "#d6a443", "#f1ecdc", "Governança de dados e IA", "Data and AI governance",
+     "Build trust in information.", "elefante", "elephant", "Encadernação em couro e ouro", "Gold-tooled leather binding", "/elephant-gov/",
+     "No Arquivo Atlas, a elefanta Elephant ajuda você a deixar os números confiáveis: dono e guardião, catálogo e glossário, regras de qualidade, dados mestres, linhagem, LGPD, controle de acesso e a governança dos modelos de IA. São 12 mundos, 36 casos e um projeto final, do zero.",
+     "In the Atlas Archive, Elephant helps you make numbers trustworthy: owners and stewards, catalogue and glossary, quality rules, master data, lineage, privacy law, access control and AI model governance. 12 worlds, 36 cases and a final project, from zero."),
     # nº 40 no portfólio oficial (decisão 0032); jogável com os 14 mundos desde 23/12/2026
     ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
      "Build. Test. Deploy. Repeat.", "cupim", "termite", "Diorama industrial isométrico", "Isometric industrial diorama", "/termite-cicd/",
@@ -134,10 +139,6 @@ FUTUROS = [
      "Learn patterns. Test predictions.", "guaxinim", "raccoon",
      "Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso.",
      "Regression, trees, validation and metrics, telling useful patterns from the ones that appear by chance."),
-    ("elephant-gov", "Elephant.gov", "#16352a", "#d6a443", "#f1ecdc", "Governança de dados", "Data governance",
-     "Build trust in information.", "elefante", "elephant",
-     "Catálogo, qualidade, linhagem, privacidade e governança de modelos, para confiar no que os dados dizem.",
-     "Catalog, quality, lineage, privacy and model governance, so you can trust what the data says."),
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Arduino, eletrônica e IoT", "Arduino, electronics and IoT",
      "Code the physical world.", "vagalume", "firefly",
      "Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.",
@@ -193,7 +194,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
+SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml",
                 "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz"}
 
@@ -209,7 +210,6 @@ ESTILO_FUT = {
     "raccoon-ml": ("Colagem científica", "Scientific collage"),
     "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
-    "elephant-gov": ("Arquivo vivo e mapas de conhecimento", "Living archive and knowledge maps"),
     "falcon-cloud": ("Ilhas flutuantes futuristas", "Futuristic floating islands"),
     "firefly-ino": ("Dioramas eletrônicos em neon orgânico", "Electronic dioramas in organic neon"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
