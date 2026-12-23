@@ -102,8 +102,21 @@ O endereço raiz é o JOGO, não uma página de texto. Entrada de jogo = jogar l
     sabe (2 ou 3 perguntas por mundo).
 3.7 Dicas em degraus (pista leve → pista forte → resposta comentada), sem punir quem pede ajuda.
 3.8 Fim de mundo com comemoração e resumo do que aprendeu.
-Pronto quando: dá para abrir a raiz, começar a jornada, concluir a 1ª lição em menos de 2 minutos
-e ver o mapa com todos os mundos.
+3.9 Gabarito sem padrão: a resposta certa não pode denunciar a si mesma. Isso vale para toda
+    pergunta de escolha (lições, transferência, revisão, "Já sei um pouco" e decisões do projeto
+    final).
+    - Posição: distribua a certa entre as letras. Nunca deixe a certa sempre em A, nem quase
+      sempre na mesma letra.
+    - Tamanho: a certa não pode ser quase sempre a alternativa mais longa ou a mais detalhada.
+      Escreva distratores tão completos e plausíveis quanto a certa.
+    - CI: ferramentas/conferir_respostas.py roda no CI e reprova o conteúdo se alguma letra
+      receber menos de 3/4 da parte justa das certas (com 3 opções, menos de 25%; com 4, menos
+      de 19%) ou se a certa for a única mais longa em mais de 40% das perguntas, em PT e em EN.
+      Modelo pronto: ferramentas/conferir_respostas.py do elephant-gov (PR 8).
+    Falcon, Turtle, Termite, Centipede e Elephant nasceram com esse defeito e precisaram de
+    correção depois: faça certo desde o primeiro PR.
+Pronto quando: dá para abrir a raiz, começar a jornada, concluir a 1ª lição em menos de 2 minutos,
+ver o mapa com todos os mundos, e o conferir_respostas.py passa.
 
 ========================================================================
 4. ARTE, MASCOTE, SONS E GAMIFICAÇÃO
@@ -170,6 +183,8 @@ Igual à auditoria do Silk.web (veja silk-web/ACESSIBILIDADE.md e testes/acessib
     conferido à mão e o que falta (leitor de tela real, pessoas, celular real). Não declarar
     conformidade.
 6.4 Um teste de ponta a ponta (Playwright) joga TODAS as missões do MVP no CI.
+6.4a O mesmo CI roda ferramentas/conferir_respostas.py (passo 3.9): gabarito sem padrão de
+    posição nem de tamanho.
 6.5 O CI roda tudo isso a cada push e PR; PR só entra com zero problemas.
 Pronto quando: o job do CI mostra 0 problemas do axe em todas as telas nos dois tamanhos.
 (O teste automático não substitui a auditoria de UI/UX do passo 7: faça as duas.)

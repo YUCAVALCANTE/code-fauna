@@ -44,7 +44,9 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Squirrel.sheet | curso de Excel grátis | aprender Excel do zero, fórmulas do Excel, PROCV e SE, Google Planilhas para iniciantes | Curso de Excel grátis do zero · Squirrel.sheet |
 | Owl.bi | curso de BI grátis | curso de Power BI grátis, modelagem de dados, esquema estrela, tabela fato e dimensão, medidas DAX, KPI e métricas | Curso de BI grátis: Power BI, modelagem e métricas · Owl.bi |
 | Elephant.gov | curso de governança de dados grátis | governança de dados do zero, LGPD na prática, qualidade de dados, catálogo e linhagem de dados, governança de IA | Curso de governança de dados e IA grátis, jogando · Elephant.gov |
+| Turtle.geo | curso de geoprocessamento com Python grátis | geopandas para iniciantes, shapely, sistemas de coordenadas e EPSG, mapas em Python, NDVI em Python, análise espacial | Curso de geoprocessamento com Python grátis · Turtle.geo |
 | Firefly.ino | curso de Arduino grátis | eletrônica do zero, Arduino para iniciantes, lei de Ohm, ESP32 e IoT, curso de eletrônica grátis | Curso de Arduino e eletrônica grátis, jogando · Firefly.ino |
+| Falcon.cloud | curso de computação em nuvem grátis | cloud computing para iniciantes, IaaS PaaS SaaS, alta disponibilidade, zonas e regiões, autoscaling, teorema CAP, SLO e orçamento de erros, RPO e RTO, FinOps | Curso de computação em nuvem grátis, jogando, do zero · Falcon.cloud |
 | Termite.cicd | curso de DevOps grátis | curso de CI/CD grátis, Docker e Kubernetes para iniciantes, GitHub Actions do zero, Terraform para iniciantes | Curso de DevOps e CI/CD grátis, jogando · Termite.cicd |
 | Centipede.chain | curso de blockchain grátis | o que é blockchain, blockchain para iniciantes, como funciona a blockchain, hash e consenso, contrato inteligente, quando usar blockchain | Curso de blockchain grátis, jogando · Centipede.chain |
 

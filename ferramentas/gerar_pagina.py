@@ -70,6 +70,16 @@ GAMES = [
      "Build trust in information.", "elefante", "elephant", "Encadernação em couro e ouro", "Gold-tooled leather binding", "/elephant-gov/",
      "No Arquivo Atlas, a elefanta Elephant ajuda você a deixar os números confiáveis: dono e guardião, catálogo e glossário, regras de qualidade, dados mestres, linhagem, LGPD, controle de acesso e a governança dos modelos de IA. São 12 mundos, 36 casos e um projeto final, do zero.",
      "In the Atlas Archive, Elephant helps you make numbers trustworthy: owners and stewards, catalogue and glossary, quality rules, master data, lineage, privacy law, access control and AI model governance. 12 worlds, 36 cases and a final project, from zero."),
+    # nº 22 no portfólio oficial; jogável com os 12 mundos desde 23/12/2026
+    ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
+     "Think beyond one machine.", "falcão-peregrino", "peregrine falcon", "Origami de papel dobrado", "Folded-paper origami", "/falcon-cloud/",
+     "Com o falcão Falcon, você mantém o Arquipélago Cirrus de pé quando uma ilha inteira cai: modelos de serviço, zonas e regiões, escala, partição e consistência, SLO, backup, incidentes, custo e segurança, em 12 mundos com simulações e um projeto final.",
+     "With Falcon the falcon, you keep the Cirrus Archipelago running when a whole island falls: service models, zones and regions, scaling, partitions and consistency, SLOs, backups, incidents, cost and security, in 12 worlds with simulations and a final project."),
+    # nº 36 no portfólio oficial; jogável com os 10 mundos desde 23/12/2026
+    ("turtle-geo", "Turtle.geo", "#201c17", "#e4704f", "#f4ecde", "Geoespacial com Python", "Geospatial with Python",
+     "Read the map. Code the world.", "tartaruga marinha", "sea turtle", "Xilogravura de cordel", "Cordel woodcut", "/turtle-geo/",
+     "Com a tartaruga Turtle, você viaja pelo Brasil e imprime um atlas, página por página: coordenadas, distâncias, projeções, camadas, junções espaciais, mapas temáticos, rotas de rio e imagens de satélite. O Python roda de verdade no navegador, em 10 mundos e um projeto final.",
+     "With Turtle the sea turtle, you travel through Brazil and print an atlas, page by page: coordinates, distances, projections, layers, spatial joins, thematic maps, river routes and satellite images. Real Python runs in the browser, in 10 worlds and a final project."),
     # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
@@ -128,10 +138,6 @@ FUTUROS = [
      "From models to production.", "orca", "orca",
      "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
      "Data, experiments, versions and monitoring, to take models and LLMs to production without losing trust."),
-    ("falcon-cloud", "Falcon.cloud", "#1d3557", "#f2b44a", "#edf3fa", "Cloud e sistemas distribuídos", "Cloud and distributed systems",
-     "Think beyond one machine.", "falcão", "falcon",
-     "Computação, armazenamento, redes e resiliência, para manter serviços de pé entre ilhas com falhas e orçamento curto.",
-     "Compute, storage, networking and resilience, to keep services running across islands with failures and a tight budget."),
     ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
@@ -177,10 +183,6 @@ FUTUROS = [
      "Shape it. Trust it.", "tatu-bola", "three-banded armadillo",
      "Tipos, interfaces, genéricos e componentes React, encaixando cada peça do vitral só quando o contrato combina.",
      "Types, interfaces, generics and React components, fitting each piece of stained glass only when the contract matches."),
-    ("turtle-geo", "Turtle.geo", "#201c17", "#e4704f", "#f4ecde", "Geoespacial com Python", "Geospatial with Python",
-     "Read the map. Code the world.", "tartaruga marinha", "sea turtle",
-     "Coordenadas, projeções, camadas e análise espacial em Python, mapeando o Brasil sem confundir mapa bonito com conclusão válida.",
-     "Coordinates, projections, layers and spatial analysis in Python, mapping Brazil without mistaking a pretty map for a valid conclusion."),
     ("meerkat-bot", "Meerkat.bot", "#2a1f3a", "#ff9a52", "#fbf0e4", "Aplicações de IA, RAG e agentes", "AI applications, RAG and agents",
      "Build it. Watch it.", "suricato", "meerkat",
      "Contexto, recuperação de documentos, ferramentas e agentes, montando assistentes de IA confiáveis num simulador seguro.",
@@ -196,8 +198,8 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml",
-                "falcon-cloud", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz"}
+                "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
+                "weaver-hub", "armadillo-ts", "meerkat-bot", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -211,7 +213,6 @@ ESTILO_FUT = {
     "raccoon-ml": ("Colagem científica", "Scientific collage"),
     "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
-    "falcon-cloud": ("Ilhas flutuantes futuristas", "Futuristic floating islands"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
     "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
@@ -220,7 +221,6 @@ ESTILO_FUT = {
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "weaver-hub": ("Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion"),
     "armadillo-ts": ("Vitral artesanal", "Handcrafted stained glass"),
-    "turtle-geo": ("Xilogravura de cordel", "Cordel woodcut"),
     "meerkat-bot": ("Serigrafia em camadas", "Layered screen printing"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
