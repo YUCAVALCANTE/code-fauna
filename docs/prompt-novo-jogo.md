@@ -76,7 +76,10 @@ de cada tipo de exercício e o que a pesquisa mudou em relação ao GDD.
     texto e arte), e no README a nota de marca apontando para MARCA.md do hub.
 2.3 Arquivos de base: README.md (o que é, como jogar, como rodar, licenças), CONTRIBUTING.md,
     SECURITY.md, 404.html, manifest.webmanifest, .github/workflows/testes.yml com um job chamado
-    exatamente "conteudo" (é o check exigido pela proteção da main).
+    exatamente "conteudo" (é o check exigido pela proteção da main). Ele roda em todo pull request e
+    na main ("push: branches: [main]" e "pull_request:"), nunca a cada push de branch: trabalho pela
+    metade fica vermelho e vira e-mail de falha. Rode os geradores com --conferir e os testes antes
+    de cada envio, e só abra o PR quando passarem.
 2.4 Ruleset da main em docs/github/ruleset-<slug>.json (copie do finch-stat: PR obrigatório com
     0 aprovações, sem force push, sem exclusão, check "conteudo" obrigatório) e aplique.
 2.5 Quando o primeiro PR entrar: repositório público e GitHub Pages em main / raiz.
@@ -185,7 +188,7 @@ Igual à auditoria do Silk.web (veja silk-web/ACESSIBILIDADE.md e testes/acessib
 6.4 Um teste de ponta a ponta (Playwright) joga TODAS as missões do MVP no CI.
 6.4a O mesmo CI roda ferramentas/conferir_respostas.py (passo 3.9): gabarito sem padrão de
     posição nem de tamanho.
-6.5 O CI roda tudo isso a cada push e PR; PR só entra com zero problemas.
+6.5 O CI roda tudo isso em cada PR e na main; PR só entra com zero problemas.
 Pronto quando: o job do CI mostra 0 problemas do axe em todas as telas nos dois tamanhos.
 (O teste automático não substitui a auditoria de UI/UX do passo 7: faça as duas.)
 
