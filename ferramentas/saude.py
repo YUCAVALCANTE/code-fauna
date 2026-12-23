@@ -9,7 +9,8 @@ Confere, para cada jogo no ar e cada site de ementa listado em ferramentas/gerar
 e ainda: a página da coleção, o validador de certificados, o site pessoal, o sitemap
 (e se cada jogo no ar está nele), o banco (função saude) e a lista de cursos com certificado.
 
-Cada endereço tem até 3 tentativas, com 15 s entre elas, antes de contar como falha.
+Cada endereço tem até 3 tentativas, com 15 s entre elas. A página ou o login que ainda falhar é conferido de novo
+no fim da rodada, e só conta como falha se falhar outra vez.
 Uso: python3 ferramentas/saude.py   (só biblioteca padrão; variáveis SUPABASE_URL e SUPABASE_CHAVE opcionais)
 Jogo novo entra sozinho: basta estar em GAMES/STUDIO (com link) ou em EMENTA no gerador.
 """
@@ -199,6 +200,20 @@ def conferir_rls(sb, cab):
            ("ABERTO para anônimo: " + ", ".join(expostas)) if expostas else f"{len(tabelas)} tabelas fechadas para anônimo")
 
 
+def rever_falhas(conferencias, espera=60):
+    """Confere de novo o que falhou: uma oscilação curta da rede não deve virar alerta."""
+    falhas = [i for i, r in enumerate(resultados) if not r[2] and r[:2] in conferencias]
+    if not falhas:
+        return
+    print(f"Revendo {len(falhas)} falha(s) depois de {espera} s", flush=True)
+    time.sleep(espera)
+    for url in [u for u, (st, _) in baixados.items() if st != 200]:
+        del baixados[url]
+    for i in falhas:
+        conferencias[resultados[i][:2]]()
+        resultados[i] = resultados.pop()
+
+
 def main():
     d = dados_da_colecao()
     jogos = [g for g in d["GAMES"] + d["STUDIO"] if g[12]]
@@ -206,18 +221,22 @@ def main():
     # jogos futuros que já têm site próprio com a ementa
     ementas += sorted(((f[0], f[1]) for f in d.get("FUTUROS", []) if f[0] in d.get("SITE_PROPRIO", set())), key=lambda e: d["NUM"][e[0]])
 
-    for g in jogos:
-        conferir_pagina("Jogo no ar", g[1], BASE + g[12])
+    paginas = [("Jogo no ar", g[1], BASE + g[12]) for g in jogos]
+    paginas_finais = [("Ementa no ar", nome, f"{BASE}/{slug}/", False) for slug, nome in ementas]
+    paginas_finais += [("Páginas", "Coleção (/code-fauna/)", BASE + "/code-fauna/"),
+                       ("Páginas", "Validador de certificados", BASE + "/code-fauna/validar/"),
+                       ("Páginas", "Site pessoal", BASE + "/", False)]
+    conferencias = {p[:2]: (lambda p=p: conferir_pagina(*p)) for p in paginas + paginas_finais}
+    conferencias.update({("Login", g[1]): (lambda g=g: anotar("Login", *conferir_login(g[1], BASE + g[12]))) for g in jogos})
+
+    for p in paginas:
+        conferir_pagina(*p)
     # são centenas de arquivos pequenos: alguns jogos por vez, com o resultado na ordem da coleção
     with ThreadPoolExecutor(6) as ex:
         for r in ex.map(lambda g: conferir_login(g[1], BASE + g[12]), jogos):
             anotar("Login", *r)
-    for slug, nome in ementas:
-        conferir_pagina("Ementa no ar", nome, f"{BASE}/{slug}/", scripts=False)
-
-    conferir_pagina("Páginas", "Coleção (/code-fauna/)", BASE + "/code-fauna/")
-    conferir_pagina("Páginas", "Validador de certificados", BASE + "/code-fauna/validar/")
-    conferir_pagina("Páginas", "Site pessoal", BASE + "/", scripts=False)
+    for p in paginas_finais:
+        conferir_pagina(*p)
 
     st, txt = baixar(BASE + "/sitemap.xml")
     try:
@@ -259,6 +278,7 @@ def main():
         anotar("Login", "Provedores ligados", bool(ligados), ", ".join(ligados) if ligados else f"nenhum provedor ligado (resposta {st or 'erro de rede'})")
         conferir_rls(sb, cab)
 
+    rever_falhas(conferencias)
     falhas = [r for r in resultados if not r[2]]
     linhas = ["## Saúde da coleção Code Fauna", "",
               f"{len(resultados) - len(falhas)} de {len(resultados)} conferências ok." + (" **Falhou:** " + ", ".join(r[1] for r in falhas) if falhas else ""),
