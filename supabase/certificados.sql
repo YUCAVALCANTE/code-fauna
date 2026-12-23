@@ -29,7 +29,7 @@ create table if not exists public.certificado_cursos (
                                             'progresso_sql', 'progresso_flow', 'progresso_sec', 'progresso_net',
                                             'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
-                                            'progresso_sheet', 'progresso_bi', 'progresso_cicd')),
+                                            'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -47,7 +47,7 @@ begin
     select unnest(array['progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
-                        'progresso_cicd']) as t
+                        'progresso_cicd', 'progresso_gov']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -77,7 +77,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('flow','BFL', 'Beaver.flow · Engenharia de dados',         'Beaver.flow · Data engineering',            'progresso_flow',  'missoes', 'concluida', 21),
   ('sec', 'MSC', 'Mantis.sec · Cibersegurança defensiva',   'Mantis.sec · Defensive cybersecurity',      'progresso_sec',   'missoes', 'concluida', 21),
   ('net', 'TNT', 'Tern.net · Redes de computadores',          'Tern.net · Computer networking',            'progresso_net',   'missoes', 'concluida', 21),
-  ('cicd', 'TRM', 'Termite.cicd · DevOps e CI/CD',            'Termite.cicd · DevOps and CI/CD',           'progresso_cicd',  'missoes', 'concluida', 27)
+  ('cicd', 'TRM', 'Termite.cicd · DevOps e CI/CD',            'Termite.cicd · DevOps and CI/CD',           'progresso_cicd',  'missoes', 'concluida', 27),
+  ('gov',  'EGV', 'Elephant.gov · Governança de dados e IA',  'Elephant.gov · Data and AI governance',     'progresso_gov',   'missoes', 'concluida', 37)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 
