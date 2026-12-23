@@ -13,7 +13,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: 40 unive
 
 ## A coleção
 
-São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md), [0031](decisoes/0031-colecao-com-39-jogos.md), [0032](decisoes/0032-colecao-com-40-jogos.md) e [0033](decisoes/0033-seis-trilhas-e-colecao-fechada-em-40.md)): 28 Core Learning Games em seis trilhas e 12 Studio Experiences, fora das trilhas. A coleção está fechada em 40 jogos por enquanto. Os jogos 34 a 40 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
+São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md), [0031](decisoes/0031-colecao-com-39-jogos.md), [0032](decisoes/0032-colecao-com-40-jogos.md), [0033](decisoes/0033-seis-trilhas-e-colecao-fechada-em-40.md) e [0034](decisoes/0034-dez-trilhas.md)): 28 Core Learning Games em seis trilhas e 12 Studio Experiences em quatro trilhas, dez trilhas ao todo. A coleção está fechada em 40 jogos por enquanto. Os jogos 34 a 40 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
 
 ### Trilha 01 · Fundamentos computacionais
 
@@ -79,7 +79,12 @@ O Silk.web foi além do recorte inicial do GDD; o que ele já tem e o que ainda 
 
 ## Studio Experiences
 
-Experiências especiais da Code Fauna, fora das trilhas e sem pré-requisitos. Dá para jogar antes, durante ou depois dos jogos das trilhas. A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experiences.md).
+Experiências especiais da Code Fauna, sem pré-requisitos. Dá para jogar antes, durante ou depois dos cursos. A categoria foi criada na [decisão 0008](decisoes/0008-morpho-ux-studio-experiences.md). Desde a [decisão 0034](decisoes/0034-dez-trilhas.md), os 12 ficam em quatro trilhas de três jogos, do mais fácil ao mais avançado:
+
+- **Trilha 07 · Trabalho digital:** 31 Capybara.digital, 28 Lynx.ai, 30 Honeybee.auto.
+- **Trilha 08 · Análise e visualização:** 29 Squirrel.sheet, 38 Bowerbird.viz, 25 Owl.bi.
+- **Trilha 09 · Produto e design:** 24 Morpho.ux, 26 Chameleon.product, 32 Otter.ops.
+- **Trilha 10 · Finanças:** 33 Penguin.money, 27 Fox.fin, 39 Centipede.chain.
 
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
@@ -137,7 +142,7 @@ Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo so
 
 ## English
 
-Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 28 Core Learning Games across six tracks and 12 Studio Experiences outside the tracks; games 34 to 40 joined later and continue the numbering.
+Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 28 Core Learning Games across six tracks and 12 Studio Experiences across four tracks, ten tracks in all; games 34 to 40 joined later and continue the numbering.
 
 - **Track 01 · Computational foundations:** 01 Octopus.alg (topological geometric art); 02 Nautilus.math (generative art); 03 Finch.stat (naturalist notebook); 04 Bison.sys (16-bit pixel art).
 - **Track 02 · Programming:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 35 Armadillo.ts (handcrafted stained glass); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 11 Koala.app (modular mobile-interface shapes).
@@ -145,6 +150,7 @@ Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/E
 - **Track 04 · Data:** 12 Sepia.lab (retro-futuristic science); 13 Mole.sql (2D side view); 14 Beaver.flow (3D diorama); 36 Turtle.geo (cordel woodcut); 18 Elephant.gov (gold-tooled leather binding).
 - **Track 05 · Artificial intelligence:** 15 Raccoon.ml (lab collage); 16 Axolotl.dl (lampworked glass under black light); 17 Orca.ml (holographic maritime sci-fi); 37 Meerkat.bot (screen printing).
 - **Track 06 · Infrastructure, security and devices:** 19 Raven.sh (CRT retro computing); 20 Tern.net (geometric minimalism); 21 Mantis.sec (neon noir cyberpunk); 22 Falcon.cloud (folded-paper origami); 23 Firefly.ino (paper-cut diorama).
+- **Studio tracks:** 07 Digital work (31 Capybara.digital, 28 Lynx.ai, 30 Honeybee.auto); 08 Analysis and visualisation (29 Squirrel.sheet, 38 Bowerbird.viz, 25 Owl.bi); 09 Product and design (24 Morpho.ux, 26 Chameleon.product, 32 Otter.ops); 10 Finance (33 Penguin.money, 27 Fox.fin, 39 Centipede.chain).
 - **Studio Experiences:** 24 Morpho.ux (modular editorial illustration); 25 Owl.bi (editorial infographics); 26 Chameleon.product (editorial collage); 27 Fox.fin (financial editorial, miniature scenarios); 28 Lynx.ai (futuristic editorial studio); 29 Squirrel.sheet (editorial graph paper); 30 Honeybee.auto (hexagonal hive, flowcharts); 31 Capybara.digital (Brazilian cozy game); 32 Otter.ops (operations dioramas); 33 Penguin.money (editorial life sim); 38 Bowerbird.viz (real objects photographed from above); 39 Centipede.chain (blue and white tile panel).
 
 Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql, Morpho.ux (complete: 12 modules and a final project), Nautilus.math (all 10 worlds, 20 missions and the final project), Finch.stat (complete: 16 worlds, 32 missions and the final project), Bison.sys (worlds 01 to 04, 12 missions), Octopus.alg (worlds 01 to 04, 20 lessons), Penguin.money (complete: 14 worlds, 28 missions and a final project), Fox.fin (worlds 01 to 04, 8 missions) Squirrel.sheet (Excel, worlds 01 to 04, 20 lessons), Owl.bi (Business Intelligence, worlds 01 to 04, 20 lessons), Raven.sh (Linux, Git and DevOps, 11 missions), Beaver.flow (data engineering, 21 missions), Tern.net (computer networks: 10 worlds, 20 missions and the final project), Mantis.sec (defensive cybersecurity: 10 worlds, 20 missions and the final project), Termite.cicd (DevOps and CI/CD, complete: 14 worlds, 26 missions and the final project), Centipede.chain (blockchain explained: 10 worlds, 40 lessons and 10 challenges), Elephant.gov (data and AI governance, complete: 12 worlds, 36 missions and the final project), Turtle.geo (geospatial Python, complete: 10 worlds, 40 lessons, 10 missions and the final project) Falcon.cloud (cloud and distributed systems, complete: 12 worlds, 24 missions and the final project) Firefly.ino (electronics and Arduino, complete: 18 worlds and 36 lessons), Raccoon.ml (classical machine learning with Python, complete: 18 worlds, 54 lessons, 18 missions and the final project) and Axolotl.dl (deep learning, complete: 18 worlds, 34 missions, an in-browser neural network lab and the final project). The others have only their design document for now.
