@@ -1,3 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-turtle-geo"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r-turtle-geo)"><rect width="64" height="64" rx="14" fill="#f1e6cf"/>
-<rect width="64" height="64" fill="#f1e6cf"/><circle cx="48" cy="14" r="7" fill="#e4704f"/><g fill="#1e1a15"><path d="M14 22c-6-6-9-4-10 0 3 2 7 3 11 3z"/><path d="M14 44c-6 6-9 4-10 0 3-2 7-3 11-3z"/><path d="M42 26c8-6 13-4 14-1-3 3-8 5-13 5z"/><path d="M42 40c8 6 13 4 14 1-3-3-8-5-13-5z"/><ellipse cx="29" cy="33" rx="16" ry="12"/><path d="M44 30c4-3 9-2 10 3-1 5-6 6-10 3z"/></g><g fill="none" stroke="#f1e6cf" stroke-width="1.4"><path d="M29 22v22M17 33h24M21 25l16 16M37 25L21 41"/><ellipse cx="29" cy="33" rx="7" ry="5"/></g><circle cx="50" cy="31" r="1.3" fill="#f1e6cf"/><g stroke="#1e1a15" stroke-width="1.2"><path d="M6 56h52M10 60h44"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r-turtle-geo"><rect width="64" height="64" rx="14"/></clipPath><filter id="x-turtle-geo" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale=".7"/></filter></defs><g clip-path="url(#r-turtle-geo)"><rect width="64" height="64" rx="14" fill="#f1e6cf"/>
+<g transform="translate(32 32.5) scale(1.1) translate(-32 -32)" filter="url(#x-turtle-geo)">
+<g fill="#1e1a15">
+<path d="M25 23C19 17 12 14 6 16c2 6 9 10 18 12z"/>
+<path d="M39 23c6-6 13-9 19-7-2 6-9 10-18 12z"/>
+<path d="M24 41c-5 1-9 4-9 9 5 1 9-2 11-6z"/>
+<path d="M40 41c5 1 9 4 9 9-5 1-9-2-11-6z"/>
+<rect x="28.5" y="14" width="7" height="10" rx="2.5"/>
+<ellipse cx="32" cy="33" rx="13" ry="14.5"/>
+<path d="M32 7c2.8 1.5 4.6 4 4.6 7.2 0 3-2 5.3-4.6 5.3s-4.6-2.3-4.6-5.3c0-3.2 1.8-5.7 4.6-7.2z"/>
+</g>
+<g fill="none" stroke="#f1e6cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27.5 33l2.2-4.6h4.6l2.2 4.6-2.2 4.6h-4.6z"/><path d="M29.7 28.4l-3-4M34.3 28.4l3-4M29.7 37.6l-3 4M34.3 37.6l3 4"/>
+</g>
+</g>
 </g></svg>
