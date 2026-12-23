@@ -80,6 +80,11 @@ GAMES = [
      "Read the map. Code the world.", "tartaruga marinha", "sea turtle", "Xilogravura de cordel", "Cordel woodcut", "/turtle-geo/",
      "Com a tartaruga Turtle, você viaja pelo Brasil e imprime um atlas, página por página: coordenadas, distâncias, projeções, camadas, junções espaciais, mapas temáticos, rotas de rio e imagens de satélite. O Python roda de verdade no navegador, em 10 mundos e um projeto final.",
      "With Turtle the sea turtle, you travel through Brazil and print an atlas, page by page: coordinates, distances, projections, layers, spatial joins, thematic maps, river routes and satellite images. Real Python runs in the browser, in 10 worlds and a final project."),
+    # nº 15 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
+    ("raccoon-ml", "Raccoon.ml", "#1b2150", "#eaa43a", "#efe6d1", "Machine learning clássico", "Classical machine learning",
+     "Learn patterns. Test predictions.", "mão-pelada", "crab-eating raccoon", "Colagem de laboratório", "Lab collage", "/raccoon-ml/",
+     "No laboratório da estação Mosaic, o mão-pelada Raccoon ajuda você a separar padrões úteis dos que surgem por acaso: baseline, divisão sem vazamento, regressão, árvores, SVM, Naive Bayes, k-means, PCA, métricas, validação cruzada e pipelines. O Python com scikit-learn roda de verdade no navegador, em 18 mundos e um projeto final.",
+     "In the Mosaic Station lab, Raccoon the crab-eating raccoon helps you tell useful patterns from chance ones: baselines, leak-free splits, regression, trees, SVMs, Naive Bayes, k-means, PCA, metrics, cross-validation and pipelines. Real Python with scikit-learn runs in the browser, in 18 worlds and a final project."),
     # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
@@ -146,10 +151,6 @@ FUTUROS = [
      "Build networks. Understand learning.", "axolote", "axolotl",
      "De tensores e gradientes a CNNs, atenção e transformers, restaurando uma rede neural módulo por módulo.",
      "From tensors and gradients to CNNs, attention and transformers, restoring a neural network module by module."),
-    ("raccoon-ml", "Raccoon.ml", "#1e1f4a", "#f0b44c", "#f1efe6", "Machine learning clássico", "Classical machine learning",
-     "Learn patterns. Test predictions.", "guaxinim", "raccoon",
-     "Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso.",
-     "Regression, trees, validation and metrics, telling useful patterns from the ones that appear by chance."),
     ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
      "Design systems that last.", "garça", "heron",
      "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.",
@@ -197,7 +198,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml",
+SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "axolotl-dl", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "weaver-hub", "armadillo-ts", "meerkat-bot", "bowerbird-viz"}
 
@@ -210,7 +211,6 @@ ESTILO_FUT = {
     "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
     "heron-arch": ("Blueprint e arquitetura modular", "Blueprint and modular architecture"),
     "koala-app": ("Formas modulares de interfaces mobile", "Modular mobile interface shapes"),
-    "raccoon-ml": ("Colagem científica", "Scientific collage"),
     "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),

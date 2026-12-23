@@ -30,7 +30,8 @@ create table if not exists public.certificado_cursos (
                                             'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
                                             'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov',
-                                            'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain')),
+                                            'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
+                                            'progresso_ml')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -48,7 +49,8 @@ begin
     select unnest(array['progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
-                        'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain']) as t
+                        'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
+                        'progresso_ml']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -83,7 +85,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('geo',  'TGE', 'Turtle.geo · Geoprocessamento com Python', 'Turtle.geo · Geospatial analysis with Python', 'progresso_geo', 'licoes', 'concluida', 50),
   ('cloud', 'FCL', 'Falcon.cloud · Computação em nuvem e sistemas distribuídos', 'Falcon.cloud · Cloud computing and distributed systems', 'progresso_cloud', 'missoes', 'concluida', 25),
   ('ino',  'INO', 'Firefly.ino · Eletrônica e Arduino', 'Firefly.ino · Electronics and Arduino', 'progresso_ino', 'missoes', 'concluida', 36),
-  ('chain','CCH', 'Centipede.chain · Blockchain explicada', 'Centipede.chain · Blockchain explained', 'progresso_chain', 'licoes', 'concluida', 50)
+  ('chain','CCH', 'Centipede.chain · Blockchain explicada', 'Centipede.chain · Blockchain explained', 'progresso_chain', 'licoes', 'concluida', 50),
+  ('ml',   'RML', 'Raccoon.ml · Machine learning com Python', 'Raccoon.ml · Machine learning with Python', 'progresso_ml', 'licoes', 'concluida', 72)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok,
   -- rodar de novo nunca rebaixa o mínimo que o esquema do próprio jogo já subiu
