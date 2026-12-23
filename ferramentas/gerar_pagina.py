@@ -80,6 +80,11 @@ GAMES = [
      "Read the map. Code the world.", "tartaruga marinha", "sea turtle", "Xilogravura de cordel", "Cordel woodcut", "/turtle-geo/",
      "Com a tartaruga Turtle, você viaja pelo Brasil e imprime um atlas, página por página: coordenadas, distâncias, projeções, camadas, junções espaciais, mapas temáticos, rotas de rio e imagens de satélite. O Python roda de verdade no navegador, em 10 mundos e um projeto final.",
      "With Turtle the sea turtle, you travel through Brazil and print an atlas, page by page: coordinates, distances, projections, layers, spatial joins, thematic maps, river routes and satellite images. Real Python runs in the browser, in 10 worlds and a final project."),
+    # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
+    ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
+     "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
+     "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
+     "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
     # nº 40 no portfólio oficial (decisão 0032); jogável com os 14 mundos desde 23/12/2026
     ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
      "Build. Test. Deploy. Repeat.", "cupim", "termite", "Diorama industrial isométrico", "Isometric industrial diorama", "/termite-cicd/",
@@ -145,10 +150,6 @@ FUTUROS = [
      "Learn patterns. Test predictions.", "guaxinim", "raccoon",
      "Regressão, árvores, validação e métricas, separando padrões úteis dos que surgem por acaso.",
      "Regression, trees, validation and metrics, telling useful patterns from the ones that appear by chance."),
-    ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Arduino, eletrônica e IoT", "Arduino, electronics and IoT",
-     "Code the physical world.", "vagalume", "firefly",
-     "Do primeiro LED a sensores, motores, ESP32 e MQTT, reacendendo a floresta com circuitos simulados.",
-     "From the first LED to sensors, motors, ESP32 and MQTT, relighting the forest with simulated circuits."),
     ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
      "Design systems that last.", "garça", "heron",
      "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.",
@@ -197,7 +198,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml",
-                "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
+                "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "weaver-hub", "armadillo-ts", "meerkat-bot", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -212,7 +213,6 @@ ESTILO_FUT = {
     "raccoon-ml": ("Colagem científica", "Scientific collage"),
     "axolotl-dl": ("Redes luminosas e arte generativa", "Luminous networks and generative art"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
-    "firefly-ino": ("Dioramas eletrônicos em neon orgânico", "Electronic dioramas in organic neon"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
     "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
