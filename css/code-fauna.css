@@ -213,6 +213,12 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .track.theme-oceano { background: linear-gradient(180deg, #123b52 0%, #0d2a3c 100%); --fade: rgba(13,42,60,.94); --tag: #9fe0f0; border-color: rgba(159,224,240,.2); }
 .track.theme-campo { background: linear-gradient(180deg, #4a2a4a 0%, #6b3a4c 55%, #8a4e4a 100%); --fade: rgba(58,32,56,.94); --tag: #ffcf95; border-color: rgba(255,207,149,.22); }
 .theme-campo .ring { background: #3a2038; } .theme-campo .door { background: rgba(40,20,38,.55); }
+.track.theme-savana { background: linear-gradient(180deg, #4e3714 0%, #6b4c1e 55%, #8a6428 100%); --fade: rgba(66,46,16,.94); --tag: #f0c27a; border-color: rgba(240,194,122,.22); }
+.theme-savana .ring { background: #2e2410; } .theme-savana .door { background: rgba(40,31,14,.55); }
+.so-cel { display: none; }
+.theme-savana .sun-glow { transform-origin: 960px 36px; }
+.heat path { animation: calor 6s ease-in-out var(--hd) infinite alternate; }
+@keyframes calor { from { transform: translateX(-10px); opacity: .4; } to { transform: translateX(10px); opacity: 1; } }
 .sun-glow { transform-origin: 1110px 200px; animation: glow 7s ease-in-out infinite; }
 @keyframes glow { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 .birds path { animation: fly 9s ease-in-out var(--bd) infinite alternate; }
@@ -300,6 +306,12 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
   .route { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
   .route li, .route li:nth-child(even) { justify-content: flex-start; padding-top: 0; padding-left: 4px; }
   .route li:nth-child(even) { padding-left: 46px; }
+  .theme-circuito .traces, .theme-circuito .pulses, .theme-circuito .scene-art rect, .theme-circuito .scene-art circle:not(.lumen-glow) { display: none; }
+  .theme-grafico .curva, .theme-grafico .pontos, .theme-grafico .eixos, .theme-grafico .eixos + g { display: none; }
+  .theme-grafico .simbolos { display: none; }
+  .theme-ceu .stars, .track .particles { display: none; }
+  .theme-savana .perto { display: none; }
+  .theme-savana .so-cel { display: inline; }
   .door { margin-top: 22px; }
   .door-label { left: 10px; transform: none; }
   .stop { flex-direction: row; gap: 12px; }
@@ -360,11 +372,12 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 .theme-grafico .ring { background: #13302b; } .theme-grafico .door { background: rgba(12,32,28,.55); }
 .theme-grafico .tno { font-size: 2.8rem; }
 .curva { stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(242,199,107,.5)); }
+.eixos, .eixos + g { opacity: 0; transition: opacity .8s .2s; } .track.in .eixos, .track.in .eixos + g { opacity: 1; }
 .track.in .curva { stroke-dashoffset: 0; transition: stroke-dashoffset 3s cubic-bezier(.45,.05,.2,1) .4s; }
 .simbolos text { animation: boia 7s ease-in-out var(--sd) infinite alternate; }
 @keyframes boia { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 .moedas g { animation: moeda 6s ease-in var(--md) infinite; opacity: 0; }
-@keyframes moeda { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-230px); opacity: 0; } }
+@keyframes moeda { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-60px); opacity: 0; } }
 .strip .atalho-tematica { border-style: dashed; padding-left: 14px; }
 @media (prefers-reduced-motion: reduce) { .moedas { display: none; } .curva { stroke-dashoffset: 0; } }
 /* link "Ver ementa" nos cartões de "O que vem aí": leva ao site da ementa no repositório do jogo (decisão 0019) */

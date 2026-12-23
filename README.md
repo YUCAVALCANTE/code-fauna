@@ -13,7 +13,7 @@ A Code Fauna é uma iniciativa independente de educação tecnológica: 40 unive
 
 ## A coleção
 
-São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md), [0031](decisoes/0031-colecao-com-39-jogos.md) e [0032](decisoes/0032-colecao-com-40-jogos.md)): 28 Core Learning Games em cinco trilhas e 12 Studio Experiences, fora das trilhas. Os jogos 34 a 40 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
+São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoes/0013-portfolio-oficial-cinco-trilhas.md), [0031](decisoes/0031-colecao-com-39-jogos.md), [0032](decisoes/0032-colecao-com-40-jogos.md) e [0033](decisoes/0033-seis-trilhas-e-colecao-fechada-em-40.md)): 28 Core Learning Games em seis trilhas e 12 Studio Experiences, fora das trilhas. A coleção está fechada em 40 jogos por enquanto. Os jogos 34 a 40 entraram depois e continuam a contagem; dentro de cada trilha, a ordem das linhas é a ordem sugerida. Cada jogo é uma porta de entrada independente; a ordem das trilhas é uma sugestão, não pré-requisito.
 
 ### Trilha 01 · Fundamentos computacionais
 
@@ -24,7 +24,7 @@ São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoe
 | 03 | **Finch.stat** | Estatística | Tentilhão | Caderno naturalista | No ar · 16 mundos · [jogar](https://yucavalcante.com/finch-stat/) | [GDD](docs/gdd/finch-stat.md) | [finch-stat](https://github.com/YUCAVALCANTE/finch-stat) |
 | 04 | **Bison.sys** | Arquitetura de computadores | Bisão | Pixel Art 16-bit | No ar: mundos 01 a 04, 12 missões · [jogar](https://yucavalcante.com/bison-sys/) | [GDD](docs/gdd/bison-sys.md) | [bison-sys](https://github.com/YUCAVALCANTE/bison-sys) |
 
-### Trilha 02 · Engenharia de software
+### Trilha 02 · Programação
 
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
@@ -33,13 +33,18 @@ São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoe
 | 35 | **Armadillo.ts** | TypeScript e React | Tatu-bola | Vitral artesanal | Futuro · por enquanto só o GDD | [GDD](docs/gdd/armadillo-ts.md) | — |
 | 07 | **Hermit.rs** | Rust e engenharia de software | Caranguejo-eremita | Low-poly 3D industrial | Versão 1.0: 12 setores · [jogar](https://yucavalcante.com/hermit-rs/) | [GDD](docs/gdd/hermit-rs.md) | [hermit-rs](https://github.com/YUCAVALCANTE/hermit-rs) |
 | 08 | **Ant.api** | Back-end e APIs | Formiga | Ilustração em corte transversal | Futuro · por enquanto só o GDD | [GDD](docs/gdd/ant-api.md) | — |
+| 11 | **Koala.app** | Desenvolvimento mobile | Coala | Formas modulares de interfaces mobile | Futuro · por enquanto só o GDD | [GDD](docs/gdd/koala-app.md) | — |
+
+### Trilha 03 · Engenharia de software
+
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
+| 34 | **Weaver.hub** | GitHub, versionamento e colaboração | Pássaro tecelão | Stop motion de palha, fibras e barro | Futuro · por enquanto só o GDD | [GDD](docs/gdd/weaver-hub.md) | — |
 | 09 | **Gecko.test** | Qualidade e testes de software | Lagartixa | Ilustração editorial de laboratório | Futuro · por enquanto só o GDD | [GDD](docs/gdd/gecko-test.md) | — |
 | 10 | **Heron.arch** | Arquitetura de software | Garça | Blueprint e arquitetura modular | Futuro · por enquanto só o GDD | [GDD](docs/gdd/heron-arch.md) | — |
-| 11 | **Koala.app** | Desenvolvimento mobile | Coala | Formas modulares de interfaces mobile | Futuro · por enquanto só o GDD | [GDD](docs/gdd/koala-app.md) | — |
-| 34 | **Weaver.hub** | GitHub, versionamento e colaboração | Pássaro tecelão | Stop motion de palha, fibras e barro | Futuro · por enquanto só o GDD | [GDD](docs/gdd/weaver-hub.md) | — |
 | 40 | **Termite.cicd** | DevOps e CI/CD | Cupim-de-montículo | Diorama industrial isométrico | Ementa no ar · [ver](https://yucavalcante.com/termite-cicd/) | [GDD](docs/gdd/termite-cicd.md) | [termite-cicd](https://github.com/YUCAVALCANTE/termite-cicd) |
 
-### Trilha 03 · Dados e inteligência artificial
+### Trilha 04 · Dados
 
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
@@ -47,13 +52,18 @@ São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoe
 | 13 | **Mole.sql** | Bancos de dados e SQL | Toupeira | Ilustração lateral 2D | No ar · [jogar](https://yucavalcante.com/mole-sql/) · [ementa](https://yucavalcante.com/mole-sql/ementa/) | [GDD](docs/gdd/mole-sql.md) | [mole-sql](https://github.com/YUCAVALCANTE/mole-sql) |
 | 14 | **Beaver.flow** | Engenharia de dados | Castor | Diorama 3D | Publicado: 21 missões · [jogar](https://yucavalcante.com/beaver-flow/) | [GDD](docs/gdd/beaver-flow.md) | [beaver-flow](https://github.com/YUCAVALCANTE/beaver-flow) |
 | 36 | **Turtle.geo** | Geoespacial com Python | Tartaruga marinha | Xilogravura de cordel | Futuro · por enquanto só o GDD | [GDD](docs/gdd/turtle-geo.md) | — |
+| 18 | **Elephant.gov** | Governança de dados | Elefante | Arquivo vivo e mapas de conhecimento | Futuro · por enquanto só o GDD | [GDD](docs/gdd/elephant-gov.md) | — |
+
+### Trilha 05 · Inteligência artificial
+
+| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
+|---|---|---|---|---|---|---|---|
 | 15 | **Raccoon.ml** | Machine learning clássico | Guaxinim | Colagem científica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/raccoon-ml.md) | — |
 | 16 | **Axolotl.dl** | Deep learning | Axolote | Redes luminosas e arte generativa | Futuro · por enquanto só o GDD | [GDD](docs/gdd/axolotl-dl.md) | — |
 | 17 | **Orca.ml** | Engenharia de IA, MLOps e LLMOps | Orca | Ficção científica marítima holográfica | Futuro · por enquanto só o GDD | [GDD](docs/gdd/orca-ml.md) | — |
 | 37 | **Meerkat.bot** | Aplicações de IA, RAG, ferramentas e agentes | Suricato | Serigrafia | Futuro · por enquanto só o GDD | [GDD](docs/gdd/meerkat-bot.md) | — |
-| 18 | **Elephant.gov** | Governança de dados | Elefante | Arquivo vivo e mapas de conhecimento | Futuro · por enquanto só o GDD | [GDD](docs/gdd/elephant-gov.md) | — |
 
-### Trilha 04 · Infraestrutura e segurança
+### Trilha 06 · Infraestrutura, segurança e dispositivos
 
 | Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
 |---|---|---|---|---|---|---|---|
@@ -61,11 +71,6 @@ São 40 jogos, numerados conforme o portfólio oficial ([decisões 0013](decisoe
 | 20 | **Tern.net** | Redes de computadores | Andorinha-do-mar | Minimalismo geométrico | Publicado: 20 missões e projeto final · [jogar](https://yucavalcante.com/tern-net/) | [GDD](docs/gdd/tern-net.md) | [tern-net](https://github.com/YUCAVALCANTE/tern-net) |
 | 21 | **Mantis.sec** | Segurança cibernética defensiva | Louva-a-deus | Cyberpunk neon noir | Publicado: 10 mundos, 20 missões e projeto final · [jogar](https://yucavalcante.com/mantis-sec/) | [GDD](docs/gdd/mantis-sec.md) | [mantis-sec](https://github.com/YUCAVALCANTE/mantis-sec) |
 | 22 | **Falcon.cloud** | Cloud e sistemas distribuídos | Falcão | Ilhas flutuantes futuristas | Futuro · por enquanto só o GDD | [GDD](docs/gdd/falcon-cloud.md) | — |
-
-### Trilha 05 · Eletrônica e sistemas embarcados
-
-| Nº | Jogo | O que ensina | Mascote | Estilo visual | Situação | Documento | Repositório |
-|---|---|---|---|---|---|---|---|
 | 23 | **Firefly.ino** | Arduino, eletrônica e IoT | Vagalume | Dioramas eletrônicos em neon orgânico | Futuro · por enquanto só o GDD | [GDD](docs/gdd/firefly-ino.md) | — |
 
 Os jogos são lançados aos poucos. "Ementa no ar" quer dizer que o jogo já tem site com a ementa e ainda não é jogável; "futuro" quer dizer que, por enquanto, existe só o GDD conceitual ([decisão 0012](decisoes/0012-colecao-planejada-com-31-jogos.md)).
@@ -132,13 +137,14 @@ Versões publicadas antes de 12/12/2026 sob MIT e CC BY 4.0 continuam valendo so
 
 ## English
 
-Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 28 Core Learning Games across five tracks and 12 Studio Experiences outside the tracks; games 34 to 40 joined later and continue the numbering.
+Code Fauna is an independent tech-education initiative: 40 free, bilingual (PT/EN), open-source interactive worlds to learn technology, numbered as in the official portfolio. There are 28 Core Learning Games across six tracks and 12 Studio Experiences outside the tracks; games 34 to 40 joined later and continue the numbering.
 
 - **Track 01 · Computational foundations:** 01 Octopus.alg (topological geometric art); 02 Nautilus.math (generative art); 03 Finch.stat (naturalist notebook); 04 Bison.sys (16-bit pixel art).
-- **Track 02 · Software engineering:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 35 Armadillo.ts (handcrafted stained glass); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 09 Gecko.test (editorial lab illustration); 10 Heron.arch (blueprint, modular architecture); 11 Koala.app (modular mobile-interface shapes); 34 Weaver.hub (straw, fibre and clay stop motion); 40 Termite.cicd (isometric industrial diorama).
-- **Track 03 · Data and AI:** 12 Sepia.lab (retro-futuristic science); 13 Mole.sql (2D side view); 14 Beaver.flow (3D diorama); 36 Turtle.geo (cordel woodcut); 15 Raccoon.ml (scientific collage); 16 Axolotl.dl (luminous networks, generative art); 17 Orca.ml (holographic maritime sci-fi); 37 Meerkat.bot (screen printing); 18 Elephant.gov (living archive, knowledge maps).
-- **Track 04 · Infrastructure and security:** 19 Raven.sh (CRT retro computing); 20 Tern.net (geometric minimalism); 21 Mantis.sec (neon noir cyberpunk); 22 Falcon.cloud (futuristic floating islands).
-- **Track 05 · Electronics and embedded systems:** 23 Firefly.ino (electronic dioramas, organic neon).
+- **Track 02 · Programming:** 05 Coral.py (8-bit pixel art); 06 Silk.web (2.5D isometric vector); 35 Armadillo.ts (handcrafted stained glass); 07 Hermit.rs (industrial low-poly 3D); 08 Ant.api (cross-section illustration); 11 Koala.app (modular mobile-interface shapes).
+- **Track 03 · Software engineering:** 34 Weaver.hub (straw, fibre and clay stop motion); 09 Gecko.test (editorial lab illustration); 10 Heron.arch (blueprint, modular architecture); 40 Termite.cicd (isometric industrial diorama).
+- **Track 04 · Data:** 12 Sepia.lab (retro-futuristic science); 13 Mole.sql (2D side view); 14 Beaver.flow (3D diorama); 36 Turtle.geo (cordel woodcut); 18 Elephant.gov (living archive, knowledge maps).
+- **Track 05 · Artificial intelligence:** 15 Raccoon.ml (scientific collage); 16 Axolotl.dl (luminous networks, generative art); 17 Orca.ml (holographic maritime sci-fi); 37 Meerkat.bot (screen printing).
+- **Track 06 · Infrastructure, security and devices:** 19 Raven.sh (CRT retro computing); 20 Tern.net (geometric minimalism); 21 Mantis.sec (neon noir cyberpunk); 22 Falcon.cloud (futuristic floating islands); 23 Firefly.ino (electronic dioramas, organic neon).
 - **Studio Experiences:** 24 Morpho.ux (modular editorial illustration); 25 Owl.bi (editorial infographics); 26 Chameleon.product (editorial collage); 27 Fox.fin (financial editorial, miniature scenarios); 28 Lynx.ai (futuristic editorial studio); 29 Squirrel.sheet (editorial graph paper); 30 Honeybee.auto (hexagonal hive, flowcharts); 31 Capybara.digital (Brazilian cozy game); 32 Otter.ops (operations dioramas); 33 Penguin.money (editorial life sim); 38 Bowerbird.viz (real objects photographed from above); 39 Centipede.chain (blue and white tile panel).
 
 Live now: Coral.py (published), Silk.web (in development, playable), Hermit.rs (version 1.0, 12 sectors), Sepia.lab (version 1.0, 18 worlds), Mole.sql, Morpho.ux (complete: 12 modules and a final project), Nautilus.math (all 10 worlds, 20 missions and the final project), Finch.stat (complete: 16 worlds, 32 missions and the final project), Bison.sys (worlds 01 to 04, 12 missions), Octopus.alg (worlds 01 to 04, 20 lessons), Penguin.money (complete: 14 worlds, 28 missions and a final project), Fox.fin (worlds 01 to 04, 8 missions) Squirrel.sheet (Excel, worlds 01 to 04, 20 lessons), Owl.bi (Business Intelligence, worlds 01 to 04, 20 lessons), Raven.sh (Linux, Git and DevOps, 11 missions), Beaver.flow (data engineering, 21 missions), Tern.net (computer networks: 10 worlds, 20 missions and the final project) and Mantis.sec (defensive cybersecurity: 10 worlds, 20 missions and the final project). The others have only their design document for now.

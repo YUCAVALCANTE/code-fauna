@@ -256,7 +256,7 @@ G = {g[0]: g for g in GAMES + STUDIO}
 FUT = {f[0] for f in FUTUROS}
 for f in FUTUROS:
     G[f[0]] = (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9], "", "", None, f[10], f[11])
-# Portfólio oficial (decisões 0013, 0031 e 0032): 40 jogos = 28 Core Learning Games em 5 trilhas + 12 Studio Experiences.
+# Portfólio oficial (decisões 0013, 0031 e 0032): 40 jogos = 28 Core Learning Games em 6 trilhas + 12 Studio Experiences.
 # Os 33 primeiros mantêm o número (01–23 Core, 24–33 Studio); os que entraram depois continuam a contagem (34–40).
 PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "coral-py", "silk-web", "hermit-rs", "ant-api", "gecko-test", "heron-arch", "koala-app",
@@ -376,22 +376,26 @@ TRACKS = [
      "A base de tudo: algoritmos, matemática, estatística e como a máquina funciona por dentro.",
      "The ground under everything: algorithms, math, statistics and how the machine works inside.",
      [["octopus-alg"], ["nautilus-math"], ["finch-stat"], ["bison-sys"]], [], "", ""),
-    ("02", "Engenharia de software", "Software engineering",
-     "Da primeira linha ao produto: linguagens, web, APIs, testes, arquitetura e apps.",
-     "From the first line to the product: languages, web, APIs, tests, architecture and apps.",
-     [["coral-py"], ["silk-web"], ["armadillo-ts"], ["hermit-rs"], ["ant-api"], ["gecko-test"], ["heron-arch"], ["koala-app"], ["weaver-hub"], ["termite-cicd"]], [], "", ""),
-    ("03", "Dados e inteligência artificial", "Data and AI",
-     "Perguntar, guardar, mover e modelar dados, até levar a IA à produção com governança.",
-     "Ask, store, move and model data, all the way to AI in production with governance.",
-     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"], ["elephant-gov"]], [], "", ""),
-    ("04", "Infraestrutura e segurança", "Infrastructure and security",
-     "Do terminal à nuvem: sistemas, redes, defesa e serviços que continuam de pé.",
-     "From the terminal to the cloud: systems, networks, defense and services that stay up.",
-     [["raven-sh"], ["tern-net"], ["mantis-sec"], ["falcon-cloud"]], [], "", ""),
-    ("05", "Eletrônica e sistemas embarcados", "Electronics and embedded systems",
-     "Código que acende, mede e move: circuitos, sensores, Arduino e Internet das Coisas.",
-     "Code that lights up, measures and moves: circuits, sensors, Arduino and the Internet of Things.",
-     [["firefly-ino"]], ["coral-py", "bison-sys", "tern-net"], "Combina com", "Pairs with"),
+    ("02", "Programação", "Programming",
+     "Do primeiro script ao app no celular: Python, web, TypeScript, Rust e APIs.",
+     "From your first script to a phone app: Python, the web, TypeScript, Rust and APIs.",
+     [["coral-py"], ["silk-web"], ["armadillo-ts"], ["hermit-rs"], ["ant-api"], ["koala-app"]], [], "", ""),
+    ("03", "Engenharia de software", "Software engineering",
+     "Construir junto e com qualidade: colaboração, testes, arquitetura e entrega contínua.",
+     "Building together, and building well: collaboration, testing, architecture and continuous delivery.",
+     [["weaver-hub"], ["gecko-test"], ["heron-arch"], ["termite-cicd"]], [], "", ""),
+    ("04", "Dados", "Data",
+     "Perguntar, guardar, mover, mapear e governar dados para decidir com confiança.",
+     "Ask, store, move, map and govern data to decide with confidence.",
+     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"]], [], "", ""),
+    ("05", "Inteligência artificial", "Artificial intelligence",
+     "Do modelo clássico às redes neurais, à produção e a aplicações de IA que dá para confiar.",
+     "From classic models to neural networks, production and AI applications you can trust.",
+     [["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"]], ["lynx-ai"], "Combina com", "Pairs with"),
+    ("06", "Infraestrutura, segurança e dispositivos", "Infrastructure, security and devices",
+     "Do terminal à nuvem e ao circuito: sistemas, redes, defesa e objetos conectados.",
+     "From the terminal to the cloud and the circuit board: systems, networks, defense and connected things.",
+     [["raven-sh"], ["tern-net"], ["mantis-sec"], ["falcon-cloud"], ["firefly-ino"]], [], "", ""),
 ]
 
 
@@ -400,22 +404,26 @@ RESUMO = {
            "Thinking in steps and what each one costs, the math behind data and AI (sets, vectors, matrices, graphs), statistics to handle uncertainty and how bits become a processor.",
            "A uma base que serve a todas as outras trilhas: entender por que o código funciona, e não só que funciona.",
            "A foundation for every other track: understanding why code works, not just that it does."),
-    "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, TypeScript e React, Rust e segurança de memória, APIs, testes, arquitetura, apps para celular, colaboração no GitHub e entrega automatizada (CI/CD).",
-           "Programming in Python, building pages with HTML, CSS and JavaScript, TypeScript and React, Rust and memory safety, APIs, testing, architecture, mobile apps, collaborating on GitHub and automated delivery (CI/CD).",
-           "A criar, testar e entregar um software completo, do primeiro script a um app no celular.",
-           "Building, testing and shipping complete software, from your first script to a phone app."),
-    "03": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python, treinar modelos de machine learning e redes neurais, levá-los à produção, construir aplicações de IA e governar os dados.",
-           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python, training machine learning models and neural networks, taking them to production, building AI applications and governing the data.",
-           "A transformar dados brutos em decisões e em IA confiável rodando em produção.",
-           "Turning raw data into decisions and trustworthy AI running in production."),
-    "04": ("Terminal Linux e Git, como as redes levam cada mensagem, defesa contra ataques e resposta a incidentes, nuvem e sistemas distribuídos.",
-           "The Linux terminal and Git, how networks carry every message, defending against attacks and responding to incidents, cloud and distributed systems.",
-           "A manter serviços no ar, seguros e resilientes, da sua máquina até a nuvem.",
-           "Keeping services up, secure and resilient, from your own machine to the cloud."),
-    "05": ("Circuitos básicos, sensores e atuadores, programação de Arduino e ESP32 e conexão com a internet usando MQTT.",
-           "Basic circuits, sensors and actuators, programming Arduino and ESP32, and connecting to the internet with MQTT.",
-           "A tirar o código da tela e criar objetos que medem, acendem, se movem e conversam entre si.",
-           "Taking code off the screen to build objects that measure, light up, move and talk to each other."),
+    "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, tipos com TypeScript e interfaces com React, Rust e segurança de memória, APIs e apps para celular.",
+           "Programming in Python, building pages with HTML, CSS and JavaScript, types with TypeScript and interfaces with React, Rust and memory safety, APIs and mobile apps.",
+           "A escrever software que funciona, do primeiro script a um app no celular.",
+           "Writing software that works, from your first script to a phone app."),
+    "03": ("Trabalhar em equipe no GitHub (issues, pull requests, revisão), testar e provar que a correção resolve, desenhar a arquitetura e automatizar a entrega com CI/CD.",
+           "Working as a team on GitHub (issues, pull requests, review), testing and proving that a fix works, designing the architecture and automating delivery with CI/CD.",
+           "A entregar software que dura: revisado, testado, bem desenhado e publicado sem susto.",
+           "Shipping software that lasts: reviewed, tested, well designed and released without surprises."),
+    "04": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python e governar a qualidade e a privacidade dos dados.",
+           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python and governing data quality and privacy.",
+           "A transformar dados brutos em decisões que dá para defender.",
+           "Turning raw data into decisions you can stand behind."),
+    "05": ("Machine learning clássico e validação, redes neurais e transformers, levar modelos e LLMs à produção e construir assistentes com busca em documentos, ferramentas e agentes.",
+           "Classic machine learning and validation, neural networks and transformers, taking models and LLMs to production and building assistants with document search, tools and agents.",
+           "A criar IA que funciona fora do laboratório, medindo quando ela acerta e quando não dá para confiar.",
+           "Building AI that works outside the lab, measuring when it is right and when it can't be trusted."),
+    "06": ("Terminal Linux e Git, como as redes levam cada mensagem, defesa contra ataques e resposta a incidentes, nuvem e sistemas distribuídos, e circuitos, sensores e IoT com Arduino e ESP32.",
+           "The Linux terminal and Git, how networks carry every message, defending against attacks and responding to incidents, cloud and distributed systems, and circuits, sensors and IoT with Arduino and ESP32.",
+           "A manter serviços no ar, seguros e resilientes, da nuvem até o objeto conectado na sua mesa.",
+           "Keeping services up, secure and resilient, from the cloud to the connected object on your desk."),
 }
 # números por extenso para as contagens calculadas a partir dos dados (até os 28 jogos das trilhas)
 NUM_PT = {k + 1: v for k, v in enumerate(['Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezesseis', 'Dezessete', 'Dezoito', 'Dezenove', 'Vinte', 'Vinte e um', 'Vinte e dois', 'Vinte e três', 'Vinte e quatro', 'Vinte e cinco', 'Vinte e seis', 'Vinte e sete', 'Vinte e oito'])}
@@ -442,7 +450,6 @@ SCENES = {
   <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe0a0" stop-opacity="0"/><stop offset=".4" stop-color="#6fe0a0" stop-opacity=".22"/><stop offset=".7" stop-color="#b48cff" stop-opacity=".18"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient></defs>
   <path class="aurora" d="M380 120 C520 40 700 150 860 70 S1120 60 1240 20 L1240 70 C1120 110 1000 120 860 130 S520 110 380 170Z" fill="url(#au)"/>
   <g class="stars" fill="#fff6dc">STARS</g>
-  <g class="const" stroke="#e3c27a" stroke-opacity=".35" stroke-width="1" fill="#e3c27a"><path d="M930 60 L990 90 L1060 70 L1120 110 M990 90 L1010 140" fill="none"/><circle cx="930" cy="60" r="2"/><circle cx="990" cy="90" r="2.4"/><circle cx="1060" cy="70" r="2"/><circle cx="1120" cy="110" r="2.2"/><circle cx="1010" cy="140" r="1.8"/></g>
   <path d="M0 300 L0 240 L120 170 L210 225 L330 140 L450 230 L560 180 L680 250 L800 160 L920 230 L1040 150 L1200 240 L1200 300Z" fill="#1a1d38"/>
   <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
 </svg>""",
@@ -459,12 +466,27 @@ SCENES["campo"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspec
   <g class="grass" stroke="#2b1a2e" stroke-width="2" stroke-linecap="round" fill="none">GRASS</g>
   <path d="M0 300 L0 272 C200 262 420 280 640 268 S1000 262 1200 270 L1200 300Z" fill="#2b1a2e"/>
 </svg>"""
+SCENES["savana"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="sv-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".4"/><stop offset="1" stop-color="#ffd987" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sv-hor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b862" stop-opacity="0"/><stop offset="1" stop-color="#e9b862" stop-opacity=".45"/></linearGradient>
+  </defs>
+  <rect x="0" y="120" width="1200" height="110" fill="url(#sv-hor)"/>
+  <circle class="sun-glow" cx="960" cy="36" r="150" fill="url(#sv-sol)"/>
+  <circle cx="960" cy="36" r="22" fill="#fff6d8"/>
+  <g class="heat" fill="none" stroke="#fff0c4" stroke-opacity=".14" stroke-width="2">HEAT</g>
+  <path d="M0 300 L0 226 C240 220 480 230 720 222 S1000 216 1200 224 L1200 300Z" fill="#a77a34"/>
+  FAR
+  <g class="perto">ACACIAS</g>
+  <g class="so-cel">CEL</g>
+  MOUNDS
+  <path d="M0 300 L0 256 C220 250 460 262 700 254 S1020 248 1200 256 L1200 300Z" fill="#7d5822"/>
+  <g class="grass" stroke="#c99a48" stroke-width="1.6" stroke-linecap="round" fill="none">GRASS</g>
+  <path d="M0 300 L0 280 C260 274 520 286 780 278 S1060 274 1200 280 L1200 300Z" fill="#5e4119"/>
+</svg>"""
 SCENES["circuito"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><radialGradient id="lumen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8ff7a" stop-opacity=".35"/><stop offset="1" stop-color="#e8ff7a" stop-opacity="0"/></radialGradient></defs>
   <circle class="lumen-glow" cx="980" cy="120" r="200" fill="url(#lumen)"/>
-  <g class="traces" fill="none" stroke="#3f7a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">TRACES</g>
-  <g class="pulses" fill="none" stroke="#e8ff7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">PULSES</g>
-  <g fill="#0f2416" stroke="#3f7a4a" stroke-width="2">PADS</g>
   <path d="M0 300 L0 250 C120 235 210 255 330 242 S560 228 700 246 S980 232 1200 244 L1200 300Z" fill="#0d1f13"/>
   <g fill="#0a1a10">FERNS</g>
 </svg>"""
@@ -474,11 +496,11 @@ SCENES["grafico"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAsp
     <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c76b" stop-opacity=".28"/><stop offset="1" stop-color="#f2c76b" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="1200" height="300" fill="url(#quad)"/>
-  <path d="M380 250 C470 240 520 200 600 205 S730 150 800 160 S930 90 1000 95 S1120 40 1200 30 V300 H380Z" fill="url(#area)"/>
-  <path class="curva" d="M380 250 C470 240 520 200 600 205 S730 150 800 160 S930 90 1000 95 S1120 40 1200 30" fill="none" stroke="#f2c76b" stroke-width="3" stroke-linecap="round" pathLength="1"/>
-  <g fill="#f2c76b"><circle cx="600" cy="205" r="5"/><circle cx="800" cy="160" r="5"/><circle cx="1000" cy="95" r="5"/></g>
+  
+  <path class="eixos" d="M740 196 V288 H1030" fill="none" stroke="#f2c76b" stroke-opacity=".45" stroke-width="1.5"/><g stroke="#f2c76b" stroke-opacity=".3" stroke-width="1"><path d="M736 220 h8 M736 244 h8 M736 268 h8 M820 284 v8 M900 284 v8 M980 284 v8"/></g>
+  <path class="curva" d="M760 274 C810 272 840 262 880 258 S950 236 1000 214" fill="none" stroke="#f2c76b" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+  <g class="pontos" fill="#f2c76b"><circle cx="760" cy="274" r="5"/><circle cx="880" cy="258" r="5"/><circle cx="1000" cy="214" r="7"/></g>
   <g class="simbolos" fill="#f2c76b" fill-opacity=".22" font-family="Georgia, serif" font-size="34">SIMBOLOS</g>
-  <g class="moedas">MOEDAS</g>
 </svg>"""
 import random as _r
 _r.seed(7)
@@ -490,19 +512,47 @@ def _pines(n, ybase, hmin, hmax, xs):
         out.append(f'<path d="M{x:.0f} {ybase - h:.0f} L{x + w:.0f} {ybase} L{x - w:.0f} {ybase}Z"/>')
     return "".join(out)
 SCENES["floresta"] = SCENES["floresta"].replace("PINES1", _pines(22, 300, 90, 170, (420, 1200))).replace("PINES2", _pines(18, 305, 60, 120, (380, 1220)))
-SCENES["campo"] = SCENES["campo"].replace("BIRDS", "".join(f'<path d="M{x} {y} q{w/2:.0f} -{w/3:.0f} {w} 0 q{w/2:.0f} -{w/3:.0f} {w} 0" style="--bd:{-k * 1.3:.1f}s"/>' for k, (x, y, w) in enumerate([(700, 70, 9), (735, 58, 7), (760, 80, 6), (1010, 95, 8), (1040, 84, 6)]))).replace("GRASS", "".join(f'<path d="M{x:.0f} 280 q{_r.uniform(-6, 6):.1f} -{h / 2:.0f} {_r.uniform(-10, 10):.1f} -{h:.0f}" style="--gd:{-_r.uniform(0, 4):.1f}s"/>' for x, h in [(_r.uniform(380, 1200), _r.uniform(14, 34)) for _ in range(60)]))
-SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.uniform(8, 160):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
-_tr = []
-for _k in range(9):
-    _x = 420 + _k * 92 + _r.uniform(-20, 20); _y = 250
-    _d = f"M{_x:.0f} {_y} V{_y - _r.uniform(40, 110):.0f}"
-    _h = _r.choice([-1, 1]) * _r.uniform(30, 70); _y2 = _r.uniform(40, 120)
-    _d += f" l{_h:.0f} {-abs(_h):.0f} V{_y2:.0f} h{_r.choice([-1, 1]) * _r.uniform(20, 60):.0f}"
-    _tr.append(_d)
+def _tufo(x, y, h):
+    return "".join(f'<path d="M{x:.0f} {y} q{a * .4:.1f} -{h * .6:.0f} {a:.1f} -{h * (1 - abs(a) / 30):.0f}"/>' for a in (-12, -6, -1, 4, 9, 14))
+SCENES["campo"] = SCENES["campo"].replace("BIRDS", "".join(f'<path d="M{x} {y} q{w/2:.0f} -{w/3:.0f} {w} 0 q{w/2:.0f} -{w/3:.0f} {w} 0" style="--bd:{-k * 1.3:.1f}s"/>' for k, (x, y, w) in enumerate([(700, 70, 9), (735, 58, 7), (760, 80, 6), (1010, 95, 8), (1040, 84, 6)]))).replace("GRASS", "".join(f'<g style="--gd:{-k * .7:.1f}s">{_tufo(x, 282, h)}</g>' for k, (x, h) in enumerate([(420, 18), (540, 24), (610, 16), (700, 22), (790, 18), (880, 26), (960, 18), (1050, 22), (1130, 18), (1180, 14)])))
+def _acacia(x, y, w, h, cor):
+    """Acácia-guarda-chuva: tronco que se abre em V e copa plana em camadas."""
+    top = y - h  # base da copa
+    sw = max(3, w / 26)
+    galhos = [f'M{x} {y} C{x + 2} {y - h * .3} {x - 2} {y - h * .45} {x} {y - h * .55}']
+    for dx, k in ((-.36, 1), (.4, 1), (-.08, .8), (.16, .85)):
+        galhos.append(f'M{x} {y - h * .55} C{x + w * dx * .3} {y - h * .7} {x + w * dx * .8} {y - h * .85} {x + w * dx} {top + 4}')
+    tr = "".join(f'<path d="{d}" stroke="{cor}" stroke-width="{sw if i == 0 else sw * .55:.1f}" fill="none" stroke-linecap="round"/>' for i, d in enumerate(galhos))
+    def camada(cx, cy, cw, ch):
+        n = max(5, int(cw / 22)); pk = []
+        for i in range(n + 1):
+            px = cx - cw / 2 + cw * i / n
+            pk.append((px, cy - ch * (.6 + .4 * (1 - abs(i / n - .5) * 2) ** .5) - (4 if i % 2 else 0)))
+        d = f"M{cx - cw / 2:.0f} {cy}"
+        for i in range(len(pk) - 1):
+            mx, my = (pk[i][0] + pk[i + 1][0]) / 2, (pk[i][1] + pk[i + 1][1]) / 2 + ch * .12
+            d += f" Q{pk[i][0]:.0f} {pk[i][1]:.0f} {mx:.0f} {my:.0f}"
+        d += f" Q{pk[-1][0]:.0f} {pk[-1][1]:.0f} {cx + cw / 2:.0f} {cy} Q{cx} {cy + ch * .3:.0f} {cx - cw / 2:.0f} {cy}Z"
+        return f'<path d="{d}" fill="{cor}"/>'
+    copa = camada(x - w * .05, top + 6, w, h * .22) + camada(x + w * .12, top - h * .1, w * .62, h * .16)
+    return tr + copa
+def _cupim(x, y, h, base, sombra):
+    """Cupinzeiro-catedral: torres irregulares de terra, com sulcos verticais."""
+    w = h * .62
+    pico = [(-.5, 0), (-.42, -.35), (-.34, -.62), (-.22, -.7), (-.14, -1), (-.04, -.92), (.06, -.78), (.16, -.84), (.24, -.6), (.36, -.42), (.46, -.2), (.52, 0)]
+    d = "M" + " L".join(f'{x + w * px:.1f} {y + h * py:.1f}' for px, py in pico) + "Z"
+    lado = f'M{x + w * .06:.1f} {y - h * .78:.1f} L{x + w * .16:.1f} {y - h * .84:.1f} L{x + w * .24:.1f} {y - h * .6:.1f} L{x + w * .36:.1f} {y - h * .42:.1f} L{x + w * .46:.1f} {y - h * .2:.1f} L{x + w * .52:.1f} {y} L{x + w * .1:.1f} {y}Z'
+    sulcos = "".join(f'<path d="M{x + w * a:.1f} {y - 2:.1f} L{x + w * (a * .7):.1f} {y - h * t:.1f}"/>' for a, t in ((-.3, .45), (-.12, .78), (.2, .5)))
+    return f'<path d="{d}" fill="{base}"/><path d="{lado}" fill="{sombra}"/><g stroke="{sombra}" stroke-width="1.6" stroke-linecap="round" opacity=".8">{sulcos}</g>'
+SCENES["savana"] = (SCENES["savana"]
+    .replace("FAR", _acacia(560, 222, 64, 30, "#8c6428") + _acacia(440, 224, 56, 28, "#8c6428"))
+    .replace("CEL", _acacia(652, 238, 60, 40, "#3a2a10") + _cupim(632, 258, 34, "#b0622e", "#7d3f1c"))
+    .replace("ACACIAS", _acacia(690, 248, 176, 72, "#3a2a10") + _acacia(950, 250, 150, 64, "#2f220c"))
+    .replace("MOUNDS", _cupim(818, 260, 78, "#b0622e", "#7d3f1c") + _cupim(842, 260, 46, "#a35a2a", "#73391a") + _cupim(1030, 260, 50, "#a35a2a", "#73391a") + _cupim(470, 258, 56, "#9a5226", "#73391a"))
+    .replace("HEAT", "".join(f'<path d="M{x} {y} q15 -6 30 0 t30 0 t30 0" style="--hd:{-k * 1.1:.1f}s"/>' for k, (x, y) in enumerate([(420, 190), (620, 176), (880, 196), (1040, 184)])))
+    .replace("GRASS", "".join(f'<g style="--gd:{-k * .7:.1f}s">{_tufo(x, 276, h)}</g>' for k, (x, h) in enumerate([(400, 16), (520, 20), (590, 14), (660, 22), (720, 16), (830, 24), (900, 18), (1060, 22), (1150, 18), (1190, 14), (560, 12), (980, 14)]))))
+SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.choice([_r.uniform(4, 26), _r.uniform(140, 172)]):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
 SCENES["circuito"] = (SCENES["circuito"]
-    .replace("TRACES", "".join(f'<path d="{d}"/>' for d in _tr))
-    .replace("PULSES", "".join(f'<path d="{d}" pathLength="1" style="--pd:{-k * .9:.1f}s"/>' for k, d in enumerate(_tr)))
-    .replace("PADS", "".join(f'<circle cx="{d.split()[0][1:]}" cy="250" r="4"/>' for d in _tr))
     .replace("FERNS", "".join(f'<path d="M{x} 300 q-14 -40 -2 -78 q6 36 4 78z"/><path d="M{x + 10} 300 q10 -34 28 -56 q-12 30 -18 56z"/>' for x in (40, 130, 260, 1120, 1170))))
 # Trilhas temáticas: cruzam as trilhas oficiais sem tirar nenhum jogo do lugar (decisão 0021)
 TEMATICAS = [
@@ -517,9 +567,8 @@ RESUMO["mf"] = ("Conjuntos, vetores, matrizes e grafos; estatística para medir 
                 "Deciding with numbers, from your own finances to what a company is worth, with spreadsheets as a working tool.")
 TNO = {"mf": "∑"}
 SCENES["grafico"] = (SCENES["grafico"]
-    .replace("SIMBOLOS", "".join(f'<text x="{x}" y="{y}" style="--sd:{-k * 1.4:.1f}s">{c}</text>' for k, (x, y, c) in enumerate([(470, 80, "∑"), (640, 60, "π"), (760, 250, "%"), (900, 200, "σ"), (1080, 170, "R$"), (1150, 260, "√")])))
-    .replace("MOEDAS", "".join(f'<g style="--md:{-k * 1.6:.1f}s;--mx:{x}px"><circle cx="{x}" cy="290" r="{r}" fill="#d9a441" stroke="#f6dc94" stroke-width="2"/><circle cx="{x}" cy="290" r="{r * .55:.1f}" fill="none" stroke="#f6dc94" stroke-opacity=".7"/></g>' for k, (x, r) in enumerate([(520, 9), (690, 7), (860, 10), (1040, 8), (1160, 9)]))))
-THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("oceano", "Oceano", "Ocean"), "04": ("campo", "Campo ao entardecer", "Meadow at dusk"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "mf": ("grafico", "Trilha temática · cruza as oficiais", "Theme track · crosses the official ones")}
+    .replace("SIMBOLOS", "".join(f'<text x="{x}" y="{y}" style="--sd:{-k * 1.4:.1f}s">{c}</text>' for k, (x, y, c) in enumerate([(470, 80, "∑"), (640, 60, "π"), (1080, 170, "R$"), (1150, 260, "√")]))))
+THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("savana", "Savana dourada", "Golden savanna"), "04": ("oceano", "Oceano", "Ocean"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "06": ("campo", "Campo ao entardecer", "Meadow at dusk"), "mf": ("grafico", "Trilha temática · cruza as oficiais", "Theme track · crosses the official ones")}
 
 POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE}
 def grupo_core(t):
@@ -573,8 +622,8 @@ DOCS = [
 ]
 
 # capa: um botão por trilha e um para o Studio (a fileira de ícones não cabe com 40 jogos)
-TAG = {"grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
-_ICON = {"01": "octopus-alg", "02": "coral-py", "03": "sepia-lab", "04": "raven-sh", "05": "firefly-ino"}
+TAG = {"savana": "#f0c27a", "grafico": "#f2c76b", "ceu": "#c9b8ff", "floresta": "#b9d7a6", "oceano": "#9fe0f0", "campo": "#ffcf95", "circuito": "#e8ff7a"}
+_ICON = {"01": "octopus-alg", "02": "coral-py", "03": "weaver-hub", "04": "sepia-lab", "05": "axolotl-dl", "06": "raven-sh"}
 icons_strip = "".join(f'<a class="atalho" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><img src="{icone(_ICON[t[0]])}" alt="" width="28" height="28"><span class="atalho-n">{t[0]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TRACKS) + \
     "".join(f'<a class="atalho atalho-tematica" href="#trilha-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><span class="atalho-n">{TNO[t[0]]}</span>{T(t[1], t[2], "span", "atalho-t")}</a>' for t in TEMATICAS) + \
     f'<a class="atalho atalho-studio" href="#studio" style="--c:#f0d79a"><img src="img/jogos/morpho-ux.svg" alt="" width="28" height="28"><span class="atalho-n">+12</span>' + T("Studio Experiences", "Studio Experiences", "span", "atalho-t") + '</a>'
@@ -671,7 +720,7 @@ page = f'''<!doctype html>
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T("40 jogos gratuitos e open source para aprender tecnologia jogando: 28 em cinco trilhas e 12 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "40 free, open source games to learn tech by playing: 28 across five tracks and 12 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
+    {T("40 jogos gratuitos e open source para aprender tecnologia jogando: 28 em seis trilhas e 12 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", "40 free, open source games to learn tech by playing: 28 across six tracks and 12 Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
@@ -713,7 +762,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 28 jogos principais estão em cinco trilhas. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 28 core games sit in five tracks. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
+      {T("Os 28 jogos principais estão em seis trilhas. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 28 core games sit in six tracks. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
       <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
@@ -732,9 +781,9 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("A coleção", "The collection", "p", "eyebrow")}
       <h2 id="t-jogos" class="display" data-pt="40 jogos, dois jeitos de aprender." data-en="40 games, two ways to learn.">40 jogos, dois jeitos de aprender.</h2>
-      {T(f"São 28 cursos profissionais de tecnologia, organizados nas cinco trilhas, e 12 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are 28 professional tech courses, organised in the five tracks, and 12 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
+      {T(f"São 28 cursos profissionais de tecnologia, organizados nas seis trilhas, e 12 experiências Studio, mais curtas e sem pré-requisitos. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are 28 professional tech courses, organised in the six tracks, and 12 Studio experiences, shorter and with no prerequisites. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
       <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
-        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">28</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas cinco trilhas" data-en="Programming, data, infrastructure and electronics, in the five tracks">Programação, dados, infraestrutura e eletrônica, nas cinco trilhas</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">28</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
         <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">12</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos" data-en="Design, product, finance, spreadsheets and everyday AI, no prerequisites">Design, produto, finanças, planilhas e IA no dia a dia, sem pré-requisitos</small></span></button>
       </div>
       <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
