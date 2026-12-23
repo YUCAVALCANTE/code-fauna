@@ -65,6 +65,11 @@ GAMES = [
      "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
      "Do recife à fossa, no arquivo submerso do polvo Octo: passos, custo, vetores, busca, pilhas, hash, ordenação, recursão, árvores, grafos e estratégias, em 12 mundos. Do zero, sem programar.",
      "From reef to trench, in Octo the octopus's sunken archive: steps, cost, arrays, search, stacks, hashing, sorting, recursion, trees, graphs and strategies, in 12 worlds. From zero, no coding."),
+    # nº 40 no portfólio oficial (decisão 0032); jogável com os 14 mundos desde 23/12/2026
+    ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
+     "Build. Test. Deploy. Repeat.", "cupim", "termite", "Diorama industrial isométrico", "Isometric industrial diorama", "/termite-cicd/",
+     "Dentro de um cupinzeiro do Cerrado, você e o cupim Termite constroem a esteira que leva cada mudança até as pessoas: build, testes, contêineres, publicação aos poucos, Kubernetes, Terraform, alertas, rollback e segurança. São 14 mundos e um projeto final, do zero e em simulação.",
+     "Inside a termite mound in the Brazilian Cerrado, you and Termite build the line that carries each change to people: builds, tests, containers, gradual releases, Kubernetes, Terraform, alerts, rollback and security. 14 worlds and a final project, from zero and fully simulated."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -182,11 +187,6 @@ FUTUROS = [
      "See it. Show it. Mean it.", "bowerbird", "bowerbird",
      "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
      "Choosing shape, scale and colour to answer a question, and taking apart misleading charts, without relying on any tool."),
-    # decisão 0032
-    ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
-     "Build. Test. Deploy. Repeat.", "cupim", "termite",
-     "Build, testes, contêineres, publicação, observação e recuperação, construindo a esteira que leva cada mudança até as pessoas.",
-     "Builds, tests, containers, deployment, observability and recovery, building the pipeline that carries each change to people."),
 ]
 
 # Categoria no portfólio de 40 jogos (decisões 0012, 0031 e 0032): os demais futuros são Core Learning Games
@@ -195,7 +195,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "raccoon-ml", "axolotl-dl", "orca-ml", "elephant-gov",
                 "falcon-cloud", "firefly-ino", "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz", "termite-cicd"}
+                "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -223,7 +223,6 @@ ESTILO_FUT = {
     "turtle-geo": ("Xilogravura de cordel", "Cordel woodcut"),
     "meerkat-bot": ("Serigrafia em camadas", "Layered screen printing"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
-    "termite-cicd": ("Diorama industrial isométrico", "Isometric industrial diorama"),
 }
 
 def pfut(f):
