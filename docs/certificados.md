@@ -56,6 +56,7 @@ Já cadastrados:
 | `sec` (Mantis.sec) | `MSC` | `progresso_sec.dados.missoes` com 21 itens `concluida = true`: as 20 missões dos 10 mundos e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do mantis-sec) |
 | `net` (Tern.net) | `TNT` | `progresso_net.dados.missoes` com 21 itens `concluida = true`: as 20 missões dos dez mundos e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do tern-net) |
 | `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
+| `cicd` (Termite.cicd) | `TRM` | `progresso_cicd.dados.missoes` com 27 itens `concluida = true`: as 26 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do termite-cicd) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
@@ -149,6 +150,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Fox.fin (`fin`) | 40 missões dos 20 mundos, com o projeto final, a uns 22 min cada pela duração que o próprio jogo mostra (≈ 880 min) ≈ 14,7 h | **15 horas** |
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
+| Termite.cicd (`cicd`) | 26 missões dos 13 primeiros mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 572 min), mais o projeto final com rubrica (≈ 30 min) ≈ 10 h | **10 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 
