@@ -57,6 +57,7 @@ Já cadastrados:
 | `net` (Tern.net) | `TNT` | `progresso_net.dados.missoes` com 21 itens `concluida = true`: as 20 missões dos dez mundos e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do tern-net) |
 | `bi` (Owl.bi) | `OBI` | `progresso_bi.dados.licoes` com 20 lições e desafios `concluida = true` (tabela criada pelo `supabase/esquema.sql` do owl-bi) |
 | `gov` (Elephant.gov) | `EGV` | `progresso_gov.dados.missoes` com 37 itens `concluida = true`: as 36 missões dos 12 mundos e o projeto final aprovado (nota mínima 70), guardado como `projeto-final`. Missão pulada no "Já sei um pouco" não conta (tabela criada pelo `supabase/esquema.sql` do elephant-gov) |
+| `ino` (Firefly.ino) | `INO` | `progresso_ino.dados.missoes` com 36 itens `concluida = true`: as 36 lições dos 18 mundos, a última delas o projeto final do Mundo 18 (tabela criada pelo `supabase/esquema.sql` do firefly-ino) |
 | `cicd` (Termite.cicd) | `TRM` | `progresso_cicd.dados.missoes` com 27 itens `concluida = true`: as 26 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do termite-cicd) |
 | `chain` (Centipede.chain) | `CCH` | `progresso_chain.dados.licoes` com 50 itens `concluida = true`: as 40 lições e os 10 desafios dos 10 mundos (tabela criada pelo `supabase/esquema.sql` do centipede-chain) |
 
@@ -153,6 +154,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Squirrel.sheet (`sheet`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão (48) + 2 min por exercício (35) + 4 min por planilha interativa (22) ≈ 4,1 h | **4 horas** |
 | Owl.bi (`bi`) | 16 lições e 4 desafios dos mundos 01 a 04: 2 min por lição + 1 min por cartão + 2 min por exercício + 4 min por bancada de BI (árvore, chave/duplicatas, estrela, medida) ≈ 3 h | **3 horas** |
 | Elephant.gov (`gov`) | 36 missões dos 12 mundos (abertura, duas ou três etapas, caso novo e regra), a uns 12 min cada (≈ 432 min), mais o projeto final com 7 decisões (≈ 30 min) ≈ 7,7 h | **8 horas** |
+| Firefly.ino (`ino`) | 36 lições dos 18 mundos (duas ideias, 4 ou 5 exercícios com circuito simulado e um caso novo), a uns 16 min cada (≈ 576 min) ≈ 9,6 h | **10 horas** |
 | Termite.cicd (`cicd`) | 26 missões dos 13 primeiros mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 572 min), mais o projeto final com rubrica (≈ 30 min) ≈ 10 h | **10 horas** |
 | Centipede.chain (`chain`) | 40 lições e 10 desafios dos 10 mundos: uns 7 min por lição ou desafio, contando previsão, bancada e pergunta final (≈ 350 min) ≈ 5,8 h | **6 horas** |
 
