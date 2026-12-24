@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Gera a página /code-fauna/ (index.html) do hub Code Fauna."""
+"""Gera a página /code-fauna/ (index.html) do hub Code Fauna.
+Uso:
+  python3 ferramentas/gerar_pagina.py              # grava o index.html
+  python3 ferramentas/gerar_pagina.py saida.html   # grava em outro arquivo
+  python3 ferramentas/gerar_pagina.py --conferir   # só confere se o index.html está em dia, sem gravar"""
 import html, sys
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "index.html"  # uso: python3 ferramentas/gerar_pagina.py
+CONFERIR = "--conferir" in sys.argv
+_saida = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = _saida[0] if _saida else "index.html"
 
 def T(pt, en, tag="p", cls="", attrs=""):
     c = f' class="{cls}"' if cls else ""
@@ -1276,4 +1282,9 @@ CSP = ("default-src 'self'; script-src 'self' " + _hashes + "; "
        "img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.open-meteo.com; "
        "object-src 'none'; base-uri 'self'; form-action 'none'")
 page = page.replace("__CSP__", CSP, 1)
-open(OUT, "w").write(page)
+if CONFERIR:
+    if open(OUT, encoding="utf-8").read() != page:
+        sys.exit(f"{OUT} está desatualizado: rode python3 ferramentas/gerar_pagina.py")
+    print(f"{OUT} em dia.")
+else:
+    open(OUT, "w", encoding="utf-8").write(page)
