@@ -90,6 +90,11 @@ GAMES = [
      "Build networks. Understand learning.", "axolote", "axolotl", "Vidro de maçarico sob luz negra", "Lampworked glass under black light", "/axolotl-dl/",
      "No laboratório Synapse, uma rede neural de vidro parou de aprender. Com o axolote Axolotl, você conserta a rede peça por peça: tensores, neurônios, gradientes, backpropagation, convoluções, atenção e transformers, treinando redes de verdade no navegador, em 18 mundos e um projeto final.",
      "In the Synapse lab, a glass neural network stopped learning. With Axolotl the axolotl, you fix it piece by piece: tensors, neurons, gradients, backpropagation, convolutions, attention and transformers, training real networks in the browser, in 18 worlds and a final project."),
+    # nº 37 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
+    ("meerkat-bot", "Meerkat.bot", "#2a1f3a", "#ff9a52", "#fbf0e4", "Aplicações com IA, RAG e agentes", "AI applications, RAG and agents",
+     "Build it. Watch it.", "suricato", "meerkat", "Serigrafia em camadas", "Layered screen printing", "/meerkat-bot/",
+     "Com o suricato Meerkat, você constrói aplicações com IA que dá para vigiar: chamadas e custo, saída estruturada, contexto, RAG com fonte, busca híbrida, ferramentas, agentes, avaliação e segurança. O Python roda de verdade no navegador, com modelos simulados e sem chave de API, em 10 mundos e um projeto final.",
+     "With Meerkat the meerkat, you build AI applications you can keep an eye on: calls and cost, structured output, context, RAG with sources, hybrid search, tools, agents, evaluation and security. Real Python runs in the browser, with simulated models and no API key, in 10 worlds and a final project."),
     # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
@@ -185,10 +190,6 @@ FUTUROS = [
      "Shape it. Trust it.", "tatu-bola", "three-banded armadillo",
      "Tipos, interfaces, genéricos e componentes React, encaixando cada peça do vitral só quando o contrato combina.",
      "Types, interfaces, generics and React components, fitting each piece of stained glass only when the contract matches."),
-    ("meerkat-bot", "Meerkat.bot", "#2a1f3a", "#ff9a52", "#fbf0e4", "Aplicações de IA, RAG e agentes", "AI applications, RAG and agents",
-     "Build it. Watch it.", "suricato", "meerkat",
-     "Contexto, recuperação de documentos, ferramentas e agentes, montando assistentes de IA confiáveis num simulador seguro.",
-     "Context, document retrieval, tools and agents, building trustworthy AI assistants in a safe simulator."),
     ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
      "See it. Show it. Mean it.", "pássaro-caramanchão", "bowerbird",
      "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
@@ -201,7 +202,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "meerkat-bot", "bowerbird-viz"}
+                "weaver-hub", "armadillo-ts", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -221,7 +222,6 @@ ESTILO_FUT = {
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "weaver-hub": ("Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion"),
     "armadillo-ts": ("Vitral artesanal", "Handcrafted stained glass"),
-    "meerkat-bot": ("Serigrafia em camadas", "Layered screen printing"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 
@@ -1012,7 +1012,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=21">
+<link rel="stylesheet" href="css/code-fauna.css?v=22">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
