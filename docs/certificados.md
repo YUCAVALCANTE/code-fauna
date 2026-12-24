@@ -63,6 +63,7 @@ Já cadastrados:
 | `bot` (Meerkat.bot) | `MKT` | `progresso_bot.dados.licoes` com 60 itens `concluida = true`: as 50 lições, as 9 missões e o projeto final aprovado dos 10 mundos (tabela criada pelo `supabase/esquema.sql` do meerkat-bot) |
 | `ino` (Firefly.ino) | `INO` | `progresso_ino.dados.missoes` com 36 itens `concluida = true`: as 36 lições dos 18 mundos, a última delas o projeto final do Mundo 18 (tabela criada pelo `supabase/esquema.sql` do firefly-ino) |
 | `cloud` (Falcon.cloud) | `FCL` | `progresso_cloud.dados.missoes` com 25 itens `concluida = true`: as 24 missões dos 12 mundos e o projeto final aprovado (nota mínima 80, sem erro crítico), guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do falcon-cloud) |
+| `hub` (Weaver.hub) | `WVR` | `progresso_hub.dados.missoes` com 41 itens `concluida = true`: as 40 missões dos 10 mundos e o projeto final aprovado (nota mínima 75, com pelo menos 15 de 25 em cada critério), guardado como `projeto-final`. Missão pulada no "Já sei um pouco" não conta (tabela criada pelo `supabase/esquema.sql` do weaver-hub) |
 | `cicd` (Termite.cicd) | `TRM` | `progresso_cicd.dados.missoes` com 27 itens `concluida = true`: as 26 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do termite-cicd) |
 | `chain` (Centipede.chain) | `CCH` | `progresso_chain.dados.licoes` com 50 itens `concluida = true`: as 40 lições e os 10 desafios dos 10 mundos (tabela criada pelo `supabase/esquema.sql` do centipede-chain) |
 
@@ -165,6 +166,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Raccoon.ml (`ml`) | 54 lições e 18 missões dos 18 mundos: 2 min por lição ou missão (144) + 1 min por cartão (127) + 2 min por pergunta (122) + 4 min por bancada (32) ou missão com código (56) ≈ 14,5 h | **14 horas** |
 | Axolotl.dl (`dl`) | 34 missões dos 18 mundos: uns 5 min de leitura do caso por missão (170) + 3 min por exercício (62) + 10 min por laboratório de rede neural (6), mais o projeto final com rubrica (≈ 30 min) ≈ 7,4 h | **7 horas** |
 | Meerkat.bot (`bot`) | 50 lições, 9 missões e o projeto final dos 10 mundos: 2 min por lição ou missão (120) + 1 min por cartão (149) + 2 min por pergunta (99) + 4 min por exercício de código (71) ou bancada interativa (18) ≈ 13,7 h | **14 horas** |
+| Weaver.hub (`hub`) | 40 missões dos 10 mundos: 3 min de caso e ideia por missão (120) + 2 min por pergunta (115) + 6 min por mesa, quadro ou revisão no repositório simulado (30) + 7 min por texto escrito (19), mais o projeto final em sete entregas (≈ 60 min) ≈ 12,1 h | **12 horas** |
 | Termite.cicd (`cicd`) | 26 missões dos 13 primeiros mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 572 min), mais o projeto final com rubrica (≈ 30 min) ≈ 10 h | **10 horas** |
 | Centipede.chain (`chain`) | 40 lições e 10 desafios dos 10 mundos: uns 7 min por lição ou desafio, contando previsão, bancada e pergunta final (≈ 350 min) ≈ 5,8 h | **6 horas** |
 

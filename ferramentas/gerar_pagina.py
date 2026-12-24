@@ -106,6 +106,11 @@ GAMES = [
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
      "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
      "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+    # nº 34 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 24/12/2026
+    ("weaver-hub", "Weaver.hub", "#2b2418", "#d9a55b", "#f5ecd9", "GitHub para iniciantes", "GitHub for beginners",
+     "Build together.", "tecelão-mascarado", "masked weaver", "Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion", "/weaver-hub/",
+     "A colônia de tecelões cuida de um guia do bairro que muita gente usa. Com o Weaver, você aprende GitHub num repositório simulado: commits, README, issues, quadro, branches, pull requests, revisão, conflitos, forks, licenças, Pages, Actions e releases, em 10 mundos, 40 missões e um projeto final.",
+     "The weaver colony looks after a neighbourhood guide that many people use. With Weaver, you learn GitHub in a simulated repository: commits, README, issues, boards, branches, pull requests, reviews, conflicts, forks, licences, Pages, Actions and releases, in 10 worlds, 40 missions and a final project."),
     # nº 40 no portfólio oficial (decisão 0032); jogável com os 14 mundos desde 23/12/2026
     ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
      "Build. Test. Deploy. Repeat.", "cupim", "termite", "Diorama industrial isométrico", "Isometric industrial diorama", "/termite-cicd/",
@@ -188,10 +193,6 @@ FUTUROS = [
      "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
      "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
     # jogos que entraram com a decisão 0031 (só o GDD por enquanto, sem repositório nem ementa)
-    ("weaver-hub", "Weaver.hub", "#2b2418", "#d9a55b", "#f5ecd9", "GitHub, versionamento e colaboração", "GitHub, version control and collaboration",
-     "Build together.", "pássaro tecelão", "weaver bird",
-     "Issues, pull requests, revisão de código, Pages e Actions, tecendo um ninho coletivo em que cada contribuição é rastreável e respeitosa.",
-     "Issues, pull requests, code review, Pages and Actions, weaving a shared nest where every contribution is traceable and respectful."),
     ("armadillo-ts", "Armadillo.ts", "#1b2440", "#e8b04a", "#f3f0fa", "TypeScript e React", "TypeScript and React",
      "Shape it. Trust it.", "tatu-bola", "three-banded armadillo",
      "Tipos, interfaces, genéricos e componentes React, encaixando cada peça do vitral só quando o contrato combina.",
@@ -208,7 +209,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "bowerbird-viz"}
+                "armadillo-ts", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -226,7 +227,6 @@ ESTILO_FUT = {
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
     "capybara-digital": ("Cozy game brasileiro", "Brazilian cozy game"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
-    "weaver-hub": ("Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion"),
     "armadillo-ts": ("Vitral artesanal", "Handcrafted stained glass"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
