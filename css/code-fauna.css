@@ -108,6 +108,8 @@ section { padding: 110px 0; }
 @media (max-width: 760px) { .poster.big .art-raccoon-ml { width: min(39.5%, 235px); top: 70px; right: 24px; } }
 /* a gravura do Meerkat.bot fica acima do título, sem o monte de areia encostar no nome */
 .poster.big .art-meerkat-bot { width: min(33%, 200px); top: 62px; right: 22px; }
+/* o arco do vitral do Armadillo.ts fica abaixo do selo "Jogue agora" */
+.poster.big .art-armadillo-ts { top: 64px; }
 .poster:not(.big) { min-height: 420px; padding: 26px; }
 .poster:not(.big) .art { width: auto; height: 116px; max-width: 60%; object-fit: contain; object-position: right top; right: 16px; top: 52px; opacity: .95; }
 .poster.wide { grid-column: 1 / -1; min-height: 380px; }

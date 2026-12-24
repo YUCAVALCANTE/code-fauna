@@ -95,6 +95,11 @@ GAMES = [
      "Build it. Watch it.", "suricato", "meerkat", "Serigrafia em camadas", "Layered screen printing", "/meerkat-bot/",
      "Com o suricato Meerkat, você constrói aplicações com IA que dá para vigiar: chamadas e custo, saída estruturada, contexto, RAG com fonte, busca híbrida, ferramentas, agentes, avaliação e segurança. O Python roda de verdade no navegador, com modelos simulados e sem chave de API, em 10 mundos e um projeto final.",
      "With Meerkat the meerkat, you build AI applications you can keep an eye on: calls and cost, structured output, context, RAG with sources, hybrid search, tools, agents, evaluation and security. Real Python runs in the browser, with simulated models and no API key, in 10 worlds and a final project."),
+    # nº 35 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 24/12/2026
+    ("armadillo-ts", "Armadillo.ts", "#1b2440", "#e8b04a", "#f3f0fa", "TypeScript e React", "TypeScript and React",
+     "Shape it. Trust it.", "tatu-bola", "three-banded armadillo", "Vitral artesanal", "Handcrafted stained glass", "/armadillo-ts/",
+     "Uma catedral perdeu seus vitrais. Com o tatu-bola Armadillo, você refaz cada peça com contratos que combinam: inferência, uniões, genéricos, componentes, hooks, formulários acessíveis, dados de fora, testes e arquitetura. O compilador do TypeScript e o React rodam de verdade no navegador, em 10 mundos e um projeto final.",
+     "A cathedral lost its stained glass. With Armadillo the three-banded armadillo, you rebuild each pane with contracts that match: inference, unions, generics, components, hooks, accessible forms, outside data, tests and architecture. The real TypeScript compiler and React run in the browser, in 10 worlds and a final project."),
     # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
@@ -186,10 +191,6 @@ FUTUROS = [
      "Build together.", "pássaro tecelão", "weaver bird",
      "Issues, pull requests, revisão de código, Pages e Actions, tecendo um ninho coletivo em que cada contribuição é rastreável e respeitosa.",
      "Issues, pull requests, code review, Pages and Actions, weaving a shared nest where every contribution is traceable and respectful."),
-    ("armadillo-ts", "Armadillo.ts", "#1b2440", "#e8b04a", "#f3f0fa", "TypeScript e React", "TypeScript and React",
-     "Shape it. Trust it.", "tatu-bola", "three-banded armadillo",
-     "Tipos, interfaces, genéricos e componentes React, encaixando cada peça do vitral só quando o contrato combina.",
-     "Types, interfaces, generics and React components, fitting each piece of stained glass only when the contract matches."),
     ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
      "See it. Show it. Mean it.", "pássaro-caramanchão", "bowerbird",
      "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
@@ -202,7 +203,7 @@ FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "c
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
 SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
-                "weaver-hub", "armadillo-ts", "bowerbird-viz"}
+                "weaver-hub", "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -221,7 +222,6 @@ ESTILO_FUT = {
     "capybara-digital": ("Cozy game brasileiro", "Brazilian cozy game"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "weaver-hub": ("Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion"),
-    "armadillo-ts": ("Vitral artesanal", "Handcrafted stained glass"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 
@@ -1012,7 +1012,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=22">
+<link rel="stylesheet" href="css/code-fauna.css?v=23">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
