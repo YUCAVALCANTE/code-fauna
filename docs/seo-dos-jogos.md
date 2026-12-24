@@ -51,6 +51,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Armadillo.ts | curso de TypeScript e React grátis | aprender TypeScript do zero, React com TypeScript, generics, unions e narrowing, hooks, formulário acessível em React, Testing Library, TypeScript online | Curso grátis de TypeScript e React · Armadillo.ts |
 | Firefly.ino | curso de Arduino grátis | eletrônica do zero, Arduino para iniciantes, lei de Ohm, ESP32 e IoT, curso de eletrônica grátis | Curso de Arduino e eletrônica grátis, jogando · Firefly.ino |
 | Falcon.cloud | curso de computação em nuvem grátis | cloud computing para iniciantes, IaaS PaaS SaaS, alta disponibilidade, zonas e regiões, autoscaling, teorema CAP, SLO e orçamento de erros, RPO e RTO, FinOps | Curso de computação em nuvem grátis, jogando, do zero · Falcon.cloud |
+| Weaver.hub | curso de GitHub grátis | GitHub para iniciantes, o que é commit, como fazer pull request, branch e merge, conflito de merge, README, GitHub Pages, GitHub Actions para iniciantes | Curso de GitHub grátis para iniciantes · Weaver.hub |
 | Termite.cicd | curso de DevOps grátis | curso de CI/CD grátis, Docker e Kubernetes para iniciantes, GitHub Actions do zero, Terraform para iniciantes | Curso de DevOps e CI/CD grátis, jogando · Termite.cicd |
 | Centipede.chain | curso de blockchain grátis | o que é blockchain, blockchain para iniciantes, como funciona a blockchain, hash e consenso, contrato inteligente, quando usar blockchain | Curso de blockchain grátis, jogando · Centipede.chain |
 
