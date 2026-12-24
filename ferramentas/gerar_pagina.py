@@ -111,6 +111,11 @@ GAMES = [
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
      "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
      "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+    # nº 10 no portfólio oficial; jogável com os 12 mundos desde 24/12/2026
+    ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
+     "Design systems that last.", "garça-moura", "cocoi heron", "Planta azul (cianotipia)", "Blueprint (cyanotype)", "/heron-arch/",
+     "Em Atrium, Reservas caiu e levou Pagamentos e Avisos junto. Com a garça Heron, você redesenha a cidade de serviços: requisitos de qualidade, dependências, SOLID, padrões, camadas e hexágono, DDD, dados, microsserviços, escala, ADRs e resiliência, com laboratórios que simulam a operação. São 12 mundos, 36 missões e um projeto final.",
+     "In Atrium, Bookings went down and took Payments and Notices with it. With Heron the heron, you redesign the city's services: quality attributes, dependencies, SOLID, patterns, layers and hexagon, DDD, data, microservices, scale, ADRs and resilience, with labs that simulate operations. 12 worlds, 36 missions and a final project."),
     # nº 34 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 24/12/2026
     ("weaver-hub", "Weaver.hub", "#2b2418", "#d9a55b", "#f5ecd9", "GitHub para iniciantes", "GitHub for beginners",
      "Build together.", "tecelão-mascarado", "masked weaver", "Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion", "/weaver-hub/",
@@ -173,10 +178,6 @@ FUTUROS = [
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
      "Discovery, market, prioritization and experiments, to decide what to build before building it."),
-    ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
-     "Design systems that last.", "garça", "heron",
-     "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.",
-     "Modularity, patterns, DDD, services and ADRs, weighing the cost of each choice in a growing city."),
     ("koala-app", "Koala.app", "#17305a", "#ff8a6b", "#eef3fb", "Desenvolvimento mobile", "Mobile development",
      "Create for a mobile world.", "coala", "koala",
      "De uma tela estática a um app com estado, navegação, dados e acessibilidade, com Flutter e Dart.",
@@ -208,7 +209,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "koala-app", "orca-ml",
+SITE_PROPRIO = {"ant-api", "gecko-test", "koala-app", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
@@ -219,7 +220,6 @@ SO_GDD = set()
 ESTILO_FUT = {
     "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
     "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
-    "heron-arch": ("Blueprint e arquitetura modular", "Blueprint and modular architecture"),
     "koala-app": ("Formas modulares de interfaces mobile", "Modular mobile interface shapes"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
