@@ -31,7 +31,7 @@ create table if not exists public.certificado_cursos (
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
                                             'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov',
                                             'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test')),
+                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -50,7 +50,7 @@ begin
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
                         'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test']) as t
+                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -93,7 +93,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('hub',  'WVR', 'Weaver.hub · GitHub para iniciantes', 'Weaver.hub · GitHub for beginners', 'progresso_hub', 'missoes', 'concluida', 41),
   ('arch', 'HRA', 'Heron.arch · Arquitetura de software', 'Heron.arch · Software architecture', 'progresso_arch', 'missoes', 'concluida', 37),
   ('app',  'KOA', 'Koala.app · Desenvolvimento mobile com Flutter e Dart', 'Koala.app · Mobile development with Flutter and Dart', 'progresso_app', 'missoes', 'concluida', 38),
-  ('test', 'GKT', 'Gecko.test · Testes e qualidade de software', 'Gecko.test · Software testing and quality', 'progresso_test', 'missoes', 'concluida', 25)
+  ('test', 'GKT', 'Gecko.test · Testes e qualidade de software', 'Gecko.test · Software testing and quality', 'progresso_test', 'missoes', 'concluida', 25),
+  ('api',  'ANT', 'Ant.api · Back-end e APIs', 'Ant.api · Back-end and APIs', 'progresso_api', 'missoes', 'concluida', 37)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok,
   -- rodar de novo nunca rebaixa o mínimo que o esquema do próprio jogo já subiu

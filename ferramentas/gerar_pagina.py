@@ -111,6 +111,11 @@ GAMES = [
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
      "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
      "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+    # nº 8 no portfólio oficial; jogável com os 12 mundos desde 25/12/2026
+    ("ant-api", "Ant.api", "#2e2a1c", "#e7b04a", "#f6eedb", "Back-end e APIs", "Back-end and APIs",
+     "Small requests. Powerful systems.", "saúva", "leafcutter ant", "Areia colorida entre vidros", "Coloured sand between glass", "/ant-api/",
+     "Na Colônia Atlas, cada câmara do formigueiro é um serviço e cada túnel, uma chamada. Com a saúva Ada, você atende os pedidos das estações vizinhas: HTTP, contratos, validação, idempotência, autenticação, cache, filas, webhooks, resiliência e versionamento, num servidor simulado e em oficinas de JavaScript conferidas por testes. São 12 mundos, 36 missões e um projeto final.",
+     "In the Atlas Colony, every chamber of the anthill is a service and every tunnel is a call. With Ada the leafcutter ant, you serve the requests from the neighbouring stations: HTTP, contracts, validation, idempotency, authentication, caching, queues, webhooks, resilience and versioning, on a simulated server and in JavaScript workshops checked by tests. 12 worlds, 36 missions and a final project."),
     # nº 11 no portfólio oficial; jogável com os 12 mundos desde 24/12/2026
     ("koala-app", "Koala.app", "#17305a", "#ff8a6b", "#eef3fb", "Desenvolvimento mobile com Flutter", "Mobile development with Flutter",
      "Create for a mobile world.", "coala", "koala", "Feltro recortado e costurado", "Cut and stitched felt", "/koala-app/",
@@ -172,10 +177,6 @@ STUDIO = [
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
 FUTUROS = [
-    ("ant-api", "Ant.api", "#2e2a1c", "#e7b04a", "#f6eedb", "Back-end e APIs", "Back-end and APIs",
-     "Small requests. Powerful systems.", "formiga", "ant",
-     "Requisições, contratos, validação, autenticação e filas, levando cada pedido da colônia até uma resposta confiável.",
-     "Requests, contracts, validation, authentication and queues, taking every colony order to a reliable response."),
     ("orca-ml", "Orca.ml", "#0f2a3d", "#7fd0e8", "#e9f5fa", "Engenharia de IA, MLOps e LLMOps", "AI engineering, MLOps and LLMOps",
      "From models to production.", "orca", "orca",
      "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
@@ -211,7 +212,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "orca-ml",
+SITE_PROPRIO = {"orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
@@ -220,7 +221,6 @@ SO_GDD = set()
 
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
-    "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
