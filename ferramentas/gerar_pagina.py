@@ -116,6 +116,11 @@ GAMES = [
      "Create for a mobile world.", "coala", "koala", "Feltro recortado e costurado", "Cut and stitched felt", "/koala-app/",
      "A vila de Kora precisa de apps para o dia a dia. Com a coala Koala, você escreve Dart de verdade no navegador e monta telas com Flutter: widgets, layout, estado, navegação, formulários, rede, dados locais, permissões, acessibilidade e loja, em 12 mundos, 37 missões e um projeto final.",
      "The village of Kora needs apps for everyday life. With Koala the koala, you write real Dart in the browser and build Flutter screens: widgets, layout, state, navigation, forms, network, local data, permissions, accessibility and the store, in 12 worlds, 37 missions and a final project."),
+    # nº 10 no portfólio oficial; jogável com os 12 mundos desde 24/12/2026
+    ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
+     "Design systems that last.", "garça-moura", "cocoi heron", "Planta azul (cianotipia)", "Blueprint (cyanotype)", "/heron-arch/",
+     "Em Atrium, Reservas caiu e levou Pagamentos e Avisos junto. Com a garça Heron, você redesenha a cidade de serviços: requisitos de qualidade, dependências, SOLID, padrões, camadas e hexágono, DDD, dados, microsserviços, escala, ADRs e resiliência, com laboratórios que simulam a operação. São 12 mundos, 36 missões e um projeto final.",
+     "In Atrium, Bookings went down and took Payments and Notices with it. With Heron the heron, you redesign the city's services: quality attributes, dependencies, SOLID, patterns, layers and hexagon, DDD, data, microservices, scale, ADRs and resilience, with labs that simulate operations. 12 worlds, 36 missions and a final project."),
     # nº 34 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 24/12/2026
     ("weaver-hub", "Weaver.hub", "#2b2418", "#d9a55b", "#f5ecd9", "GitHub para iniciantes", "GitHub for beginners",
      "Build together.", "tecelão-mascarado", "masked weaver", "Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion", "/weaver-hub/",
@@ -178,10 +183,6 @@ FUTUROS = [
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
      "Discovery, market, prioritization and experiments, to decide what to build before building it."),
-    ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
-     "Design systems that last.", "garça", "heron",
-     "Modularidade, padrões, DDD, serviços e ADRs, pesando o custo de cada escolha numa cidade que cresce.",
-     "Modularity, patterns, DDD, services and ADRs, weighing the cost of each choice in a growing city."),
     ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Letramento digital", "Digital literacy",
      "Everyone belongs in the digital world.", "capivara", "capybara",
      "Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia.",
@@ -209,7 +210,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "heron-arch", "orca-ml",
+SITE_PROPRIO = {"ant-api", "gecko-test", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
@@ -220,7 +221,6 @@ SO_GDD = set()
 ESTILO_FUT = {
     "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
     "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
-    "heron-arch": ("Blueprint e arquitetura modular", "Blueprint and modular architecture"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),

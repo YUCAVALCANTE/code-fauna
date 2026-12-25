@@ -27,7 +27,7 @@
 | [GDD Raccoon.ml](gdd/raccoon-ml.md) | Machine learning clássico · Guaxinim · ainda sem desenvolvimento |
 | [GDD Elephant.gov](gdd/elephant-gov.md) | Governança de dados · Elefante · ainda sem desenvolvimento |
 | [GDD Firefly.ino](gdd/firefly-ino.md) | Arduino, eletrônica e IoT · Vagalume · ainda sem desenvolvimento |
-| [GDD Heron.arch](gdd/heron-arch.md) | Arquitetura de software · Garça · ainda sem desenvolvimento |
+| [GDD Heron.arch](gdd/heron-arch.md) | Arquitetura de software · Garça-moura · no ar, completo |
 | [GDD Koala.app](gdd/koala-app.md) | Desenvolvimento mobile · Coala · ainda sem desenvolvimento |
 | [GDD Capybara.digital](gdd/capybara-digital.md) | Letramento digital · Capivara · ainda sem desenvolvimento |
 | [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha · ainda sem desenvolvimento |
