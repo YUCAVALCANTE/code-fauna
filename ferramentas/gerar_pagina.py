@@ -126,6 +126,11 @@ GAMES = [
      "Build together.", "tecelão-mascarado", "masked weaver", "Stop motion de palha, fibras e barro", "Straw, fibre and clay stop motion", "/weaver-hub/",
      "A colônia de tecelões cuida de um guia do bairro que muita gente usa. Com o Weaver, você aprende GitHub num repositório simulado: commits, README, issues, quadro, branches, pull requests, revisão, conflitos, forks, licenças, Pages, Actions e releases, em 10 mundos, 40 missões e um projeto final.",
      "The weaver colony looks after a neighbourhood guide that many people use. With Weaver, you learn GitHub in a simulated repository: commits, README, issues, boards, branches, pull requests, reviews, conflicts, forks, licences, Pages, Actions and releases, in 10 worlds, 40 missions and a final project."),
+    # nº 9 no portfólio oficial; jogável com os 12 mundos desde 25/12/2026
+    ("gecko-test", "Gecko.test", "#1d2a22", "#e9b54a", "#f2ead8", "Testes e qualidade de software", "Software testing and quality",
+     "Find it. Fix it. Prove it.", "lagartixa-de-parede", "house gecko", "Risografia em quatro cores", "Four-colour risograph", "/gecko-test/",
+     "Produtos chegam ao Instituto Prisma com sintomas vagos. Com a lagartixa Gecko, você reproduz a falha, escreve testes que rodam de verdade contra o código e os mutantes, e prova a correção: classes e fronteiras, dublês, contratos, jornada, mutação, desempenho, confiabilidade e liberação. 12 mundos e o projeto final.",
+     "Products reach the Prisma Institute with vague symptoms. With Gecko the house gecko, you reproduce the failure, write tests that really run against the code and its mutants, and prove the fix: classes and boundaries, test doubles, contracts, journeys, mutation, performance, reliability and release. 12 worlds and a final project."),
     # nº 40 no portfólio oficial (decisão 0032); jogável com os 14 mundos desde 23/12/2026
     ("termite-cicd", "Termite.cicd", "#2b1a13", "#efb02e", "#f7ead6", "DevOps e CI/CD", "DevOps and CI/CD",
      "Build. Test. Deploy. Repeat.", "cupim", "termite", "Diorama industrial isométrico", "Isometric industrial diorama", "/termite-cicd/",
@@ -171,10 +176,6 @@ FUTUROS = [
      "Small requests. Powerful systems.", "formiga", "ant",
      "Requisições, contratos, validação, autenticação e filas, levando cada pedido da colônia até uma resposta confiável.",
      "Requests, contracts, validation, authentication and queues, taking every colony order to a reliable response."),
-    ("gecko-test", "Gecko.test", "#163a2e", "#8fe08a", "#ecf8ea", "Qualidade e testes de software", "Software quality and testing",
-     "Find it. Fix it. Prove it.", "lagartixa", "gecko",
-     "Reproduzir a falha, escrever o teste certo e provar que a correção resolve, do caso-limite à automação.",
-     "Reproduce the bug, write the right test and prove the fix works, from edge cases to automation."),
     ("orca-ml", "Orca.ml", "#0f2a3d", "#7fd0e8", "#e9f5fa", "Engenharia de IA, MLOps e LLMOps", "AI engineering, MLOps and LLMOps",
      "From models to production.", "orca", "orca",
      "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
@@ -210,7 +211,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "orca-ml",
+SITE_PROPRIO = {"ant-api", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
@@ -220,7 +221,6 @@ SO_GDD = set()
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
     "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
-    "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),

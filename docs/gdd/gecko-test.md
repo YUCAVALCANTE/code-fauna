@@ -9,7 +9,7 @@ Find it. Fix it. Prove it.
 | **Categoria**                                | **Identidade**                                           |
 |----------------------------------------------|----------------------------------------------------------|
 | Core Learning Games — formação computacional | Lagartixa · Instituto Prisma                             |
-| Status                                       | Conceitual — não implementado                            |
+| Status                                       | No ar, completo desde 25/12/2026: 12 mundos, 24 missões e projeto final ([jogar](https://yucavalcante.com/gecko-test/)) |
 | Idiomas                                      | Português e inglês; tradução com revisão de terminologia |
 | Acesso                                       | Gratuito; estudo autônomo; nenhuma trilha obrigatória    |
 
