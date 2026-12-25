@@ -9,7 +9,7 @@ Small requests. Powerful systems.
 | **Categoria**                                | **Identidade**                                           |
 |----------------------------------------------|----------------------------------------------------------|
 | Core Learning Games — formação computacional | Formiga · Colônia Atlas                                  |
-| Status                                       | Conceitual — não implementado                            |
+| Status                                       | No ar, completo desde 25/12/2026: 12 mundos, 36 missões e projeto final ([jogar](https://yucavalcante.com/ant-api/)) |
 | Idiomas                                      | Português e inglês; tradução com revisão de terminologia |
 | Acesso                                       | Gratuito; estudo autônomo; nenhuma trilha obrigatória    |
 

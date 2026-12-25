@@ -16,7 +16,7 @@
 | [GDD Nautilus.math](gdd/nautilus-math.md) | Matemática computacional · Náutilo · Arte generativa |
 | [GDD Finch.stat](gdd/finch-stat.md) | Estatística · Tentilhão · Caderno naturalista interativo |
 | [GDD Octopus.alg](gdd/octopus-alg.md) | Algoritmos e estruturas de dados · Polvo · no ar ([repositório](https://github.com/YUCAVALCANTE/octopus-alg), mundos detalhados na [ementa](https://yucavalcante.com/octopus-alg/ementa/)) |
-| [GDD Ant.api](gdd/ant-api.md) | Back-end e APIs · Formiga · ainda sem desenvolvimento |
+| [GDD Ant.api](gdd/ant-api.md) | Back-end e APIs · Formiga · no ar, completo |
 | [GDD Gecko.test](gdd/gecko-test.md) | Qualidade e testes de software · Lagartixa · ainda sem desenvolvimento |
 | [GDD Orca.ml](gdd/orca-ml.md) | Engenharia de IA, MLOps e LLMOps · Orca · ainda sem desenvolvimento |
 | [GDD Bison.sys](gdd/bison-sys.md) | Arquitetura de computadores · Bisão · no ar ([repositório](https://github.com/YUCAVALCANTE/bison-sys), mundos detalhados em docs/mundos.md) |
