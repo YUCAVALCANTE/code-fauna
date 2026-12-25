@@ -32,6 +32,7 @@ Todos os jogos têm título, descrição e (quase todos) canonical e imagem de c
 | Silk.web | curso de HTML e CSS grátis | aprender JavaScript do zero, jogo para aprender HTML, curso de front-end grátis | Curso de HTML, CSS e JavaScript grátis, jogando · Silk.web |
 | Sepia.lab | curso de lógica de programação grátis | introdução à ciência de dados grátis, aprender inteligência artificial do zero | Lógica de programação, dados e IA grátis, jogando · Sepia.lab |
 | Hermit.rs | curso de Rust grátis | aprender Rust do zero, Rust em português, jogo para aprender Rust | Curso de Rust grátis em português, jogando · Hermit.rs |
+| Heron.arch | curso de arquitetura de software grátis | arquitetura de software, SOLID, arquitetura hexagonal, DDD, microsserviços, ADR, resiliência, padrões de projeto | Curso de arquitetura de software grátis, jogando · Heron.arch |
 | Morpho.ux | curso de UI UX grátis | aprender UX do zero, curso de design de interface gratuito, UX sem programar | Curso de UI e UX grátis, sem programar · Morpho.ux |
 | Fox.fin | curso de modelagem financeira grátis | curso de Excel financeiro grátis, VPL e TIR na prática, modelagem financeira do zero, valuation para iniciantes | Curso de modelagem financeira e Excel grátis · Fox.fin |
 | Mole.sql | curso de SQL grátis | aprender SQL do zero, banco de dados para iniciantes, jogo para aprender SQL | Curso de SQL grátis e jogando, do zero · Mole.sql |

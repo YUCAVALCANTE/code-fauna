@@ -239,7 +239,7 @@ def indice(futuros):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{t_pt}</title>
-<meta name="description" content="Ementas dos {len(futuros)} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, arquitetura, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais.">
+<meta name="description" content="Ementas dos {len(futuros)} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais.">
 <meta name="theme-color" content="#0d1611">
 <link rel="canonical" href="{BASE}ementa/">
 <link rel="icon" href="../img/logo-marca.svg" type="image/svg+xml">
