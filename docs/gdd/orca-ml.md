@@ -9,7 +9,7 @@ From models to production.
 | **Categoria**                                | **Identidade**                                           |
 |----------------------------------------------|----------------------------------------------------------|
 | Core Learning Games — formação computacional | Orca · Estação Pelágica                                  |
-| Status                                       | Conceitual — não implementado                            |
+| Status                                       | No ar, completo desde 25/12/2026: 12 conveses, 36 missões e projeto final ([jogar](https://yucavalcante.com/orca-ml/)) |
 | Idiomas                                      | Português e inglês; tradução com revisão de terminologia |
 | Acesso                                       | Gratuito; estudo autônomo; nenhuma trilha obrigatória    |
 
