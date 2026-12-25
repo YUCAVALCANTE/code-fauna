@@ -31,7 +31,7 @@ create table if not exists public.certificado_cursos (
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
                                             'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov',
                                             'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch')),
+                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -50,7 +50,7 @@ begin
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
                         'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch']) as t
+                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -91,7 +91,8 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('bot',  'MKT', 'Meerkat.bot · Aplicações com IA, RAG e agentes', 'Meerkat.bot · AI applications, RAG and agents', 'progresso_bot', 'licoes', 'concluida', 60),
   ('ts',   'ATS', 'Armadillo.ts · TypeScript e React', 'Armadillo.ts · TypeScript and React', 'progresso_ts', 'licoes', 'concluida', 50),
   ('hub',  'WVR', 'Weaver.hub · GitHub para iniciantes', 'Weaver.hub · GitHub for beginners', 'progresso_hub', 'missoes', 'concluida', 41),
-  ('arch', 'HRA', 'Heron.arch · Arquitetura de software', 'Heron.arch · Software architecture', 'progresso_arch', 'missoes', 'concluida', 37)
+  ('arch', 'HRA', 'Heron.arch · Arquitetura de software', 'Heron.arch · Software architecture', 'progresso_arch', 'missoes', 'concluida', 37),
+  ('app',  'KOA', 'Koala.app · Desenvolvimento mobile com Flutter e Dart', 'Koala.app · Mobile development with Flutter and Dart', 'progresso_app', 'missoes', 'concluida', 38)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok,
   -- rodar de novo nunca rebaixa o mínimo que o esquema do próprio jogo já subiu

@@ -111,6 +111,11 @@ GAMES = [
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
      "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
      "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+    # nº 11 no portfólio oficial; jogável com os 12 mundos desde 24/12/2026
+    ("koala-app", "Koala.app", "#17305a", "#ff8a6b", "#eef3fb", "Desenvolvimento mobile com Flutter", "Mobile development with Flutter",
+     "Create for a mobile world.", "coala", "koala", "Feltro recortado e costurado", "Cut and stitched felt", "/koala-app/",
+     "A vila de Kora precisa de apps para o dia a dia. Com a coala Koala, você escreve Dart de verdade no navegador e monta telas com Flutter: widgets, layout, estado, navegação, formulários, rede, dados locais, permissões, acessibilidade e loja, em 12 mundos, 37 missões e um projeto final.",
+     "The village of Kora needs apps for everyday life. With Koala the koala, you write real Dart in the browser and build Flutter screens: widgets, layout, state, navigation, forms, network, local data, permissions, accessibility and the store, in 12 worlds, 37 missions and a final project."),
     # nº 10 no portfólio oficial; jogável com os 12 mundos desde 24/12/2026
     ("heron-arch", "Heron.arch", "#123c44", "#f1e6c8", "#eef5f4", "Arquitetura de software", "Software architecture",
      "Design systems that last.", "garça-moura", "cocoi heron", "Planta azul (cianotipia)", "Blueprint (cyanotype)", "/heron-arch/",
@@ -178,10 +183,6 @@ FUTUROS = [
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
      "Discovery, market, prioritization and experiments, to decide what to build before building it."),
-    ("koala-app", "Koala.app", "#17305a", "#ff8a6b", "#eef3fb", "Desenvolvimento mobile", "Mobile development",
-     "Create for a mobile world.", "coala", "koala",
-     "De uma tela estática a um app com estado, navegação, dados e acessibilidade, com Flutter e Dart.",
-     "From a static screen to an app with state, navigation, data and accessibility, using Flutter and Dart."),
     ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Letramento digital", "Digital literacy",
      "Everyone belongs in the digital world.", "capivara", "capybara",
      "Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia.",
@@ -209,7 +210,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"ant-api", "gecko-test", "koala-app", "orca-ml",
+SITE_PROPRIO = {"ant-api", "gecko-test", "orca-ml",
                 "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
@@ -220,7 +221,6 @@ SO_GDD = set()
 ESTILO_FUT = {
     "ant-api": ("Ilustração em corte transversal", "Cross-section illustration"),
     "gecko-test": ("Ilustração editorial de laboratório", "Editorial lab illustration"),
-    "koala-app": ("Formas modulares de interfaces mobile", "Modular mobile interface shapes"),
     "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
