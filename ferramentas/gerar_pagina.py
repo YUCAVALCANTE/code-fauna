@@ -111,6 +111,11 @@ GAMES = [
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
      "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
      "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+    # nº 17 no portfólio oficial; jogável com os 12 conveses desde 25/12/2026
+    ("orca-ml", "Orca.ml", "#06182a", "#a9d8f0", "#dff3ff", "MLOps e LLMOps", "MLOps and LLMOps",
+     "From models to production.", "orca", "orca", "Acrílico gravado a laser", "Laser-engraved acrylic", "/orca-ml/",
+     "Na Estação Pelágica, modelos de IA cuidam de baleias, navios, marés e sensores do mar. Com a orca Orca, você coloca e mantém esses modelos no ar: contratos de dados, experimentos honestos, registro, serving, canary, monitoramento, drift, RAG, avaliação de LLMs, custo e incidentes, em 8 simuladores de verdade. São 12 conveses, 36 missões e um projeto final.",
+     "At the Pelagic Station, AI models look after whales, ships, tides and sea sensors. With Orca the orca, you put those models into production and keep them there: data contracts, honest experiments, registry, serving, canary releases, monitoring, drift, RAG, LLM evaluation, cost and incidents, in 8 real simulators. 12 decks, 36 missions and a final project."),
     # nº 8 no portfólio oficial; jogável com os 12 mundos desde 25/12/2026
     ("ant-api", "Ant.api", "#2e2a1c", "#e7b04a", "#f6eedb", "Back-end e APIs", "Back-end and APIs",
      "Small requests. Powerful systems.", "saúva", "leafcutter ant", "Areia colorida entre vidros", "Coloured sand between glass", "/ant-api/",
@@ -177,10 +182,6 @@ STUDIO = [
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
 FUTUROS = [
-    ("orca-ml", "Orca.ml", "#0f2a3d", "#7fd0e8", "#e9f5fa", "Engenharia de IA, MLOps e LLMOps", "AI engineering, MLOps and LLMOps",
-     "From models to production.", "orca", "orca",
-     "Dados, experimentos, versões e monitoramento, para levar modelos e LLMs à produção sem perder a confiança.",
-     "Data, experiments, versions and monitoring, to take models and LLMs to production without losing trust."),
     ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
@@ -212,8 +213,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"orca-ml",
-                "chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
+SITE_PROPRIO = {"chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
                 "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -221,7 +221,6 @@ SO_GDD = set()
 
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
-    "orca-ml": ("Ficção científica marítima holográfica", "Holographic maritime sci-fi"),
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
     "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
