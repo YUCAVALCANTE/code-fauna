@@ -12,6 +12,7 @@ A comunidade de Igará precisa acessar serviços e se comunicar com segurança. 
 |-------------------|---------------------------------------------------------------------------|
 | Mascote e arte    | Capivara — Cozy game brasileiro, ilustração cotidiana; sálvia e terracota |
 | Público e entrada | Nenhum; pensado para primeiros contatos com tecnologia.                   |
+| Status            | No ar, completo desde 26/12/2026: 12 mundos, 36 missões e projeto final ([jogar](https://yucavalcante.com/capybara-digital/)) |
 | Categoria         | Experiência profissional especial, fora das trilhas obrigatórias.         |
 | Acesso            | Gratuito, PT/EN, com revisão espaçada e progresso local; conta opcional.  |
 
