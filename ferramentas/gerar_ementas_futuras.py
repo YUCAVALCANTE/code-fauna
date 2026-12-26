@@ -231,6 +231,14 @@ def indice(futuros):
         slug, nome, bg, acc, ink, apt, aen, slogan = f[:8]
         itens.append(f'''      <li style="--bg:{bg};--acc:{acc};--ink:{ink}"><a href="{'/' + slug + '/' if slug in SITE else slug + '/'}"><img src="../img/jogos/futuros/{slug}.svg" alt="" width="44" height="44"><span><small>Nº {NUM[slug]:02d}</small><b>{e(nome)}</b>{T(apt, aen, "span", "i-area")}</span></a></li>''')
     t_pt, t_en = "Ementas dos cursos que vêm aí · Code Fauna", "Syllabi of the upcoming courses · Code Fauna"
+    n = len(futuros)
+    # no singular quando sobra um curso só
+    desc_pt = (f"Ementas dos {n} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais." if n != 1 else
+               f"Ementa do curso grátis da Code Fauna que ainda está em desenho: {futuros[0][1]}, {futuros[0][5][0].lower() + futuros[0][5][1:]}.")
+    lead_pt = (f"Estes {n} cursos ainda estão em desenho. Cada um tem o próprio site de ementa" if n != 1 else
+               "Este curso ainda está em desenho. Ele tem o próprio site de ementa")
+    lead_en = (f"These {n} courses are still being designed. Each one has its own syllabus site" if n != 1 else
+               "This course is still being designed. It has its own syllabus site")
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -239,7 +247,7 @@ def indice(futuros):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{t_pt}</title>
-<meta name="description" content="Ementas dos {len(futuros)} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais.">
+<meta name="description" content="{desc_pt}">
 <meta name="theme-color" content="#0d1611">
 <link rel="canonical" href="{BASE}ementa/">
 <link rel="icon" href="../img/logo-marca.svg" type="image/svg+xml">
@@ -261,8 +269,8 @@ def indice(futuros):
 <main id="conteudo" class="wrap l-main e-main e-indice">
   {T("Ementas", "Syllabi", "p", "l-sobre")}
   {T("Os cursos que vêm aí", "The courses on the way", "h1", "l-titulo")}
-  {T(f"Estes {len(futuros)} cursos ainda estão em desenho. Cada um tem o próprio site de ementa, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna.",
-     f"These {len(futuros)} courses are still being designed. Each one has its own syllabus site, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page.", "p", "e-lead")}
+  {T(f"{lead_pt}, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna.",
+     f"{lead_en}, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page.", "p", "e-lead")}
   <ul class="e-lista">
 {chr(10).join(itens)}
   </ul>
