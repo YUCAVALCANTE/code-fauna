@@ -45,7 +45,7 @@ Já cadastrados:
 | `py` (Coral.py) | `CPY` | `progresso.dados.done` com 48 lições |
 | `web` (Silk.web) | `SWB` | `progresso_web.dados.done` com 82 lições |
 | `ux` (Morpho.ux) | `MUX` | `progresso_ux.dados.missoes` com 13 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do morpho-ux) |
-| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) |
+| `sql` (Mole.sql) | `MSQ` | `progresso_sql.dados.missoes` com 19 entradas `concluida = true` (as 18 missões das câmaras + o projeto final) |
 | `math` (Nautilus.math) | `NMT` | `progresso_math.dados.missoes` com 21 entradas `concluida = true` (as 20 missões dos dez mundos + o projeto final) (tabela criada pelo `supabase/esquema.sql` do nautilus-math) |
 | `stat` (Finch.stat) | `FST` | `progresso_stat.dados.missoes` com 33 itens `concluida = true`: as 32 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do finch-stat) |
 | `money` (Penguin.money) | `PMN` | `progresso_money.dados.missoes` com 28 missões `concluida = true` (tabela criada pelo `supabase/esquema.sql` do penguin-money) |

@@ -26,12 +26,12 @@ GAMES = [
      "The city of Loom lost its threads. Every line of code weaves one back, and buildings rise as you learn."),
     ("sepia-lab", "Sepia.lab", "#13233a", "#e9c98f", "#f3ead6", "Lógica, dados e IA", "Logic, data and AI",
      "Think. Discover. Learn.", "sépia", "cuttlefish", "Retrofuturismo científico", "Retro-futuristic science", "/sepia-lab/",
-     "No Observatório Nereida, você investiga com a sépia Sepia: formula hipóteses, testa regras, lê dados e questiona uma IA que erra.",
-     "At the Nereida Observatory, you investigate alongside Sepia the cuttlefish: form hypotheses, test rules, read data and question an AI that makes mistakes."),
+     "No Observatório Nereida, você investiga com a sépia Sepia: formula hipóteses, testa regras, lê dados e questiona uma IA que erra. Na Fossa, o nível avançado, são mais 15 missões em Python, de um teste estatístico a uma pequena rede neural.",
+     "At the Nereida Observatory, you investigate alongside Sepia the cuttlefish: form hypotheses, test rules, read data and question an AI that makes mistakes. In the Trench, the advanced level, there are 15 more missions in Python, from a statistical test to a small neural network."),
     ("mole-sql", "Mole.sql", "#2b1d10", "#e0a95a", "#f3e6cf", "Bancos de dados e SQL", "Databases and SQL",
      "Dig deeper. Find answers.", "toupeira", "mole", "Ilustração lateral 2D", "2D side view", "/mole-sql/",
-     "Numa comunidade subterrânea de câmaras conectadas, você e a toupeira Mole recuperam registros perdidos com SQL de verdade, rodando no navegador.",
-     "In an underground community of connected chambers, you and Mole the mole recover lost records with real SQL, running in the browser."),
+     "Numa comunidade subterrânea de câmaras conectadas, você e a toupeira Mole recuperam registros perdidos com SQL de verdade, rodando no navegador. Na Mina Funda, o nível avançado, são mais 15 missões: funções de janela, recursão, concorrência, migração, segurança e consultas lentas.",
+     "In an underground community of connected chambers, you and Mole the mole recover lost records with real SQL, running in the browser. In the Deep Mine, the advanced level, there are 15 more missions: window functions, recursion, concurrency, migration, security and slow queries."),
     ("beaver-flow", "Beaver.flow", "#173a4f", "#7cc0e6", "#eef6fb", "Engenharia de dados", "Data engineering",
      "Build the flow.", "castor", "beaver", "Diorama 3D", "3D diorama", "/beaver-flow/",
      "Ao lado do castor Beaver, você conecta fontes, trata dados em camadas e rastreia falhas até o pipeline entregar números confiáveis. Terminar sem erro não basta: tem que estar certo. No nível avançado, são mais 14 missões de SQL, Airflow e modelos de dados.",
@@ -54,8 +54,8 @@ GAMES = [
      "With Mantis the mantis, you investigate alerts in simulated cases: tell suspicion from evidence, protect access and data, and restore the service after an incident."),
     ("nautilus-math", "Nautilus.math", "#141a3a", "#e8c46a", "#f3ead2", "Matemática computacional", "Computational mathematics",
      "Discover the patterns of nature.", "náutilo", "nautilus", "Arte generativa", "Generative art", "/nautilus-math/",
-     "Com o náutilo Nautilus, você prevê, calcula e justifica: conjuntos, vetores, grafos e otimização, a matemática por trás dos dados e da IA, sem decorar fórmulas.",
-     "With Nautilus the nautilus, you predict, calculate and justify: sets, vectors, graphs and optimization, the math behind data and AI, without memorizing formulas."),
+     "Com o náutilo Nautilus, você prevê, calcula e justifica: conjuntos, vetores, grafos e otimização, a matemática por trás dos dados e da IA, sem decorar fórmulas. No nível avançado, são mais 14 missões para resolver no papel, de provas por indução a integral e criptografia.",
+     "With Nautilus the nautilus, you predict, calculate and justify: sets, vectors, graphs and optimization, the math behind data and AI, without memorizing formulas. The advanced level adds 14 missions to work out on paper, from proofs by induction to integrals and cryptography."),
     # depois do documento mestre v2.0 (decisão 0011); nº 03 no portfólio oficial (decisão 0013)
     ("finch-stat", "Finch.stat", "#23413a", "#e2b27c", "#f7f4ea", "Estatística", "Statistics",
      "Observe. Question. Infer.", "tentilhão", "finch", "Caderno naturalista", "Naturalist notebook", "/finch-stat/",
@@ -69,8 +69,8 @@ GAMES = [
     # nº 01 no portfólio oficial (decisão 0013); desenvolvido como jogo da trilha 01 (decisão 0015)
     ("octopus-alg", "Octopus.alg", "#3a1f4a", "#f08fb0", "#fbeef3", "Algoritmos e estruturas de dados", "Algorithms and data structures",
      "Many paths. Better solutions.", "polvo", "octopus", "Arte geométrica topológica", "Topological geometric art", "/octopus-alg/",
-     "Do recife à fossa, no arquivo submerso do polvo Octo: passos, custo, vetores, busca, pilhas, hash, ordenação, recursão, árvores, grafos e estratégias, em 12 mundos. Do zero, sem programar.",
-     "From reef to trench, in Octo the octopus's sunken archive: steps, cost, arrays, search, stacks, hashing, sorting, recursion, trees, graphs and strategies, in 12 worlds. From zero, no coding."),
+     "Do recife à fossa, no arquivo submerso do polvo Octo: passos, custo, vetores, busca, pilhas, hash, ordenação, recursão, árvores, grafos e estratégias, em 12 mundos. Do zero, sem programar. Depois, em Octópolis, o nível avançado, você escreve o código em 15 missões e vê cada passo rodar.",
+     "From reef to trench, in Octo the octopus's sunken archive: steps, cost, arrays, search, stacks, hashing, sorting, recursion, trees, graphs and strategies, in 12 worlds. From zero, no coding. Then, in Octopolis, the advanced level, you write the code in 15 missions and watch every step run."),
     # nº 18 no portfólio oficial; jogável com os 12 mundos desde 23/12/2026
     ("elephant-gov", "Elephant.gov", "#16352a", "#d6a443", "#f1ecdc", "Governança de dados e IA", "Data and AI governance",
      "Build trust in information.", "elefante", "elephant", "Encadernação em couro e ouro", "Gold-tooled leather binding", "/elephant-gov/",
@@ -84,8 +84,8 @@ GAMES = [
     # nº 36 no portfólio oficial; jogável com os 10 mundos desde 23/12/2026
     ("turtle-geo", "Turtle.geo", "#201c17", "#e4704f", "#f4ecde", "Geoespacial com Python", "Geospatial with Python",
      "Read the map. Code the world.", "tartaruga marinha", "sea turtle", "Xilogravura de cordel", "Cordel woodcut", "/turtle-geo/",
-     "Com a tartaruga Turtle, você viaja pelo Brasil e imprime um atlas, página por página: coordenadas, distâncias, projeções, camadas, junções espaciais, mapas temáticos, rotas de rio e imagens de satélite. O Python roda de verdade no navegador, em 10 mundos e um projeto final.",
-     "With Turtle the sea turtle, you travel through Brazil and print an atlas, page by page: coordinates, distances, projections, layers, spatial joins, thematic maps, river routes and satellite images. Real Python runs in the browser, in 10 worlds and a final project."),
+     "Com a tartaruga Turtle, você viaja pelo Brasil e imprime um atlas, página por página: coordenadas, distâncias, projeções, camadas, junções espaciais, mapas temáticos, rotas de rio e imagens de satélite. O Python roda de verdade no navegador, em 10 mundos e um projeto final. No Mar Alto, o nível avançado, são mais 13 missões de código: projeções, dados sujos, índice espacial, interpolação e Moran.",
+     "With Turtle the sea turtle, you travel through Brazil and print an atlas, page by page: coordinates, distances, projections, layers, spatial joins, thematic maps, river routes and satellite images. Real Python runs in the browser, in 10 worlds and a final project. On the High Seas, the advanced level, there are 13 more code missions: projections, messy data, spatial index, interpolation and Moran."),
     # nº 15 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("raccoon-ml", "Raccoon.ml", "#1b2150", "#eaa43a", "#efe6d1", "Machine learning clássico", "Classical machine learning",
      "Learn patterns. Test predictions.", "mão-pelada", "crab-eating raccoon", "Colagem de laboratório", "Lab collage", "/raccoon-ml/",
@@ -109,8 +109,8 @@ GAMES = [
     # nº 23 no portfólio oficial; jogável com os 18 mundos desde 23/12/2026
     ("firefly-ino", "Firefly.ino", "#102a1c", "#e8f060", "#eef7e6", "Eletrônica e Arduino", "Electronics and Arduino",
      "Code the physical world.", "vaga-lume", "firefly", "Diorama de papel recortado", "Paper-cut diorama", "/firefly-ino/",
-     "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero.",
-     "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero."),
+     "Na mata atlântica à noite, a vaga-lume Firefly ajuda você a reacender a floresta: tensão e corrente, a lei de Ohm, o primeiro LED, sinais, PWM, sensores, motores, telas, I2C, ESP32, MQTT e baixo consumo, com circuitos simulados. São 18 mundos e 36 lições, do zero. No Avesso da Placa, o nível avançado, são mais 15 missões de circuito e código Arduino.",
+     "In the Atlantic Forest at night, Firefly helps you relight the woods: voltage and current, Ohm's law, the first LED, signals, PWM, sensors, motors, displays, I2C, ESP32, MQTT and low power, with simulated circuits. 18 worlds and 36 lessons, from zero. On the Underside of the Board, the advanced level, there are 15 more missions of circuits and Arduino code."),
     # nº 17 no portfólio oficial; jogável com os 12 conveses desde 25/12/2026
     ("orca-ml", "Orca.ml", "#06182a", "#a9d8f0", "#dff3ff", "MLOps e LLMOps", "MLOps and LLMOps",
      "From models to production.", "orca", "orca", "Acrílico gravado a laser", "Laser-engraved acrylic", "/orca-ml/",
