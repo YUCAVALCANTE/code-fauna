@@ -173,6 +173,11 @@ STUDIO = [
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
      "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros, sair das dívidas, se proteger de golpes, comparar investimentos, entender impostos e planejar a aposentadoria. São 14 mundos e um projeto final. Do zero, sem aconselhamento de investimento.",
      "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand interest, get out of debt, spot scams, compare investments, understand taxes and plan for retirement. 14 worlds and a final project. From zero, with no investment advice."),
+    # nº 26 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
+    ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
+     "Discover. Build. Adapt.", "camaleão", "chameleon", "Colagem de papel recortado", "Cut-paper collage", "/chameleon-product/",
+     "No Estúdio Furta-Cor, o camaleão Chameleon, a Bia e o Seu Joaquim ensinam a investigar antes de escolher o que construir: descoberta, mercado, estratégia, métricas, priorização com RICE, MVP, testes A/B, roadmap, economia da unidade e ética. São 12 mundos, 36 missões com quadros em que você faz as contas de verdade e um projeto final, do zero.",
+     "At Studio Furta-Cor, Chameleon the chameleon, Bia and Seu Joaquim teach you to investigate before choosing what to build: discovery, market, strategy, metrics, RICE prioritization, MVPs, A/B tests, roadmaps, unit economics and ethics. 12 worlds, 36 missions with boards where you do the real maths, and a final project, from zero."),
     # nº 31 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
     ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Informática básica e vida digital segura", "Basic computer skills and safe digital life",
      "Everyone belongs in the digital world.", "capivara", "capybara", "Guache e lápis de cor", "Gouache and coloured pencil", "/capybara-digital/",
@@ -187,10 +192,6 @@ STUDIO = [
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
 FUTUROS = [
-    ("chameleon-product", "Chameleon.product", "#24204a", "#7ad0b8", "#f4f1ff", "Gestão de produtos digitais", "Digital product management",
-     "Discover. Build. Adapt.", "camaleão", "chameleon",
-     "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
-     "Discovery, market, prioritization and experiments, to decide what to build before building it."),
     ("honeybee-auto", "Honeybee.auto", "#2a2622", "#f2b233", "#f7efdf", "Automação de processos", "Process automation",
      "Work smarter, together.", "abelha", "bee",
      "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
@@ -214,7 +215,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"chameleon-product", "lynx-ai", "honeybee-auto", "otter-ops",
+SITE_PROPRIO = {"lynx-ai", "honeybee-auto", "otter-ops",
                 "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -223,7 +224,6 @@ SO_GDD = set()
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
-    "chameleon-product": ("Colagem editorial", "Editorial collage"),
     "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),

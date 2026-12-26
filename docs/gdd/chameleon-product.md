@@ -1,3 +1,5 @@
+> **Nota (26/12/2026):** no jogo publicado, o cenário "Estúdio Prisma" deste GDD se chama **Estúdio Furta-Cor**, porque "Prisma" já é usado no Gecko.test e no Lynx.ai (Instituto Prisma). Veja a [decisão 0035](../../decisoes/0035-chameleon-product-estudio-furta-cor.md).
+
 CONCEPÇÃO DE PRODUTO • VERSÃO 1.0 • DEZEMBRO DE 2026
 
 Chameleon.product
@@ -9,7 +11,7 @@ Discover. Build. Adapt.
 | **Categoria**                                           | **Identidade**                                           |
 |---------------------------------------------------------|----------------------------------------------------------|
 | Studio Experiences — formação profissional independente | Camaleão · Estúdio Prisma                                |
-| Status                                                  | Conceitual — não implementado                            |
+| Status                                                  | No ar, completo desde 26/12/2026: 12 mundos, 36 missões e projeto final ([jogar](https://yucavalcante.com/chameleon-product/)) |
 | Idiomas                                                 | Português e inglês; tradução com revisão de terminologia |
 | Acesso                                                  | Gratuito; estudo autônomo; nenhuma trilha obrigatória    |
 

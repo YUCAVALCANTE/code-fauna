@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Gera img/jogos/arte/chameleon-product-gravura.svg: um camaleão-de-véu (Chamaeleo calyptratus) num galho, com a
-cauda enrolada, no estilo das gravuras de história natural do século XIX, como a cobra-coral do Coral.py: contorno a
-traço, escamas miúdas, hachura no lado da sombra, pontilhado, o capacete, o olho em torre e as faixas de cor. Atrás, em
-creme e verde-água, um quadro de notas com descoberta, ideia e experimento A/B: o assunto do jogo (gestão de produto
-digital). Paleta do Chameleon.product. Desenho original, feito por código para ser reproduzível.
+"""Gera img/jogos/arte/chameleon-product-gravura.svg: um camaleão-pantera (Furcifer pardalis), o mascote do jogo, num
+galho, com a cauda enrolada, no estilo das gravuras de história natural do século XIX, como a cobra-coral do Coral.py:
+contorno a traço, escamas miúdas, hachura no lado da sombra, pontilhado, a crista baixa do focinho, o olho em torre, as
+barras verticais e a faixa clara do flanco. Atrás, discreto, em creme e verde-água, um quadro de hipóteses, um funil de
+conversão e um teste A/B: o assunto do jogo (gestão de produto digital). Paleta do Chameleon.product. Desenho original,
+feito por código para ser reproduzível.
 Uso: python3 ferramentas/gerar_gravura_chameleon.py [saida.svg]"""
 import math, random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,15 +12,25 @@ from gravura_base import Gravura, forma, oval, catmull, luz, line, mascara, peca
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "img/jogos/arte/chameleon-product-gravura.svg"
 INK, PAPER, AGUA = "#0e0b24", "#f4f1ff", "#7ad0b8"
-VERDE, VERDE_L, VERDE_D, AMARELO, LARANJA = "#5fb88a", "#9fe0b8", "#2f6f52", "#e8d25a", "#e8894a"
+VERDE, VERDE_L, VERDE_D, AMARELO, LARANJA = "#4fb39a", "#a8e6d2", "#25685a", "#e8894a", "#d0533f"
+CLARO = "#eef3e6"
 G = Gravura((0, 0, 340, 240), INK, PAPER, seed=1768)
 M = mascara(G, "ch", 250, 70, 180)
 
-# ---------- fundo: quadro de notas e teste A/B ----------
-notas = [(204, 16, PAPER), (240, 14, PAPER), (276, 18, AGUA), (210, 52, PAPER), (248, 54, AGUA), (290, 56, PAPER)]
-f = "".join(f'<g transform="rotate({random.uniform(-6, 6):.1f} {x + 14} {y + 14})"><rect x="{x}" y="{y}" width="28" height="28" rx="2" fill="{c}" fill-opacity=".14" stroke="{c}"/>'
-            f'<path d="M{x + 5},{y + 9} h16 M{x + 5},{y + 15} h12 M{x + 5},{y + 21} h18" stroke-dasharray="2 1.5"/></g>' for x, y, c in notas)
+# ---------- fundo: quadro de hipóteses, funil e teste A/B ----------
+# cartões de hipótese (H1, H2, H3) presos no quadro, com linhas de texto
+notas = [(272, 14, PAPER, "H1"), (304, 20, AGUA, "H2"), (280, 50, PAPER, "H3")]
+f = "".join(f'<g transform="rotate({random.uniform(-6, 6):.1f} {x + 13} {y + 13})"><rect x="{x}" y="{y}" width="26" height="26" rx="2" fill="{c}" fill-opacity=".14" stroke="{c}"/>'
+            f'<text x="{x + 4}" y="{y + 9}" font-family="monospace" font-size="6" fill="{c}" stroke="none">{h}</text>'
+            f'<path d="M{x + 4},{y + 15} h17 M{x + 4},{y + 20} h12" stroke-dasharray="2 1.5"/></g>' for x, y, c, h in notas)
 G.add(f'<g fill="none" stroke="{PAPER}" stroke-width=".8" opacity=".6" {M}>{f}</g>')
+# funil de conversão: quatro faixas que estreitam, com a taxa ao lado
+fun = ""
+for k, (w, t) in enumerate([(56, "100"), (42, "38"), (28, "12"), (16, "4")]):
+    y = 16 + k * 15
+    fun += (f'<path d="M{218 - w / 2},{y} h{w} l-5,12 h-{w - 10} z" fill="{AGUA if k == 3 else PAPER}" fill-opacity="{.3 if k == 3 else .1}"/>'
+            f'<text x="{218 + w / 2 + 3}" y="{y + 9}" font-family="monospace" font-size="6" fill="{PAPER}" stroke="none">{t}</text>')
+G.add(f'<g stroke="{PAPER}" stroke-width=".8" opacity=".6" {M}>{fun}</g>')
 G.add(f'<g {M}><rect x="226" y="96" width="30" height="20" rx="3" fill="none" stroke="{PAPER}" stroke-width=".9" opacity=".6"/><rect x="270" y="96" width="30" height="20" rx="3" fill="{AGUA}" fill-opacity=".25" stroke="{AGUA}" stroke-width="1.1" opacity=".9"/>'
       f'<text x="241" y="110" font-family="monospace" font-size="10" fill="{PAPER}" text-anchor="middle" opacity=".7">A</text><text x="285" y="110" font-family="monospace" font-size="10" fill="{AGUA}" text-anchor="middle">B</text></g>')
 
@@ -51,6 +62,8 @@ G.add(f'<defs><clipPath id="ch-corpo"><path d="{poly(corpo)}"/></clipPath></defs
 for k, cor in enumerate((AMARELO, LARANJA, AMARELO, LARANJA)):
     x = 150 + k * 22
     G.fill(forma([(x - 6, 70), (x + 4, 70), (x + 8, 120), (x + 2, 172), (x - 6, 172), (x - 2, 120)], 6), cor, .5)
+# faixa clara do flanco, típica do camaleão-pantera
+G.fill(forma([(118, 138), (150, 134), (190, 136), (226, 132), (238, 138), (222, 146), (186, 146), (150, 146), (122, 148)], 8), CLARO, .75)
 G.add('</g>')
 G.fill(forma([(130, 92), (168, 80), (206, 86), (200, 96), (160, 98)], 8), VERDE_L, .6)
 G.escamas(corpo, 3.2, 1.3, w=.3, op=.4, cor=VERDE_D)
@@ -64,10 +77,15 @@ for i in range(0, len(crista) - 1, 2):
 G.contorno(corpo, 1.3)
 
 # ---------- cabeça com capacete e olho em torre ----------
-cab = forma([(66, 126), (74, 106), (96, 92), (112, 60), (124, 54), (132, 72), (134, 104), (130, 134), (110, 146), (82, 144)], 8)
+cab = forma([(64, 128), (70, 110), (86, 98), (108, 90), (124, 88), (134, 98), (136, 114), (130, 134), (110, 146), (80, 144)], 8)
 peca(G, cab, VERDE, pontos=140, passo=1.7)
 G.escamas(cab, 3, 1.2, w=.3, op=.4, cor=VERDE_D)
-G.fill(forma([(100, 90), (114, 60), (124, 56), (126, 76), (118, 96)], 6), AGUA, .5)
+# crista rostral baixa, do focinho até a nuca
+G.fill(forma([(66, 112), (78, 100), (100, 90), (124, 86), (126, 92), (104, 96), (82, 104), (70, 116)], 6), VERDE_L, .55)
+# boca listrada de claro e ferrugem
+for k in range(5):
+    x = 74 + k * 9
+    G.traco([(x, 134 + k * .6), (x + 4, 141 + k * .4)], 1.6, LARANJA if k % 2 else CLARO, .8)
 G.curva([(68, 132), (90, 138), (116, 134)], 1.0, INK, .9)
 torre = oval((96, 112), 11, 10, 0)
 G.fill(torre, VERDE_L)
