@@ -178,6 +178,11 @@ STUDIO = [
      "Discover. Build. Adapt.", "camaleão", "chameleon", "Colagem de papel recortado", "Cut-paper collage", "/chameleon-product/",
      "No Estúdio Furta-Cor, o camaleão Chameleon, a Bia e o Seu Joaquim ensinam a investigar antes de escolher o que construir: descoberta, mercado, estratégia, métricas, priorização com RICE, MVP, testes A/B, roadmap, economia da unidade e ética. São 12 mundos, 36 missões com quadros em que você faz as contas de verdade e um projeto final, do zero.",
      "At Studio Furta-Cor, Chameleon the chameleon, Bia and Seu Joaquim teach you to investigate before choosing what to build: discovery, market, strategy, metrics, RICE prioritization, MVPs, A/B tests, roadmaps, unit economics and ethics. 12 worlds, 36 missions with boards where you do the real maths, and a final project, from zero."),
+    # nº 28 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
+    ("lynx-ai", "Lynx.ai", "#1a1d3d", "#c3a6f2", "#f1edfb", "Uso crítico de IA", "Critical use of AI",
+     "Think with AI. Decide for yourself.", "lince", "lynx", "Prensa tipográfica com hot-stamping", "Letterpress with hot-stamping", "/lynx-ai/",
+     "Na Redação Boreal, nada vai para a página sem passar pela prova. Com a lince Lynx, editora-chefe, o pica-pau Caio e a Dra. Marta, você aprende a usar IA no trabalho sem abrir mão do julgamento: pedir com objetivo e critérios, dar o contexto certo, conferir números e fontes, proteger dados e decidir o que publicar. São 12 mundos, 36 missões com laboratórios e um projeto final, do zero.",
+     "At the Boreal Newsroom, nothing reaches the page without going through the proof. With Lynx the lynx, editor-in-chief, Caio the woodpecker and Dr. Marta, you learn to use AI at work without giving up your own judgment: asking with a goal and criteria, giving the right context, checking numbers and sources, protecting data and deciding what to publish. 12 worlds, 36 missions with labs and a final project, from zero."),
     # nº 31 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
     ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Informática básica e vida digital segura", "Basic computer skills and safe digital life",
      "Everyone belongs in the digital world.", "capivara", "capybara", "Guache e lápis de cor", "Gouache and coloured pencil", "/capybara-digital/",
@@ -196,10 +201,6 @@ FUTUROS = [
      "Work smarter, together.", "abelha", "bee",
      "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
      "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
-    ("lynx-ai", "Lynx.ai", "#1a1d3d", "#c3a6f2", "#f1edfb", "Uso crítico de IA", "Critical use of AI",
-     "Think with AI. Decide for yourself.", "lince", "lynx",
-     "Briefing, prompt, contexto, verificação e privacidade, usando IA no trabalho sem abrir mão do julgamento.",
-     "Briefs, prompts, context, verification and privacy, using AI at work without giving up your own judgment."),
     ("otter-ops", "Otter.ops", "#163a5c", "#f5c842", "#eef4fa", "Gestão de projetos e operações", "Project and operations management",
      "Plan. Improve. Deliver.", "lontra", "otter",
      "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
@@ -212,10 +213,10 @@ FUTUROS = [
 ]
 
 # Categoria no portfólio de 40 jogos (decisões 0012, 0031 e 0032): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"lynx-ai", "honeybee-auto", "otter-ops",
+SITE_PROPRIO = {"honeybee-auto", "otter-ops",
                 "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -224,7 +225,6 @@ SO_GDD = set()
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
-    "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),

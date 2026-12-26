@@ -25,7 +25,7 @@ Mudanças de escopo, arquitetura ou identidade que uma versão nova trouxer tamb
 
 ## Jogos com GDD e ainda sem desenvolvimento
 
-Octopus.alg, Bison.sys, Falcon.cloud, Axolotl.dl, Raccoon.ml, Elephant.gov, Firefly.ino, Owl.bi, Fox.fin, Honeybee.auto, Lynx.ai, Otter.ops, Penguin.money e Squirrel.sheet têm só o GDD conceitual e um repositório privado reservado. Ainda não têm página própria: na página da coleção aparecem só como cartões pequenos em "O que vem aí", sem link (veja a [decisão 0012](../../decisoes/0012-colecao-planejada-com-31-jogos.md)).
+Octopus.alg, Bison.sys, Falcon.cloud, Axolotl.dl, Raccoon.ml, Elephant.gov, Firefly.ino, Owl.bi, Fox.fin, Honeybee.auto, Otter.ops, Penguin.money e Squirrel.sheet têm só o GDD conceitual e um repositório privado reservado. Ainda não têm página própria: na página da coleção aparecem só como cartões pequenos em "O que vem aí", sem link (veja a [decisão 0012](../../decisoes/0012-colecao-planejada-com-31-jogos.md)).
 
 ## Jogos que entraram na coleção em 22/12/2026
 

@@ -40,3 +40,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0033](0033-seis-trilhas-e-colecao-fechada-em-40.md) | Seis trilhas e coleção fechada em 40 jogos | Aprovada, revisada pela 0034 |
 | [0034](0034-dez-trilhas.md) | Dez trilhas: os 12 Studio ganham quatro trilhas | Aprovada |
 | [0035](0035-chameleon-product-estudio-furta-cor.md) | Chameleon.product: o cenário passa de "Estúdio Prisma" para "Estúdio Furta-Cor" | Aprovada |
+| [0036](0036-lynx-ai-redacao-boreal.md) | Lynx.ai: o cenário passa de "Instituto Prisma" para "Redação Boreal" | Aprovada |
