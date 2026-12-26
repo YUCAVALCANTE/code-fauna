@@ -173,6 +173,11 @@ STUDIO = [
      "Understand money. Build your future.", "pinguim", "penguin", "Simulação de vida editorial", "Editorial life sim", "/penguin-money/",
      "No Porto Austral, o pinguim Penguin ajuda você a montar um orçamento, criar uma reserva, entender juros, sair das dívidas, se proteger de golpes, comparar investimentos, entender impostos e planejar a aposentadoria. São 14 mundos e um projeto final. Do zero, sem aconselhamento de investimento.",
      "In Porto Austral, Penguin the penguin helps you build a budget, set up an emergency fund, understand interest, get out of debt, spot scams, compare investments, understand taxes and plan for retirement. 14 worlds and a final project. From zero, with no investment advice."),
+    # nº 31 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
+    ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Informática básica e vida digital segura", "Basic computer skills and safe digital life",
+     "Everyone belongs in the digital world.", "capivara", "capybara", "Guache e lápis de cor", "Gouache and coloured pencil", "/capybara-digital/",
+     "Na vila de Igará, a capivara Capybara ajuda o Seu Tonho a perder o medo do computador e do celular: arquivos, internet, e-mail, documentos, planilhas, nuvem, senhas, serviços públicos, golpes, checagem de notícias e IA, em aparelhos simulados. São 12 mundos, 36 missões e um projeto final, do zero.",
+     "In the village of Igará, Capybara the capybara helps Seu Tonho lose his fear of computers and phones: files, the internet, email, documents, spreadsheets, the cloud, passwords, public services, scams, fact-checking and AI, on simulated devices. 12 worlds, 36 missions and a final project, from zero."),
     # nº 39 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
     ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
      "Every link remembers.", "centopeia", "centipede", "Painel de azulejos azuis e brancos", "Blue and white tile panel", "/centipede-chain/",
@@ -186,10 +191,6 @@ FUTUROS = [
      "Discover. Build. Adapt.", "camaleão", "chameleon",
      "Descoberta, mercado, priorização e experimentos, para decidir o que construir antes de construir.",
      "Discovery, market, prioritization and experiments, to decide what to build before building it."),
-    ("capybara-digital", "Capybara.digital", "#2f3a2e", "#e08a5f", "#f3efe4", "Letramento digital", "Digital literacy",
-     "Everyone belongs in the digital world.", "capivara", "capybara",
-     "Arquivos, e-mail, serviços públicos, golpes e IA no dia a dia, para quem está começando com tecnologia.",
-     "Files, email, public services, scams and everyday AI, for people just getting started with technology."),
     ("honeybee-auto", "Honeybee.auto", "#2a2622", "#f2b233", "#f7efdf", "Automação de processos", "Process automation",
      "Work smarter, together.", "abelha", "bee",
      "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
@@ -213,7 +214,7 @@ FUTUROS = [
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"chameleon-product", "lynx-ai", "honeybee-auto", "capybara-digital", "otter-ops",
+SITE_PROPRIO = {"chameleon-product", "lynx-ai", "honeybee-auto", "otter-ops",
                 "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -225,7 +226,6 @@ ESTILO_FUT = {
     "chameleon-product": ("Colagem editorial", "Editorial collage"),
     "lynx-ai": ("Estúdio editorial futurista", "Futuristic editorial studio"),
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
-    "capybara-digital": ("Cozy game brasileiro", "Brazilian cozy game"),
     "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }

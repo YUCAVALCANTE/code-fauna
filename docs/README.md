@@ -29,7 +29,7 @@
 | [GDD Firefly.ino](gdd/firefly-ino.md) | Arduino, eletrônica e IoT · Vagalume · ainda sem desenvolvimento |
 | [GDD Heron.arch](gdd/heron-arch.md) | Arquitetura de software · Garça-moura · no ar, completo |
 | [GDD Koala.app](gdd/koala-app.md) | Desenvolvimento mobile · Coala · ainda sem desenvolvimento |
-| [GDD Capybara.digital](gdd/capybara-digital.md) | Letramento digital · Capivara · ainda sem desenvolvimento |
+| [GDD Capybara.digital](gdd/capybara-digital.md) | Informática básica e vida digital segura · Capivara · no ar, completo |
 | [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha · ainda sem desenvolvimento |
 | [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · ainda sem desenvolvimento |
 | [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · ainda sem desenvolvimento |
