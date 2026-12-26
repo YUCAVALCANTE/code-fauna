@@ -41,3 +41,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0034](0034-dez-trilhas.md) | Dez trilhas: os 12 Studio ganham quatro trilhas | Aprovada |
 | [0035](0035-chameleon-product-estudio-furta-cor.md) | Chameleon.product: o cenário passa de "Estúdio Prisma" para "Estúdio Furta-Cor" | Aprovada |
 | [0036](0036-lynx-ai-redacao-boreal.md) | Lynx.ai: o cenário passa de "Instituto Prisma" para "Redação Boreal" | Aprovada |
+| [0037](0037-otter-ops-diorama-de-papelao.md) | Otter.ops: lontra-neotropical e a arte em diorama de papelão sobre carta náutica | Aprovada |

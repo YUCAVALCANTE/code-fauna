@@ -188,6 +188,11 @@ STUDIO = [
      "Everyone belongs in the digital world.", "capivara", "capybara", "Guache e lápis de cor", "Gouache and coloured pencil", "/capybara-digital/",
      "Na vila de Igará, a capivara Capybara ajuda o Seu Tonho a perder o medo do computador e do celular: arquivos, internet, e-mail, documentos, planilhas, nuvem, senhas, serviços públicos, golpes, checagem de notícias e IA, em aparelhos simulados. São 12 mundos, 36 missões e um projeto final, do zero.",
      "In the village of Igará, Capybara the capybara helps Seu Tonho lose his fear of computers and phones: files, the internet, email, documents, spreadsheets, the cloud, passwords, public services, scams, fact-checking and AI, on simulated devices. 12 worlds, 36 missions and a final project, from zero."),
+    # nº 32 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
+    ("otter-ops", "Otter.ops", "#163a5c", "#f5c842", "#eef4fa", "Gestão de projetos e operações", "Project and operations management",
+     "Plan. Improve. Deliver.", "lontra", "otter", "Diorama de papel sobre carta náutica", "Paper diorama on a nautical chart", "/otter-ops/",
+     "No porto de Luma, a lontra Otter pergunta “o que acontece se isso atrasar?”, mas o plano é seu. Com o Davi e a Mestra Iara, você reforma o Cais 3 e depois melhora o balcão de cargas e passageiros: escopo, EAP, caminho crítico, recursos, riscos, Scrum, Kanban, processos, Lean, qualidade, gargalos e indicadores. São 12 mundos, 36 missões com dez aparelhos de gestão simulados e um projeto final, do zero.",
+     "In the port of Luma, Otter the otter asks “what happens if this slips?”, but the plan is yours. With Davi and Captain Iara, you renovate Pier 3 and then improve the cargo and passenger counter: scope, WBS, critical path, resources, risk, Scrum, Kanban, processes, Lean, quality, bottlenecks and indicators. 12 worlds, 36 missions with ten simulated management tools and a final project, from zero."),
     # nº 39 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
     ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
      "Every link remembers.", "centopeia", "centipede", "Painel de azulejos azuis e brancos", "Blue and white tile panel", "/centipede-chain/",
@@ -201,10 +206,6 @@ FUTUROS = [
      "Work smarter, together.", "abelha", "bee",
      "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
      "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
-    ("otter-ops", "Otter.ops", "#163a5c", "#f5c842", "#eef4fa", "Gestão de projetos e operações", "Project and operations management",
-     "Plan. Improve. Deliver.", "lontra", "otter",
-     "Escopo, cronograma, riscos, ágil e lean, para entregar no prazo lidando com atrasos e gargalos.",
-     "Scope, schedule, risk, agile and lean, to deliver on time while dealing with delays and bottlenecks."),
     # jogos que entraram com a decisão 0031 (só o GDD por enquanto, sem repositório nem ementa)
     ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
      "See it. Show it. Mean it.", "pássaro-caramanchão", "bowerbird",
@@ -213,10 +214,10 @@ FUTUROS = [
 ]
 
 # Categoria no portfólio de 40 jogos (decisões 0012, 0031 e 0032): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money", "bowerbird-viz"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "penguin-money", "bowerbird-viz"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"honeybee-auto", "otter-ops",
+SITE_PROPRIO = {"honeybee-auto",
                 "bowerbird-viz"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
@@ -226,7 +227,6 @@ SO_GDD = set()
 ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
-    "otter-ops": ("Dioramas de operações", "Operations dioramas"),
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 

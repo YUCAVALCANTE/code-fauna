@@ -1,3 +1,5 @@
+> **Nota (26/12/2026):** no jogo publicado, a mascote é uma **lontra-neotropical** (*Lontra longicaudis*), a Otter, e a técnica "dioramas de operações, mapas" deste GDD virou um **diorama de papelão, papel recortado e feltro sobre carta náutica**. Veja a [decisão 0037](../../decisoes/0037-otter-ops-diorama-de-papelao.md).
+
 **Otter.ops**
 
 *Plan. Improve. Deliver.*
@@ -14,6 +16,7 @@ O porto de Luma precisa entregar projetos e melhorar o atendimento. Otter ajuda 
 | Público e entrada | Nenhum.                                                                  |
 | Categoria         | Experiência profissional especial, fora das trilhas obrigatórias.        |
 | Acesso            | Gratuito, PT/EN, com revisão espaçada e progresso local; conta opcional. |
+| Status            | No ar, completo desde 26/12/2026: 12 mundos, 36 missões e projeto final ([jogar](https://yucavalcante.com/otter-ops/)) |
 
 ## 02 / Experiência de aprendizagem
 
