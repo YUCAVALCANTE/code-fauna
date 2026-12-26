@@ -1,3 +1,5 @@
+> **Nota (26/12/2026):** no jogo publicado, o cenário "Instituto Prisma" deste GDD se chama **Redação Boreal** (em inglês, *Boreal Newsroom*), porque o Instituto Prisma já é o cenário do Gecko.test. Veja a [decisão 0036](../../decisoes/0036-lynx-ai-redacao-boreal.md).
+
 **Lynx.ai**
 
 *Think with AI. Decide for yourself.*
@@ -14,6 +16,7 @@ O Instituto Prisma recebe tarefas de profissionais de diferentes áreas. Lynx or
 | Público e entrada | Nenhum.                                                                  |
 | Categoria         | Experiência profissional especial, fora das trilhas obrigatórias.        |
 | Acesso            | Gratuito, PT/EN, com revisão espaçada e progresso local; conta opcional. |
+| Status            | No ar, completo desde 26/12/2026: 12 mundos, 36 missões e projeto final ([jogar](https://yucavalcante.com/lynx-ai/)) |
 
 ## 02 / Experiência de aprendizagem
 
