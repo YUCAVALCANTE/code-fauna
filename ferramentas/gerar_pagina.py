@@ -245,6 +245,22 @@ ESTILO_FUT = {
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 
+# Próxima leva (decisão 0041): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
+# Aparecem no fim da trilha indicada, com "em breve" e link para a ementa; não têm pôster.
+# trilha, slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en
+PROXIMOS = [
+    ("02", "rhino-class", "Rhino.class", "#1f2f5a", "#e0a93f", "#f5ecd7", "Java e orientação a objetos", "Java and object-oriented programming",
+     "Stamp it. Dye it. Ship it.", "rinoceronte-de-java", "Javan rhinoceros"),
+    ("04", "pangolin-db", "Pangolin.db", "#1f4a44", "#e0a074", "#faf8f2", "Bancos NoSQL", "NoSQL databases",
+     "Shape it. Spread it. Trust it.", "pangolim", "pangolin"),
+    ("04", "starling-vec", "Starling.vec", "#2a2829", "#e6e0d2", "#f6f3ea", "Bancos vetoriais e busca por semelhança", "Vector databases and similarity search",
+     "Measure less. Miss little. Know why.", "estorninho", "starling"),
+    ("09", "bat-a11y", "Bat.a11y", "#22324f", "#e3a084", "#fdfaf2", "Acessibilidade digital", "Digital accessibility",
+     "Listen. Feel. Open the way.", "morcega frugívora", "fruit-eating bat"),
+    ("09", "parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela (UX writing)", "Interface text (UX writing)",
+     "Say it. Cut it. Test it.", "papagaio-verdadeiro", "turquoise-fronted amazon"),
+]
+
 def pfut(f):
     """Pôster de um jogo futuro que já tem o site da ementa: mesma ficha dos outros, com "Ver ementa"."""
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = f
@@ -275,6 +291,9 @@ G = {g[0]: g for g in GAMES + STUDIO}
 FUT = {f[0] for f in FUTUROS}
 for f in FUTUROS:
     G[f[0]] = (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8], f[9], "", "", None, f[10], f[11])
+PROX = {f[1] for f in PROXIMOS}
+for f in PROXIMOS:
+    G[f[1]] = (*f[1:], "", "", None, "", "")
 # Portfólio oficial (decisões 0013, 0031, 0032, 0034, 0038, 0039 e 0040): 43 jogos = 30 Core Learning Games em 6 trilhas + 13 Studio Experiences em 4 trilhas.
 # Os 33 primeiros mantêm o número (01–23 Core, 24–33 Studio); os que entraram depois continuam a contagem (34–43).
 PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
@@ -292,7 +311,7 @@ N_CORE, N_STUDIO = len(PORTFOLIO) - len(STUDIO_ALL), len(STUDIO_ALL)
 STUDIO_FUT = {sl for sl in STUDIO_ALL if sl not in {g[0] for g in STUDIO}}
 GAMES.sort(key=lambda g: NUM[g[0]])
 def icone(sl):
-    return f"img/jogos/futuros/{sl}.svg" if sl in FUT else f"img/jogos/{sl}.svg"
+    return f"img/jogos/futuros/{sl}.svg" if sl in FUT | PROX else f"img/jogos/{sl}.svg"
 # ilustração extra no pôster grande do jogo (gerada por ferramentas/gerar_gravura_<jogo>.py)
 ART = {"coral-py": "img/jogos/arte/coral-py-gravura.svg", "silk-web": "img/jogos/arte/silk-web-gravura.svg", "sepia-lab": "img/jogos/arte/sepia-lab-gravura.svg", "hermit-rs": "img/jogos/arte/hermit-rs-gravura.svg", "morpho-ux": "img/jogos/arte/morpho-ux-gravura.svg", "nautilus-math": "img/jogos/arte/nautilus-math-gravura.svg", "octopus-alg": "img/jogos/arte/octopus-alg-gravura.svg"}
 ART_TAM = {"sepia-lab": (400, 240), "hermit-rs": (400, 300), "morpho-ux": (680, 520), "nautilus-math": (272, 242), "octopus-alg": (336, 292)}
@@ -379,12 +398,16 @@ def stop(slugs, k, tid, conj=("ou", "or")):
               else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
               else T("Futuro · ementa no ar", "Future · syllabus online", "span", "tip-st") if sl in SITE_PROPRIO
               else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
+        if sl in PROX:
+            st = T("Em breve · clique para ver a ementa", "Coming soon · click to see the syllabus", "span", "tip-st")
+        num = T("Em breve", "Coming soon", "small") if sl in PROX else f"<small>Nº {NUM[sl]:02d}</small>"
+        href = g[12] if live else f"/{sl}/" if sl in PROX else "#" + sl
         cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
         tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{cls}" href="{g[12] if live else "#" + sl}" style="--c:{g[3]};--bg:{g[2]};--jf:{selo_jogar(g[3], g[2])[0]};--jt:{selo_jogar(g[3], g[2])[1]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
+        items.append(f'''<a class="stop{cls}" href="{href}" style="--c:{g[3]};--bg:{g[2]};--jf:{selo_jogar(g[3], g[2])[0]};--jt:{selo_jogar(g[3], g[2])[1]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
             <span class="bob"><span class="ring"><img src="{icone(sl)}" alt="" width="44" height="44"></span></span>
-            <span class="name">{g[1]}</span>{T("jogar", "play", "span", "jogar") if live else ""}
-            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b><small>Nº {NUM[sl]:02d}</small> {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
+            <span class="name">{g[1]}</span>{T("jogar", "play", "span", "jogar") if live else T("em breve", "coming soon", "span", "jogar em-breve")}
+            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b>{num} {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
           </a>''')
     if len(slugs) > 1:
         lab = T("Comece por um", "Start with either", "span", "door-label") if conj[0] == "ou" else T("Comece pelos dois", "Start with both", "span", "door-label")
@@ -933,7 +956,9 @@ def grupo_core(t):
 def track(t):
     num, tpt, ten, dpt, den, route, extra, xpt, xen = t
     chips = "".join(f'<a class="chip{" live" if G[s][12] else (" por-vir" if s in FUT else "")}" href="#{s}" style="--c:{G[s][3]}"><img src="{icone(s)}" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
-    stops = "".join(stop(r, k, num) for k, r in enumerate(route))
+    prox = [f[1] for f in PROXIMOS if f[0] == num]
+    paradas = route + [[sl] for sl in prox]
+    stops = "".join(stop(r, k, num) for k, r in enumerate(paradas))
     nvivo = sum(1 for r in route for sl in r if G[sl][12])
     th, tlp, tle = THEME[num]
     bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
@@ -943,8 +968,8 @@ def track(t):
     borb = ""
     return f'''      <li class="track theme-{th}" id="trilha-{num}">
         <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}{leaves}{borb}</div></div>
-        <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}</p></div></div>
-        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(route)}">{stops}</ol></div>
+        <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}{T(f"+ {len(prox)} em breve", f"+ {len(prox)} coming soon", "span") if prox else ""}</p></div></div>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(paradas)}">{stops}</ol></div>
         {f'<div class="cena-cel" aria-hidden="true">{CENA_CEL[th]}</div>' if th in CENA_CEL else ""}
         {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
@@ -1033,7 +1058,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=23">
+<link rel="stylesheet" href="css/code-fauna.css?v=24">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
@@ -1111,8 +1136,8 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 43 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser.", "The 43 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="ementa"></i>{T("ementa no ar, jogável em breve", "syllabus live, playable soon", "span")}</span><span><i class="por-vir"></i>{T("futuro: por enquanto só o GDD", "future: only the GDD for now", "span")}</span></p>
+      {T("Os 43 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de três trilhas já aparecem cinco jogos da próxima leva, com a ementa aberta.", "The 43 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Five games from the next batch already appear at the end of three tracks, with their syllabus open.", "p", "note")}
+      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="por-vir"></i>{T("em breve: por enquanto só a ementa", "coming soon: only the syllabus for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}
       </ol>
