@@ -213,6 +213,11 @@ STUDIO = [
      "Know the cost. Set the price. Bake again.", "urso-de-óculos", "spectacled bear", "Biscoito decorado com glacê", "Iced cookie", "/bear-price/",
      "A padaria vive cheia e no fim do mês falta dinheiro. Com o Gabriel, um urso-de-óculos padeiro, você descobre quanto cada produto custa e quanto cobrar: ficha técnica, contas do mês, perdas, margem, taxas, promoções e reajuste. São 10 mundos, 30 missões com bancada de contas e um projeto final, do zero. No Porão, o nível avançado, são mais 14 missões: elasticidade, teste de preço, pacotes, atacado e custo de oportunidade.",
      "The bakery is always full and the money is gone by the end of the month. With Gabriel, a spectacled bear and baker, you find out what each product costs and what to charge: recipe costing, monthly bills, waste, margin, fees, promotions and price rises. 10 worlds, 30 missions with a costing bench and a final project, from zero. The advanced level, in the Cellar, adds 14 missions: elasticity, price tests, bundles, wholesale and opportunity cost."),
+    # nº 38 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 29/12/2026
+    ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
+     "See it. Show it. Mean it.", "pássaro-cetim", "satin bowerbird", "Objetos reais fotografados de cima", "Real objects photographed from above", "/bowerbird-viz/",
+     "Um pássaro-cetim enfeita a mesa com botões, laranjas e barbante até os dados contarem a verdade. Você escolhe a medida, a forma, a escala e o título, e um visitante diz o que entendeu. Se leu errado, a peça volta para a mesa. Tem John Snow, Nightingale, quipus, eixo cortado, margem de erro e uma mesa livre para os seus dados, em 10 mundos, 30 missões e um projeto final, sem programar.",
+     "A satin bowerbird dresses the table with buttons, oranges and string until the data tells the truth. You choose the measure, the form, the scale and the title, and a visitor says what they understood. If they read it wrong, the piece goes back to the table. There is John Snow, Nightingale, quipus, cut axes, margins of error and a free table for your own data, across 10 worlds, 30 missions and a final project, with no coding."),
     # nº 39 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
     ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
      "Every link remembers.", "centopeia", "centipede", "Painel de azulejos azuis e brancos", "Blue and white tile panel", "/centipede-chain/",
@@ -226,19 +231,13 @@ FUTUROS = [
      "Work smarter, together.", "abelha", "bee",
      "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
      "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
-    # jogos que entraram com a decisão 0031 (só o GDD por enquanto, sem repositório nem ementa)
-    ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
-     "See it. Show it. Mean it.", "pássaro-caramanchão", "bowerbird",
-     "Escolher forma, escala e cor para responder a uma pergunta, e desmontar gráficos que enganam, sem depender de ferramenta.",
-     "Choosing shape, scale and colour to answer a question, and taking apart misleading charts, without relying on any tool."),
 ]
 
 # Categoria no portfólio de 44 jogos (decisões 0012, 0031, 0032, 0038, 0039, 0040 e 0042): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "penguin-money", "bowerbird-viz"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "penguin-money"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"honeybee-auto",
-                "bowerbird-viz"}
+SITE_PROPRIO = {"honeybee-auto"}
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -247,7 +246,6 @@ SO_GDD = set()
 ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
     "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
-    "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 
 # Próxima leva (decisões 0041 e 0043): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.

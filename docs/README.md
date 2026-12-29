@@ -36,6 +36,7 @@
 | [GDD Bear.price](gdd/bear-price.md) | Precificação · Urso-de-óculos · no ar, completo |
 | [GDD Collie.dev](gdd/collie-dev.md) | Programar com agentes de IA · Border collie · no ar, completo |
 | [GDD Eel.grid](gdd/eel-grid.md) | Energia elétrica e redes inteligentes · Poraquê · no ar, completo |
+| [GDD Bowerbird.viz](gdd/bowerbird-viz.md) | Visualização de dados · Pássaro-cetim · no ar, completo |
 | [GDD Starling.vec](gdd/starling-vec.md) | Bancos de dados vetoriais · Estorninho · no ar, completo |
 | [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · no ar (mundos 01 a 04) |
 | [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · no ar ([repositório](https://github.com/YUCAVALCANTE/squirrel-sheet), mundos detalhados na [ementa](https://yucavalcante.com/squirrel-sheet/ementa/)) |

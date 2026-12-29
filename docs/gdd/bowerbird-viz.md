@@ -1,3 +1,5 @@
+> **Nota (29/12/2026):** o jogo foi publicado completo, com os 10 mundos, 30 missões, a Mesa livre e o projeto final “Exposição de evidências”. O texto abaixo é o conceito de 22/12/2026.
+
 *See it. Show it. Mean it.*
 
 Game Design Document (GDD) conceitual — 22 de dezembro de 2026
