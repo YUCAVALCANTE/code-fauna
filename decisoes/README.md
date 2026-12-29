@@ -44,3 +44,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0037](0037-otter-ops-diorama-de-papelao.md) | Otter.ops: lontra-neotropical e a arte em diorama de papelão sobre carta náutica | Aprovada |
 | [0038](0038-bear-price-41o-jogo.md) | Bear.price: 41º jogo, na trilha Finanças | Aprovada |
 | [0039](0039-collie-dev-42o-jogo.md) | Collie.dev: 42º jogo, na trilha Engenharia de software | Aprovada |
+| [0040](0040-eel-grid-43o-jogo.md) | Eel.grid: 43º jogo, na trilha Infraestrutura, segurança e dispositivos | Aprovada |

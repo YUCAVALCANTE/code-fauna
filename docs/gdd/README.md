@@ -36,3 +36,5 @@ Termite.cicd (Core Learning Game, nº 40) entrou com a [decisão 0032](../../dec
 Bear.price (Studio Experience, nº 41) entrou em 29/12/2026 com a [decisão 0038](../../decisoes/0038-bear-price-41o-jogo.md) e já nasceu com o jogo completo.
 
 Collie.dev (Core Learning Game, nº 42) entrou em 29/12/2026 com a [decisão 0039](../../decisoes/0039-collie-dev-42o-jogo.md) e já nasceu com o jogo completo.
+
+Eel.grid (Core Learning Game, nº 43) entrou em 29/12/2026 com a [decisão 0040](../../decisoes/0040-eel-grid-43o-jogo.md) e já nasceu com o jogo completo.
