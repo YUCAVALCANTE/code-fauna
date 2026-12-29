@@ -4,10 +4,11 @@ Uso:
   python3 ferramentas/gerar_pagina.py              # grava o index.html
   python3 ferramentas/gerar_pagina.py saida.html   # grava em outro arquivo
   python3 ferramentas/gerar_pagina.py --conferir   # só confere se o index.html está em dia, sem gravar"""
-import html, sys
+import html, os, sys
 
 CONFERIR = "--conferir" in sys.argv
 _saida = [a for a in sys.argv[1:] if not a.startswith("--")]
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = _saida[0] if _saida else "index.html"
 
 def T(pt, en, tag="p", cls="", attrs=""):
@@ -298,24 +299,6 @@ def pfut(f):
     ept, een = ESTILO_FUT.get(slug, ("Em definição", "To be defined"))
     return (slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, ept, een, None, rpt, ren)
 
-def ver_ementa(slug, name):
-    """Link "Ver ementa" para o site do jogo (só para quem já tem o site próprio)."""
-    if slug not in SITE_PROPRIO:
-        return ""
-    return f'<a class="ver-ementa" href="/{slug}/">{T("Ver ementa", "See syllabus", "span")}<span class="so-leitor"> {name}</span> <span aria-hidden="true">→</span></a>'
-
-def futuro(g):
-    slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, rpt, ren = g
-    return f'''        <li class="futuro" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
-          <img src="img/jogos/futuros/{slug}.svg" alt="" title="{html.escape(mpt)}" width="48" height="48" loading="lazy">
-          <div>
-            <h4>{name}</h4>
-            <p class="slogan" lang="en">{slogan}</p>
-            {T(rpt, ren, "p", "resumo")}
-            {T(apt, aen, "p", "tags")}
-            {ver_ementa(slug, name)}
-          </div>
-        </li>'''
 
 G = {g[0]: g for g in GAMES + STUDIO}
 # Jogos futuros nas trilhas: mesmo formato das tuplas dos jogos, sem link (só o GDD por enquanto)
@@ -342,7 +325,6 @@ NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
 N_TOTAL, N_CORE, N_STUDIO, N_ULTIMO = len(PORTFOLIO), len(PORTFOLIO) - len(STUDIO_ALL), len(STUDIO_ALL), max(NUM.values())
-STUDIO_FUT = {sl for sl in STUDIO_ALL if sl not in {g[0] for g in STUDIO}}
 GAMES.sort(key=lambda g: NUM[g[0]])
 def icone(sl):
     return f"img/jogos/futuros/{sl}.svg" if sl in FUT | PROX else f"img/jogos/{sl}.svg"
@@ -367,7 +349,6 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
 EMENTA = {s: f"/{s}/" for s in ("morpho-ux",)}
 
 LIVE = [g for g in GAMES if g[12]]
-EMENTA_CORE = [g for g in GAMES if not g[12] and g[0] in EMENTA]
 # futuros que estão no portfólio e ainda não começaram: com site da ementa ("Ver ementa") ou só com o GDD ("Em breve")
 _FUT_VIS = [f for f in FUTUROS if f[0] in SITE_PROPRIO or f[0] in SO_GDD]
 FUT_CORE = sorted((pfut(f) for f in _FUT_VIS if f[0] not in FUTUROS_STUDIO), key=lambda g: NUM[g[0]])
@@ -407,46 +388,6 @@ def poster(i, g, big=False, wide=False, no=None):
         <div class="poster-actions">{cta}</div>
       </article>'''
 
-def _lum(h):
-    h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
-    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
-def _contraste(a, b):
-    la, lb = sorted((_lum(a), _lum(b)), reverse=True); return (la + .05) / (lb + .05)
-def selo_jogar(c, bg):
-    """Cores do selo "jogar" com contraste AA (4,5:1): fundo = acento do jogo (clareado se preciso), texto = fundo do jogo ou quase preto."""
-    fundo = c
-    for _ in range(20):
-        for tinta in (bg, "#14110d"):
-            if _contraste(fundo, tinta) >= 4.5: return fundo, tinta
-        r, g_, b = (int(fundo.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
-        fundo = "#%02x%02x%02x" % tuple(min(255, round(x + (255 - x) * .12)) for x in (r, g_, b))
-    return "#faf3e0", "#14110d"
-
-def stop(slugs, k, tid, conj=("ou", "or")):
-    items = []
-    for j, sl in enumerate(slugs):
-        g = G[sl]
-        live = g[12] is not None
-        st = (T("No ar · clique para jogar", "Live · click to play", "span", "tip-st live") if live
-              else T("Ementa no ar · em breve jogável", "Syllabus live · playable soon", "span", "tip-st") if sl in EMENTA
-              else T("Futuro · ementa no ar", "Future · syllabus online", "span", "tip-st") if sl in SITE_PROPRIO
-              else T("Futuro · por enquanto só o GDD", "Future · only the GDD for now", "span", "tip-st"))
-        if sl in PROX:
-            st = T("Em breve · clique para ver a ementa", "Coming soon · click to see the syllabus", "span", "tip-st")
-        num = T("Em breve", "Coming soon", "small") if sl in PROX else f"<small>Nº {NUM[sl]:02d}</small>"
-        href = g[12] if live else f"/{sl}/" if sl in PROX else "#" + sl
-        cls = " live" if live else (" ementa" if sl in EMENTA else " por-vir")
-        tip_id = f"tip-{tid}-{k}-{j}"
-        items.append(f'''<a class="stop{cls}" href="{href}" style="--c:{g[3]};--bg:{g[2]};--jf:{selo_jogar(g[3], g[2])[0]};--jt:{selo_jogar(g[3], g[2])[1]};--d:{(k * 2 + j) * -1.7:.1f}s" aria-describedby="{tip_id}">
-            <span class="bob"><span class="ring"><img src="{icone(sl)}" alt="" width="44" height="44"></span></span>
-            <span class="name">{g[1]}</span>{T("jogar", "play", "span", "jogar") if live else T("em breve", "coming soon", "span", "jogar em-breve")}
-            <span class="tip" role="tooltip" id="{tip_id}"><span class="tip-h"><img src="{icone(sl)}" alt="" width="34" height="34"><span><b>{num} {g[1]}</b><em lang="en">{g[7]}</em></span></span>{T(g[5], g[6], "span", "tip-area")}{st}</span>
-          </a>''')
-    if len(slugs) > 1:
-        lab = T("Comece por um", "Start with either", "span", "door-label") if conj[0] == "ou" else T("Comece pelos dois", "Start with both", "span", "door-label")
-        return f'<li style="--i:{k}"><div class="pair door">{lab}{"".join(items)}</div></li>'
-    return f'<li style="--i:{k}"><div class="pair">{"".join(items)}</div></li>'
 
 TRACKS = [
     ("01", "Fundamentos computacionais", "Computational foundations",
@@ -524,70 +465,7 @@ RESUMO = {
            "Keeping services up, secure and resilient, from the cloud to the power grid that keeps everything on."),
 }
 # números por extenso para as contagens calculadas a partir dos dados (até os 30 jogos das trilhas)
-NUM_PT = {k + 1: v for k, v in enumerate(['Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez', 'Onze', 'Doze', 'Treze', 'Catorze', 'Quinze', 'Dezesseis', 'Dezessete', 'Dezoito', 'Dezenove', 'Vinte', 'Vinte e um', 'Vinte e dois', 'Vinte e três', 'Vinte e quatro', 'Vinte e cinco', 'Vinte e seis', 'Vinte e sete', 'Vinte e oito', 'Vinte e nove', 'Trinta'])}
-NUM_EN = {k + 1: v for k, v in enumerate(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'])}
 
-SCENES = {
-"floresta": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="fz-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3c8" stop-opacity="0"/><stop offset="1" stop-color="#cfe3c8" stop-opacity=".10"/></linearGradient></defs>
-  <g class="rays"><path d="M760 -20 L840 -20 L620 300 L520 300Z"/><path d="M900 -20 L950 -20 L800 300 L730 300Z"/><path d="M1040 -20 L1070 -20 L980 300 L940 300Z"/></g>
-  <g fill="#1b3324">PINES1</g>
-  <rect y="190" width="1200" height="110" fill="url(#fz-mist)"/>
-  <g fill="#132519">PINES2</g>
-</svg>""",
-"oceano": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <g class="caustics" fill="none" stroke="#9fe0f0" stroke-opacity=".10" stroke-width="2"><path d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40"/><path d="M0 80 Q150 55 300 80 T600 80 T900 80 T1200 80"/></g>
-  <g class="waves">
-    <path class="w1" d="M0 200 Q75 185 150 200 T300 200 T450 200 T600 200 T750 200 T900 200 T1050 200 T1200 200 T1350 200 T1500 200 V300 H0Z" fill="#14465c"/>
-    <path class="w2" d="M0 230 Q90 214 180 230 T360 230 T540 230 T720 230 T900 230 T1080 230 T1260 230 T1440 230 V300 H0Z" fill="#103a4f"/>
-    <path class="w3" d="M0 262 Q100 248 200 262 T400 262 T600 262 T800 262 T1000 262 T1200 262 T1400 262 T1600 262 V300 H0Z" fill="#0b2c3d"/>
-  </g>
-  <g fill="#0b2c3d"><path d="M1080 300 q-10 -60 6 -110 q6 40 -2 110z"/><path d="M1110 300 q4 -80 -10 -130 q22 50 18 130z"/><path d="M140 300 q-6 -50 8 -90 q4 40 0 90z"/></g>
-</svg>""",
-"ceu": """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe0a0" stop-opacity="0"/><stop offset=".4" stop-color="#6fe0a0" stop-opacity=".22"/><stop offset=".7" stop-color="#b48cff" stop-opacity=".18"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient></defs>
-  <path class="aurora" d="M380 120 C520 40 700 150 860 70 S1120 60 1240 20 L1240 70 C1120 110 1000 120 860 130 S520 110 380 170Z" fill="url(#au)"/>
-  <g class="stars" fill="#fff6dc">STARS</g>
-  <path d="M0 300 L0 240 L120 170 L210 225 L330 140 L450 230 L560 180 L680 250 L800 160 L920 230 L1040 150 L1200 240 L1200 300Z" fill="#1a1d38"/>
-  <path d="M0 300 L0 265 L160 215 L300 260 L470 210 L620 268 L790 220 L960 270 L1110 225 L1200 255 L1200 300Z" fill="#12142a"/>
-</svg>""",
-}
-SCENES["campo"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <radialGradient id="sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd58a" stop-opacity=".95"/><stop offset=".45" stop-color="#f4a86a" stop-opacity=".45"/><stop offset="1" stop-color="#f4a86a" stop-opacity="0"/></radialGradient>
-  </defs>
-  <circle class="sun-glow" cx="1110" cy="200" r="150" fill="url(#sol)"/>
-  <circle cx="1110" cy="200" r="40" fill="#ffd9a0" opacity=".9"/>
-  <g class="birds" fill="none" stroke="#3a2340" stroke-width="2" stroke-linecap="round">BIRDS</g>
-  <path d="M0 300 L0 215 C150 180 300 205 450 190 S760 160 900 200 S1100 205 1200 185 L1200 300Z" fill="#5a3550"/>
-  <path d="M0 300 L0 245 C180 225 360 250 560 232 S900 215 1060 240 S1160 236 1200 230 L1200 300Z" fill="#3f2540"/>
-  <g class="grass" stroke="#2b1a2e" stroke-width="2" stroke-linecap="round" fill="none">GRASS</g>
-  <path d="M0 300 L0 272 C200 262 420 280 640 268 S1000 262 1200 270 L1200 300Z" fill="#2b1a2e"/>
-</svg>"""
-SCENES["savana"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <radialGradient id="sv-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".4"/><stop offset="1" stop-color="#ffd987" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sv-hor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b862" stop-opacity="0"/><stop offset="1" stop-color="#e9b862" stop-opacity=".45"/></linearGradient>
-  </defs>
-  <rect x="0" y="120" width="1200" height="110" fill="url(#sv-hor)"/>
-  <circle class="sun-glow" cx="960" cy="36" r="150" fill="url(#sv-sol)"/>
-  <circle cx="960" cy="36" r="22" fill="#fff6d8"/>
-  <g class="heat" fill="none" stroke="#fff0c4" stroke-opacity=".14" stroke-width="2">HEAT</g>
-  <path d="M0 300 L0 226 C240 220 480 230 720 222 S1000 216 1200 224 L1200 300Z" fill="#a77a34"/>
-  FAR
-  <g class="perto">ACACIAS</g>
-  <g class="so-cel">CEL</g>
-  MOUNDS
-  <path d="M0 300 L0 256 C220 250 460 262 700 254 S1020 248 1200 256 L1200 300Z" fill="#7d5822"/>
-  <g class="grass" stroke="#c99a48" stroke-width="1.6" stroke-linecap="round" fill="none">GRASS</g>
-  <path d="M0 300 L0 280 C260 274 520 286 780 278 S1060 274 1200 280 L1200 300Z" fill="#5e4119"/>
-</svg>"""
-SCENES["circuito"] = """<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><radialGradient id="lumen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8ff7a" stop-opacity=".35"/><stop offset="1" stop-color="#e8ff7a" stop-opacity="0"/></radialGradient></defs>
-  <circle class="lumen-glow" cx="980" cy="120" r="200" fill="url(#lumen)"/>
-  <path d="M0 300 L0 250 C120 235 210 255 330 242 S560 228 700 246 S980 232 1200 244 L1200 300Z" fill="#0d1f13"/>
-  <g fill="#0a1a10">FERNS</g>
-</svg>"""
 import random as _r
 LIVRO = [("c", "2.500"), ("d", "1.200"), ("c", "2.230"), ("d", "980"), ("d", "1.300")]
 def _livro():
@@ -611,84 +489,8 @@ def _moedas(x, y, n, rx=15, ry=5):
     return (p_ + f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx}" ry="{ry}" fill="#f3c94e" stroke="#7a5310" stroke-width=".8"/>'
             f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx * .62:.1f}" ry="{ry * .6:.1f}" fill="none" stroke="#b07a1a" stroke-width=".8"/>'
             f'<path d="M{x - rx * .5:.1f} {t - ry * .35:.1f} q{rx * .3:.1f} -{ry * .3:.1f} {rx * .6:.1f} -{ry * .2:.1f}" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round"/>')
-SCENES["grafico"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><radialGradient id="gf-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd99a" stop-opacity=".5"/><stop offset=".5" stop-color="#ffc878" stop-opacity=".16"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
-  <linearGradient id="gf-mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a30"/><stop offset="1" stop-color="#2e2016"/></linearGradient>
-  <linearGradient id="gf-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd99a" stop-opacity="0"/><stop offset="1" stop-color="#ffd99a" stop-opacity=".22"/></linearGradient>
-  <linearGradient id="gf-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient><mask id="gf-mask"><rect x="440" width="760" height="300" fill="url(#gf-fade)"/></mask></defs>
-  <g class="perto">
-    <g mask="url(#gf-mask)"><path d="M470 300 L540 214 H1200 V300Z" fill="url(#gf-mesa)"/><path d="M540 214 H1200" stroke="#8a6440" stroke-width="2"/></g>
-    <path d="M640 120 L520 300 H1100 L940 120Z" fill="url(#gf-cone)" opacity=".6"/>
-    <ellipse cx="790" cy="256" rx="280" ry="70" fill="url(#gf-luz)"/>
-    <g transform="translate(790 236) scale(.62) translate(-800 -276) rotate(-1.2 800 276)">
-      <rect x="566" y="214" width="474" height="140" rx="4" fill="#0b0a08" opacity=".45" transform="translate(7 7)"/>
-      <rect x="572" y="210" width="466" height="142" rx="4" fill="#d9ccb0" transform="rotate(2 800 280)"/>
-      <rect x="560" y="200" width="480" height="152" rx="4" fill="#e9dfc4"/>
-      <g fill="none" stroke="#9cb4d6" stroke-width="1">{_pauta}</g>
-      <path d="M598 200 V352" stroke="#d6483a" stroke-width="1.6"/>
-      <g fill="none" stroke="#9cb4d6" stroke-width="1.2">{_cols}</g>
-      <g font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2" fill="#3a4a66"><text x="608" y="224">HISTÓRICO</text><text x="890" y="224">DÉBITO</text><text x="970" y="224">CRÉDITO</text><text x="870" y="320" text-anchor="end">TOTAL</text><text x="870" y="340" text-anchor="end">SALDO</text></g>
-      <g class="lancamentos" fill="none" stroke-width="2.4" stroke-linecap="round" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600">{_lanc}</g>
-      <path d="M888 308 h66 M968 308 h66" stroke="#3a4a66" stroke-width="1"/>
-      <g font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700"><text x="950" y="320" text-anchor="end" fill="#c23a2c">3.480</text><text x="1030" y="320" text-anchor="end" fill="#1f8a52">4.730</text></g>
-      <path d="M888 324 h66 M968 324 h66" stroke="#3a4a66" stroke-width="1.4"/><path d="M888 327 h66 M968 327 h66" stroke="#3a4a66" stroke-width="1"/>
-      <g class="saldo"><ellipse cx="1004" cy="337" rx="30" ry="9.5" fill="none" stroke="#d6483a" stroke-width="2" transform="rotate(-4 1004 337)"/><text x="1004" y="341" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1f8a52">1.250</text></g>
-    </g>
-    <g class="moedas-pilha"><ellipse cx="578" cy="291" rx="44" ry="6" fill="#120c08" opacity=".45"/>{_moedas(564, 288, 6, 14, 4.6)}{_moedas(596, 290, 3, 12, 4)}</g>
-  </g>
-</svg>"""
 import random as _r
 _r.seed(7)
-def _pines(n, ybase, hmin, hmax, xs):
-    out = []
-    for i in range(n):
-        x = xs[0] + (xs[1] - xs[0]) * i / max(n - 1, 1) + _r.uniform(-18, 18)
-        h = _r.uniform(hmin, hmax); w = h * .36
-        out.append(f'<path d="M{x:.0f} {ybase - h:.0f} L{x + w:.0f} {ybase} L{x - w:.0f} {ybase}Z"/>')
-    return "".join(out)
-SCENES["floresta"] = SCENES["floresta"].replace("PINES1", _pines(22, 300, 90, 170, (420, 1200))).replace("PINES2", _pines(18, 305, 60, 120, (380, 1220)))
-def _tufo(x, y, h):
-    return "".join(f'<path d="M{x:.0f} {y} q{a * .4:.1f} -{h * .6:.0f} {a:.1f} -{h * (1 - abs(a) / 30):.0f}"/>' for a in (-12, -6, -1, 4, 9, 14))
-SCENES["campo"] = SCENES["campo"].replace("BIRDS", "".join(f'<path d="M{x} {y} q{w/2:.0f} -{w/3:.0f} {w} 0 q{w/2:.0f} -{w/3:.0f} {w} 0" style="--bd:{-k * 1.3:.1f}s"/>' for k, (x, y, w) in enumerate([(700, 70, 9), (735, 58, 7), (760, 80, 6), (1010, 95, 8), (1040, 84, 6)]))).replace("GRASS", "".join(f'<g style="--gd:{-k * .7:.1f}s">{_tufo(x, 282, h)}</g>' for k, (x, h) in enumerate([(420, 18), (540, 24), (610, 16), (700, 22), (790, 18), (880, 26), (960, 18), (1050, 22), (1130, 18), (1180, 14)])))
-def _acacia(x, y, w, h, cor):
-    """Acácia-guarda-chuva: tronco que se abre em V e copa plana em camadas."""
-    top = y - h  # base da copa
-    sw = max(3, w / 26)
-    galhos = [f'M{x} {y} C{x + 2} {y - h * .3} {x - 2} {y - h * .45} {x} {y - h * .55}']
-    for dx, k in ((-.36, 1), (.4, 1), (-.08, .8), (.16, .85)):
-        galhos.append(f'M{x} {y - h * .55} C{x + w * dx * .3} {y - h * .7} {x + w * dx * .8} {y - h * .85} {x + w * dx} {top + 4}')
-    tr = "".join(f'<path d="{d}" stroke="{cor}" stroke-width="{sw if i == 0 else sw * .55:.1f}" fill="none" stroke-linecap="round"/>' for i, d in enumerate(galhos))
-    def camada(cx, cy, cw, ch):
-        n = max(5, int(cw / 22)); pk = []
-        for i in range(n + 1):
-            px = cx - cw / 2 + cw * i / n
-            pk.append((px, cy - ch * (.6 + .4 * (1 - abs(i / n - .5) * 2) ** .5) - (4 if i % 2 else 0)))
-        d = f"M{cx - cw / 2:.0f} {cy}"
-        for i in range(len(pk) - 1):
-            mx, my = (pk[i][0] + pk[i + 1][0]) / 2, (pk[i][1] + pk[i + 1][1]) / 2 + ch * .12
-            d += f" Q{pk[i][0]:.0f} {pk[i][1]:.0f} {mx:.0f} {my:.0f}"
-        d += f" Q{pk[-1][0]:.0f} {pk[-1][1]:.0f} {cx + cw / 2:.0f} {cy} Q{cx} {cy + ch * .3:.0f} {cx - cw / 2:.0f} {cy}Z"
-        return f'<path d="{d}" fill="{cor}"/>'
-    copa = camada(x - w * .05, top + 6, w, h * .22) + camada(x + w * .12, top - h * .1, w * .62, h * .16)
-    return tr + copa
-def _cupim(x, y, h, base, sombra):
-    """Cupinzeiro-catedral: torres irregulares de terra, com sulcos verticais."""
-    w = h * .62
-    pico = [(-.5, 0), (-.42, -.35), (-.34, -.62), (-.22, -.7), (-.14, -1), (-.04, -.92), (.06, -.78), (.16, -.84), (.24, -.6), (.36, -.42), (.46, -.2), (.52, 0)]
-    d = "M" + " L".join(f'{x + w * px:.1f} {y + h * py:.1f}' for px, py in pico) + "Z"
-    lado = f'M{x + w * .06:.1f} {y - h * .78:.1f} L{x + w * .16:.1f} {y - h * .84:.1f} L{x + w * .24:.1f} {y - h * .6:.1f} L{x + w * .36:.1f} {y - h * .42:.1f} L{x + w * .46:.1f} {y - h * .2:.1f} L{x + w * .52:.1f} {y} L{x + w * .1:.1f} {y}Z'
-    sulcos = "".join(f'<path d="M{x + w * a:.1f} {y - 2:.1f} L{x + w * (a * .7):.1f} {y - h * t:.1f}"/>' for a, t in ((-.3, .45), (-.12, .78), (.2, .5)))
-    return f'<path d="{d}" fill="{base}"/><path d="{lado}" fill="{sombra}"/><g stroke="{sombra}" stroke-width="1.6" stroke-linecap="round" opacity=".8">{sulcos}</g>'
-SCENES["savana"] = (SCENES["savana"]
-    .replace("FAR", _acacia(560, 222, 64, 30, "#8c6428") + _acacia(440, 224, 56, 28, "#8c6428"))
-    .replace("CEL", _acacia(652, 238, 60, 40, "#3a2a10") + _cupim(632, 258, 34, "#b0622e", "#7d3f1c"))
-    .replace("ACACIAS", _acacia(690, 248, 176, 72, "#3a2a10") + _acacia(950, 250, 150, 64, "#2f220c"))
-    .replace("MOUNDS", _cupim(818, 260, 78, "#b0622e", "#7d3f1c") + _cupim(842, 260, 46, "#a35a2a", "#73391a") + _cupim(1030, 260, 50, "#a35a2a", "#73391a") + _cupim(470, 258, 56, "#9a5226", "#73391a"))
-    .replace("HEAT", "".join(f'<path d="M{x} {y} q15 -6 30 0 t30 0 t30 0" style="--hd:{-k * 1.1:.1f}s"/>' for k, (x, y) in enumerate([(420, 190), (620, 176), (880, 196), (1040, 184)])))
-    .replace("GRASS", "".join(f'<g style="--gd:{-k * .7:.1f}s">{_tufo(x, 276, h)}</g>' for k, (x, h) in enumerate([(400, 16), (520, 20), (590, 14), (660, 22), (720, 16), (830, 24), (900, 18), (1060, 22), (1150, 18), (1190, 14), (560, 12), (980, 14)]))))
-SCENES["ceu"] = SCENES["ceu"].replace("STARS", "".join(f'<circle cx="{_r.uniform(380, 1200):.0f}" cy="{_r.choice([_r.uniform(4, 26), _r.uniform(140, 172)]):.0f}" r="{_r.choice([.8, 1, 1.2, 1.6])}" style="--tw:{_r.uniform(2.5, 6):.1f}s;--td:{-_r.uniform(0, 6):.1f}s"/>' for _ in range(70)))
-SCENES["circuito"] = (SCENES["circuito"]
-    .replace("FERNS", "".join(f'<path d="M{x} 300 q-14 -40 -2 -78 q6 36 4 78z"/><path d="M{x + 10} 300 q10 -34 28 -56 q-12 30 -18 56z"/>' for x in (40, 130, 260, 1120, 1170))))
 
 # Cenários das trilhas Studio (decisão 0034)
 def _predios(n, x0, x1, hmin, hmax, cor, janelas, seed):
@@ -711,94 +513,6 @@ def _predios(n, x0, x1, hmin, hmax, cor, janelas, seed):
 _far, _ = _predios(0, 540, 1200, 50, 120, "", False, 3)
 _near, _jan = _predios(0, 560, 1200, 30, 92, "", True, 11)
 _cel_p, _cel_j = _predios(0, 520, 690, 14, 34, "", True, 21)
-def _antena(x, y, k):
-    return (f'<path d="M{x} {y} v-26" stroke="#2f2444" stroke-width="2.4"/><path d="M{x - 6} {y - 12} h12 M{x - 4} {y - 19} h8" stroke="#2f2444" stroke-width="1.6"/><circle class="pisca" cx="{x}" cy="{y - 27}" r="3" fill="#ff8a6a" style="--pd:{-k * .9:.1f}s"/>'
-            f'<g class="wifi" fill="none" stroke="#9fd8ff" stroke-width="2.2" stroke-linecap="round" style="--pd:{-k * .9:.1f}s"><path d="M{x - 6} {y - 33} q6 -6 12 0"/><path d="M{x - 11} {y - 38} q11 -10 22 0"/></g>')
-def _mastro(x, y, k):
-    return f'<path d="M{x} {y} v-24" stroke="#2f2444" stroke-width="2.4"/><circle class="pisca" cx="{x}" cy="{y - 25}" r="3" fill="#ff8a6a" style="--pd:{-k * .9:.1f}s"/>'
-def _cabo(x1, y1, x2, y2, k):
-    mx, my = (x1 + x2) / 2, max(y1, y2) + 26
-    d = f"M{x1} {y1} Q{mx} {my} {x2} {y2}"
-    return (f'<path d="{d}" fill="none" stroke="#2f2444" stroke-width="1.6"/>'
-            + "".join(f'<circle class="pacote" r="2.4" fill="#d6f2ff" style="offset-path:path(\'{d}\');--pd:{-k * 1.3 - j * 1.07:.2f}s"/>' for j in range(3)))
-SCENES["cidade"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="cd-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08a" stop-opacity="0"/><stop offset=".4" stop-color="#ffa982" stop-opacity=".4"/><stop offset=".7" stop-color="#f5b08e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd2a6" stop-opacity=".75"/></linearGradient>
-    <radialGradient id="cd-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8" stop-opacity="1"/><stop offset=".35" stop-color="#ffc48a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="cd-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/></linearGradient>
-    <mask id="cd-mask"><rect x="520" width="680" height="300" fill="url(#cd-fade)"/></mask>
-    <mask id="cd-mask-ceu"><rect x="480" width="720" height="300" fill="url(#cd-fade)"/></mask>
-  </defs>
-  <rect y="0" width="1200" height="300" fill="url(#cd-ceu)" mask="url(#cd-mask-ceu)"/>
-  <g class="perto">
-    <circle class="sun-glow cd-glow" cx="900" cy="196" r="230" fill="url(#cd-sol)"/>
-    <circle cx="900" cy="196" r="30" fill="#fff4d6"/>
-    
-    <g mask="url(#cd-mask)"><g fill="#7a5a86">{_far}</g><g fill="#33284a">{_near}</g><g class="janelas">{_jan}</g></g>
-    {_cabo(780, 205, 990, 209, 0)}<g mask="url(#cd-mask)"><rect x="520" y="286" width="680" height="4" fill="#6a5680"/><rect x="520" y="290" width="680" height="10" fill="#1e1630"/><path d="M520 295 H1200" stroke="#ffd89a" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="14 12"/></g>{_antena(780, 232, 0)}{_antena(990, 236, 1)}
-  </g>
-</svg>"""
-def _arvore(x, y, h, ang, prof, rr, out):
-    import math
-    x2 = x + h * math.cos(ang); y2 = y - h * math.sin(ang)
-    out.append(f'<path d="M{x:.1f} {y:.1f} L{x2:.1f} {y2:.1f}" stroke-width="{max(1, prof * 1.6):.1f}"/>')
-    if prof > 0:
-        for d in (-.42, .38) if prof > 2 else (-.5, .05, .5):
-            _arvore(x2, y2, h * rr.uniform(.62, .78), ang + d + rr.uniform(-.12, .12), prof - 1, rr, out)
-def _arv(x, y, h, seed, copa=True):
-    rr = _r.Random(seed); out = []
-    _arvore(x, y, h * .42, 1.57 + rr.uniform(-.05, .05), 5, rr, out)
-    tr = "".join(out)
-    if not copa: return tr, ""
-    import re as _re
-    pts = [(float(a_), float(b_)) for a_, b_ in _re.findall(r'L([\d.]+) ([\d.]+)"', tr)]
-    pts = [p_ for p_ in pts if p_[1] < y - h * .45]
-    fol = "".join(f'<ellipse cx="{px + rr.uniform(-9, 9):.0f}" cy="{py + rr.uniform(-7, 7):.0f}" rx="{rr.uniform(3.5, 6):.1f}" ry="{rr.uniform(2, 3.4):.1f}" transform="rotate({rr.uniform(-50, 50):.0f} {px:.0f} {py:.0f})" fill="{rr.choice(["#e0782e", "#c9531f", "#e9a23b", "#f2c14e", "#d8662a"])}"/>' for px, py in pts for _ in range(3))
-    return tr, fol
-def _par(x, y, h, seed, cor):
-    tr, fol = _arv(x, y, h, seed)
-    return f'<g stroke="{cor}" stroke-linecap="round" fill="none">{tr}</g><g class="copa" style="--cd:{-seed * .8:.1f}s">{fol}</g>'
-def _folha(x, y, L, ang, cor):
-    """Folha de outono: lâmina pontuda, pecíolo e nervura central escura."""
-    import math
-    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    def P(u, v): return f"{x + u * c - v * s_:.1f} {y + u * s_ + v * c:.1f}"
-    w = L * .3
-    return (f'<path d="M{P(-L / 2, 0)} Q{P(-L * .1, -w)} {P(L / 2, 0)} Q{P(-L * .1, w)} {P(-L / 2, 0)}Z" fill="{cor}"/>'
-            f'<path d="M{P(-L / 2 - L * .18, 0)} L{P(L * .42, 0)}" stroke="#6a2a10" stroke-opacity=".7" stroke-width="{max(.8, L * .07):.1f}"/>')
-def _barras(x0, y, alturas, seed, lw=22, gap=10, eixo=True):
-    """Histograma de folhas: folhas soltas e inclinadas empilhadas em colunas, com eixos e marcas como um gráfico."""
-    rr = _r.Random(seed); out = []
-    cores = ["#e0782e", "#c9531f", "#e9a23b", "#b8441a", "#f2c14e", "#9a3a14"]
-    L = lw * .62; passo = L * .42
-    for k, hh in enumerate(alturas):
-        cx = x0 + k * (lw + gap)
-        for j in range(max(1, int(hh / passo))):
-            for i in (0, 1, 2):
-                lx = cx + lw * (.24 + .26 * i) + rr.uniform(-1, 1); ly = y - L * .3 - j * passo + rr.uniform(-1, 1)
-                out.append(_folha(lx, ly, L * rr.uniform(.75, 1.05), rr.uniform(-18, 18) + rr.choice((0, 180)), rr.choice(cores)))
-        topo = y - L * .3 - (max(1, int(hh / passo)) - 1) * passo - L * .22
-        out.append(_folha(cx + lw * .5 + rr.uniform(-2, 2), topo - 1, L * .9, rr.uniform(-10, 10), rr.choice(cores)))
-    fim = x0 + len(alturas) * (lw + gap) - gap + 2
-    if eixo:
-        top = y - max(alturas) - 2
-        ticks = "".join(f'<path d="M{x0 - 10} {y - t} h-4"/>' for t in sorted(set(alturas)))
-        ax = ""
-    else:
-        ax = ""
-    if eixo:
-        ax += f'<g stroke="#f6d39a" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M{x0 - 10} {top} V{y} H{fim}"/>{ticks}</g>'
-    return ax + "".join(out)
-SCENES["outono"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><radialGradient id="ou-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd59a" stop-opacity=".8"/><stop offset="1" stop-color="#f3a35b" stop-opacity="0"/></radialGradient></defs>
-  <circle class="sun-glow ou-glow" cx="728" cy="214" r="170" fill="url(#ou-sol)"/>
-  <circle class="perto" cx="728" cy="214" r="17" fill="#ffe2b0" opacity=".95"/>
-  <path class="perto" d="M0 300 L0 236 C200 222 420 244 640 230 S1000 214 1200 228 L1200 300Z" fill="#8a5224"/>
-  <g class="perto">{_par(640, 268, 78, 2, "#3a1e0c")}{_par(960, 266, 66, 4, "#3a1e0c")}{_par(560, 268, 50, 7, "#3a1e0c")}</g>
-  <path class="perto" d="M0 300 L0 262 C240 254 460 270 720 260 S1020 252 1200 260 L1200 300Z" fill="#5a3016"/>
-  <path d="M0 300 L0 284 C260 280 520 290 780 284 S1060 280 1200 286 L1200 300Z" fill="#3a1e0c"/>
-  <g class="perto"><g class="barras-folhas">{_barras(780, 290, (22, 46, 76, 60, 34), 9)}</g></g>
-</svg>"""
 def _folha_bananeira(x, y, comp, ang, cor, nerv):
     """Folha longa de bananeira, com nervura central e rasgos laterais."""
     import math
@@ -808,83 +522,14 @@ def _folha_bananeira(x, y, comp, ang, cor, nerv):
     d = f"M{pt(0, 0)} C{pt(comp * .3, w)} {pt(comp * .75, w * 1.05)} {pt(comp, 0)} C{pt(comp * .75, -w * 1.05)} {pt(comp * .3, -w)} {pt(0, 0)}Z"
     rasgos = "".join(f'<path d="M{pt(comp * t, 0)} L{pt(comp * (t + .07), w * k * .95)}"/>' for t, k in ((.3, 1), (.48, -1), (.62, 1), (.74, -1)))
     return f'<path d="{d}" fill="{cor}"/><g stroke="{nerv}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M{pt(0, 0)} L{pt(comp * .96, 0)}"/>{rasgos}</g>'
-def _estufa(x0, x1, y, h, sw=2.4, baias=2):
-    """Estufa de vidro: baias em arco alto, montantes verticais, vidro com reflexo e gotas de condensação."""
-    w = (x1 - x0) / baias; rr = _r.Random(int(x0)); ombro = y - h * .55
-    vidro = "".join(f'<path d="M{x0 + k * w:.0f} {ombro:.0f} Q{x0 + k * w + w / 2:.0f} {y - h * 1.18:.0f} {x0 + (k + 1) * w:.0f} {ombro:.0f} V{y} H{x0 + k * w:.0f}Z"/>' for k in range(baias))
-    arcos = "".join(f'<path d="M{x0 + k * w:.0f} {y} V{ombro:.0f} Q{x0 + k * w + w / 2:.0f} {y - h * 1.18:.0f} {x0 + (k + 1) * w:.0f} {ombro:.0f} V{y}"/>' for k in range(baias))
-    mont = "".join(f'<path d="M{x0 + k * w + w * f:.0f} {y} V{ombro - (h * .4) * (1 - (2 * f - 1) ** 2):.0f}"/>' for k in range(baias) for f in (.25, .5, .75))
-    trav = f'<path d="M{x0} {y - h * .28:.0f} H{x1}"/>'
-    refl = ""
-    gotas = "".join(f'<circle cx="{rr.uniform(x0 + 6, x1 - 6):.0f}" cy="{rr.uniform(ombro, y - 8):.0f}" r="{rr.uniform(.8, 1.6):.1f}"/>' for _ in range(int((x1 - x0) / 10)))
-    return (f'<g class="estufa"><g fill="#d8fff0" fill-opacity=".14">{vidro}</g>'
-            f'<g fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-linecap="round">{refl}</g>'
-            f'<g fill="#e8fff6" fill-opacity=".35">{gotas}</g>'
-            f'<g fill="none" stroke="#d8f5e4" stroke-opacity=".55" stroke-width="{sw}" stroke-linejoin="round">{arcos}{trav}</g>'
-            f'<g fill="none" stroke="#d8f5e4" stroke-opacity=".3" stroke-width="{sw * .6:.1f}">{mont}</g></g>')
-def _monstera(x, y, comp, ang, cor, fundo, haste="#2f7a50", seed=1, haste_f=.55, jovem=False):
-    """Folha de costela-de-adão: coração com dois lobos na base, fendas fundas do contorno até perto da nervura, e furos."""
-    import math
-    rr = _r.Random(seed)
-    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    hx, hy = x, y
-    bx, by = x + comp * haste_f * c, y - comp * haste_f * s_
-    def pt(u, v): return (bx + u * c - v * s_, by - (u * s_ + v * c))
-    P = lambda u, v: "%.1f %.1f" % pt(u, v)
-    L = comp; W = comp * .52
-    contorno = (f"M{P(0, 0)} C{P(-L * .18, W * .5)} {P(L * .05, W * 1.05)} {P(L * .45, W * .98)} "
-                f"C{P(L * .8, W * .9)} {P(L * 1.02, W * .35)} {P(L, 0)} "
-                f"C{P(L * 1.02, -W * .35)} {P(L * .8, -W * .9)} {P(L * .45, -W * .98)} "
-                f"C{P(L * .05, -W * 1.05)} {P(-L * .18, -W * .5)} {P(0, 0)}Z")
-    fendas = []
-    for t in (() if jovem else (.22, .42, .62, .8)):
-        for k in (1, -1):
-            ew = W * (1 - ((t - .45) / .62) ** 2) * .98
-            fendas.append(f'<path d="M{P(L * t, ew * k * 1.08)} L{P(L * (t + .02), ew * k * .32)} L{P(L * (t + .08), ew * k * 1.08)}Z"/>')
-    furos = "".join(f'<ellipse cx="{pt(L * t, W * .2 * k)[0]:.1f}" cy="{pt(L * t, W * .2 * k)[1]:.1f}" rx="{L * .045:.1f}" ry="{L * .028:.1f}" transform="rotate({-ang:.0f} {pt(L * t, W * .2 * k)[0]:.1f} {pt(L * t, W * .2 * k)[1]:.1f})"/>' for t, k in (() if jovem else ((.3, 1), (.62, -1))))
-    return (f'<path d="M{hx:.1f} {hy:.1f} Q{(hx + bx) / 2 + 6:.1f} {(hy + by) / 2:.1f} {bx:.1f} {by:.1f}" stroke="{haste}" stroke-width="2.6" fill="none"/>'
-            f'<path d="{contorno}" fill="{cor}"/><g fill="{fundo}">{"".join(fendas)}{furos}</g>'
-            f'<path d="M{P(0, 0)} Q{P(L * .5, W * .06)} {P(L * .95, 0)}" stroke="#1f6a44" stroke-width="1.4" fill="none"/>')
-def _heliconia(x, y, alt, seed=1):
-    """Helicônia (bico-de-papagaio): haste e brácteas vermelhas com ponta amarela, em zigue-zague."""
-    rr = _r.Random(seed); out = [f'<path d="M{x} {y} Q{x + 4} {y - alt * .6:.0f} {x + 2} {y - alt}" stroke="#2f7a50" stroke-width="2.4" fill="none"/>']
-    for k in range(5):
-        yy = y - alt * .45 - k * alt * .12; lado = 1 if k % 2 else -1; xx = x + 2 + lado * 2
-        out.append(f'<path d="M{xx} {yy:.0f} q{lado * 14} -2 {lado * 18} -12 q{-lado * 8} 6 {-lado * 18} 4Z" fill="#e8453c"/><path d="M{xx + lado * 15} {yy - 9:.0f} l{lado * 3} -3" stroke="#ffd25a" stroke-width="2.4" stroke-linecap="round"/>')
-    return "".join(out)
 def _hibisco(x, y, r, cor="#e8453c"):
     """Flor de hibisco: cinco pétalas largas e o estame amarelo saindo do centro."""
     pet = "".join(f'<ellipse cx="{x}" cy="{y - r * .55:.1f}" rx="{r * .48:.1f}" ry="{r * .62:.1f}" transform="rotate({k * 72} {x} {y})"/>' for k in range(5))
     return f'<g fill="{cor}">{pet}</g><circle cx="{x}" cy="{y}" r="{r * .22:.1f}" fill="#7a1a1a"/><path d="M{x} {y} l{r * .5:.1f} {-r * .7:.1f}" stroke="#ffd25a" stroke-width="{max(1, r * .12):.1f}" stroke-linecap="round"/>'
-def _etiqueta(x, y, txt, esc=1):
-    """Plaquinha de canteiro na estaca, com a etapa do produto escrita."""
-    w = (8 + len(txt) * 5.6) * esc; h = 13 * esc
-    return (f'<path d="M{x} {y} V{y - 22 * esc:.0f}" stroke="#c9a77a" stroke-width="{1.8 * esc:.1f}"/>'
-            f'<rect x="{x - w / 2:.1f}" y="{y - 22 * esc - h:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{2 * esc:.1f}" fill="#f6f1e2"/>'
-            f'<text x="{x}" y="{y - 22 * esc - h * .28:.1f}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="{8.5 * esc:.1f}" font-weight="700" letter-spacing=".6" fill="#14504a">{txt}</text>')
-def _cipo(x, y0, y1, seed):
-    """Cipó pendurado com folhas em coração, entrando pelo alto do cartão."""
-    rr = _r.Random(seed); out = [f'<path d="M{x} {y0} C{x - 8} {(y0 + y1) / 3:.0f} {x + 8} {(y0 + y1) * 2 / 3:.0f} {x} {y1}" stroke="#2f7a50" stroke-width="1.8" fill="none"/>']
-    for k in range(int((y1 - y0) / 14)):
-        yy = y0 + 10 + k * 14; lado = 1 if k % 2 else -1
-        out.append(f'<path d="M{x} {yy} q{lado * 8} -8 {lado * 14} 0 q{-lado * 6} 8 {-lado * 14} 0Z" fill="{rr.choice(["#3f9a62", "#5bbf7e", "#2f7a50"])}"/>')
-    return "".join(out)
 def _planta(x, y, n, alt, cor, nerv, seed):
     """Planta em etapas (muda, broto, touceira): n folhas de bananeira abrindo em leque."""
     rr = _r.Random(seed); angs = [90] if n == 1 else [60 + 60 * k / (n - 1) for k in range(n)]
     return "".join(_folha_bananeira(x + rr.uniform(-3, 3), y, alt * rr.uniform(.85, 1.05), a_ + rr.uniform(-6, 6), cor, nerv) for a_ in angs)
-SCENES["jardim"] = f"""<svg class="scene-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><radialGradient id="jd-luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".42"/><stop offset=".5" stop-color="#d8f0a0" stop-opacity=".14"/><stop offset="1" stop-color="#e6ffb8" stop-opacity="0"/></radialGradient></defs>
-  <circle class="sun-glow jd-glow" cx="860" cy="120" r="280" fill="url(#jd-luz)"/>
-  <g class="perto">
-    {_estufa(600, 1010, 280, 124)}
-    <path d="M604 270 H1006 V300 H604Z" fill="#4a2e1c"/><path d="M604 270 H1006" stroke="#6b4428" stroke-width="2"/>
-    <g fill="#2e1c10">{"".join(f'<circle cx="{620 + k * 23}" cy="{275 + (k % 3)}" r="1.4"/>' for k in range(17))}</g>
-    <g class="folhas-fundo">{_planta(668, 271, 2, 22, "#a6ecbc", "#4fb377", 1)}{_etiqueta(640, 272, "MVP")}</g>
-    <g class="folhas-fundo">{_monstera(792, 271, 26, 130, "#5fc488", "#14504a", seed=7, haste_f=.6, jovem=True)}{_monstera(800, 271, 30, 92, "#6ccf94", "#14504a", seed=8, haste_f=.7, jovem=True)}{_monstera(808, 271, 24, 52, "#5fc488", "#14504a", seed=9, haste_f=.6, jovem=True)}{_etiqueta(752, 272, "BETA")}</g>
-    <g class="folhas-perto"><path d="M960 271 Q966 240 978 216" stroke="#2f7a50" stroke-width="2.4" fill="none"/><path d="M966 246 q10 -6 14 2 q-8 4 -14 -2Z M970 232 q-10 -4 -13 3 q8 3 13 -3Z" fill="#3aa86a"/><path d="M974 222 l4 -6 l4 6Z" fill="#2f7a50"/>{_hibisco(978, 210, 8)}{_monstera(930, 271, 40, 140, "#3aa86a", "#14504a", seed=4, haste_f=.25)}{_monstera(940, 271, 52, 96, "#46b878", "#14504a", seed=5, haste_f=.3)}{_monstera(952, 271, 36, 48, "#58c286", "#14504a", seed=6, haste_f=.25)}{_etiqueta(872, 272, "1.0")}</g>
-  </g>
-</svg>"""
 RESUMO.update({
     "07": ("Usar o computador e a internet com segurança, organizar arquivos e contas, usar IA no trabalho com bons pedidos e conferência, e automatizar tarefas repetidas sem programar.",
            "Using the computer and the internet safely, organising files and accounts, using AI at work with good prompts and checking, and automating repeated tasks without coding.",
@@ -903,59 +548,9 @@ RESUMO.update({
            "A decidir com números, da sua vida financeira ao valor de uma empresa, sem cair em promessa fácil.",
            "Deciding with numbers, from your own finances to what a company is worth, without falling for easy promises."),
 })
-TNO = {}
 THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("savana", "Savana dourada", "Golden savanna"), "04": ("oceano", "Oceano", "Ocean"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "06": ("campo", "Campo ao entardecer", "Meadow at dusk"), "07": ("cidade", "Cidade amanhecendo", "City at dawn"), "08": ("outono", "Bosque de outono", "Autumn woods"), "09": ("jardim", "Estufa tropical", "Tropical greenhouse"), "10": ("grafico", "Livro-caixa", "Ledger")}
 
 POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE + STUDIO_GRADE}
-def _cena_cel_cidade():
-    rr = _r.Random(21); out = []; tops = []
-    xs = [(14, 40, 44), (54, 30, 30), (84, 46, 64), (130, 34, 40), (164, 52, 72), (216, 36, 46), (252, 42, 58), (294, 52, 38)]
-    for x, w, h in xs:
-        tops.append(f'<rect x="{x}" y="{96 - h}" width="{w}" height="{h}" fill="#33284a"/>')
-        for yy in range(96 - h + 6, 92, 9):
-            for xx in range(x + 5, x + w - 5, 9):
-                if rr.random() < .45: out.append(f'<rect class="{"tela" if rr.random() < .4 else "luz"}" x="{xx}" y="{yy}" width="4" height="4"/>')
-    cab = _cabo(110, 32, 190, 24, 0) + _cabo(190, 24, 280, 38, 1)
-    ant = (f'<path d="M110 32 v-12 M190 24 v-14 M280 38 v-12" stroke="#2f2444" stroke-width="2"/>'
-           f'<circle class="pisca" cx="190" cy="9" r="2.2" fill="#ff8a6a"/><g class="wifi" fill="none" stroke="#9fd8ff" stroke-width="1.6" stroke-linecap="round"><path d="M185 4 q5 -5 10 0"/></g>')
-    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="cc-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08a" stop-opacity=".15"/><stop offset="1" stop-color="#ffd2a0" stop-opacity=".9"/></linearGradient><radialGradient id="cc-sol"><stop offset="0" stop-color="#ffd08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffc48a" stop-opacity="0"/></radialGradient></defs>'
-            '<rect width="360" height="96" fill="url(#cc-ceu)"/><circle cx="236" cy="50" r="46" fill="url(#cc-sol)"/><circle cx="236" cy="50" r="17" fill="#ffe7b0"/>'
-            f'{"".join(tops)}<g class="janelas">{"".join(out)}</g>{cab}{ant}</svg>')
-def _cena_cel_outono():
-    folhas = "".join(f'<path d="M{x} {y} q4 -4 8 0 q-4 4 -8 0Z" fill="{c}" transform="rotate({a} {x} {y})"/>' for x, y, c, a in ((150, 20, "#e0782e", 20), (300, 30, "#e9a23b", -30), (120, 50, "#c9531f", 40)))
-    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">'
-            ''
-            '<path d="M0 96 V80 C80 74 200 84 360 76 V96Z" fill="#5a3016"/>'
-            f'{_par(112, 88, 56, 2, "#3a1e0c")}<g>{_barras(196, 88, (16, 36, 56, 28), 9, 20, 8)}</g>{folhas}'
-            '<path d="M0 96 V88 C120 86 240 90 360 87 V96Z" fill="#3a1e0c"/></svg>')
-def _cena_cel_jardim():
-    return ('<svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">'
-            
-            f'{_estufa(28, 332, 82, 58, 1.8, 2)}'
-            '<path d="M24 80 H336 V96 H24Z" fill="#4a2e1c"/><path d="M24 80 H336" stroke="#6b4428" stroke-width="1.6"/>'
-            f'{_planta(96, 81, 2, 14, "#a6ecbc", "#4fb377", 1)}{_etiqueta(66, 82, "MVP", .9)}{_monstera(180, 81, 18, 126, "#5fc488", "#14504a", seed=7, haste_f=.6, jovem=True)}{_monstera(186, 81, 21, 90, "#6ccf94", "#14504a", seed=8, haste_f=.7, jovem=True)}{_monstera(192, 81, 17, 54, "#5fc488", "#14504a", seed=9, haste_f=.6, jovem=True)}{_etiqueta(150, 82, "BETA", .9)}'
-            f'{_monstera(276, 81, 30, 122, "#46b878", "#14504a", seed=4)}{_monstera(290, 81, 33, 66, "#3aa86a", "#14504a", seed=5)}<path d="M300 81 Q306 64 318 52" stroke="#2f7a50" stroke-width="2" fill="none"/><path d="M306 66 q8 -5 11 2 q-6 3 -11 -2Z" fill="#3aa86a"/>{_hibisco(319, 47, 9)}{_etiqueta(236, 82, "1.0", .9)}'
-            '</svg>')
-def _cena_cel_grafico():
-    f = 'font-family="Inter, system-ui, sans-serif"'
-    linhas = "".join(f'<path d="M22 {y} H292"/>' for y in range(32, 122, 11))
-    lanc = ""
-    for k, (tp, val) in enumerate(LIVRO):
-        y = 42 + k * 11
-        lanc += f'<path d="M{64 + (k * 13) % 14} {y - 4} h{36 + (k * 17) % 30} m6 0 h{20 + (k * 11) % 24}" stroke="#7d8aa3" stroke-width="2" stroke-linecap="round"/>'
-        lanc += f'<text x="{240 if tp == "d" else 288}" y="{y}" text-anchor="end" {f} font-size="8" font-weight="600" fill="{"#c23a2c" if tp == "d" else "#1f8a52"}">{val}</text>'
-    return ('<svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="cg-luz"><stop offset="0" stop-color="#ffd99a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>'
-            '<linearGradient id="cg-mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a30"/><stop offset="1" stop-color="#2e2016"/></linearGradient></defs>'
-            '<path d="M0 140 L0 70 H360 V140Z" fill="url(#cg-mesa)"/><path d="M0 70 H360" stroke="#8a6440" stroke-width="1.6"/><ellipse cx="170" cy="80" rx="200" ry="70" fill="url(#cg-luz)"/>'
-            '<g transform="rotate(-1 160 66)"><rect x="28" y="10" width="270" height="118" rx="4" fill="#0b0a08" opacity=".45"/><rect x="22" y="6" width="272" height="118" rx="4" fill="#e9dfc4"/>'
-            f'<g fill="none" stroke="#9cb4d6" stroke-width=".8">{linhas}</g><path d="M56 8 V120" stroke="#d6483a" stroke-width="1.4"/><path d="M196 20 V120 M246 20 V120" stroke="#9cb4d6" stroke-width="1"/>'
-            f'<g {f} font-size="7.5" font-weight="600" letter-spacing=".8" fill="#3a4a66"><text x="64" y="26">HISTÓRICO</text><text x="200" y="26">DÉBITO</text><text x="250" y="26">CRÉDITO</text><text x="190" y="100" text-anchor="end">TOTAL</text><text x="190" y="118" text-anchor="end">SALDO</text></g>'
-            f'{lanc}'
-            f'<g {f} font-size="9.5" font-weight="700"><text x="240" y="100" text-anchor="end" fill="#c23a2c">3.480</text><text x="290" y="100" text-anchor="end" fill="#1f8a52">4.730</text></g>'
-            '<path d="M200 90 h42 M250 90 h42" stroke="#3a4a66" stroke-width=".8"/><path d="M200 103 h42 M250 103 h42" stroke="#3a4a66" stroke-width="1.2"/><path d="M200 106 h42 M250 106 h42" stroke="#3a4a66" stroke-width=".8"/>'
-            f'<ellipse cx="268" cy="115" rx="23" ry="7.5" fill="none" stroke="#d6483a" stroke-width="1.6" transform="rotate(-4 268 115)"/><text x="268" y="119" text-anchor="middle" {f} font-size="9.5" font-weight="700" fill="#1f8a52">1.250</text></g>'
-            f'<ellipse cx="318" cy="124" rx="18" ry="3.5" fill="#120c08" opacity=".45"/>{_moedas(316, 122, 5, 12, 4)}</svg>')
-CENA_CEL = {"cidade": _cena_cel_cidade(), "outono": _cena_cel_outono(), "jardim": _cena_cel_jardim(), "grafico": _cena_cel_grafico()}
 
 def _motivo(th):
     """Pequeno motivo do cenário da trilha, para o cabeçalho do grupo na coleção."""
@@ -987,32 +582,35 @@ def grupo_core(t):
           </div>
         </div>'''
 
+def parada(sl):
+    """Um jogo na lista da trilha. O planeta (js/planeta.js) lê esta mesma lista: nome, link e figura."""
+    g = G[sl]
+    live = g[12] is not None
+    href = g[12] if live else f"/{sl}/" if sl in PROX or sl in SITE_PROPRIO else "#" + sl
+    recorte = f"img/planeta/{sl}.webp"
+    tem = os.path.exists(os.path.join(RAIZ, recorte))
+    fig = f'<img src="{recorte if tem else icone(sl)}" alt="" loading="lazy" decoding="async"{"" if tem else " data-icone"}>'
+    return f'''<li><a href="{href}"{"" if live else ' class="em-breve"'}><span class="tr-fig">{fig}</span><span class="tr-txt"><b>{g[1]}</b>{T(g[5], g[6], "small")}</span>{T("Jogar", "Play", "em") if live else T("Em breve", "Coming soon", "em")}</a></li>'''
+
+# nomes curtos para os botões do planeta
+CURTO = {"01": ("Fundamentos", "Foundations"), "06": ("Infra e segurança", "Infra and security")}
+
 def track(t):
-    num, tpt, ten, dpt, den, route, extra, xpt, xen = t
-    chips = "".join(f'<a class="chip{" live" if G[s][12] else (" por-vir" if s in FUT else "")}" href="#{s}" style="--c:{G[s][3]}"><img src="{icone(s)}" alt="" width="18" height="18">{G[s][1]}</a>' for s in extra)
-    prox = [f[1] for f in PROXIMOS if f[0] == num]
-    paradas = route + [[sl] for sl in prox]
-    stops = "".join(stop(r, k, num) for k, r in enumerate(paradas))
-    # nove paradas ou mais não cabem numa fileira só no computador: a trilha dá a volta e segue numa segunda fileira, da direita para a esquerda
-    longa = len(paradas) > 8; meia = (len(paradas) + 1) // 2
-    if longa:
-        for k in range(len(paradas)):
-            pos = f"--fila:{1 if k < meia else 2};--col:{k + 1 if k < meia else 2 * meia - k}"
-            volta = ' class="volta"' if k in (meia - 1, meia) else ""
-            stops = stops.replace(f'<li style="--i:{k}">', f'<li{volta} style="--i:{k};{pos}">', 1)
-    nvivo = sum(1 for r in route for sl in r if G[sl][12])
-    th, tlp, tle = THEME[num]
-    bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
-    motes = "".join(f'<i style="--x:{(k * 31 + 11) % 100}%;--y:{(k * 47) % 80 + 10}%;--t:{7 + (k * 3) % 6}s;--dl:{-(k * 1.7):.1f}s"></i>' for k in range(10)) if th == "floresta" else ""
-    flies = "".join(f'<b style="--x:{(k * 23 + 5) % 100}%;--y:{(k * 41) % 70 + 12}%;--t:{5 + (k * 3) % 5}s;--dl:{-(k * 1.1):.1f}s"></b>' for k in range(16)) if th == "circuito" else ""
-    leaves = "".join(f'<i style="--x:{(56, 60, 77, 80, 86, 90)[k % 6]}%;--t:{9 + (k * 5) % 6}s;--dl:{-(k * 1.6):.1f}s;--c:{("#e0782e", "#e9a23b", "#c9531f")[k % 3]}"></i>' for k in range(8)) if th == "outono" else ""
-    borb = ""
-    return f'''      <li class="track theme-{th}" id="trilha-{num}">
-        <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}{leaves}{borb}</div></div>
-        <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}{T(f"+ {len(prox)} em breve", f"+ {len(prox)} coming soon", "span") if prox else ""}</p></div></div>
-        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route{" longa" if longa else ""}" style="--n:{meia if longa else len(paradas)}">{stops}</ol></div>
-        {f'<div class="cena-cel" aria-hidden="true">{CENA_CEL[th]}</div>' if th in CENA_CEL else ""}
-        {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
+    num, tpt, ten, dpt, den, route, *_ = t
+    jogos = [sl for r in route for sl in r] + [f[1] for f in PROXIMOS if f[0] == num]
+    vivos = sum(1 for sl in jogos if G[sl][12]); vem = len(jogos) - vivos
+    cpt, cen = CURTO.get(num, (tpt, ten))
+    nome = ("Trilha Studio", "Studio track") if int(num) > 6 else ("Trilha", "Track")
+    conta = (f"{nome[0]} {int(num)} · {vivos} no ar" + (f" e {vem} em breve" if vem else ""),
+             f"{nome[1]} {int(num)} · {vivos} live" + (f" and {vem} coming soon" if vem else ""))
+    return f'''      <li class="track" id="trilha-{num}" data-curto-pt="{html.escape(cpt)}" data-curto-en="{html.escape(cen)}">
+        {T(*conta, "p", "tr-n")}
+        {T(tpt, ten, "h3")}
+        {T(dpt, den, "p", "tr-s")}
+        <ul class="tr-jogos">
+          {(chr(10) + "          ").join(parada(sl) for sl in jogos)}
+        </ul>
+        <details class="tr-mais"><summary>{T("O que você aprende", "What you learn", "span")}</summary><div>{T(RESUMO[num][0], RESUMO[num][1])}<h4 data-pt="Aonde você chega" data-en="Where you get">Aonde você chega</h4>{T(RESUMO[num][2], RESUMO[num][3])}</div></details>
       </li>'''
 
 MARK = '''<svg class="mark" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-6 0-8 3-8 8v8c0 4-2 6-5 8 3 2 5 4 5 8v8c0 5 2 8 8 8"/><path d="M47 8c6 0 8 3 8 8v8c0 4 2 6 5 8-3 2-5 4-5 8v8c0 5-2 8-8 8"/></g><path d="M32 34c-5.5 0-10 5.5-10 10 0 3.6 2.6 5.5 5.4 5.5 1.9 0 3-.9 4.6-.9s2.7.9 4.6.9c2.8 0 5.4-1.9 5.4-5.5 0-4.5-4.5-10-10-10z" fill="currentColor"/><ellipse cx="21.5" cy="28" rx="3.4" ry="4.4" transform="rotate(-25 21.5 28)" fill="#ff5a3c"/><ellipse cx="28" cy="20.5" rx="3.4" ry="4.6" transform="rotate(-8 28 20.5)" fill="#b4a9f0"/><ellipse cx="36" cy="20.5" rx="3.4" ry="4.6" transform="rotate(8 36 20.5)" fill="#7fc4c0"/><ellipse cx="42.5" cy="28" rx="3.4" ry="4.4" transform="rotate(25 42.5 28)" fill="#e8c46a"/></svg>'''
@@ -1099,11 +697,13 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=26">
+<link rel="stylesheet" href="css/code-fauna.css?v=27">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
+<link rel="stylesheet" href="css/planeta.css?v=1">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
 <script src="js/cara-pixel.js?v=10" defer></script>
+<script src="js/planeta.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
@@ -1170,23 +770,20 @@ page = f'''<!doctype html>
   </section>
 
 
-
   <canvas class="px borda-px" data-de="#efe8d8" data-para="#15231a" data-tipo="grama" aria-hidden="true"></canvas>
   <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
-    <div class="fireflies" aria-hidden="true">{"".join(f'<i style="--x:{(k * 37) % 100}%;--y:{(k * 53) % 100}%;--t:{9 + (k * 7) % 8}s;--dl:{-(k * 1.9):.1f}s"></i>' for k in range(16))}</div>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
       {T(f"Os {N_TOTAL} jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de quatro trilhas já aparecem nove jogos da próxima leva, com a ementa aberta.", f"The {N_TOTAL} games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Nine games from the next batch already appear at the end of four tracks, with their syllabus open.", "p", "note")}
-      <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="por-vir"></i>{T("em breve: por enquanto só a ementa", "coming soon: only the syllabus for now", "span")}</span></p>
-      <ol class="tracks">
-{chr(10).join(track(t) for t in TRACKS)}
-      </ol>
-      {T("Trilhas Studio", "Studio tracks", "h3", "sub-h tematicas-h")}
-      {T("Experiências mais curtas e sem pré-requisitos, para o dia a dia e o trabalho. Dá para jogar antes, durante ou depois dos cursos.", "Shorter experiences with no prerequisites, for everyday life and work. Play them before, during or after the courses.", "p", "note")}
-      <ol class="tracks tematicas">
-{chr(10).join(track(t) for t in TRACKS_STUDIO)}
-      </ol>
+    </div>
+    <div id="planeta" class="planeta">
+      <div class="pl-painel">
+        <div class="pl-capa"><h3 data-pt="Um planeta, dez trilhas" data-en="One planet, ten tracks">Um planeta, dez trilhas</h3>{T("Cada continente é uma trilha, e cada bicho que mora nele é um jogo. Gire o planeta e escolha onde pousar.", "Each continent is a track, and each animal living on it is a game. Spin the planet and choose where to land.", "p")}{T("De 1 a 6 ficam os cursos profissionais. De 7 a 10, as experiências Studio: mais curtas, sem pré-requisitos, para jogar antes, durante ou depois dos cursos.", "Tracks 1 to 6 are the professional courses. Tracks 7 to 10 are the Studio experiences: shorter, with no prerequisites, to play before, during or after the courses.", "p")}</div>
+        <ol class="tracks">
+{chr(10).join(track(t) for t in TODAS)}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -1314,41 +911,6 @@ page = f'''<!doctype html>
       peloEndereco(true);
       window.addEventListener('hashchange', function () {{ peloEndereco(true); }});
     }}
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function centers(route) {{
-      var r = route.getBoundingClientRect();
-      return Array.prototype.map.call(route.children, function (li) {{
-        var rings = li.querySelectorAll('.ring'), x = 0, y = 0;
-        rings.forEach(function (g) {{ var b = g.getBoundingClientRect(); x += b.left + b.width / 2 - r.left; y += b.top + b.height / 2 - r.top; }});
-        return [x / rings.length, y / rings.length];
-      }});
-    }}
-    function draw() {{
-      document.querySelectorAll('.route-wrap').forEach(function (w) {{
-        var route = w.querySelector('.route'), svg = w.querySelector('svg.path');
-        var pts = centers(route); if (pts.length < 2) return;
-        var W = route.offsetWidth, H = route.offsetHeight;
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-        var vertical = Math.abs(pts[1][0] - pts[0][0]) < Math.abs(pts[1][1] - pts[0][1]);
-        var d = 'M' + pts[0][0] + ' ' + pts[0][1];
-        for (var i = 1; i < pts.length; i++) {{
-          var a = pts[i - 1], b = pts[i], sway = (i % 2 ? 1 : -1) * 26;
-          if (vertical) {{ var dy = (b[1] - a[1]) / 2; d += ' C' + (a[0] + sway) + ' ' + (a[1] + dy) + ' ' + (b[0] + sway) + ' ' + (b[1] - dy) + ' ' + b[0] + ' ' + b[1]; }}
-          else if (Math.abs(b[0] - a[0]) < 30) {{ var fora = Math.min(100, (W - a[0]) * 1.5); d += ' C' + (a[0] + fora) + ' ' + a[1] + ' ' + (b[0] + fora) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }}
-          else {{ var dx = (b[0] - a[0]) / 2; d += ' C' + (a[0] + dx) + ' ' + (a[1] + sway) + ' ' + (b[0] - dx) + ' ' + (b[1] + sway) + ' ' + b[0] + ' ' + b[1]; }}
-        }}
-        svg.querySelector('.p-base').setAttribute('d', d);
-        svg.querySelector('.p-flow').setAttribute('d', d);
-        svg.style.setProperty('--path', 'path("' + d + '")');
-      }});
-    }}
-    draw(); window.addEventListener('resize', draw);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-    var tracks = document.querySelectorAll('.track');
-    if ('IntersectionObserver' in window) {{
-      var io = new IntersectionObserver(function (es) {{ es.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: .2 }});
-      tracks.forEach(function (t) {{ io.observe(t); }});
-    }} else {{ tracks.forEach(function (t) {{ t.classList.add('in'); }}); }}
   }})();
 </script>
 </body>
