@@ -42,3 +42,5 @@ Eel.grid (Core Learning Game, nº 43) entrou em 29/12/2026 com a [decisão 0040]
 Starling.vec (Core Learning Game, nº 44) entrou em 29/12/2026 com a [decisão 0042](../../decisoes/0042-starling-vec-44o-jogo.md) e já nasceu com o jogo completo.
 
 Sloth.invest (Studio Experience, nº 46) entrou em 29/12/2026 com a [decisão 0044](../../decisoes/0044-sloth-invest-46o-jogo.md) e já nasceu com o jogo completo.
+
+Hedgehog.risk (Studio Experience, nº 48) entrou em 29/12/2026 com a [decisão 0045](../../decisoes/0045-hedgehog-risk-48o-jogo.md) e já nasceu com o jogo completo.

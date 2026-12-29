@@ -223,6 +223,11 @@ STUDIO = [
      "Slow down. Compare. Hold on.", "preguiça-de-coleira", "maned sloth", "Amigurumi e crochê", "Amigurumi and crochet", "/sloth-invest/",
      "A Sloth, uma preguiça-de-coleira de crochê, não tem pressa. Com ela, a Dona Anta e o Zé Tico, você descobre quando ainda não é hora de investir e aprende a comparar: juros compostos, inflação, renda fixa, ações, fundos, previdência, taxas, impostos, quedas e golpes. No fim, escreve a política de investimento de uma família. São 12 mundos, 36 missões e dez bancadas de contas, do zero. O jogo não recomenda nenhum investimento.",
      "Sloth, a crocheted maned sloth, is in no hurry. With her, Dona Anta and Zé Tico, you find out when it isn't time to invest yet and learn to compare: compound interest, inflation, fixed income, stocks, funds, pensions, fees, taxes, downturns and scams. At the end you write a family's investment policy. 12 worlds, 36 missions and ten calculation benches, from zero. The game doesn't recommend any investment."),
+    # nº 48 no portfólio oficial (decisão 0045); jogável com os 10 mundos desde 29/12/2026
+    ("hedgehog-risk", "Hedgehog.risk", "#4b2d1d", "#efb845", "#fbf1dc", "Riscos, seguros e golpes", "Risk, insurance and scams",
+     "Spot it. Size it. Shield it.", "ouriço-europeu", "European hedgehog", "Fio e alfinete", "String art", "/hedgehog-risk/",
+     "Na Vila Alfinete, um telhado voa, uma mensagem promete dinheiro fácil e alguém liga dizendo ser do banco. Com o ouriço Hedgehog, a Dona Zilá e o Nico, você mede o que pode dar errado e decide o que evitar, reduzir, dividir ou aceitar: reserva, seguros, apólice e franquia, golpe do Pix, pirâmide financeira, MED e cópia de segurança. São 10 mundos, 30 missões e cinco bancadas de contas, do zero. Quem caiu num golpe nunca leva a culpa.",
+     "In Pin Village, a roof flies off, a message promises easy money and a caller claims to be from the bank. With Hedgehog, Dona Zilá and Nico, you size up what can go wrong and decide what to avoid, reduce, share or accept: savings buffers, insurance, policies and deductibles, Pix scams, pyramid schemes, getting money back and backups. 10 worlds, 30 missions and five calculation benches, from zero. Nobody who fell for a scam is ever blamed."),
     # nº 39 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 23/12/2026
     ("centipede-chain", "Centipede.chain", "#10285a", "#a9cdf2", "#f2f6fc", "Blockchain e registros distribuídos", "Blockchain and distributed ledgers",
      "Every link remembers.", "centopeia", "centipede", "Painel de azulejos azuis e brancos", "Blue and white tile panel", "/centipede-chain/",
@@ -238,7 +243,7 @@ FUTUROS = [
      "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
 ]
 
-# Categoria no portfólio (decisões 0012, 0031, 0032, 0038, 0039, 0040, 0042 e 0044): os demais futuros são Core Learning Games
+# Categoria no portfólio (decisões 0012, 0031, 0032, 0038, 0039, 0040, 0042, 0044 e 0045): os demais futuros são Core Learning Games
 FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "penguin-money"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
@@ -310,7 +315,7 @@ for f in FUTUROS:
 PROX = {f[1] for f in PROXIMOS}
 for f in PROXIMOS:
     G[f[1]] = (*f[1:], "", "", None, "", "")
-# Portfólio oficial (decisões 0013, 0031, 0032, 0034, 0038, 0039, 0040, 0042 e 0044): Core Learning Games em 6 trilhas + Studio Experiences em 4 trilhas.
+# Portfólio oficial (decisões 0013, 0031, 0032, 0034, 0038, 0039, 0040, 0042, 0044 e 0045): Core Learning Games em 6 trilhas + Studio Experiences em 4 trilhas.
 # Os 33 primeiros mantêm o número (01–23 Core, 24–33 Studio); os que entraram depois continuam a contagem (34 em diante).
 PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "coral-py", "silk-web", "hermit-rs", "ant-api", "gecko-test", "heron-arch", "koala-app",
@@ -320,9 +325,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -344,7 +349,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -459,7 +464,7 @@ TRACKS = [
      "From the terminal to the cloud, from the circuit board to the power grid: systems, networks, defense, connected things and energy.",
      [["raven-sh"], ["tern-net"], ["mantis-sec"], ["falcon-cloud"], ["firefly-ino"], ["eel-grid"]], [], "", ""),
 ]
-# Trilhas das Studio Experiences (decisão 0034): os Studio em quatro trilhas (a de Finanças cresceu com as decisões 0038 e 0044), do mais fácil ao mais avançado.
+# Trilhas das Studio Experiences (decisão 0034): os Studio em quatro trilhas (a de Finanças cresceu com as decisões 0038, 0044 e 0045), do mais fácil ao mais avançado.
 # Continuam sem pré-requisitos; a trilha só sugere uma ordem.
 TRACKS_STUDIO = [
     ("07", "Trabalho digital", "Digital work",
@@ -475,9 +480,9 @@ TRACKS_STUDIO = [
      "From screen to launch: design for people, decide what to build and see the project through.",
      [["morpho-ux"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
     ("10", "Finanças", "Finance",
-     "Do seu dinheiro ao preço do que você vende, aos investimentos, às contas das empresas e às novas formas de registrar valor.",
-     "From your own money to pricing what you sell, investing, company finance and new ways of recording value.",
-     [["penguin-money"], ["bear-price"], ["sloth-invest"], ["fox-fin"], ["centipede-chain"]], [], "", ""),
+     "Do seu dinheiro ao preço do que você vende, aos investimentos, à proteção contra riscos e golpes, às contas das empresas e às novas formas de registrar valor.",
+     "From your own money to pricing what you sell, investing, guarding against risks and scams, company finance and new ways of recording value.",
+     [["penguin-money"], ["bear-price"], ["sloth-invest"], ["hedgehog-risk"], ["fox-fin"], ["centipede-chain"]], [], "", ""),
 ]
 TODAS = TRACKS + TRACKS_STUDIO
 
@@ -883,8 +888,8 @@ RESUMO.update({
            "Researching people and designing interfaces, testing prototypes, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
            "A levar uma ideia do rascunho à entrega, com usuário no centro e projeto sob controle.",
            "Taking an idea from sketch to delivery, with the user at the centre and the project under control."),
-    "10": ("Orçamento, juros e crédito; investir com calma, comparando risco, taxa e imposto; custo, margem e preço de venda; demonstrações financeiras, fluxo de caixa e valuation; e o que uma blockchain garante e o que não garante.",
-           "Budgeting, interest and credit; patient investing, comparing risk, fees and tax; cost, margin and selling price; financial statements, cash flow and valuation; and what a blockchain guarantees and what it doesn't.",
+    "10": ("Orçamento, juros e crédito; investir com calma, comparando risco, taxa e imposto; riscos do dia a dia, seguros e defesa contra golpes; custo, margem e preço de venda; demonstrações financeiras, fluxo de caixa e valuation; e o que uma blockchain garante e o que não garante.",
+           "Budgeting, interest and credit; patient investing, comparing risk, fees and tax; everyday risks, insurance and spotting scams; cost, margin and selling price; financial statements, cash flow and valuation; and what a blockchain guarantees and what it doesn't.",
            "A decidir com números, da sua vida financeira ao valor de uma empresa, sem cair em promessa fácil.",
            "Deciding with numbers, from your own finances to what a company is worth, without falling for easy promises."),
 })
@@ -1175,8 +1180,8 @@ page = f'''<!doctype html>
       <h2 id="t-jogos" class="display" data-pt="{N_TOTAL} jogos, dois jeitos de aprender." data-en="{N_TOTAL} games, two ways to learn.">{N_TOTAL} jogos, dois jeitos de aprender.</h2>
       {T(f"São {N_CORE} cursos profissionais de tecnologia, em seis trilhas, e {N_STUDIO} experiências Studio, mais curtas e sem pré-requisitos, em quatro trilhas. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are {N_CORE} professional tech courses, in six tracks, and {N_STUDIO} Studio experiences, shorter and with no prerequisites, in four tracks. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
       <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
-        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">31</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
-        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">13</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio" data-en="Digital work, analysis, product and finance, in the four Studio tracks">Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">{N_CORE}</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
+        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">{N_STUDIO}</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio" data-en="Digital work, analysis, product and finance, in the four Studio tracks">Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio</small></span></button>
       </div>
       <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
         <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
@@ -1185,7 +1190,7 @@ page = f'''<!doctype html>
       </div>
       <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
         <div class="grupo-h">
-          <div>{T("Experiências Studio", "Studio Experiences", "h3")}{T(f"Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de 12 no ar.", f"Four tracks of their own, with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of 12 live.", "p")}</div>
+          <div>{T("Experiências Studio", "Studio Experiences", "h3")}{T(f"Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de {N_STUDIO} no ar.", f"Four tracks of their own, with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of {N_STUDIO} live.", "p")}</div>
         </div>
         <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track">{"".join(f'<a href="#grupo-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><b>{t[0]}</b>{T(t[1], t[2], "span")}</a>' for t in TRACKS_STUDIO)}</nav>
 {chr(10).join(grupo_core(t) for t in TRACKS_STUDIO)}
