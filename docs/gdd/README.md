@@ -46,3 +46,5 @@ Sloth.invest (Studio Experience, nº 46) entrou em 29/12/2026 com a [decisão 00
 Hedgehog.risk (Studio Experience, nº 48) entrou em 29/12/2026 com a [decisão 0045](../../decisoes/0045-hedgehog-risk-48o-jogo.md) e já nasceu com o jogo completo.
 
 Platypus.bio (Core Learning Game, nº 47) entrou em 29/12/2026 com a [decisão 0046](../../decisoes/0046-platypus-bio-47o-jogo.md) e já nasceu com o jogo completo.
+
+Cat.q (Core Learning Game, nº 45) entrou em 29/12/2026 com a [decisão 0047](../../decisoes/0047-cat-q-45o-jogo.md) e já nasceu com o jogo completo.
