@@ -250,7 +250,7 @@ ESTILO_FUT = {
     "bowerbird-viz": ("Objetos reais fotografados de cima", "Real objects photographed from above"),
 }
 
-# Próxima leva (decisão 0041): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
+# Próxima leva (decisões 0041 e 0043): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
 # Aparecem no fim da trilha indicada, com "em breve" e link para a ementa; não têm pôster.
 # trilha, slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en
 PROXIMOS = [
@@ -258,6 +258,16 @@ PROXIMOS = [
      "Stamp it. Dye it. Ship it.", "rinoceronte-de-java", "Javan rhinoceros"),
     ("04", "pangolin-db", "Pangolin.db", "#1f4a44", "#e0a074", "#faf8f2", "Bancos NoSQL", "NoSQL databases",
      "Shape it. Spread it. Trust it.", "pangolim", "pangolin"),
+    ("04", "groundhog-cast", "Groundhog.cast", "#23395d", "#f2c14b", "#fcfaf3", "Séries temporais: Holt-Winters, ARIMA e Prophet", "Time series: Holt-Winters, ARIMA and Prophet",
+     "Look back. Look ahead. Own the error.", "marmota", "groundhog"),
+    ("05", "lyrebird-nlp", "Lyrebird.nlp", "#3a2415", "#d9a05a", "#f5ecd9", "NLP e text mining: TF-IDF, sentimento, Word2Vec e BERT", "NLP and text mining: TF-IDF, sentiment, Word2Vec and BERT",
+     "Hear it. Count it. Mean it.", "ave-lira", "lyrebird"),
+    ("05", "magpie-rec", "Magpie.rec", "#2b2226", "#f2b62c", "#fffaf0", "Recomendação: Apriori, filtragem colaborativa, SVD e ALS", "Recommendation: Apriori, collaborative filtering, SVD and ALS",
+     "Listen. Suggest. Leave room.", "pega", "magpie"),
+    ("05", "rat-rl", "Rat.rl", "#4a0f1d", "#f7c43a", "#fbeed0", "Aprendizado por reforço: Q-learning, SARSA, DQN e PPO", "Reinforcement learning: Q-learning, SARSA, DQN and PPO",
+     "Try. Fail. Try better.", "rato", "rat"),
+    ("05", "dragonfly-cv", "Dragonfly.cv", "#1c5a6b", "#f0bd3c", "#f6ead0", "Visão computacional e robótica: OpenCV, YOLO, PID e SLAM", "Computer vision and robotics: OpenCV, YOLO, PID and SLAM",
+     "See it. Judge it. Steer it.", "libélula", "dragonfly"),
     ("09", "bat-a11y", "Bat.a11y", "#22324f", "#e3a084", "#fdfaf2", "Acessibilidade digital", "Digital accessibility",
      "Listen. Feel. Open the way.", "morcega frugívora", "fruit-eating bat"),
     ("09", "parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela (UX writing)", "Interface text (UX writing)",
@@ -1061,7 +1071,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=24">
+<link rel="stylesheet" href="css/code-fauna.css?v=25">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
@@ -1139,7 +1149,7 @@ page = f'''<!doctype html>
     <div class="wrap">
       {T("Trilhas", "Tracks", "p", "eyebrow")}
       <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T("Os 44 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de três trilhas já aparecem cinco jogos da próxima leva, com a ementa aberta.", "The 44 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Five games from the next batch already appear at the end of three tracks, with their syllabus open.", "p", "note")}
+      {T("Os 44 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de quatro trilhas já aparecem nove jogos da próxima leva, com a ementa aberta.", "The 44 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Nine games from the next batch already appear at the end of four tracks, with their syllabus open.", "p", "note")}
       <p class="legend"><span><i class="on"></i>{T("no ar", "live", "span")}</span><span><i class="por-vir"></i>{T("em breve: por enquanto só a ementa", "coming soon: only the syllabus for now", "span")}</span></p>
       <ol class="tracks">
 {chr(10).join(track(t) for t in TRACKS)}

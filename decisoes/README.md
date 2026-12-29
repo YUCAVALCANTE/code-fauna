@@ -47,3 +47,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0040](0040-eel-grid-43o-jogo.md) | Eel.grid: 43º jogo, na trilha Infraestrutura, segurança e dispositivos | Aprovada |
 | [0041](0041-proxima-leva-nas-trilhas.md) | Próxima leva: cinco jogos com ementa aparecem nas trilhas, sem número | Aprovada |
 | [0042](0042-starling-vec-44o-jogo.md) | Starling.vec: 44º jogo, na trilha Dados | Aprovada |
+| [0043](0043-proxima-leva-ia-e-dados.md) | Próxima leva: mais cinco jogos com ementa nas trilhas 04 e 05 | Aprovada |
