@@ -82,6 +82,7 @@ Já cadastrados:
 | `arch` (Heron.arch) | `HRA` | `progresso_arch.dados.missoes` com 37 itens `concluida = true`: as 36 missões dos 12 mundos e o projeto final do sistema de inscrições aprovado (9 decisões, nota mínima 70), guardado como `projeto-final`. Missão pulada no "Já sei um pouco" não conta (tabela criada pelo `supabase/esquema.sql` do heron-arch) |
 | `cicd` (Termite.cicd) | `TRM` | `progresso_cicd.dados.missoes` com 27 itens `concluida = true`: as 26 missões e o projeto final aprovado, guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do termite-cicd) |
 | `chain` (Centipede.chain) | `CCH` | `progresso_chain.dados.licoes` com 50 itens `concluida = true`: as 40 lições e os 10 desafios dos 10 mundos (tabela criada pelo `supabase/esquema.sql` do centipede-chain) |
+| `risk` (Hedgehog.risk) | `HDG` | `progresso_risk.dados.missoes` com 31 itens `concluida = true`: as 30 missões dos 10 mundos e o projeto final aprovado (nota mínima 75), guardado como `projeto-final` (tabela criada pelo `supabase/esquema.sql` do hedgehog-risk) |
 
 Para um jogo novo, rode no SQL Editor. O exemplo abaixo é do Beaver.flow e usa valores ilustrativos: troque `chave` e `minimo` pelo formato real do progresso do jogo.
 
@@ -201,6 +202,7 @@ A estimativa vem do conteúdo de cada jogo, arredondada para a hora mais próxim
 | Heron.arch (`arch`) | 36 missões dos 12 mundos: 5 min de caso e ideia por missão (180) + 2,5 min por pergunta de escolha ou caso novo (88 → 220) + 4 min por classificar, ordenar ou cálculo (61 → 244) + 10 min por laboratório de operação (7 → 70), mais o projeto final em 9 decisões (≈ 60 min) ≈ 12,9 h | **13 horas** |
 | Termite.cicd (`cicd`) | 26 missões dos 13 primeiros mundos (lição, previsão, bancada e caso novo), a uns 22 min cada pela duração que o próprio jogo mostra (≈ 572 min), mais o projeto final com rubrica (≈ 30 min) ≈ 10 h | **10 horas** |
 | Centipede.chain (`chain`) | 40 lições e 10 desafios dos 10 mundos: uns 7 min por lição ou desafio, contando previsão, bancada e pergunta final (≈ 350 min) ≈ 5,8 h | **6 horas** |
+| Hedgehog.risk (`risk`) | 30 missões dos 10 mundos: 6 min de caso e ideia por missão (180) + 2,5 min por pergunta de escolha, múltipla escolha, classificação, ordem ou número (132 → 330) + 8 min por bancada de conta (10 → 80) + 8 min por conversa simulada (5 → 40), mais o plano de bolso (≈ 30 min), a bancada livre (≈ 30 min) e os três casos do projeto final (3 × 40 min) ≈ 13,5 h | **14 horas** |
 
 A regra do Coral e do Silk é a mesma do Hermit: 2 minutos por lição, 1 por cartão e 2 por exercício. Quando o conteúdo de um curso mudar, recalcule e atualize `CARGA` na mesma entrega. Num jogo novo, acrescente o jogo ao mapa junto com o cadastro do curso.
 
