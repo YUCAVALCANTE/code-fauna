@@ -30,7 +30,7 @@
 | [GDD Heron.arch](gdd/heron-arch.md) | Arquitetura de software · Garça-moura · no ar, completo |
 | [GDD Koala.app](gdd/koala-app.md) | Desenvolvimento mobile · Coala · ainda sem desenvolvimento |
 | [GDD Capybara.digital](gdd/capybara-digital.md) | Informática básica e vida digital segura · Capivara · no ar, completo |
-| [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha · ainda sem desenvolvimento |
+| [GDD Honeybee.auto](gdd/honeybee-auto.md) | Automação de processos · Abelha-europeia · no ar, completo |
 | [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · no ar, completo |
 | [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · no ar, completo |
 | [GDD Bear.price](gdd/bear-price.md) | Precificação · Urso-de-óculos · no ar, completo |
