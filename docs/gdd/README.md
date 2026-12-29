@@ -34,3 +34,5 @@ Weaver.hub, Armadillo.ts, Turtle.geo e Meerkat.bot (Core Learning Games) e Bower
 Termite.cicd (Core Learning Game, nº 40) entrou com a [decisão 0032](../../decisoes/0032-colecao-com-40-jogos.md). Já tem repositório e site da ementa; o GDD também fica em `docs/gdd/` do [repositório do jogo](https://github.com/YUCAVALCANTE/termite-cicd), e as duas cópias mudam juntas.
 
 Bear.price (Studio Experience, nº 41) entrou em 29/12/2026 com a [decisão 0038](../../decisoes/0038-bear-price-41o-jogo.md) e já nasceu com o jogo completo.
+
+Collie.dev (Core Learning Game, nº 42) entrou em 29/12/2026 com a [decisão 0039](../../decisoes/0039-collie-dev-42o-jogo.md) e já nasceu com o jogo completo.

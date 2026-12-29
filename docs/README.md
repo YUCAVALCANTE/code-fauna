@@ -34,6 +34,7 @@
 | [GDD Lynx.ai](gdd/lynx-ai.md) | Uso crítico de IA · Lince · no ar, completo |
 | [GDD Otter.ops](gdd/otter-ops.md) | Gestão de projetos e operações · Lontra · no ar, completo |
 | [GDD Bear.price](gdd/bear-price.md) | Precificação · Urso-de-óculos · no ar, completo |
+| [GDD Collie.dev](gdd/collie-dev.md) | Programar com agentes de IA · Border collie · no ar, completo |
 | [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · no ar (mundos 01 a 04) |
 | [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · no ar ([repositório](https://github.com/YUCAVALCANTE/squirrel-sheet), mundos detalhados na [ementa](https://yucavalcante.com/squirrel-sheet/ementa/)) |
 | [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
@@ -49,7 +50,7 @@ O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mes
 
 O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
-A coleção está planejada com 41 jogos (28 Core Learning Games e 13 Studio Experiences; os oito últimos entraram com as decisões [0031](../decisoes/0031-colecao-com-39-jogos.md), [0032](../decisoes/0032-colecao-com-40-jogos.md) e [0038](../decisoes/0038-bear-price-41o-jogo.md)). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
+A coleção está planejada com 42 jogos (29 Core Learning Games e 13 Studio Experiences; os nove últimos entraram com as decisões [0031](../decisoes/0031-colecao-com-39-jogos.md), [0032](../decisoes/0032-colecao-com-40-jogos.md), [0038](../decisoes/0038-bear-price-41o-jogo.md) e [0039](../decisoes/0039-collie-dev-42o-jogo.md)). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
 
 ## Histórico
 

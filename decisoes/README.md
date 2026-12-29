@@ -43,3 +43,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0036](0036-lynx-ai-redacao-boreal.md) | Lynx.ai: o cenário passa de "Instituto Prisma" para "Redação Boreal" | Aprovada |
 | [0037](0037-otter-ops-diorama-de-papelao.md) | Otter.ops: lontra-neotropical e a arte em diorama de papelão sobre carta náutica | Aprovada |
 | [0038](0038-bear-price-41o-jogo.md) | Bear.price: 41º jogo, na trilha Finanças | Aprovada |
+| [0039](0039-collie-dev-42o-jogo.md) | Collie.dev: 42º jogo, na trilha Engenharia de software | Aprovada |
