@@ -68,6 +68,13 @@ RUIDO = [
     r"ResizeObserver loop",
     r"webkit\.messageHandlers",
     r"__gCrWeb|instantSearchSDKJSBridge|zaloJSV2|ucbrowser",
+    # A rede do visitante não alcançou o jsDelivr (o Python do Coral vem de lá): o jogo já mostra
+    # "tentar de novo". Uma queda real do jsDelivr é pega pela conferência "Pyodide (jsDelivr)" abaixo.
+    r"Failed to execute 'importScripts'.*failed to load",
+]
+# Bibliotecas de fora que os jogos baixam na hora e que não aparecem no HTML.
+EXTERNOS = [
+    ("Pyodide (jsDelivr)", "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"),
 ]
 def ruido(erro):
     return any(re.search(p, erro, re.I) for p in RUIDO)
@@ -249,6 +256,10 @@ def main():
         anotar("Páginas", "Sitemap", not fora, ("jogos fora do sitemap: " + ", ".join(fora)) if fora else f"{len(locs)} endereços")
     except Exception as e:
         anotar("Páginas", "Sitemap", False, str(e))
+
+    for nome, url in EXTERNOS:
+        st, _ = baixar_script(url)
+        anotar("Páginas", nome, st == 200, url if st == 200 else f"{url} respondeu {st or 'erro de rede'}")
 
     sb, chave = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_CHAVE")
     if sb and chave:
