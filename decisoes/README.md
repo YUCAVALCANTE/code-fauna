@@ -48,3 +48,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0041](0041-proxima-leva-nas-trilhas.md) | Próxima leva: cinco jogos com ementa aparecem nas trilhas, sem número | Aprovada |
 | [0042](0042-starling-vec-44o-jogo.md) | Starling.vec: 44º jogo, na trilha Dados | Aprovada |
 | [0043](0043-proxima-leva-ia-e-dados.md) | Próxima leva: mais cinco jogos com ementa nas trilhas 04 e 05 | Aprovada |
+| [0044](0044-sloth-invest-46o-jogo.md) | Sloth.invest: 46º jogo, na trilha Finanças | Aprovada |
