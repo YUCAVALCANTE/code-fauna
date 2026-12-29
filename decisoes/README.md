@@ -46,3 +46,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0039](0039-collie-dev-42o-jogo.md) | Collie.dev: 42º jogo, na trilha Engenharia de software | Aprovada |
 | [0040](0040-eel-grid-43o-jogo.md) | Eel.grid: 43º jogo, na trilha Infraestrutura, segurança e dispositivos | Aprovada |
 | [0041](0041-proxima-leva-nas-trilhas.md) | Próxima leva: cinco jogos com ementa aparecem nas trilhas, sem número | Aprovada |
+| [0042](0042-starling-vec-44o-jogo.md) | Starling.vec: 44º jogo, na trilha Dados | Aprovada |
