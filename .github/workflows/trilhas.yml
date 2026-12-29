@@ -1,0 +1,37 @@
+# Confere o planeta das trilhas na página inicial: página gerada em dia, todos os jogos à vista e acessibilidade.
+name: Trilhas
+on:
+  pull_request:
+    paths:
+      - index.html
+      - css/**
+      - js/planeta.js
+      - js/vendor/three.min.js
+      - img/planeta/**
+      - ferramentas/gerar_pagina.py
+      - testes/planeta.mjs
+      - .github/workflows/trilhas.yml
+permissions:
+  contents: read
+jobs:
+  planeta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Página em dia com o gerador
+        run: python3 ferramentas/gerar_pagina.py --conferir
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Instalar Playwright e axe
+        run: |
+          npm i --no-save --no-package-lock playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Planeta
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1
+          node testes/planeta.mjs

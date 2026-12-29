@@ -53,3 +53,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0046](0046-platypus-bio-47o-jogo.md) | Platypus.bio: 47º jogo, na trilha Dados | Aprovada |
 | [0047](0047-cat-q-45o-jogo.md) | Cat.q: 45º jogo, na trilha Fundamentos | Aprovada |
 | [0048](0048-honeybee-auto-no-ar.md) | Honeybee.auto no ar: encáustica gráfica e a jataí Jade | Aprovada |
+| [0049](0049-planeta-das-trilhas.md) | As trilhas viram um planeta 3D, com a lista completa dos jogos ao lado | Aprovada |
