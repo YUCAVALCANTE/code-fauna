@@ -32,3 +32,5 @@ Octopus.alg, Bison.sys, Falcon.cloud, Axolotl.dl, Raccoon.ml, Elephant.gov, Fire
 Weaver.hub, Armadillo.ts, Turtle.geo e Meerkat.bot (Core Learning Games) e Bowerbird.viz e Centipede.chain (Studio Experiences) entraram no portfólio oficial com a [decisão 0031](../../decisoes/0031-colecao-com-39-jogos.md), com os números 34 a 39. Cada um tem repositório e site da ementa; os que já têm o jogo no ar aparecem na página da coleção com "Jogar agora".
 
 Termite.cicd (Core Learning Game, nº 40) entrou com a [decisão 0032](../../decisoes/0032-colecao-com-40-jogos.md). Já tem repositório e site da ementa; o GDD também fica em `docs/gdd/` do [repositório do jogo](https://github.com/YUCAVALCANTE/termite-cicd), e as duas cópias mudam juntas.
+
+Bear.price (Studio Experience, nº 41) entrou em 29/12/2026 com a [decisão 0038](../../decisoes/0038-bear-price-41o-jogo.md) e já nasceu com o jogo completo.
