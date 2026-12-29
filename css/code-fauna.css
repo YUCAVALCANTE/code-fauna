@@ -506,3 +506,16 @@ svg.path { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-
 @media (max-width: 760px) { .cena-cel .janelas rect { opacity: .9; animation: none; } }
 /* celular estreito: nome comprido e selo na mesma linha sem alargar o cartão da trilha */
 @media (max-width: 400px) { .tracks { grid-template-columns: minmax(0, 1fr); } .track { padding: 20px 14px; } .stop .name { font-size: .82rem; } .stop .jogar { letter-spacing: .04em; padding: 2px 7px; } .route .stop { gap: 7px; } .route li:nth-child(even) { padding-left: 22px; } }
+/* trilha com nove paradas ou mais: duas fileiras no computador, em ziguezague de ida e volta */
+@media (min-width: 761px) {
+  .route.longa { row-gap: 14px; }
+  .route.longa li { grid-row: var(--fila); grid-column: var(--col); }
+  .route.longa li.volta .tip { left: auto; right: 0; transform: translate(0, 8px) scale(.96); transform-origin: bottom right; }
+  .route.longa li.volta .tip::after { left: auto; right: 21px; }
+  .route.longa li.volta .stop:hover .tip, .route.longa li.volta .stop:focus-visible .tip { transform: translate(0, 0) scale(1); }
+}
+/* tablet: o texto da trilha fica em cima e o caminho usa a largura toda */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .track { grid-template-columns: 1fr; }
+  .track-head { grid-row: auto; }
+}

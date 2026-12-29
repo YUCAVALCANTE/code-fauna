@@ -44,3 +44,5 @@ Starling.vec (Core Learning Game, nº 44) entrou em 29/12/2026 com a [decisão 0
 Sloth.invest (Studio Experience, nº 46) entrou em 29/12/2026 com a [decisão 0044](../../decisoes/0044-sloth-invest-46o-jogo.md) e já nasceu com o jogo completo.
 
 Hedgehog.risk (Studio Experience, nº 48) entrou em 29/12/2026 com a [decisão 0045](../../decisoes/0045-hedgehog-risk-48o-jogo.md) e já nasceu com o jogo completo.
+
+Platypus.bio (Core Learning Game, nº 47) entrou em 29/12/2026 com a [decisão 0046](../../decisoes/0046-platypus-bio-47o-jogo.md) e já nasceu com o jogo completo.
