@@ -294,6 +294,9 @@ Só quando o MVP estiver completo, no ar e verificado:
     link (cartão "Jogar" apontando para a raiz /<slug>/), pôster grande com o Nº do portfólio,
     destaque na trilha, contagens ("N no ar", "N com ementa"); rodar o gerador e commitar o
     index.html. Ícone em img/jogos/<slug>.svg.
+    O planeta das trilhas lê a lista da página: o jogo novo entra sozinho no continente da trilha.
+    Com a gravura pronta, rode ferramentas/gerar_recortes.py <slug> para o bicho aparecer recortado
+    (sem isso, vai o ícone), rode o gerador de novo e confira com node testes/planeta.mjs.
     Gravura do pôster: arte naturalista no traço da cobra-coral do Coral.py (contorno a traço,
     hachura no lado da sombra, pontilhado, pelo ou penas), com um fundo discreto do assunto do jogo.
     Não use cartoon nem o estilo visual do próprio jogo; o ícone pequeno continua o do jogo. Crie

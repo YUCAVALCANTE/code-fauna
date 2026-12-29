@@ -184,7 +184,7 @@ section { padding: 110px 0; }
 
 /* trilhas no topo (dez/2026): resumo de cada trilha e jogos no ar em destaque */
 
-.strip { gap: 10px; max-width: 1180px; margin: 0 auto; align-items: center; }
+.strip { gap: 10px; width: 100%; max-width: 1180px; margin: 0 auto; align-items: center; }
 .strip .atalho { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; overflow: visible; text-decoration: none; color: var(--cream); background: rgba(13,22,17,.62); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .2s, background .2s; }
 .strip .atalho:hover, .strip .atalho:focus-visible { transform: translateY(-3px); background: color-mix(in srgb, var(--c) 16%, rgba(13,22,17,.75)); }
 .strip .atalho img { width: 28px; height: 28px; border-radius: 8px; }
@@ -273,3 +273,4 @@ section { padding: 110px 0; }
 
 /* tablet: o texto da trilha fica em cima e o caminho usa a largura toda */
 
+@media (max-width: 380px) { .painel .grupo > .grupo-h h3 { white-space: normal; line-height: 1.2; } }

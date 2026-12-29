@@ -8,7 +8,6 @@ import html, os, sys
 
 CONFERIR = "--conferir" in sys.argv
 _saida = [a for a in sys.argv[1:] if not a.startswith("--")]
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = _saida[0] if _saida else "index.html"
 
 def T(pt, en, tag="p", cls="", attrs=""):
@@ -582,6 +581,7 @@ def grupo_core(t):
           </div>
         </div>'''
 
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def parada(sl):
     """Um jogo na lista da trilha. O planeta (js/planeta.js) lê esta mesma lista: nome, link e figura."""
     g = G[sl]
@@ -590,7 +590,7 @@ def parada(sl):
     recorte = f"img/planeta/{sl}.webp"
     tem = os.path.exists(os.path.join(RAIZ, recorte))
     fig = f'<img src="{recorte if tem else icone(sl)}" alt="" loading="lazy" decoding="async"{"" if tem else " data-icone"}>'
-    return f'''<li><a href="{href}"{"" if live else ' class="em-breve"'}><span class="tr-fig">{fig}</span><span class="tr-txt"><b>{g[1]}</b>{T(g[5], g[6], "small")}</span>{T("Jogar", "Play", "em") if live else T("Em breve", "Coming soon", "em")}</a></li>'''
+    return f'''<li><a href="{href}"{"" if live else ' class="em-breve"'}><span class="tr-fig">{fig}</span><span class="tr-txt"><b>{g[1]}</b>{T(g[5].split(":")[0], g[6].split(":")[0], "small")}</span>{T("Jogar", "Play", "em") if live else T("Em breve", "Coming soon", "em")}</a></li>'''
 
 # nomes curtos para os botões do planeta
 CURTO = {"01": ("Fundamentos", "Foundations"), "06": ("Infra e segurança", "Infra and security")}
