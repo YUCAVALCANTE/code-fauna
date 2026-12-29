@@ -220,6 +220,8 @@ def main():
     ementas = [(g[0], g[1]) for g in d["GAMES"] + d["STUDIO"] if not g[12] and g[0] in d["EMENTA"]]
     # jogos futuros que já têm site próprio com a ementa
     ementas += sorted(((f[0], f[1]) for f in d.get("FUTUROS", []) if f[0] in d.get("SITE_PROPRIO", set())), key=lambda e: d["NUM"][e[0]])
+    # próxima leva: só a ementa, sem número (decisão 0041)
+    ementas += [(f[1], f[2]) for f in d.get("PROXIMOS", [])]
 
     paginas = [("Jogo no ar", g[1], BASE + g[12]) for g in jogos]
     paginas_finais = [("Ementa no ar", nome, f"{BASE}/{slug}/", False) for slug, nome in ementas]
