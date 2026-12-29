@@ -24,11 +24,11 @@ EM_DESENVOLVIMENTO = {"octopus-alg", "bison-sys", "fox-fin", "penguin-money", "s
 
 
 def _dados():
-    """Lê FUTUROS, FUTUROS_STUDIO e PORTFOLIO do gerador da página sem executá-lo."""
+    """Lê FUTUROS, FUTUROS_STUDIO, PORTFOLIO, SITE_PROPRIO e PROXIMOS do gerador da página sem executá-lo."""
     arv = ast.parse((RAIZ / "ferramentas" / "gerar_pagina.py").read_text(encoding="utf-8"))
     out = {}
     for no in arv.body:
-        if isinstance(no, ast.Assign) and isinstance(no.targets[0], ast.Name) and no.targets[0].id in ("FUTUROS", "FUTUROS_STUDIO", "PORTFOLIO", "SITE_PROPRIO"):
+        if isinstance(no, ast.Assign) and isinstance(no.targets[0], ast.Name) and no.targets[0].id in ("FUTUROS", "FUTUROS_STUDIO", "PORTFOLIO", "SITE_PROPRIO", "PROXIMOS"):
             out[no.targets[0].id] = ast.literal_eval(no.value)
     return out
 
@@ -225,31 +225,36 @@ def redireciona(f):
 
 
 def indice(futuros):
-    """ementa/index.html: lista das ementas dos jogos que vêm aí."""
+    """ementa/index.html: lista das ementas dos jogos que vêm aí: os do portfólio ainda sem jogo (FUTUROS)
+    e a próxima leva (PROXIMOS, decisões 0041 e 0043), que tem só a ementa em yucavalcante.com/<slug>/, sem número."""
     itens = []
     for f in sorted(futuros, key=lambda f: NUM[f[0]]):
         slug, nome, bg, acc, ink, apt, aen, slogan = f[:8]
         itens.append(f'''      <li style="--bg:{bg};--acc:{acc};--ink:{ink}"><a href="{'/' + slug + '/' if slug in SITE else slug + '/'}"><img src="../img/jogos/futuros/{slug}.svg" alt="" width="44" height="44"><span><small>Nº {NUM[slug]:02d}</small><b>{e(nome)}</b>{T(apt, aen, "span", "i-area")}</span></a></li>''')
+    proximos = D.get("PROXIMOS", [])
+    for f in proximos:
+        trilha, slug, nome, bg, acc, ink, apt, aen = f[:8]
+        itens.append(f'''      <li style="--bg:{bg};--acc:{acc};--ink:{ink}"><a href="/{slug}/"><img src="../img/jogos/futuros/{slug}.svg" alt="" width="44" height="44"><span>{T(f"Trilha {trilha}", f"Track {trilha}", "small")}<b>{e(nome)}</b>{T(apt, aen, "span", "i-area")}</span></a></li>''')
     t_pt, t_en = "Ementas dos cursos que vêm aí · Code Fauna", "Syllabi of the upcoming courses · Code Fauna"
-    n = len(futuros)
+    n = len(futuros) + len(proximos)
     # no singular quando sobra um curso só
-    desc_pt = (f"Ementas dos {n} cursos grátis da Code Fauna que ainda estão em desenho: back-end, testes, apps, machine learning, deep learning, cloud, Arduino, BI, produto, IA e mais." if n != 1 else
-               f"Ementa do curso grátis da Code Fauna que ainda está em desenho: {futuros[0][1]}, {futuros[0][5][0].lower() + futuros[0][5][1:]}.")
-    lead_pt = (f"Estes {n} cursos ainda estão em desenho. Cada um tem o próprio site de ementa" if n != 1 else
-               "Este curso ainda está em desenho. Ele tem o próprio site de ementa")
-    lead_en = (f"These {n} courses are still being designed. Each one has its own syllabus site" if n != 1 else
-               "This course is still being designed. It has its own syllabus site")
-    corpo_pt = f"{lead_pt}, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna."
-    corpo_en = f"{lead_en}, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page."
+    desc_pt = (f"Ementas dos {n} próximos cursos grátis da Code Fauna, que ainda não têm jogo: Java, NoSQL, séries temporais, NLP, recomendação, aprendizado por reforço, visão computacional, acessibilidade e mais." if n != 1 else
+               f"Ementa do próximo curso grátis da Code Fauna, que ainda não tem jogo.")
+    lead_pt = (f"Estes {n} cursos ainda não têm jogo. Cada um tem o próprio site de ementa" if n != 1 else
+               "Este curso ainda não tem jogo. Ele tem o próprio site de ementa")
+    lead_en = (f"These {n} courses don't have a game yet. Each one has its own syllabus site" if n != 1 else
+               "This course doesn't have a game yet. It has its own syllabus site")
+    corpo_pt = f"{lead_pt}, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um e o projeto final. Os {len(D["PORTFOLIO"]) - len(futuros)} cursos que já estão no ar ficam na página da Code Fauna."
+    corpo_en = f"{lead_en}, built from the game design document: the worlds, what you learn in each one and the final project. The {len(D["PORTFOLIO"]) - len(futuros)} courses that are already live are on the Code Fauna page."
     lista = f'''  <ul class="e-lista">
 {chr(10).join(itens)}
   </ul>
 '''
     if n == 0:
-        # todos os jogos da coleção já estão no ar: a página fica, sem lista, apontando para a coleção
+        # nenhum curso por vir: a página fica, sem lista, apontando para a coleção
         desc_pt = "Todos os cursos da Code Fauna já estão no ar, com jogo, ementa e aulas."
-        corpo_pt = "Nenhum curso da coleção está em desenho agora: todos já estão no ar, com jogo, ementa e aulas. Eles ficam na página da Code Fauna."
-        corpo_en = "No course in the collection is being designed right now: they are all live, with game, syllabus and lessons. You will find them on the Code Fauna page."
+        corpo_pt = "Nenhum curso novo está em desenho agora: todos já estão no ar, com jogo, ementa e aulas. Eles ficam na página da Code Fauna."
+        corpo_en = "No new course is being designed right now: they are all live, with game, syllabus and lessons. You will find them on the Code Fauna page."
         lista = ""
     return f'''<!doctype html>
 <html lang="pt-BR">
