@@ -239,6 +239,18 @@ def indice(futuros):
                "Este curso ainda está em desenho. Ele tem o próprio site de ementa")
     lead_en = (f"These {n} courses are still being designed. Each one has its own syllabus site" if n != 1 else
                "This course is still being designed. It has its own syllabus site")
+    corpo_pt = f"{lead_pt}, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna."
+    corpo_en = f"{lead_en}, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page."
+    lista = f'''  <ul class="e-lista">
+{chr(10).join(itens)}
+  </ul>
+'''
+    if n == 0:
+        # todos os jogos da coleção já estão no ar: a página fica, sem lista, apontando para a coleção
+        desc_pt = "Todos os cursos da Code Fauna já estão no ar, com jogo, ementa e aulas."
+        corpo_pt = "Nenhum curso da coleção está em desenho agora: todos já estão no ar, com jogo, ementa e aulas. Eles ficam na página da Code Fauna."
+        corpo_en = "No course in the collection is being designed right now: they are all live, with game, syllabus and lessons. You will find them on the Code Fauna page."
+        lista = ""
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -269,12 +281,8 @@ def indice(futuros):
 <main id="conteudo" class="wrap l-main e-main e-indice">
   {T("Ementas", "Syllabi", "p", "l-sobre")}
   {T("Os cursos que vêm aí", "The courses on the way", "h1", "l-titulo")}
-  {T(f"{lead_pt}, feito a partir do documento de design do jogo: os mundos, o que se aprende em cada um, a missão de exemplo e o projeto final. Os cursos que já estão no ar ficam na página da Code Fauna.",
-     f"{lead_en}, built from the game design document: the worlds, what you learn in each one, a sample mission and the final project. The courses that are already live are on the Code Fauna page.", "p", "e-lead")}
-  <ul class="e-lista">
-{chr(10).join(itens)}
-  </ul>
-</main>
+  {T(corpo_pt, corpo_en, "p", "e-lead")}
+{lista}</main>
 <footer class="wrap l-rodape"><a href="/code-fauna/" data-pt="← Voltar para a Code Fauna" data-en="← Back to Code Fauna">← Voltar para a Code Fauna</a><a href="../privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a><a href="../termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></footer>
 <script src="../js/legal.js?v=2"></script>
 </body>

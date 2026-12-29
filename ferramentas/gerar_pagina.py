@@ -224,6 +224,11 @@ STUDIO = [
      "Know the cost. Set the price. Bake again.", "urso-de-óculos", "spectacled bear", "Biscoito decorado com glacê", "Iced cookie", "/bear-price/",
      "A padaria vive cheia e no fim do mês falta dinheiro. Com o Gabriel, um urso-de-óculos padeiro, você descobre quanto cada produto custa e quanto cobrar: ficha técnica, contas do mês, perdas, margem, taxas, promoções e reajuste. São 10 mundos, 30 missões com bancada de contas e um projeto final, do zero. No Porão, o nível avançado, são mais 14 missões: elasticidade, teste de preço, pacotes, atacado e custo de oportunidade.",
      "The bakery is always full and the money is gone by the end of the month. With Gabriel, a spectacled bear and baker, you find out what each product costs and what to charge: recipe costing, monthly bills, waste, margin, fees, promotions and price rises. 10 worlds, 30 missions with a costing bench and a final project, from zero. The advanced level, in the Cellar, adds 14 missions: elasticity, price tests, bundles, wholesale and opportunity cost."),
+    # nº 30 no portfólio oficial (decisões 0012 e 0048); jogável com os 12 mundos desde 29/12/2026
+    ("honeybee-auto", "Honeybee.auto", "#2a2622", "#f2b233", "#f7efdf", "Automação de processos", "Process automation",
+     "Work smarter, together.", "abelha-europeia", "western honey bee", "Encáustica gráfica", "Graphic encaustic", "/honeybee-auto/",
+     "Na Cooperativa Melia, a operária Honey não automatiza bagunça. Com ela, o Gui, a Dona Neide e a guarda Jade, você mapeia o processo antes de mexer, monta fluxos com gatilhos, regras e APIs, trata erro, retentativa e duplicidade, cuida de acesso e LGPD e mede se o ganho valeu. São 12 mundos, 36 missões com fluxos que rodam numa bancada, uma bancada livre e um projeto final, sem programar.",
+     "At the Melia Cooperative, Honey the worker bee won't automate a mess. With her, Gui, Dona Neide and Jade the guard, you map the process before touching it, build flows with triggers, rules and APIs, handle errors, retries and duplicates, look after access and data protection and measure whether the gain was worth it. 12 worlds, 36 missions with flows that run on a workbench, a free workbench and a final project, with no coding."),
     # nº 38 no portfólio oficial (decisão 0031); jogável com os 10 mundos desde 29/12/2026
     ("bowerbird-viz", "Bowerbird.viz", "#1d2a4a", "#f2b84b", "#f3f0e6", "Visualização de dados", "Data visualization",
      "See it. Show it. Mean it.", "pássaro-cetim", "satin bowerbird", "Objetos reais fotografados de cima", "Real objects photographed from above", "/bowerbird-viz/",
@@ -248,17 +253,13 @@ STUDIO = [
 # Jogos futuros: só o GDD conceitual, sem página nem ementa (decisão 0012). Cartões pequenos, sem link, fora da numeração.
 # slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en, resumo pt/en
 FUTUROS = [
-    ("honeybee-auto", "Honeybee.auto", "#2a2622", "#f2b233", "#f7efdf", "Automação de processos", "Process automation",
-     "Work smarter, together.", "abelha", "bee",
-     "Gatilhos, regras, APIs e RPA, redesenhando o processo antes de automatizar e medindo o ganho.",
-     "Triggers, rules, APIs and RPA, redesigning the process before automating it and measuring the gain."),
 ]
 
 # Categoria no portfólio (decisões 0012, 0031, 0032, 0038, 0039, 0040, 0042, 0044 e 0045): os demais futuros são Core Learning Games
-FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "honeybee-auto", "capybara-digital", "penguin-money"}
+FUTUROS_STUDIO = {"chameleon-product", "fox-fin", "capybara-digital", "penguin-money"}
 
 # Jogos só com GDD que já têm o site da ementa no próprio repositório, em yucavalcante.com/<slug>/ (decisão 0019, revisada)
-SITE_PROPRIO = {"honeybee-auto"}
+SITE_PROPRIO = set()
 
 # Jogos do portfólio que por enquanto só têm o GDD, sem repositório nem ementa (decisão 0031): pôster "Em breve", sem link
 SO_GDD = set()
@@ -266,7 +267,6 @@ SO_GDD = set()
 # Estilo visual de cada jogo futuro (o mesmo da tabela do README), para o campo "Arte" do pôster
 ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
-    "honeybee-auto": ("Colmeia hexagonal e fluxogramas", "Hexagonal hive and flowcharts"),
 }
 
 # Próxima leva (decisões 0041 e 0043): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.

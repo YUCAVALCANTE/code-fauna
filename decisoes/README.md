@@ -52,3 +52,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0045](0045-hedgehog-risk-48o-jogo.md) | Hedgehog.risk: 48º jogo, na trilha Finanças | Aprovada |
 | [0046](0046-platypus-bio-47o-jogo.md) | Platypus.bio: 47º jogo, na trilha Dados | Aprovada |
 | [0047](0047-cat-q-45o-jogo.md) | Cat.q: 45º jogo, na trilha Fundamentos | Aprovada |
+| [0048](0048-honeybee-auto-no-ar.md) | Honeybee.auto no ar: encáustica gráfica e a jataí Jade | Aprovada |
