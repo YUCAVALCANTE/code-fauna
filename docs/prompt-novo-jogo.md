@@ -268,6 +268,9 @@ Finch.stat ou do Mole.sql.
     do certificado lê). O gerador de missões confere no CI que minimo = nº de missões.
 9.3 Login Google/GitHub (esconder o botão de provedor desligado), redirectTo = location.origin
     + caminho do jogo; sincroniza o localStorage com a conta.
+    Nunca gravar na conta antes de uma leitura que deu certo: se a leitura falha ao abrir o jogo,
+    não gravar nada e tentar ler de novo antes da próxima gravação. Sem isso, a gravação seguinte
+    passa por cima do progresso salvo. Copie também testes/nuvem.mjs, que simula essa falha.
 9.4 Métricas anônimas com jogo '<x>' na tabela eventos (nunca o que a pessoa digitou).
 9.5 Certificado: carregar /code-fauna/js/vendor/qrcode.js e /code-fauna/js/certificado.js;
     emitir só logado e com o curso concluído; mostrar nome, curso, carga horária, código
