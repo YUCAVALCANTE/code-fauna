@@ -7,25 +7,24 @@ longas. Atrás, discreto, o assunto do jogo: um biscoito partido em custo, impos
 Desenho original, feito por código. Uso: python3 ferramentas/gerar_gravura_bear.py [saida.svg]"""
 import math, random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gravura_base import Gravura, forma, oval, luz, mascara, folha
+from gravura_base import Gravura, forma, oval, luz, folha
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "img/jogos/arte/bear-price-gravura.svg"
 INK, PAPER, OURO = "#1d0f0a", "#fff6e6", "#f2bd4b"
 PELO, PELO_L, PELO_D, CREME, NARIZ, FOLHA = "#4a3024", "#8a6248", "#24140d", "#f0dfbd", "#171010", "#5f9079"
 G = Gravura((0, 0, 340, 250), INK, PAPER, seed=4107)
-M = mascara(G, "be", 170, 90, 210, .5)
 
 # ---------- fundo: o biscoito do preço em três pedaços e a etiqueta ----------
 def setor(cx, cy, r, a0, a1, afasta):
     m = math.radians((a0 + a1) / 2); cx += math.cos(m) * afasta; cy += math.sin(m) * afasta; n = max(3, int((a1 - a0) / 6))
     return [(cx, cy)] + [(cx + math.cos(math.radians(a0 + (a1 - a0) * i / n)) * r * (1 + .025 * math.sin(i * 2.6)), cy + math.sin(math.radians(a0 + (a1 - a0) * i / n)) * r) for i in range(n + 1)]
-G.add(f'<g {M} opacity=".8">')
-for a0, a1, cor in ((-90, 126, "#b9774a"), (126, 142, "#d9606b"), (142, 270, "#a9d6bf")):
-    s = setor(58, 62, 38, a0, a1, 3.5); G.fill(s, cor, .75); G.hachura(s, -30, 3, luz(s), .5, op=.4, cor=PAPER); G.contorno(s, 1, PAPER, .9)
-et = [(262, 44), (276, 30), (318, 30), (318, 82), (262, 82)]
-G.fill(et, PAPER, .9); G.contorno(et, 1.1, INK, .8); G.add(f'<circle cx="276" cy="42" r="3.2" fill="none" stroke="{INK}" stroke-width="1"/>')
-G.curva([(276, 42), (268, 24), (280, 8), (294, -4)], .9, OURO, .9)
-G.add(f'<text x="291" y="69" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="21" fill="#a92e3b">R$</text></g>')
+G.add('<g>')
+for a0, a1, cor in ((-90, 126, "#d99a5e"), (126, 142, "#f2bd4b"), (142, 270, "#bfe3cf")):
+    s = setor(58, 62, 38, a0, a1, 3.5); G.fill(s, cor, .75); G.hachura(s, -30, 3, luz(s), .5, op=.45, cor=INK); G.contorno(s, 1, PAPER, .9)
+et = [(262, 56), (276, 42), (322, 42), (322, 98), (262, 98)]
+G.fill(et, PAPER, .9); G.contorno(et, 1.1, INK, .8); G.add(f'<circle cx="276" cy="54" r="3.2" fill="none" stroke="{INK}" stroke-width="1"/>')
+G.curva([(276, 54), (266, 44), (268, 32), (278, 33), (280, 44), (276, 54)], .9, OURO, .9)
+G.add(f'<text x="292" y="84" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#a92e3b">R$</text></g>')
 
 # ---------- chão e bromélias ----------
 G.chao(30, 310, 236, 60, PAPER, .5)
@@ -58,13 +57,22 @@ G.fill(peito, CREME); G.pelo(peito, 170, lambda p: 90, (3, 6), op=.7, w=.45, cor
 for s in (-1, 1):
     br = forma([(170 + s * x, y) for x, y in ((52, 116), (68, 132), (72, 162), (58, 186), (34, 200), (16, 200), (14, 186), (32, 176), (42, 158), (40, 134))], 8)
     pelagem(br, 260, lambda p, s=s: 90 + s * 22)
-    for k in range(5): x, y = 170 + s * (15 + k * 4.6), 199 + math.sin(k * .8) * 2; G.curva([(x, y - 3), (x - s * 1.5, y + 3), (x - s * 3.2, y + 8)], 1.6, CREME); G.traco([(x + s * 2.3, y - 6), (x + s * 2.1, y)], .5, INK, .7)
+    # pata da frente: dorso, cinco dedos de pelo e uma garra curva saindo de cada dedo
+    for k in range(5):
+        x, y = 170 + s * (15.5 + k * 5.4), (200.5, 203, 203.6, 202.4, 199)[k]
+        gar = [(x - 1.9, y + 2.5), (x + 1.9, y + 2.5), (x + 1.3 - s * .8, y + 7), (x - s * 2.6, y + 11), (x - 1.3 - s * .4, y + 6.5)]
+        G.fill(gar, CREME); G.contorno(gar, .55)
+    for k in range(5):
+        x, y = 170 + s * (15.5 + k * 5.4), (200.5, 203, 203.6, 202.4, 199)[k]
+        ded = oval((x, y - 1), 3.3, 5); G.fill(ded, PELO); G.pelo(ded, 9, lambda p: 90, (2, 3.5), op=.7, w=.45, cor=PELO_L); G.contorno(ded, .8)
+    dorso = forma([(170 + s * x, y) for x, y in ((12, 188), (24, 183), (38, 183), (43, 192), (39, 199), (26, 202), (14, 200))], 7)
+    G.fill(dorso, PELO); G.pelo(dorso, 90, lambda p, s=s: 90 + s * 12, (3, 5.5), op=.65, w=.5, cor=PELO_L); G.pelo(dorso, 40, lambda p, s=s: 90 + s * 12, (3, 5), luz(dorso), op=.7, w=.5, cor=PELO_D)
 
 # ---------- cabeça larga, orelhas pequenas ----------
 for s in (-1, 1):
     o = oval((170 + s * 39, 36), 13, 13); pelagem(o, 70, lambda p, s=s: -90 + s * 20, comp=(2, 4)); i = oval((170 + s * 38, 39), 7, 7.5); G.fill(i, "#2b1811"); G.pelo(i, 24, lambda p: -90, (2, 4), op=.6, cor=PELO_L)
-cab = forma([(170, 24), (194, 28), (214, 46), (222, 72), (216, 96), (198, 114), (170, 122), (142, 114), (124, 96), (118, 72), (126, 46), (146, 28)], 8)
-pelagem(cab, 620, lambda p: math.degrees(math.atan2(p[1] - 78, p[0] - 170)), comp=(3, 6))
+cab = forma([(170, 27), (192, 29), (209, 43), (217, 62), (226, 84), (217, 91), (218, 101), (206, 105), (198, 115), (170, 122), (142, 115), (134, 105), (122, 101), (123, 91), (114, 84), (123, 62), (131, 43), (148, 29)], 8)
+pelagem(cab, 620, lambda p: math.degrees(math.atan2(p[1] - 78, p[0] - 170)), comp=(3, 6), w=.95)
 # óculos: arcos creme abertos para dentro, que descem pela bochecha até a garganta
 for s in (-1, 1):
     oc = forma([(170 + s * x, y) for x, y in ((9, 46), (20, 40), (33, 44), (41, 56), (42, 74), (36, 92), (24, 106), (14, 112), (18, 98), (29, 86), (33, 72), (31, 59), (24, 51), (15, 52), (8, 60))], 7)
