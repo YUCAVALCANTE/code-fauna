@@ -166,6 +166,11 @@ GAMES = [
      "Read it. Align it. Question it.", "ornitorrinco", "platypus", "Lâmina de microscópio corada", "Stained microscope slide", "/platypus-bio/",
      "O Museu do Riacho recebeu caixas de lâminas sem etiqueta e milhões de letras A, C, G e T. Com o Platypus, um ornitorrinco, você lê o DNA, traduz em proteína, mede a qualidade das leituras, alinha com Needleman-Wunsch e Smith-Waterman, procura com BLAST, monta árvores e cuida de quem doou a amostra. São 12 mundos, 36 missões com sequências reais e Python no navegador, e um projeto final. Não precisa saber biologia.",
      "The Creek Museum received boxes of unlabelled slides and millions of letters A, C, G and T. With Platypus the platypus, you read DNA, translate it into protein, measure read quality, align with Needleman-Wunsch and Smith-Waterman, search with BLAST, build trees and look after the people who donated the sample. 12 worlds, 36 missions with real sequences and Python in the browser, and a final project. You don't need to know biology."),
+    # nº 45 no portfólio oficial (decisão 0047); jogável com os 12 mundos desde 29/12/2026
+    ("cat-q", "Cat.q", "#97341a", "#f6d696", "#fbf3e4", "Computação quântica", "Quantum computing",
+     "Prepare. Interfere. Measure.", "gata frajola", "tuxedo cat", "Op art", "Op art", "/cat-q/",
+     "No Observatório Listrado, a gata Cat não aceita metáfora no lugar de conta. Com ela você monta circuitos, desenha o que espera, mede mil vezes e descobre que possibilidades podem se cancelar. Vai do primeiro qubit ao emaranhamento, a Grover, Shor, ruído e criptografia pós-quântica, com Qiskit no navegador. São 12 mundos, 36 missões e um projeto final. Basta porcentagem e um pouco de lógica.",
+     "At the Striped Observatory, Cat the cat won't take a metaphor in place of a sum. With her you build circuits, draw what you expect, measure a thousand times and find out that possibilities can cancel out. It goes from the first qubit to entanglement, Grover, Shor, noise and post-quantum cryptography, with Qiskit in the browser. 12 worlds, 36 missions and a final project. All you need is percentages and a little logic."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -330,9 +335,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -354,7 +359,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -445,9 +450,9 @@ def stop(slugs, k, tid, conj=("ou", "or")):
 
 TRACKS = [
     ("01", "Fundamentos computacionais", "Computational foundations",
-     "A base de tudo: algoritmos, matemática, estatística e como a máquina funciona por dentro.",
-     "The ground under everything: algorithms, math, statistics and how the machine works inside.",
-     [["octopus-alg"], ["nautilus-math"], ["finch-stat"], ["bison-sys"]], [], "", ""),
+     "A base de tudo: algoritmos, matemática, estatística, como a máquina funciona por dentro e o que muda na computação quântica.",
+     "The ground under everything: algorithms, math, statistics, how the machine works inside and what changes in quantum computing.",
+     [["octopus-alg"], ["nautilus-math"], ["finch-stat"], ["bison-sys"], ["cat-q"]], [], "", ""),
     ("02", "Programação", "Programming",
      "Do primeiro script ao app no celular: Python, web, TypeScript, Rust e APIs.",
      "From your first script to a phone app: Python, the web, TypeScript, Rust and APIs.",
@@ -493,8 +498,8 @@ TODAS = TRACKS + TRACKS_STUDIO
 
 
 RESUMO = {
-    "01": ("Pensar em passos e no custo de cada um, a matemática por trás de dados e IA (conjuntos, vetores, matrizes, grafos), estatística para lidar com a incerteza e como bits viram um processador.",
-           "Thinking in steps and what each one costs, the math behind data and AI (sets, vectors, matrices, graphs), statistics to handle uncertainty and how bits become a processor.",
+    "01": ("Pensar em passos e no custo de cada um, a matemática por trás de dados e IA (conjuntos, vetores, matrizes, grafos), estatística para lidar com a incerteza, como bits viram um processador e como qubits interferem e são medidos.",
+           "Thinking in steps and what each one costs, the math behind data and AI (sets, vectors, matrices, graphs), statistics to handle uncertainty, how bits become a processor and how qubits interfere and get measured.",
            "A uma base que serve a todas as outras trilhas: entender por que o código funciona, e não só que funciona.",
            "A foundation for every other track: understanding why code works, not just that it does."),
     "02": ("Programar em Python, construir páginas com HTML, CSS e JavaScript, tipos com TypeScript e interfaces com React, Rust e segurança de memória, APIs e apps para celular.",
