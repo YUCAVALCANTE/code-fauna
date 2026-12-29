@@ -161,6 +161,11 @@ GAMES = [
      "Measure less. Miss little. Know why.", "estorninho", "starling", "Sumi-ê, pintura a tinta", "Sumi-e ink painting", "/starling-vec/",
      "Um texto vira uma lista de números, e o banco vetorial devolve os que ficaram mais perto. No papel de tinta do estorninho Starling, você mede à mão, vê 384 dimensões enganarem a intuição e abre os índices por dentro: IVF, HNSW, quantização e pgvector. Tudo com buscas de verdade em 624 textos. São 12 mundos, 36 missões e um projeto final, com Python e SQL no navegador.",
      "A text becomes a list of numbers, and the vector database returns the ones that landed closest. On Starling the starling's ink paper, you measure by hand, watch 384 dimensions fool your intuition and open the indexes up: IVF, HNSW, quantization and pgvector. All with real searches over 624 texts. 12 worlds, 36 missions and a final project, with Python and SQL in the browser."),
+    # nº 47 no portfólio oficial (decisão 0046); jogável com os 12 mundos desde 29/12/2026
+    ("platypus-bio", "Platypus.bio", "#35215a", "#f2a7c8", "#faf5fb", "Bioinformática e DNA", "Bioinformatics and DNA",
+     "Read it. Align it. Question it.", "ornitorrinco", "platypus", "Lâmina de microscópio corada", "Stained microscope slide", "/platypus-bio/",
+     "O Museu do Riacho recebeu caixas de lâminas sem etiqueta e milhões de letras A, C, G e T. Com o Platypus, um ornitorrinco, você lê o DNA, traduz em proteína, mede a qualidade das leituras, alinha com Needleman-Wunsch e Smith-Waterman, procura com BLAST, monta árvores e cuida de quem doou a amostra. São 12 mundos, 36 missões com sequências reais e Python no navegador, e um projeto final. Não precisa saber biologia.",
+     "The Creek Museum received boxes of unlabelled slides and millions of letters A, C, G and T. With Platypus the platypus, you read DNA, translate it into protein, measure read quality, align with Needleman-Wunsch and Smith-Waterman, search with BLAST, build trees and look after the people who donated the sample. 12 worlds, 36 missions with real sequences and Python in the browser, and a final project. You don't need to know biology."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -325,9 +330,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -349,7 +354,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -452,9 +457,9 @@ TRACKS = [
      "Building together, and building well: collaboration, testing, architecture, continuous delivery and AI agents.",
      [["weaver-hub"], ["gecko-test"], ["heron-arch"], ["termite-cicd"], ["collie-dev"]], [], "", ""),
     ("04", "Dados", "Data",
-     "Perguntar, guardar, mover, mapear, governar e procurar por sentido: dados para decidir com confiança.",
-     "Ask, store, move, map, govern and search by meaning: data to decide with confidence.",
-     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"], ["starling-vec"]], [], "", ""),
+     "Perguntar, guardar, mover, mapear, governar, procurar por sentido e ler o DNA: dados para decidir com confiança.",
+     "Ask, store, move, map, govern, search by meaning and read DNA: data to decide with confidence.",
+     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"], ["starling-vec"], ["platypus-bio"]], [], "", ""),
     ("05", "Inteligência artificial", "Artificial intelligence",
      "Do modelo clássico às redes neurais, à produção e a aplicações de IA que dá para confiar.",
      "From classic models to neural networks, production and AI applications you can trust.",
@@ -500,8 +505,8 @@ RESUMO = {
            "Working as a team on GitHub (issues, pull requests, review), testing and proving that a fix works, designing the architecture, automating delivery with CI/CD and coding with AI agents without losing control.",
            "A entregar software que dura: revisado, testado, bem desenhado e publicado sem susto.",
            "Shipping software that lasts: reviewed, tested, well designed and released without surprises."),
-    "04": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python, governar a qualidade e a privacidade dos dados e abrir por dentro a busca em bancos vetoriais.",
-           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python, governing data quality and privacy, and opening up how vector database search works.",
+    "04": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python, governar a qualidade e a privacidade dos dados, abrir por dentro a busca em bancos vetoriais e analisar sequências de DNA.",
+           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python, governing data quality and privacy, opening up how vector database search works and analysing DNA sequences.",
            "A transformar dados brutos em decisões que dá para defender.",
            "Turning raw data into decisions you can stand behind."),
     "05": ("Machine learning clássico e validação, redes neurais e transformers, levar modelos e LLMs à produção e construir assistentes com busca em documentos, ferramentas e agentes.",
@@ -983,6 +988,13 @@ def track(t):
     prox = [f[1] for f in PROXIMOS if f[0] == num]
     paradas = route + [[sl] for sl in prox]
     stops = "".join(stop(r, k, num) for k, r in enumerate(paradas))
+    # nove paradas ou mais não cabem numa fileira só no computador: a trilha dá a volta e segue numa segunda fileira, da direita para a esquerda
+    longa = len(paradas) > 8; meia = (len(paradas) + 1) // 2
+    if longa:
+        for k in range(len(paradas)):
+            pos = f"--fila:{1 if k < meia else 2};--col:{k + 1 if k < meia else 2 * meia - k}"
+            volta = ' class="volta"' if k in (meia - 1, meia) else ""
+            stops = stops.replace(f'<li style="--i:{k}">', f'<li{volta} style="--i:{k};{pos}">', 1)
     nvivo = sum(1 for r in route for sl in r if G[sl][12])
     th, tlp, tle = THEME[num]
     bubbles = "".join(f'<i style="--x:{(k * 29 + 7) % 100}%;--t:{6 + (k * 5) % 7}s;--dl:{-(k * 1.3):.1f}s;--s:{3 + k % 4}px"></i>' for k in range(14)) if th == "oceano" else ""
@@ -993,7 +1005,7 @@ def track(t):
     return f'''      <li class="track theme-{th}" id="trilha-{num}">
         <div class="scene" aria-hidden="true">{SCENES[th]}<div class="particles">{bubbles}{motes}{flies}{leaves}{borb}</div></div>
         <div class="track-head"><span class="tno">{TNO.get(num, num)}</span><div>{T(tlp, tle, "span", "theme-tag")}{T(tpt, ten, "h3")}{T(dpt, den)}<div class="resumo-trilha"><div>{T("O que você aprende", "What you learn", "b")}{T(RESUMO[num][0], RESUMO[num][1], "span")}</div><div>{T("Aonde você chega", "Where you get", "b")}{T(RESUMO[num][2], RESUMO[num][3], "span")}</div></div><p class="conta-trilha">{T(f"{len(route)} jogo" + ("s" if len(route) > 1 else ""), f"{len(route)} game" + ("s" if len(route) > 1 else ""), "span")}{T(f"{nvivo} no ar", f"{nvivo} live", "span", "vivo") if nvivo else ""}{T(f"+ {len(prox)} em breve", f"+ {len(prox)} coming soon", "span") if prox else ""}</p></div></div>
-        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route" style="--n:{len(paradas)}">{stops}</ol></div>
+        <div class="route-wrap"><svg class="path" aria-hidden="true"><path class="p-base"/><path class="p-flow" pathLength="1"/><circle class="fly" r="4"/></svg><ol class="route{" longa" if longa else ""}" style="--n:{meia if longa else len(paradas)}">{stops}</ol></div>
         {f'<div class="cena-cel" aria-hidden="true">{CENA_CEL[th]}</div>' if th in CENA_CEL else ""}
         {f'<p class="extra">{T(xpt, xen, "span")}{chips}</p>' if extra else ""}
       </li>'''
@@ -1082,7 +1094,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=25">
+<link rel="stylesheet" href="css/code-fauna.css?v=26">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
@@ -1312,11 +1324,12 @@ page = f'''<!doctype html>
         var pts = centers(route); if (pts.length < 2) return;
         var W = route.offsetWidth, H = route.offsetHeight;
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-        var vertical = Math.abs(pts[pts.length - 1][0] - pts[0][0]) < Math.abs(pts[pts.length - 1][1] - pts[0][1]);
+        var vertical = Math.abs(pts[1][0] - pts[0][0]) < Math.abs(pts[1][1] - pts[0][1]);
         var d = 'M' + pts[0][0] + ' ' + pts[0][1];
         for (var i = 1; i < pts.length; i++) {{
           var a = pts[i - 1], b = pts[i], sway = (i % 2 ? 1 : -1) * 26;
           if (vertical) {{ var dy = (b[1] - a[1]) / 2; d += ' C' + (a[0] + sway) + ' ' + (a[1] + dy) + ' ' + (b[0] + sway) + ' ' + (b[1] - dy) + ' ' + b[0] + ' ' + b[1]; }}
+          else if (Math.abs(b[0] - a[0]) < 30) {{ var fora = Math.min(100, (W - a[0]) * 1.5); d += ' C' + (a[0] + fora) + ' ' + a[1] + ' ' + (b[0] + fora) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }}
           else {{ var dx = (b[0] - a[0]) / 2; d += ' C' + (a[0] + dx) + ' ' + (a[1] + sway) + ' ' + (b[0] - dx) + ' ' + (b[1] + sway) + ' ' + b[0] + ' ' + b[1]; }}
         }}
         svg.querySelector('.p-base').setAttribute('d', d);
