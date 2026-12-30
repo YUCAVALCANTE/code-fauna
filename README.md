@@ -130,6 +130,7 @@ docs/
 decisoes/                 registro de decisões: o que mudou, por quê e o que afeta
 index.html, css/, img/    a página yucavalcante.com/code-fauna/ (img/jogos/ tem o ícone de cada jogo)
 js/planeta.js             o planeta 3D das trilhas (decisão 0049); lê a lista que o gerador escreve na página
+js/ilhas.js               as ilhas com todos os jogos por assunto e a janela do cartaz (decisão 0052)
 ferramentas/              gerar_pagina.py gera o index.html; para lançar um jogo, preencha o link dele e rode de novo
 ```
 

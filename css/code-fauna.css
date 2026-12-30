@@ -76,7 +76,6 @@ section { padding: 110px 0; }
 
 /* ---------- pôsteres dos jogos ---------- */
 .games { background: var(--night); }
-.posters-big { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
 .poster { position: relative; background: var(--bg); color: var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; min-height: 380px; isolation: isolate; transition: transform .25s; }
 .poster:hover { transform: translateY(-4px); }
 .poster-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
@@ -110,9 +109,6 @@ section { padding: 110px 0; }
 .poster.big .art-armadillo-ts { top: 64px; }
 .poster:not(.big) { min-height: 420px; padding: 26px; }
 .poster:not(.big) .art { width: auto; height: 116px; max-width: 60%; object-fit: contain; object-position: right top; right: 16px; top: 52px; opacity: .95; }
-.poster.wide { grid-column: 1 / -1; min-height: 380px; }
-.poster.wide > :not(.art):not(.poster-top) { max-width: 46%; }
-.poster.wide .art { width: min(52%, 620px); right: 28px; top: 50%; transform: translateY(-50%); }
 /* pôster que sobra sozinho na última linha da grade ocupa a linha inteira, como um pôster largo */
 
 /* ---------- Studio Experiences ---------- */
@@ -170,13 +166,11 @@ section { padding: 110px 0; }
   section { padding: 76px 0; }
   .top .links { display: none; }
   .corner { display: none; }
-  .cols, .posters-big, .engine, .docs { grid-template-columns: 1fr; }
+  .cols, .engine, .docs { grid-template-columns: 1fr; }
   .engine li:nth-child(2n) { padding-left: 0; border-left: 0; }
   .poster, .poster.big { min-height: 0; }
   .poster.big h3 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
   .poster.big .art-nautilus-math { height: 150px; top: 40px; right: 14px; }
-  .poster.wide > :not(.art):not(.poster-top) { max-width: none; }
-  .poster.wide .art { width: 72%; right: -4%; top: 34px; transform: none; opacity: .5; }
   .lede .big { font-size: 1.22rem; }
 }
 
@@ -199,78 +193,4 @@ section { padding: 110px 0; }
 /* jogos do Studio que já têm ementa: grade de pôsteres embaixo dos que estão no ar */
 
 /* gravura alta não desce sobre o título nos pôsteres grandes de duas colunas */
-.poster.big:not(.wide) .art { max-height: 186px; object-fit: contain; object-position: right top; }
-/* Coleção em abas: cursos profissionais x experiências Studio */
-.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; position: sticky; top: 0; z-index: 5; padding: 12px 0; background: var(--night); }
-.aba { display: flex; align-items: center; gap: 16px; min-width: 0; text-align: left; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
-.aba:hover { border-color: rgba(250, 249, 245, .45); }
-.aba[aria-selected="true"] { background: var(--cream); color: #17211a; border-color: var(--cream); }
-.aba:focus-visible { outline: 3px solid #f2c76b; outline-offset: 3px; }
-.aba-n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; flex: none; }
-.aba-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.aba-txt b { font-size: 1.05rem; }
-.aba-txt small { font-size: .85rem; opacity: .8; line-height: 1.35; }
-.aba[aria-selected="true"] .aba-txt small { opacity: 1; color: #3f4a3c; }
-.painel[hidden] { display: none; }
-.grupo + .grupo { margin-top: 44px; }
-.grupo-h { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.grupo-n { font-family: var(--serif); font-size: 2rem; line-height: 1; color: #f2c76b; flex: none; }
-.grupo-h h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; }
-.grupo-h p { margin: 4px 0 0; font-size: .9rem; color: rgba(250, 249, 245, .72); }
-.ancora { display: block; position: relative; top: -120px; }
-@media (max-width: 760px) {
-  .abas { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 26px; padding: 8px 0; }
-  .aba { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border-radius: 14px; }
-  .aba-n { font-size: 1.6rem; }
-  .aba-txt b { font-size: .95rem; }
-  .aba-txt small { display: none; }
-}
-.ir-trilha { display: flex; flex-wrap: wrap; gap: 8px; margin: -14px 0 34px; }
-.ir-trilha a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-size: .85rem; }
-.ir-trilha a:hover { border-color: var(--c); }
-.ir-trilha a:focus-visible { outline: 3px solid #f2c76b; outline-offset: 2px; }
-.ir-trilha b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #17211a; font-size: .75rem; }
-.painel .grupo, .painel .poster { scroll-margin-top: 130px; }
-@media (max-width: 760px) {
-  .aba { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
-  .aba-n { font-size: 1.35rem; }
-  .aba-txt b { font-size: .9rem; line-height: 1.2; }
-  .ir-trilha { flex-wrap: nowrap; overflow-x: auto; margin: -10px -4px 26px; padding: 2px 4px 6px; }
-  .ir-trilha a { flex: none; }
-  .painel .grupo, .painel .poster { scroll-margin-top: 90px; }
-}
-/* trilhas Studio (decisão 0034): cidade amanhecendo, bosque de outono e jardim tropical; Finanças fica com o papel quadriculado */
- 
-
- 
-
-/* Studio na coleção: três por linha, um grupo por trilha */
-@media (min-width: 1001px) { .posters-big.tres { grid-template-columns: repeat(3, 1fr); } .posters-big.tres .poster.big h3 { font-size: clamp(2rem, 2.7vw, 2.6rem); } .posters-big.tres .poster.big .art { width: min(46%, 190px); } }
-@media (min-width: 761px) and (max-width: 1000px) { .posters-big.tres .poster:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-/* coleção: cada grupo leva a cor da trilha; Studio em três colunas com legendas empilhadas */
-.grupo[style*="--tc"] .grupo-n { color: var(--tc); } .grupo[style*="--tc"] .grupo-h { border-bottom-color: color-mix(in srgb, var(--tc) 45%, transparent); }
-.grupo[style*="--tc"] .poster.big { box-shadow: inset 0 3px 0 var(--tc); }
-.posters-big.tres .meta div { display: grid; gap: 1px; } .posters-big.tres .meta dd { text-align: left; }
-.posters-big.tres .poster.big .art { top: 66px; max-height: 118px; }
-.abas { box-shadow: -100vmax 0 0 var(--night), 100vmax 0 0 var(--night); clip-path: inset(0 -100vmax 0 -100vmax); }
-#studio, #core, .grupo { scroll-margin-top: 110px; }
-@media (max-width: 760px) { .ir-trilha { -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent 96%); mask-image: linear-gradient(90deg, #000 68%, transparent 96%); padding-right: 48px; } }  
-.posters-big.tres .poster.big .meta { margin-top: 6px; } .posters-big.tres .poster.big .poster-actions { margin-top: auto; padding-top: 10px; }
-/* cabeçalho de cada trilha nas abas: fica preso sob a barra das abas e repete as cores e um motivo do cenário da trilha */
-.painel .grupo > .grupo-h { position: sticky; top: var(--abas-h, 108px); z-index: 4; align-items: center; padding: 16px 16px 12px; border: 0; border-radius: 0 0 14px 14px; background: linear-gradient(90deg, rgba(10,14,12,.55), rgba(10,14,12,0) 70%), var(--gh, var(--night)); box-shadow: 0 10px 14px -10px rgba(0,0,0,.7); }
-.grupo-motivo { margin-left: auto; width: 140px; height: 48px; flex: none; }
-@media (max-width: 760px) { .painel .grupo > .grupo-h { --abas-h: 72px; padding: 10px 12px; } .grupo-motivo { width: 90px; height: 31px; } .ir-trilha { flex-wrap: wrap !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
-.grupo-ceu { --gh: linear-gradient(180deg, #1d1f44, #14152e); } .grupo-floresta { --gh: linear-gradient(180deg, #1c3526, #142a1d); }
-.grupo-savana { --gh: linear-gradient(180deg, #4e3714, #8a6428); } .grupo-oceano { --gh: linear-gradient(180deg, #123b52, #0d2a3c); }
-.grupo-circuito { --gh: linear-gradient(180deg, #1f4a2a, #0b1a10); } .grupo-campo { --gh: linear-gradient(180deg, #4a2a4a, #8a4e4a); }
-.grupo-cidade { --gh: linear-gradient(180deg, #4a3158, #c98a7a); } .grupo-outono { --gh: linear-gradient(180deg, #5a3519, #c26a28); }
-.grupo-jardim { --gh: linear-gradient(180deg, #14504a, #2a7a52); } .grupo-grafico { --gh: linear-gradient(90deg, #22355c, #5a3e28); }
-.painel .grupo > .grupo-h::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 30px; background: linear-gradient(var(--night) 30%, transparent); pointer-events: none; }
-@media (max-width: 760px) { .painel .grupo > .grupo-h { padding: 10px 12px 8px; } .painel .grupo > .grupo-h p { display: none; } .painel .grupo > .grupo-h h3 { font-size: .9rem; white-space: nowrap; } .painel .grupo > .grupo-h > div { min-width: 0; } .grupo-motivo { width: 76px; height: 26px; } }
-/* celular estreito: nome comprido e selo na mesma linha sem alargar o cartão da trilha */
-
-/* trilha com nove paradas ou mais: duas fileiras no computador, em ziguezague de ida e volta */
-
-/* tablet: o texto da trilha fica em cima e o caminho usa a largura toda */
-
-@media (max-width: 380px) { .painel .grupo > .grupo-h h3 { white-space: normal; line-height: 1.2; } }
+.poster.big .art { max-height: 186px; object-fit: contain; object-position: right top; }

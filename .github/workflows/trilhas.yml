@@ -1,4 +1,4 @@
-# Confere o planeta das trilhas na página inicial: página gerada em dia, todos os jogos à vista e acessibilidade.
+# Confere o planeta das trilhas e as ilhas na página inicial: página gerada em dia, todos os jogos à vista e acessibilidade.
 name: Trilhas
 on:
   pull_request:
@@ -6,10 +6,12 @@ on:
       - index.html
       - css/**
       - js/planeta.js
+      - js/ilhas.js
       - js/vendor/three.min.js
       - img/planeta/**
       - ferramentas/gerar_pagina.py
       - testes/planeta.mjs
+      - testes/ilhas.mjs
       - .github/workflows/trilhas.yml
 permissions:
   contents: read
@@ -30,8 +32,9 @@ jobs:
         run: |
           npm i --no-save --no-package-lock playwright@1 axe-core@4
           npx playwright install --with-deps chromium
-      - name: Planeta
+      - name: Planeta e ilhas
         run: |
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 1
           node testes/planeta.mjs
+          node testes/ilhas.mjs

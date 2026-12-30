@@ -1,7 +1,7 @@
 /* ---------- as trilhas: lista (sempre) e planeta 3D (.vivo, posto por js/planeta.js) ---------- */
 .tracks-sec { padding-bottom: 0; }
 .planeta { --papel: #fff6e2; --tinta: #14202b; position: relative; color: var(--papel); }
-.planeta h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: 1.06; margin: 0; text-wrap: balance; }
+.planeta h2, .planeta h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; line-height: 1.06; margin: 0; text-wrap: balance; }
 .planeta p { margin: 0; }
 .planeta [hidden], .planeta .some { display: none !important; }
 .planeta :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -30,7 +30,7 @@
 /* lista: tudo de uma vez, duas colunas no computador */
 .planeta:not(.vivo) { max-width: 1200px; margin: 0 auto; padding: 0 28px 84px; }
 .planeta:not(.vivo) { scroll-margin-top: 16px; }
-.planeta:not(.vivo) .pl-capa { display: none; }
+.planeta:not(.vivo) .pl-capa p { display: none; } .planeta:not(.vivo) .pl-capa h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); margin-bottom: 26px; }
 .planeta:not(.vivo) .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .planeta:not(.vivo) .track { padding: 24px 22px 12px; border-radius: 22px; background: #14384f; scroll-margin-top: 20px; }
 .planeta:not(.vivo) .tr-s { margin: 8px 0 12px; }
@@ -51,9 +51,10 @@
 .vivo.foco::before { opacity: 1; }
 .vivo .pl-painel { position: absolute; z-index: 3; left: var(--lado); top: 34px; bottom: 82px; width: var(--larg); pointer-events: none; }
 .vivo .pl-painel a, .vivo .tr-mais, .vivo .tr-jogos { pointer-events: auto; }
-.vivo .pl-capa h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.vivo .pl-capa h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
 .vivo .pl-capa p { margin-top: 14px; line-height: 1.5; }
-.vivo.foco .pl-capa, .vivo .track { display: none; }
+/* o título some da tela, mas continua no leitor: os nomes das trilhas são subtítulos dele */
+.vivo.foco .pl-capa { position: absolute; height: 0; overflow: hidden; } .vivo .track { display: none; }
 .vivo .tracks { height: 100%; }
 .vivo .track { scroll-margin-top: 34px; }
 .vivo .track.on { display: flex; flex-direction: column; height: 100%; }
@@ -88,7 +89,7 @@
   .planeta:not(.vivo) { padding: 0 16px 60px; }
   .planeta:not(.vivo) .track { padding: 20px 14px 10px; border-radius: 18px; }
   .vivo .pl-painel { inset: 0; width: auto; padding: 68px 18px 0; }
-  .vivo .pl-capa h3 { font-size: 1.9rem; }
+  .vivo .pl-capa h2 { font-size: 1.9rem; }
   .vivo .pl-capa p { font-size: .95rem; margin-top: 6px; }
   .vivo .pl-capa p + p { display: none; }
   .vivo .track h3 { font-size: 1.75rem; }

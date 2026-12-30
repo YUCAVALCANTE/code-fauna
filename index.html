@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hl5nyiuPaEi7jVnwOHNjklFI0+rfD869UVzn+FjbhPM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MebrZpnrrWXm804x30q2DSALV+6B3wtvAnLaA7PlphU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Fauna · Different worlds. Different languages. One journey.</title>
 <meta name="description" content="Code Fauna: 49 jogos gratuitos, bilíngues e open source para aprender tecnologia, dos fundamentos à IA, da programação à infraestrutura e à eletrônica.">
@@ -1100,16 +1100,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=27">
+<link rel="stylesheet" href="css/code-fauna.css?v=28">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
-<link rel="stylesheet" href="css/planeta.css?v=2">
+<link rel="stylesheet" href="css/planeta.css?v=3">
+<link rel="stylesheet" href="css/ilhas.css?v=1">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
-<script src="js/cara-pixel.js?v=10" defer></script>
-<script src="js/planeta.js?v=3" defer></script>
+<script src="js/cara-pixel.js?v=11" defer></script>
+<script src="js/planeta.js?v=4" defer></script>
+<script src="js/ilhas.js?v=1" defer></script>
 </head>
 <body>
-<a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
+<a class="skip" href="#mundos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
 
 <header class="hero">
   <canvas class="px cena-capa" aria-hidden="true"></canvas>
@@ -1119,10 +1121,9 @@
   <nav class="top" aria-label="Code Fauna">
     <a class="back" href="/">← yucavalcante.com</a>
     <div class="links">
+      <a href="#trilhas" data-pt="Planeta" data-en="Planet">Planeta</a>
+      <a href="#mundos" data-pt="Jogos" data-en="Games">Jogos</a>
       <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
-      <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
-      <a href="#core" data-pt="Cursos" data-en="Courses">Cursos</a>
-      <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
       <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
     </div>
     <div class="ctl">
@@ -1138,8 +1139,8 @@
     <svg class="mark" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-6 0-8 3-8 8v8c0 4-2 6-5 8 3 2 5 4 5 8v8c0 5 2 8 8 8"/><path d="M47 8c6 0 8 3 8 8v8c0 4 2 6 5 8-3 2-5 4-5 8v8c0 5-2 8-8 8"/></g><path d="M32 34c-5.5 0-10 5.5-10 10 0 3.6 2.6 5.5 5.4 5.5 1.9 0 3-.9 4.6-.9s2.7.9 4.6.9c2.8 0 5.4-1.9 5.4-5.5 0-4.5-4.5-10-10-10z" fill="currentColor"/><ellipse cx="21.5" cy="28" rx="3.4" ry="4.4" transform="rotate(-25 21.5 28)" fill="#ff5a3c"/><ellipse cx="28" cy="20.5" rx="3.4" ry="4.6" transform="rotate(-8 28 20.5)" fill="#b4a9f0"/><ellipse cx="36" cy="20.5" rx="3.4" ry="4.6" transform="rotate(8 36 20.5)" fill="#7fc4c0"/><ellipse cx="42.5" cy="28" rx="3.4" ry="4.4" transform="rotate(25 42.5 28)" fill="#e8c46a"/></svg>
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    <p class="sub" data-pt="49 jogos gratuitos e open source para aprender tecnologia jogando, em dez trilhas: 34 cursos profissionais e 15 experiências Studio. Cada um é um mundo com mascote, arte e história próprios." data-en="49 free, open source games to learn tech by playing, in ten tracks: 34 professional courses and 15 Studio experiences. Each one is a world with its own mascot, art and story.">49 jogos gratuitos e open source para aprender tecnologia jogando, em dez trilhas: 34 cursos profissionais e 15 experiências Studio. Cada um é um mundo com mascote, arte e história próprios.</p>
-    <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
+    <p class="sub" data-pt="49 jogos grátis para aprender tecnologia, direto no navegador. Sem cadastro e sem instalar nada." data-en="49 free games to learn tech, right in your browser. No sign-up, nothing to install.">49 jogos grátis para aprender tecnologia, direto no navegador. Sem cadastro e sem instalar nada.</p>
+    <div class="hero-actions"><a class="btn primary" href="#mundos"><span data-pt="Ver os 49 jogos" data-en="See the 49 games">Ver os 49 jogos</span></a><a class="btn" href="#trilhas" data-pt="Girar o planeta" data-en="Spin the planet">Girar o planeta</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
       <div class="modo" role="group" aria-label="Estação do ano / Season" data-aria-pt="Estação do ano" data-aria-en="Season"><button type="button" data-estacao="primavera" aria-pressed="false" data-pt="Primavera" data-en="Spring">Primavera</button><button type="button" data-estacao="verao" aria-pressed="false" data-pt="Verão" data-en="Summer">Verão</button><button type="button" data-estacao="outono" aria-pressed="false" data-pt="Outono" data-en="Autumn">Outono</button><button type="button" data-estacao="inverno" aria-pressed="false" data-pt="Inverno" data-en="Winter">Inverno</button></div>
@@ -1150,46 +1151,10 @@
 </header>
 
 <main>
-  <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
-    <div class="wrap">
-      <p class="eyebrow" data-pt="Manifesto" data-en="Manifesto">Manifesto</p>
-      <h2 id="t-manifesto" class="display" data-pt="Tecnologia não é bicho de sete cabeças." data-en="Tech doesn't have to be scary.">Tecnologia não é bicho de sete cabeças.</h2>
-      <div class="cols">
-        <div class="lede">
-          <p class="big" data-pt="Muita gente desiste antes de começar. Basta ouvir “Python”, “SQL” ou “terminal” para a tecnologia parecer um bicho de sete cabeças. No primeiro contato, a pessoa precisa entender sintaxe, ferramentas e conceitos abstratos ao mesmo tempo, e a sensação é de que aquilo não é para ela." data-en="Many people give up before they start. Just hearing “Python”, “SQL” or “terminal” makes tech feel scary. On first contact you have to grasp syntax, tools and abstract ideas all at once, and it feels like it isn&#x27;t for you.">Muita gente desiste antes de começar. Basta ouvir “Python”, “SQL” ou “terminal” para a tecnologia parecer um bicho de sete cabeças. No primeiro contato, a pessoa precisa entender sintaxe, ferramentas e conceitos abstratos ao mesmo tempo, e a sensação é de que aquilo não é para ela.</p>
-          <p data-pt="A Code Fauna nasceu para mudar isso. Não é mais um curso: é uma coleção de jogos feita para ajudar pessoas de verdade a aprender. Cada conceito chega em pequenas etapas, dentro de um mundo com personagens, e cada desafio mostra na hora o efeito do que você fez." data-en="Code Fauna was born to change that. It isn&#x27;t just another course: it&#x27;s a collection of games built to help real people learn. Each concept arrives in small steps, inside a world with characters, and every challenge shows the effect of what you did right away.">A Code Fauna nasceu para mudar isso. Não é mais um curso: é uma coleção de jogos feita para ajudar pessoas de verdade a aprender. Cada conceito chega em pequenas etapas, dentro de um mundo com personagens, e cada desafio mostra na hora o efeito do que você fez.</p>
-          <p data-pt="É para quem está começando do zero, para estudantes, para quem está mudando de carreira e para quem quer revisar o básico. Os jogos complementam cursos, livros e projetos reais." data-en="It&#x27;s for complete beginners, students, career changers and anyone who wants to revisit the basics. The games complement courses, books and real projects.">É para quem está começando do zero, para estudantes, para quem está mudando de carreira e para quem quer revisar o básico. Os jogos complementam cursos, livros e projetos reais.</p>
-        </div>
-        <ol class="mvv">
-          <li><span class="n">01</span><b data-pt="Missão" data-en="Mission">Missão</b><span data-pt="Ampliar o acesso ao conhecimento tecnológico por meio de experiências interativas e progressivas." data-en="Widen access to tech knowledge through interactive, step-by-step experiences.">Ampliar o acesso ao conhecimento tecnológico por meio de experiências interativas e progressivas.</span></li>
-          <li><span class="n">02</span><b data-pt="Visão" data-en="Vision">Visão</b><span data-pt="Um ecossistema independente, gratuito, bilíngue e aberto de aprendizagem computacional." data-en="An independent, free, bilingual and open ecosystem for learning computing.">Um ecossistema independente, gratuito, bilíngue e aberto de aprendizagem computacional.</span></li>
-          <li><span class="n">03</span><b data-pt="Valores" data-en="Values">Valores</b><span data-pt="Curiosidade, rigor, acessibilidade, autonomia, colaboração e transparência." data-en="Curiosity, rigour, accessibility, autonomy, collaboration and transparency.">Curiosidade, rigor, acessibilidade, autonomia, colaboração e transparência.</span></li>
-        </ol>
-      </div>
-      <h3 class="sub-h" data-pt="O que tem por trás" data-en="Under the hood">O que tem por trás</h3>
-      <p class="note" data-pt="Cada jogo tem um motor próprio e um back-end pensado para que aprender seja leve, e não para prender você na tela." data-en="Every game has its own engine and a back end designed to make learning feel light, not to keep you glued to the screen.">Cada jogo tem um motor próprio e um back-end pensado para que aprender seja leve, e não para prender você na tela.</p>
-      <ul class="engine">
-        <li><b data-pt="Código de verdade" data-en="Real code">Código de verdade</b><span data-pt="Python e JavaScript rodam no próprio navegador, sem instalar nada." data-en="Python and JavaScript run right in your browser, nothing to install.">Python e JavaScript rodam no próprio navegador, sem instalar nada.</span></li>
-        <li><b data-pt="Erro vira explicação" data-en="Mistakes become lessons">Erro vira explicação</b><span data-pt="Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio." data-en="Three levels of hints and feedback that shows why, with no lives and no timer.">Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio.</span></li>
-        <li><b data-pt="Revisão no momento certo" data-en="Review at the right time">Revisão no momento certo</b><span data-pt="Revisão espaçada traz de volta o que você já viu, antes de esquecer." data-en="Spaced review brings back what you&#x27;ve seen before you forget it.">Revisão espaçada traz de volta o que você já viu, antes de esquecer.</span></li>
-        <li><b data-pt="Seu ritmo, seu progresso" data-en="Your pace, your progress">Seu ritmo, seu progresso</b><span data-pt="Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline." data-en="Play without an account or sign in to save to the cloud, with one account across the games. Works offline.">Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline.</span></li>
-        <li><b data-pt="Conteúdo testado" data-en="Tested content">Conteúdo testado</b><span data-pt="Cada resposta dos exercícios é conferida automaticamente a cada mudança." data-en="Every exercise answer is checked automatically on every change.">Cada resposta dos exercícios é conferida automaticamente a cada mudança.</span></li>
-        <li><b data-pt="Aberto de ponta a ponta" data-en="Open end to end">Aberto de ponta a ponta</b><span data-pt="Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar." data-en="Code, lessons and design documents are public for anyone to read or help with.">Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar.</span></li>
-      </ul>
-    </div>
-  </section>
-
-
-  <canvas class="px borda-px" data-de="#efe8d8" data-para="#15231a" data-tipo="grama" aria-hidden="true"></canvas>
-  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
-    <div class="wrap">
-      <p class="eyebrow" data-pt="Trilhas" data-en="Tracks">Trilhas</p>
-      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      <p class="note" data-pt="Os 49 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de quatro trilhas já aparecem nove jogos da próxima leva, com a ementa aberta." data-en="The 49 games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Nine games from the next batch already appear at the end of four tracks, with their syllabus open.">Os 49 jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de quatro trilhas já aparecem nove jogos da próxima leva, com a ementa aberta.</p>
-    </div>
+  <section id="trilhas" class="tracks-sec" aria-labelledby="t-planeta">
     <div id="planeta" class="planeta">
       <div class="pl-painel">
-        <div class="pl-capa"><h3 data-pt="Um planeta, dez trilhas" data-en="One planet, ten tracks">Um planeta, dez trilhas</h3><p data-pt="Cada continente é uma trilha, e cada bicho que mora nele é um jogo. Gire o planeta e escolha onde pousar." data-en="Each continent is a track, and each animal living on it is a game. Spin the planet and choose where to land.">Cada continente é uma trilha, e cada bicho que mora nele é um jogo. Gire o planeta e escolha onde pousar.</p><p data-pt="De 1 a 6 ficam os cursos profissionais. De 7 a 10, as experiências Studio: mais curtas, sem pré-requisitos, para jogar antes, durante ou depois dos cursos." data-en="Tracks 1 to 6 are the professional courses. Tracks 7 to 10 are the Studio experiences: shorter, with no prerequisites, to play before, during or after the courses.">De 1 a 6 ficam os cursos profissionais. De 7 a 10, as experiências Studio: mais curtas, sem pré-requisitos, para jogar antes, durante ou depois dos cursos.</p></div>
+        <div class="pl-capa"><h2 id="t-planeta" data-pt="Um planeta, dez trilhas" data-en="One planet, ten tracks">Um planeta, dez trilhas</h2><p data-pt="Cada bicho é um jogo. Toque num continente para ver o que dá para aprender ali." data-en="Each animal is a game. Tap a continent to see what you can learn there.">Cada bicho é um jogo. Toque num continente para ver o que dá para aprender ali.</p></div>
         <ol class="tracks">
       <li class="track" id="trilha-01" data-curto-pt="Fundamentos" data-curto-en="Foundations">
         <p class="tr-n" data-pt="Trilha 1 · 5 no ar" data-en="Track 1 · 5 live">Trilha 1 · 5 no ar</p>
@@ -1334,22 +1299,202 @@
     </div>
   </section>
 
-  <canvas class="px borda-px" data-de="#15231a" data-para="#0d1611" data-tipo="po" aria-hidden="true"></canvas>
-  <section id="jogos" class="games" aria-labelledby="t-jogos">
+  <section id="mundos" class="mundos" aria-labelledby="t-mundos">
+    <div class="mundos-h">
+      <h2 id="t-mundos" class="display" data-pt="Os 49 jogos, por assunto." data-en="All 49 games, by subject.">Os 49 jogos, por assunto.</h2>
+      <p data-pt="Toque num bicho para conhecer o jogo e começar." data-en="Tap an animal to meet the game and start.">Toque num bicho para conhecer o jogo e começar.</p>
+    </div>
+    <div class="arq">
+      <section class="ilha" id="ilha-01" data-n="01" data-q="5" aria-labelledby="ti-01">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-01" tabindex="-1"><i aria-hidden="true">1</i><span data-pt="Fundamentos" data-en="Foundations">Fundamentos</span></h3><p data-pt="Como o computador pensa" data-en="How computers think">Como o computador pensa</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/montanha-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/observatorio-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/montanha-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/octopus-alg/" data-jogo="octopus-alg"><img src="img/planeta/octopus-alg.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Algoritmos" data-en="Algorithms">Algoritmos</b><small>Octopus.alg</small></span></a></li>
+          <li><a href="/nautilus-math/" data-jogo="nautilus-math"><img src="img/planeta/nautilus-math.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Matemática" data-en="Math">Matemática</b><small>Nautilus.math</small></span></a></li>
+          <li><a href="/finch-stat/" data-jogo="finch-stat"><img src="img/planeta/finch-stat.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Estatística" data-en="Statistics">Estatística</b><small>Finch.stat</small></span></a></li>
+          <li><a href="/bison-sys/" data-jogo="bison-sys"><img src="img/planeta/bison-sys.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Computador por dentro" data-en="Inside the computer">Computador por dentro</b><small>Bison.sys</small></span></a></li>
+          <li><a href="/cat-q/" data-jogo="cat-q"><img src="img/planeta/cat-q.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Computação quântica" data-en="Quantum computing">Computação quântica</b><small>Cat.q</small></span></a></li>
+        </ul>
+      </section>
+      <section class="ilha" id="ilha-02" data-n="02" data-q="6" aria-labelledby="ti-02">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-02" tabindex="-1"><i aria-hidden="true">2</i><span data-pt="Programação" data-en="Programming">Programação</span></h3><p data-pt="Criar sites, apps e programas" data-en="Build sites, apps and programs">Criar sites, apps e programas</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/pinheiro-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/pinheiro-2.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/pinheiro-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/pinheiro-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/coral-py/" data-jogo="coral-py"><img src="img/planeta/coral-py.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Python" data-en="Python">Python</b><small>Coral.py</small></span></a></li>
+          <li><a href="/silk-web/" data-jogo="silk-web"><img src="img/planeta/silk-web.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Criar sites" data-en="Build websites">Criar sites</b><small>Silk.web</small></span></a></li>
+          <li><a href="/armadillo-ts/" data-jogo="armadillo-ts"><img src="img/planeta/armadillo-ts.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="TypeScript e React" data-en="TypeScript and React">TypeScript e React</b><small>Armadillo.ts</small></span></a></li>
+          <li><a href="/hermit-rs/" data-jogo="hermit-rs"><img src="img/planeta/hermit-rs.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Rust" data-en="Rust">Rust</b><small>Hermit.rs</small></span></a></li>
+          <li><a href="/ant-api/" data-jogo="ant-api"><img src="img/planeta/ant-api.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Back‑end e APIs" data-en="Back end and APIs">Back‑end e APIs</b><small>Ant.api</small></span></a></li>
+          <li><a href="/koala-app/" data-jogo="koala-app"><img src="img/planeta/koala-app.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Criar apps" data-en="Build apps">Criar apps</b><small>Koala.app</small></span></a></li>
+        </ul>
+        <p class="ilha-breve"><span data-pt="Em breve:" data-en="Coming soon:">Em breve:</span> <a href="/rhino-class/"><span data-pt="Java e orientação a objetos" data-en="Java and object-oriented programming">Java e orientação a objetos</span></a></p>
+      </section>
+      <section class="ilha" id="ilha-03" data-n="03" data-q="5" aria-labelledby="ti-03">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-03" tabindex="-1"><i aria-hidden="true">3</i><span data-pt="Engenharia de software" data-en="Software engineering">Engenharia de software</span></h3><p data-pt="Trabalhar com código em equipe" data-en="Work with code as a team">Trabalhar com código em equipe</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/acacia-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/cupim-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/acacia-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/weaver-hub/" data-jogo="weaver-hub"><img src="img/planeta/weaver-hub.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="GitHub" data-en="GitHub">GitHub</b><small>Weaver.hub</small></span></a></li>
+          <li><a href="/gecko-test/" data-jogo="gecko-test"><img src="img/planeta/gecko-test.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Testes" data-en="Testing">Testes</b><small>Gecko.test</small></span></a></li>
+          <li><a href="/heron-arch/" data-jogo="heron-arch"><img src="img/planeta/heron-arch.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Arquitetura" data-en="Architecture">Arquitetura</b><small>Heron.arch</small></span></a></li>
+          <li><a href="/termite-cicd/" data-jogo="termite-cicd"><img src="img/planeta/termite-cicd.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="DevOps" data-en="DevOps">DevOps</b><small>Termite.cicd</small></span></a></li>
+          <li><a href="/collie-dev/" data-jogo="collie-dev"><img src="img/planeta/collie-dev.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Programar com IA" data-en="Coding with AI">Programar com IA</b><small>Collie.dev</small></span></a></li>
+        </ul>
+      </section>
+      <section class="ilha" id="ilha-04" data-n="04" data-q="8" aria-labelledby="ti-04">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-04" tabindex="-1"><i aria-hidden="true">4</i><span data-pt="Dados" data-en="Data">Dados</span></h3><p data-pt="Guardar, buscar e entender dados" data-en="Store, search and understand data">Guardar, buscar e entender dados</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/palmeira-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/palmeira-2.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/palmeira-1.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/sepia-lab/" data-jogo="sepia-lab"><img src="img/planeta/sepia-lab.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Lógica e dados" data-en="Logic and data">Lógica e dados</b><small>Sepia.lab</small></span></a></li>
+          <li><a href="/mole-sql/" data-jogo="mole-sql"><img src="img/planeta/mole-sql.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="SQL" data-en="SQL">SQL</b><small>Mole.sql</small></span></a></li>
+          <li><a href="/peacock-r/" data-jogo="peacock-r"><img src="img/planeta/peacock-r.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="R para dados" data-en="R for data">R para dados</b><small>Peacock.r</small></span></a></li>
+          <li><a href="/beaver-flow/" data-jogo="beaver-flow"><img src="img/planeta/beaver-flow.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Engenharia de dados" data-en="Data engineering">Engenharia de dados</b><small>Beaver.flow</small></span></a></li>
+          <li><a href="/turtle-geo/" data-jogo="turtle-geo"><img src="img/planeta/turtle-geo.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Mapas com Python" data-en="Maps with Python">Mapas com Python</b><small>Turtle.geo</small></span></a></li>
+          <li><a href="/elephant-gov/" data-jogo="elephant-gov"><img src="img/planeta/elephant-gov.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Governança de dados" data-en="Data governance">Governança de dados</b><small>Elephant.gov</small></span></a></li>
+          <li><a href="/starling-vec/" data-jogo="starling-vec" class="fino"><img src="img/planeta/starling-vec.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Bancos vetoriais" data-en="Vector databases">Bancos vetoriais</b><small>Starling.vec</small></span></a></li>
+          <li><a href="/platypus-bio/" data-jogo="platypus-bio"><img src="img/planeta/platypus-bio.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="DNA no computador" data-en="DNA by computer">DNA no computador</b><small>Platypus.bio</small></span></a></li>
+        </ul>
+        <p class="ilha-breve"><span data-pt="Em breve:" data-en="Coming soon:">Em breve:</span> <a href="/pangolin-db/"><span data-pt="Bancos NoSQL" data-en="NoSQL databases">Bancos NoSQL</span></a>, <a href="/groundhog-cast/"><span data-pt="Séries temporais" data-en="Time series">Séries temporais</span></a></p>
+      </section>
+      <section class="ilha" id="ilha-05" data-n="05" data-q="4" aria-labelledby="ti-05">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-05" tabindex="-1"><i aria-hidden="true">5</i><span data-pt="Inteligência artificial" data-en="Artificial intelligence">Inteligência artificial</span></h3><p data-pt="Como a IA funciona e como construir uma" data-en="How AI works and how to build it">Como a IA funciona e como construir uma</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/selva-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/selva-2.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/selva-1.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/raccoon-ml/" data-jogo="raccoon-ml"><img src="img/planeta/raccoon-ml.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Machine learning" data-en="Machine learning">Machine learning</b><small>Raccoon.ml</small></span></a></li>
+          <li><a href="/axolotl-dl/" data-jogo="axolotl-dl"><img src="img/planeta/axolotl-dl.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Redes neurais" data-en="Neural networks">Redes neurais</b><small>Axolotl.dl</small></span></a></li>
+          <li><a href="/orca-ml/" data-jogo="orca-ml"><img src="img/planeta/orca-ml.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="IA em produção" data-en="AI in production">IA em produção</b><small>Orca.ml</small></span></a></li>
+          <li><a href="/meerkat-bot/" data-jogo="meerkat-bot"><img src="img/planeta/meerkat-bot.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Criar agentes de IA" data-en="Build AI agents">Criar agentes de IA</b><small>Meerkat.bot</small></span></a></li>
+        </ul>
+        <p class="ilha-breve"><span data-pt="Em breve:" data-en="Coming soon:">Em breve:</span> <a href="/lyrebird-nlp/"><span data-pt="NLP e text mining" data-en="NLP and text mining">NLP e text mining</span></a>, <a href="/magpie-rec/"><span data-pt="Recomendação" data-en="Recommendation">Recomendação</span></a>, <a href="/rat-rl/"><span data-pt="Aprendizado por reforço" data-en="Reinforcement learning">Aprendizado por reforço</span></a>, <a href="/dragonfly-cv/"><span data-pt="Visão computacional e robótica" data-en="Computer vision and robotics">Visão computacional e robótica</span></a></p>
+      </section>
+      <section class="ilha" id="ilha-06" data-n="06" data-q="6" aria-labelledby="ti-06">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-06" tabindex="-1"><i aria-hidden="true">6</i><span data-pt="Infra e segurança" data-en="Infra and security">Infra e segurança</span></h3><p data-pt="Internet, nuvem, segurança e eletrônica" data-en="Internet, cloud, security and electronics">Internet, nuvem, segurança e eletrônica</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/turbina-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/torre-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/turbina-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/raven-sh/" data-jogo="raven-sh"><img src="img/planeta/raven-sh.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Linux" data-en="Linux">Linux</b><small>Raven.sh</small></span></a></li>
+          <li><a href="/tern-net/" data-jogo="tern-net"><img src="img/planeta/tern-net.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Redes" data-en="Networks">Redes</b><small>Tern.net</small></span></a></li>
+          <li><a href="/mantis-sec/" data-jogo="mantis-sec"><img src="img/planeta/mantis-sec.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Segurança digital" data-en="Digital security">Segurança digital</b><small>Mantis.sec</small></span></a></li>
+          <li><a href="/falcon-cloud/" data-jogo="falcon-cloud"><img src="img/planeta/falcon-cloud.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Nuvem" data-en="Cloud">Nuvem</b><small>Falcon.cloud</small></span></a></li>
+          <li><a href="/firefly-ino/" data-jogo="firefly-ino"><img src="img/planeta/firefly-ino.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Arduino" data-en="Arduino">Arduino</b><small>Firefly.ino</small></span></a></li>
+          <li><a href="/eel-grid/" data-jogo="eel-grid"><img src="img/planeta/eel-grid.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Energia elétrica" data-en="Electric power">Energia elétrica</b><small>Eel.grid</small></span></a></li>
+        </ul>
+      </section>
+      <section class="ilha" id="ilha-07" data-n="07" data-q="3" aria-labelledby="ti-07">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-07" tabindex="-1"><i aria-hidden="true">7</i><span data-pt="Trabalho digital" data-en="Digital work">Trabalho digital</span></h3><p data-pt="Para começar do zero" data-en="Start from zero">Para começar do zero</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/predio-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/predio-3.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/predio-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/capybara-digital/" data-jogo="capybara-digital"><img src="img/planeta/capybara-digital.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Informática básica" data-en="Computer basics">Informática básica</b><small>Capybara.digital</small></span></a></li>
+          <li><a href="/lynx-ai/" data-jogo="lynx-ai" class="fino"><img src="img/planeta/lynx-ai.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Usar IA com critério" data-en="Using AI wisely">Usar IA com critério</b><small>Lynx.ai</small></span></a></li>
+          <li><a href="/honeybee-auto/" data-jogo="honeybee-auto"><img src="img/planeta/honeybee-auto.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Automação" data-en="Automation">Automação</b><small>Honeybee.auto</small></span></a></li>
+        </ul>
+      </section>
+      <section class="ilha" id="ilha-08" data-n="08" data-q="3" aria-labelledby="ti-08">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-08" tabindex="-1"><i aria-hidden="true">8</i><span data-pt="Análise e visualização" data-en="Analysis and visualization">Análise e visualização</span></h3><p data-pt="Planilhas, gráficos e painéis" data-en="Spreadsheets, charts and dashboards">Planilhas, gráficos e painéis</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/outono-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/outono-2.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/outono-1.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/squirrel-sheet/" data-jogo="squirrel-sheet"><img src="img/planeta/squirrel-sheet.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Excel e planilhas" data-en="Excel and spreadsheets">Excel e planilhas</b><small>Squirrel.sheet</small></span></a></li>
+          <li><a href="/bowerbird-viz/" data-jogo="bowerbird-viz"><img src="img/planeta/bowerbird-viz.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Gráficos" data-en="Charts">Gráficos</b><small>Bowerbird.viz</small></span></a></li>
+          <li><a href="/owl-bi/" data-jogo="owl-bi"><img src="img/planeta/owl-bi.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="BI e painéis" data-en="BI and dashboards">BI e painéis</b><small>Owl.bi</small></span></a></li>
+        </ul>
+      </section>
+      <section class="ilha" id="ilha-09" data-n="09" data-q="3" aria-labelledby="ti-09">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-09" tabindex="-1"><i aria-hidden="true">9</i><span data-pt="Produto e design" data-en="Product and design">Produto e design</span></h3><p data-pt="Telas, produtos e projetos" data-en="Screens, products and projects">Telas, produtos e projetos</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/palmeira-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/estufa-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/palmeira-2.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/morpho-ux/" data-jogo="morpho-ux"><img src="img/planeta/morpho-ux.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="UX e design de telas" data-en="UX and screen design">UX e design de telas</b><small>Morpho.ux</small></span></a></li>
+          <li><a href="/chameleon-product/" data-jogo="chameleon-product"><img src="img/planeta/chameleon-product.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Gestão de produto" data-en="Product management">Gestão de produto</b><small>Chameleon.product</small></span></a></li>
+          <li><a href="/otter-ops/" data-jogo="otter-ops" class="fino"><img src="img/planeta/otter-ops.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Gestão de projetos" data-en="Project management">Gestão de projetos</b><small>Otter.ops</small></span></a></li>
+        </ul>
+        <p class="ilha-breve"><span data-pt="Em breve:" data-en="Coming soon:">Em breve:</span> <a href="/bat-a11y/"><span data-pt="Acessibilidade digital" data-en="Digital accessibility">Acessibilidade digital</span></a>, <a href="/parrot-copy/"><span data-pt="Textos de tela (UX writing)" data-en="Interface text (UX writing)">Textos de tela (UX writing)</span></a></p>
+      </section>
+      <section class="ilha" id="ilha-10" data-n="10" data-q="6" aria-labelledby="ti-10">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-10" tabindex="-1"><i aria-hidden="true">10</i><span data-pt="Finanças" data-en="Finance">Finanças</span></h3><p data-pt="Dinheiro, preços e investimentos" data-en="Money, prices and investing">Dinheiro, preços e investimentos</p></div>
+        <div class="ilha-c" aria-hidden="true"><img src="img/planeta/cenario/moedas-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/banco-1.webp" alt="" loading="lazy" decoding="async"><img src="img/planeta/cenario/pinheiro-1.webp" alt="" loading="lazy" decoding="async"></div>
+        <ul>
+          <li><a href="/penguin-money/" data-jogo="penguin-money"><img src="img/planeta/penguin-money.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Educação financeira" data-en="Personal finance">Educação financeira</b><small>Penguin.money</small></span></a></li>
+          <li><a href="/bear-price/" data-jogo="bear-price"><img src="img/planeta/bear-price.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Formar preços" data-en="Setting prices">Formar preços</b><small>Bear.price</small></span></a></li>
+          <li><a href="/sloth-invest/" data-jogo="sloth-invest"><img src="img/planeta/sloth-invest.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Investimentos" data-en="Investing">Investimentos</b><small>Sloth.invest</small></span></a></li>
+          <li><a href="/hedgehog-risk/" data-jogo="hedgehog-risk"><img src="img/planeta/hedgehog-risk.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Seguros e golpes" data-en="Insurance and scams">Seguros e golpes</b><small>Hedgehog.risk</small></span></a></li>
+          <li><a href="/fox-fin/" data-jogo="fox-fin"><img src="img/planeta/fox-fin.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Modelos financeiros" data-en="Financial models">Modelos financeiros</b><small>Fox.fin</small></span></a></li>
+          <li><a href="/centipede-chain/" data-jogo="centipede-chain"><img src="img/planeta/centipede-chain.webp" alt="" loading="lazy" decoding="async"><span class="placa"><b data-pt="Blockchain" data-en="Blockchain">Blockchain</b><small>Centipede.chain</small></span></a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <canvas class="px borda-px" data-de="#0b1b2e" data-para="#efe8d8" data-tipo="po" aria-hidden="true"></canvas>
+  <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
     <div class="wrap">
-      <p class="eyebrow" data-pt="A coleção" data-en="The collection">A coleção</p>
-      <h2 id="t-jogos" class="display" data-pt="49 jogos, dois jeitos de aprender." data-en="49 games, two ways to learn.">49 jogos, dois jeitos de aprender.</h2>
-      <p class="note" data-pt="São 34 cursos profissionais de tecnologia, em seis trilhas, e 15 experiências Studio, mais curtas e sem pré-requisitos, em quatro trilhas. Escolha um grupo para ver os jogos dele. Já estão no ar 34 cursos e 15 experiências; os demais já têm a ementa publicada ou o GDD." data-en="There are 34 professional tech courses, in six tracks, and 15 Studio experiences, shorter and with no prerequisites, in four tracks. Pick a group to see its games. 34 courses and 15 experiences are already live; the rest have their syllabus or GDD online.">São 34 cursos profissionais de tecnologia, em seis trilhas, e 15 experiências Studio, mais curtas e sem pré-requisitos, em quatro trilhas. Escolha um grupo para ver os jogos dele. Já estão no ar 34 cursos e 15 experiências; os demais já têm a ementa publicada ou o GDD.</p>
-      <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
-        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">34</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
-        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">15</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio" data-en="Digital work, analysis, product and finance, in the four Studio tracks">Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio</small></span></button>
+      <p class="eyebrow" data-pt="Manifesto" data-en="Manifesto">Manifesto</p>
+      <h2 id="t-manifesto" class="display" data-pt="Tecnologia não é bicho de sete cabeças." data-en="Tech doesn't have to be scary.">Tecnologia não é bicho de sete cabeças.</h2>
+      <div class="cols">
+        <div class="lede">
+          <p class="big" data-pt="Muita gente desiste antes de começar. Basta ouvir “Python”, “SQL” ou “terminal” para a tecnologia parecer um bicho de sete cabeças. No primeiro contato, a pessoa precisa entender sintaxe, ferramentas e conceitos abstratos ao mesmo tempo, e a sensação é de que aquilo não é para ela." data-en="Many people give up before they start. Just hearing “Python”, “SQL” or “terminal” makes tech feel scary. On first contact you have to grasp syntax, tools and abstract ideas all at once, and it feels like it isn&#x27;t for you.">Muita gente desiste antes de começar. Basta ouvir “Python”, “SQL” ou “terminal” para a tecnologia parecer um bicho de sete cabeças. No primeiro contato, a pessoa precisa entender sintaxe, ferramentas e conceitos abstratos ao mesmo tempo, e a sensação é de que aquilo não é para ela.</p>
+          <p data-pt="A Code Fauna nasceu para mudar isso. Não é mais um curso: é uma coleção de jogos feita para ajudar pessoas de verdade a aprender. Cada conceito chega em pequenas etapas, dentro de um mundo com personagens, e cada desafio mostra na hora o efeito do que você fez." data-en="Code Fauna was born to change that. It isn&#x27;t just another course: it&#x27;s a collection of games built to help real people learn. Each concept arrives in small steps, inside a world with characters, and every challenge shows the effect of what you did right away.">A Code Fauna nasceu para mudar isso. Não é mais um curso: é uma coleção de jogos feita para ajudar pessoas de verdade a aprender. Cada conceito chega em pequenas etapas, dentro de um mundo com personagens, e cada desafio mostra na hora o efeito do que você fez.</p>
+          <p data-pt="É para quem está começando do zero, para estudantes, para quem está mudando de carreira e para quem quer revisar o básico. Os jogos complementam cursos, livros e projetos reais." data-en="It&#x27;s for complete beginners, students, career changers and anyone who wants to revisit the basics. The games complement courses, books and real projects.">É para quem está começando do zero, para estudantes, para quem está mudando de carreira e para quem quer revisar o básico. Os jogos complementam cursos, livros e projetos reais.</p>
+        </div>
+        <ol class="mvv">
+          <li><span class="n">01</span><b data-pt="Missão" data-en="Mission">Missão</b><span data-pt="Ampliar o acesso ao conhecimento tecnológico por meio de experiências interativas e progressivas." data-en="Widen access to tech knowledge through interactive, step-by-step experiences.">Ampliar o acesso ao conhecimento tecnológico por meio de experiências interativas e progressivas.</span></li>
+          <li><span class="n">02</span><b data-pt="Visão" data-en="Vision">Visão</b><span data-pt="Um ecossistema independente, gratuito, bilíngue e aberto de aprendizagem computacional." data-en="An independent, free, bilingual and open ecosystem for learning computing.">Um ecossistema independente, gratuito, bilíngue e aberto de aprendizagem computacional.</span></li>
+          <li><span class="n">03</span><b data-pt="Valores" data-en="Values">Valores</b><span data-pt="Curiosidade, rigor, acessibilidade, autonomia, colaboração e transparência." data-en="Curiosity, rigour, accessibility, autonomy, collaboration and transparency.">Curiosidade, rigor, acessibilidade, autonomia, colaboração e transparência.</span></li>
+        </ol>
       </div>
-      <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
-        <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
-        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track"><a href="#grupo-01" style="--c:#c9b8ff"><b>01</b><span data-pt="Fundamentos computacionais" data-en="Computational foundations">Fundamentos computacionais</span></a><a href="#grupo-02" style="--c:#b9d7a6"><b>02</b><span data-pt="Programação" data-en="Programming">Programação</span></a><a href="#grupo-03" style="--c:#f0c27a"><b>03</b><span data-pt="Engenharia de software" data-en="Software engineering">Engenharia de software</span></a><a href="#grupo-04" style="--c:#9fe0f0"><b>04</b><span data-pt="Dados" data-en="Data">Dados</span></a><a href="#grupo-05" style="--c:#e8ff7a"><b>05</b><span data-pt="Inteligência artificial" data-en="Artificial intelligence">Inteligência artificial</span></a><a href="#grupo-06" style="--c:#ffcf95"><b>06</b><span data-pt="Infraestrutura, segurança e dispositivos" data-en="Infrastructure, security and devices">Infraestrutura, segurança e dispositivos</span></a></nav>
-        <div class="grupo grupo-ceu" id="grupo-01" style="--tc:#c9b8ff">
-          <div class="grupo-h"><span class="grupo-n">01</span><div><h3 data-pt="Fundamentos computacionais" data-en="Computational foundations">Fundamentos computacionais</h3><p data-pt="5 jogos · 5 no ar" data-en="5 games · 5 live">5 jogos · 5 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g fill="#fff"><circle cx="20" cy="12" r="1.6"/><circle cx="48" cy="26" r="1.2"/><circle cx="80" cy="10" r="1.8"/><circle cx="104" cy="30" r="1.2"/><circle cx="126" cy="16" r="1.5"/></g><path d="M20 12 L48 26 L80 10" stroke="#fff" stroke-opacity=".4" fill="none"/></svg></div>
-          <div class="posters-big">
+      <h3 class="sub-h" data-pt="O que tem por trás" data-en="Under the hood">O que tem por trás</h3>
+      <p class="note" data-pt="Cada jogo tem um motor próprio e um back-end pensado para que aprender seja leve, e não para prender você na tela." data-en="Every game has its own engine and a back end designed to make learning feel light, not to keep you glued to the screen.">Cada jogo tem um motor próprio e um back-end pensado para que aprender seja leve, e não para prender você na tela.</p>
+      <ul class="engine">
+        <li><b data-pt="Código de verdade" data-en="Real code">Código de verdade</b><span data-pt="Python e JavaScript rodam no próprio navegador, sem instalar nada." data-en="Python and JavaScript run right in your browser, nothing to install.">Python e JavaScript rodam no próprio navegador, sem instalar nada.</span></li>
+        <li><b data-pt="Erro vira explicação" data-en="Mistakes become lessons">Erro vira explicação</b><span data-pt="Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio." data-en="Three levels of hints and feedback that shows why, with no lives and no timer.">Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio.</span></li>
+        <li><b data-pt="Revisão no momento certo" data-en="Review at the right time">Revisão no momento certo</b><span data-pt="Revisão espaçada traz de volta o que você já viu, antes de esquecer." data-en="Spaced review brings back what you&#x27;ve seen before you forget it.">Revisão espaçada traz de volta o que você já viu, antes de esquecer.</span></li>
+        <li><b data-pt="Seu ritmo, seu progresso" data-en="Your pace, your progress">Seu ritmo, seu progresso</b><span data-pt="Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline." data-en="Play without an account or sign in to save to the cloud, with one account across the games. Works offline.">Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline.</span></li>
+        <li><b data-pt="Conteúdo testado" data-en="Tested content">Conteúdo testado</b><span data-pt="Cada resposta dos exercícios é conferida automaticamente a cada mudança." data-en="Every exercise answer is checked automatically on every change.">Cada resposta dos exercícios é conferida automaticamente a cada mudança.</span></li>
+        <li><b data-pt="Aberto de ponta a ponta" data-en="Open end to end">Aberto de ponta a ponta</b><span data-pt="Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar." data-en="Code, lessons and design documents are public for anyone to read or help with.">Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar.</span></li>
+      </ul>
+    </div>
+  </section>
+  <canvas class="px borda-px" data-de="#efe8d8" data-para="#0d1611" data-tipo="grama" aria-hidden="true"></canvas>
+
+  <div class="faixa-px" aria-hidden="true"><canvas class="px"></canvas></div>
+  <section id="aberto" class="open" aria-labelledby="t-aberto">
+    <div class="wrap">
+      <p class="eyebrow" data-pt="Aberto" data-en="Open">Aberto</p>
+      <h2 id="t-aberto" class="display" data-pt="Feito às claras." data-en="Built in the open.">Feito às claras.</h2>
+      <p class="note" data-pt="Os documentos de concepção, os GDDs e o registro de decisões são públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos." data-en="The design documents, GDDs and decision log are public. Fixes, translations, exercise ideas and bug reports are welcome.">Os documentos de concepção, os GDDs e o registro de decisões são públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos.</p>
+      <div class="docs">
+        <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/documento-mestre.md"><b data-pt="Documento mestre" data-en="Master document">Documento mestre</b><span data-pt="Visão, marca, filosofia e roadmap" data-en="Vision, brand, philosophy and roadmap">Visão, marca, filosofia e roadmap</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd"><b data-pt="Game Design Documents" data-en="Game Design Documents">Game Design Documents</b><span data-pt="Um por jogo" data-en="One per game">Um por jogo</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/decisoes"><b data-pt="Registro de decisões" data-en="Decision log">Registro de decisões</b><span data-pt="O que mudou e por quê" data-en="What changed and why">O que mudou e por quê</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/YUCAVALCANTE/code-fauna/issues"><b data-pt="Sugerir ou relatar" data-en="Suggest or report">Sugerir ou relatar</b><span data-pt="Issues da coleção no GitHub" data-en="Collection issues on GitHub">Issues da coleção no GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-claim" lang="en">Different worlds.<br>Different languages.<br><em>One journey.</em></p>
+    <ul class="promises">
+      <li><b data-pt="Grátis, sem anúncios" data-en="Free, no ads">Grátis, sem anúncios</b><span data-pt="Todos os jogos são gratuitos e nenhum exibe propaganda." data-en="Every game is free and none shows ads.">Todos os jogos são gratuitos e nenhum exibe propaganda.</span></li>
+      <li><b data-pt="Errar faz parte" data-en="Mistakes are part of it">Errar faz parte</b><span data-pt="Não existem vidas para perder: o erro vira explicação e você tenta de novo." data-en="There are no lives to lose: a mistake becomes an explanation and you try again.">Não existem vidas para perder: o erro vira explicação e você tenta de novo.</span></li>
+      <li><b data-pt="No seu ritmo" data-en="At your own pace">No seu ritmo</b><span data-pt="Sem relógio e sem pressa. Você para e volta quando quiser." data-en="No timer, no rush. Stop and come back whenever you like.">Sem relógio e sem pressa. Você para e volta quando quiser.</span></li>
+    </ul>
+    <p class="foot-note foot-links"><a href="validar/"><span data-pt="Validar um certificado" data-en="Validate a certificate">Validar um certificado</span></a><a href="privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
+    <p class="foot-note" data-pt="Code Fauna é um projeto independente de Yury Cavalcante." data-en="Code Fauna is an independent project by Yury Cavalcante.">Code Fauna é um projeto independente de Yury Cavalcante.</p>
+    <p class="foot-note"><span data-pt="Tempo em São Paulo:" data-en="Weather in São Paulo:">Tempo em São Paulo:</span> <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
+  </div>
+  <div class="grama-fim" aria-hidden="true"><canvas class="px"></canvas></div>
+</footer>
+
+<!-- o cartaz de cada jogo: js/ilhas.js abre o do bicho tocado na janela; sem JavaScript, o bicho leva direto ao jogo -->
+<div id="cartazes" hidden>
       <article class="poster big" id="octopus-alg" style="--bg:#3a1f4a;--acc:#f08fb0;--ink:#fbeef3">
         <div class="poster-top"><span class="no">Nº 01</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-octopus-alg" src="img/jogos/arte/octopus-alg-gravura.svg" alt="" width="336" height="292" loading="lazy">
@@ -1406,7 +1551,7 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/bison-sys/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/bison-sys">GitHub</a></div>
       </article>
-      <article class="poster big wide" id="cat-q" style="--bg:#97341a;--acc:#f6d696;--ink:#fbf3e4">
+      <article class="poster big" id="cat-q" style="--bg:#97341a;--acc:#f6d696;--ink:#fbf3e4">
         <div class="poster-top"><span class="no">Nº 45</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-cat-q" src="img/jogos/arte/cat-q-gravura.svg" alt="" width="340" height="250" loading="lazy">
         <img class="icon" src="img/jogos/cat-q.svg" alt="" width="64" height="64" loading="lazy">
@@ -1420,11 +1565,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/cat-q/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/cat-q">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-floresta" id="grupo-02" style="--tc:#b9d7a6">
-          <div class="grupo-h"><span class="grupo-n">02</span><div><h3 data-pt="Programação" data-en="Programming">Programação</h3><p data-pt="6 jogos · 6 no ar" data-en="6 games · 6 live">6 jogos · 6 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g fill="#2f5a3a"><path d="M10 44 l10 -26 l10 26Z"/><path d="M34 44 l10 -34 l10 34Z"/><path d="M60 44 l10 -22 l10 22Z"/><path d="M84 44 l10 -30 l10 30Z"/><path d="M110 44 l10 -24 l10 24Z"/></g></svg></div>
-          <div class="posters-big">
       <article class="poster big" id="coral-py" style="--bg:#140c28;--acc:#ff5a3c;--ink:#f6efe4">
         <div class="poster-top"><span class="no">Nº 05</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-coral-py" src="img/jogos/arte/coral-py-gravura.svg" alt="" width="400" height="420" loading="lazy">
@@ -1509,11 +1649,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/koala-app/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/koala-app">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-savana" id="grupo-03" style="--tc:#f0c27a">
-          <div class="grupo-h"><span class="grupo-n">03</span><div><h3 data-pt="Engenharia de software" data-en="Software engineering">Engenharia de software</h3><p data-pt="5 jogos · 5 no ar" data-en="5 games · 5 live">5 jogos · 5 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><path d="M30 44 V26 M30 26 q-24 -4 -26 -8 h52 q-2 4 -26 8" stroke="#4e3714" stroke-width="3" fill="#6b4c1e"/><circle cx="112" cy="16" r="9" fill="#f2c14e"/></svg></div>
-          <div class="posters-big">
       <article class="poster big" id="weaver-hub" style="--bg:#2b2418;--acc:#d9a55b;--ink:#f5ecd9">
         <div class="poster-top"><span class="no">Nº 34</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-weaver-hub" src="img/jogos/arte/weaver-hub-gravura.svg" alt="" width="340" height="258" loading="lazy">
@@ -1570,7 +1705,7 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/termite-cicd/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/termite-cicd">GitHub</a></div>
       </article>
-      <article class="poster big wide" id="collie-dev" style="--bg:#1b3a33;--acc:#f8d568;--ink:#f6f2e6">
+      <article class="poster big" id="collie-dev" style="--bg:#1b3a33;--acc:#f8d568;--ink:#f6f2e6">
         <div class="poster-top"><span class="no">Nº 42</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-collie-dev" src="img/jogos/arte/collie-dev-gravura.svg" alt="" width="340" height="250" loading="lazy">
         <img class="icon" src="img/jogos/collie-dev.svg" alt="" width="64" height="64" loading="lazy">
@@ -1584,11 +1719,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/collie-dev/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/collie-dev">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-oceano" id="grupo-04" style="--tc:#9fe0f0">
-          <div class="grupo-h"><span class="grupo-n">04</span><div><h3 data-pt="Dados" data-en="Data">Dados</h3><p data-pt="8 jogos · 8 no ar" data-en="8 games · 8 live">8 jogos · 8 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g fill="none" stroke="#7fd0e6" stroke-width="2" stroke-linecap="round"><path d="M4 22 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0"/><path d="M4 34 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0" stroke-opacity=".5"/></g></svg></div>
-          <div class="posters-big">
       <article class="poster big" id="sepia-lab" style="--bg:#13233a;--acc:#e9c98f;--ink:#f3ead6">
         <div class="poster-top"><span class="no">Nº 12</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-sepia-lab" src="img/jogos/arte/sepia-lab-gravura.svg" alt="" width="400" height="240" loading="lazy">
@@ -1701,11 +1831,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/platypus-bio/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/platypus-bio">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-circuito" id="grupo-05" style="--tc:#e8ff7a">
-          <div class="grupo-h"><span class="grupo-n">05</span><div><h3 data-pt="Inteligência artificial" data-en="Artificial intelligence">Inteligência artificial</h3><p data-pt="4 jogos · 4 no ar" data-en="4 games · 4 live">4 jogos · 4 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g fill="#d8ff8a"><circle cx="16" cy="20" r="2.2" opacity="0.9"/><circle cx="40" cy="34" r="2.2" opacity="0.6"/><circle cx="66" cy="14" r="2.2" opacity="0.8"/><circle cx="92" cy="30" r="2.2" opacity="0.5"/><circle cx="118" cy="18" r="2.2" opacity="0.9"/></g></svg></div>
-          <div class="posters-big">
       <article class="poster big" id="raccoon-ml" style="--bg:#1b2150;--acc:#eaa43a;--ink:#efe6d1">
         <div class="poster-top"><span class="no">Nº 15</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-raccoon-ml" src="img/jogos/arte/raccoon-ml-gravura.svg" alt="" width="330" height="250" loading="lazy">
@@ -1762,11 +1887,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/meerkat-bot/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/meerkat-bot">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-campo" id="grupo-06" style="--tc:#ffcf95">
-          <div class="grupo-h"><span class="grupo-n">06</span><div><h3 data-pt="Infraestrutura, segurança e dispositivos" data-en="Infrastructure, security and devices">Infraestrutura, segurança e dispositivos</h3><p data-pt="6 jogos · 6 no ar" data-en="6 games · 6 live">6 jogos · 6 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g stroke="#c98a7a" stroke-width="2" stroke-linecap="round"><path d="M8 44 q2 -10 4 -22"/><path d="M17 44 q2 -10 -4 -22"/><path d="M26 44 q2 -10 4 -22"/><path d="M35 44 q2 -10 -4 -22"/><path d="M44 44 q2 -10 4 -22"/><path d="M53 44 q2 -10 -4 -22"/><path d="M62 44 q2 -10 4 -22"/><path d="M71 44 q2 -10 -4 -22"/><path d="M80 44 q2 -10 4 -22"/><path d="M89 44 q2 -10 -4 -22"/><path d="M98 44 q2 -10 4 -22"/><path d="M107 44 q2 -10 -4 -22"/><path d="M116 44 q2 -10 4 -22"/><path d="M125 44 q2 -10 -4 -22"/><path d="M134 44 q2 -10 4 -22"/></g></svg></div>
-          <div class="posters-big">
       <article class="poster big" id="raven-sh" style="--bg:#0c120a;--acc:#a6e07a;--ink:#e3f2d6">
         <div class="poster-top"><span class="no">Nº 19</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-raven-sh" src="img/jogos/arte/raven-sh-gravura.svg" alt="" width="340" height="230" loading="lazy">
@@ -1851,17 +1971,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/eel-grid/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/eel-grid">GitHub</a></div>
       </article>
-          </div>
-        </div>
-      </div>
-      <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
-        <div class="grupo-h">
-          <div><h3 data-pt="Experiências Studio" data-en="Studio Experiences">Experiências Studio</h3><p data-pt="Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. 15 de 15 no ar." data-en="Four tracks of their own, with no prerequisites, to play before, during or after the courses. 15 of 15 live.">Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. 15 de 15 no ar.</p></div>
-        </div>
-        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track"><a href="#grupo-07" style="--c:#ffc2a8"><b>07</b><span data-pt="Trabalho digital" data-en="Digital work">Trabalho digital</span></a><a href="#grupo-08" style="--c:#f3b26b"><b>08</b><span data-pt="Análise e visualização" data-en="Analysis and visualization">Análise e visualização</span></a><a href="#grupo-09" style="--c:#a8e6c4"><b>09</b><span data-pt="Produto e design" data-en="Product and design">Produto e design</span></a><a href="#grupo-10" style="--c:#f2c76b"><b>10</b><span data-pt="Finanças" data-en="Finance">Finanças</span></a></nav>
-        <div class="grupo grupo-cidade" id="grupo-07" style="--tc:#ffc2a8">
-          <div class="grupo-h"><span class="grupo-n">07</span><div><h3 data-pt="Trabalho digital" data-en="Digital work">Trabalho digital</h3><p data-pt="3 jogos · 3 no ar" data-en="3 games · 3 live">3 jogos · 3 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><circle cx="94" cy="30" r="10" fill="#ffd9a0"/><g fill="#33284a"><rect x="8" y="26" width="18" height="18"/><rect x="28" y="16" width="14" height="28"/><rect x="44" y="22" width="20" height="22"/><rect x="66" y="10" width="16" height="34"/><rect x="84" y="24" width="22" height="20"/><rect x="108" y="16" width="18" height="28"/></g><g fill="#9fd8ff"><rect x="70" y="16" width="3" height="3"/><rect x="48" y="28" width="3" height="3"/><rect x="112" y="22" width="3" height="3"/></g><path d="M74 10 v-6" stroke="#33284a" stroke-width="2"/></svg></div>
-          <div class="posters-big tres">
       <article class="poster big" id="capybara-digital" style="--bg:#2f3a2e;--acc:#e08a5f;--ink:#f3efe4">
         <div class="poster-top"><span class="no">Nº 31 · Studio</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-capybara-digital" src="img/jogos/arte/capybara-digital-gravura.svg" alt="" width="340" height="230" loading="lazy">
@@ -1904,11 +2013,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/honeybee-auto/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/honeybee-auto">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-outono" id="grupo-08" style="--tc:#f3b26b">
-          <div class="grupo-h"><span class="grupo-n">08</span><div><h3 data-pt="Análise e visualização" data-en="Analysis and visualization">Análise e visualização</h3><p data-pt="3 jogos · 3 no ar" data-en="3 games · 3 live">3 jogos · 3 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><g fill="#3a1e0c"><path d="M18 44 V30" stroke="#3a1e0c" stroke-width="3"/></g><g fill="#e0782e"><circle cx="12" cy="24" r="8"/><circle cx="24" cy="22" r="9"/><circle cx="18" cy="14" r="8" fill="#e9a23b"/></g><path d="M42 44 V36 q8 -8 16 0 V44Z" fill="#c9531f"/><path d="M64 44 V24 q8 -8 16 0 V44Z" fill="#e0782e"/><path d="M86 44 V14 q8 -8 16 0 V44Z" fill="#e9a23b"/><path d="M108 44 V30 q8 -8 16 0 V44Z" fill="#d8662a"/><path d="M36 8 V45 H132" stroke="#f6d39a" stroke-width="1.6" fill="none"/></svg></div>
-          <div class="posters-big tres">
       <article class="poster big" id="squirrel-sheet" style="--bg:#23412f;--acc:#e8875a;--ink:#f6f0e1">
         <div class="poster-top"><span class="no">Nº 29 · Studio</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-squirrel-sheet" src="img/jogos/arte/squirrel-sheet-gravura.svg" alt="" width="300" height="260" loading="lazy">
@@ -1951,11 +2055,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/owl-bi/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/owl-bi">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-jardim" id="grupo-09" style="--tc:#a8e6c4">
-          <div class="grupo-h"><span class="grupo-n">09</span><div><h3 data-pt="Produto e design" data-en="Product and design">Produto e design</h3><p data-pt="3 jogos · 3 no ar" data-en="3 games · 3 live">3 jogos · 3 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><path d="M14 40 V24 Q70 -2 126 24 V40" fill="#d8fff0" fill-opacity=".1" stroke="#d8f5e4" stroke-opacity=".7" stroke-width="1.6"/><path d="M14 24 H126 M42 40 V12 M70 40 V8 M98 40 V12" stroke="#d8f5e4" stroke-opacity=".35"/><rect x="8" y="38" width="124" height="8" fill="#4a2e1c"/><path d="M37.8 39.0 C37.3 34.6 39.7 29.7 43.3 28.1 C44.2 32.0 41.6 36.8 37.8 39.0Z" fill="#a6ecbc"/><g stroke="#4fb377" stroke-width="2" fill="none" stroke-linecap="round"><path d="M37.8 39.0 L43.1 28.5"/><path d="M39.5 35.7 L37.8 33.9"/><path d="M40.5 33.8 L42.9 34.0"/><path d="M41.2 32.2 L39.5 30.4"/><path d="M41.9 30.9 L44.4 31.2"/></g><path d="M38.5 39.0 C34.9 37.1 32.3 32.7 32.9 29.1 C36.4 30.4 38.8 34.9 38.5 39.0Z" fill="#a6ecbc"/><g stroke="#4fb377" stroke-width="2" fill="none" stroke-linecap="round"><path d="M38.5 39.0 L33.2 29.5"/><path d="M36.9 36.0 L34.6 36.4"/><path d="M35.8 34.2 L37.3 32.5"/><path d="M35.1 32.8 L32.8 33.2"/><path d="M34.4 31.7 L35.9 29.9"/></g><path d="M72.7 39.0 C72.9 32.3 77.6 25.3 83.6 23.7 C84.1 29.8 79.0 36.6 72.7 39.0Z" fill="#5fc488"/><g stroke="#2f7a50" stroke-width="2" fill="none" stroke-linecap="round"><path d="M72.7 39.0 L83.1 24.3"/><path d="M76.0 34.4 L73.8 31.3"/><path d="M77.9 31.7 L81.6 32.7"/><path d="M79.4 29.5 L77.3 26.4"/><path d="M80.7 27.7 L84.4 28.7"/></g><path d="M67.5 39.0 C63.6 33.7 63.0 25.5 66.6 20.7 C70.7 25.1 70.9 33.3 67.5 39.0Z" fill="#5fc488"/><g stroke="#2f7a50" stroke-width="2" fill="none" stroke-linecap="round"><path d="M67.5 39.0 L66.6 21.4"/><path d="M67.2 33.5 L63.7 32.4"/><path d="M67.1 30.2 L70.5 28.8"/><path d="M66.9 27.7 L63.4 26.6"/><path d="M66.8 25.5 L70.3 24.0"/></g><path d="M71.0 39.0 C65.7 36.5 61.7 30.3 62.5 25.0 C67.6 26.7 71.3 33.1 71.0 39.0Z" fill="#5fc488"/><g stroke="#2f7a50" stroke-width="2" fill="none" stroke-linecap="round"><path d="M71.0 39.0 L62.8 25.5"/><path d="M68.5 34.8 L65.2 35.4"/><path d="M66.9 32.3 L69.0 29.7"/><path d="M65.7 30.3 L62.5 30.9"/><path d="M64.7 28.6 L66.8 26.0"/></g><path d="M100.4 39.0 C100.1 30.0 105.8 20.3 113.5 17.8 C114.7 25.8 108.6 35.2 100.4 39.0Z" fill="#3aa86a"/><g stroke="#246240" stroke-width="2" fill="none" stroke-linecap="round"><path d="M100.4 39.0 L113.0 18.6"/><path d="M104.3 32.6 L101.2 28.7"/><path d="M106.7 28.8 L111.6 29.8"/><path d="M108.5 25.8 L105.4 21.9"/><path d="M110.1 23.3 L115.0 24.3"/></g><path d="M102.6 39.0 C99.7 30.3 102.5 19.3 109.3 14.5 C112.8 22.0 109.5 33.0 102.6 39.0Z" fill="#3aa86a"/><g stroke="#246240" stroke-width="2" fill="none" stroke-linecap="round"><path d="M102.6 39.0 L109.0 15.5"/><path d="M104.6 31.7 L100.4 28.7"/><path d="M105.8 27.3 L110.9 26.8"/><path d="M106.7 23.8 L102.6 20.9"/><path d="M107.5 20.9 L112.7 20.4"/></g><path d="M99.1 39.0 C92.8 31.8 91.1 20.0 95.8 12.7 C102.1 18.6 103.3 30.5 99.1 39.0Z" fill="#3aa86a"/><g stroke="#246240" stroke-width="2" fill="none" stroke-linecap="round"><path d="M99.1 39.0 L95.9 13.8"/><path d="M98.1 31.1 L92.9 29.9"/><path d="M97.5 26.4 L102.3 23.9"/><path d="M97.0 22.7 L91.8 21.5"/><path d="M96.7 19.6 L101.4 17.1"/></g><path d="M100.4 39.0 C91.6 34.6 85.3 24.1 86.9 15.3 C95.3 18.4 101.1 29.2 100.4 39.0Z" fill="#3aa86a"/><g stroke="#246240" stroke-width="2" fill="none" stroke-linecap="round"><path d="M100.4 39.0 L87.5 16.2"/><path d="M96.4 31.9 L90.9 32.8"/><path d="M93.9 27.6 L97.5 23.4"/><path d="M92.0 24.3 L86.6 25.2"/><path d="M90.4 21.5 L94.0 17.2"/></g><g fill="#e8453c"><ellipse cx="112" cy="15.8" rx="1.9" ry="2.5" transform="rotate(0 112 18)"/><ellipse cx="112" cy="15.8" rx="1.9" ry="2.5" transform="rotate(72 112 18)"/><ellipse cx="112" cy="15.8" rx="1.9" ry="2.5" transform="rotate(144 112 18)"/><ellipse cx="112" cy="15.8" rx="1.9" ry="2.5" transform="rotate(216 112 18)"/><ellipse cx="112" cy="15.8" rx="1.9" ry="2.5" transform="rotate(288 112 18)"/></g><circle cx="112" cy="18" r="0.9" fill="#7a1a1a"/><path d="M112 18 l2.0 -2.8" stroke="#ffd25a" stroke-width="1.0" stroke-linecap="round"/></svg></div>
-          <div class="posters-big tres">
       <article class="poster big" id="morpho-ux" style="--bg:#18304e;--acc:#18a6c5;--ink:#faf9f5">
         <div class="poster-top"><span class="no">Nº 24 · Studio</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-morpho-ux" src="img/jogos/arte/morpho-ux-gravura.svg" alt="" width="680" height="520" loading="lazy">
@@ -1998,11 +2097,6 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/otter-ops/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/otter-ops">GitHub</a></div>
       </article>
-          </div>
-        </div>
-        <div class="grupo grupo-grafico" id="grupo-10" style="--tc:#f2c76b">
-          <div class="grupo-h"><span class="grupo-n">10</span><div><h3 data-pt="Finanças" data-en="Finance">Finanças</h3><p data-pt="6 jogos · 6 no ar" data-en="6 games · 6 live">6 jogos · 6 no ar</p></div><svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true"><rect x="6" y="4" width="128" height="40" rx="3" fill="#f3ead2"/><path d="M22 4 V44" stroke="#d6483a" stroke-width="1.4"/><g stroke="#9cb4d6"><path d="M6 16 H134 M6 26 H134 M6 36 H134"/></g><path d="M30 21 h40" stroke="#7d8aa3" stroke-width="2"/><path d="M96 21 h16" stroke="#c23a2c" stroke-width="2"/><path d="M30 31 h30" stroke="#7d8aa3" stroke-width="2"/><path d="M112 31 h16" stroke="#1f8a52" stroke-width="2"/><ellipse cx="116" cy="40" rx="14" ry="4" fill="none" stroke="#d6483a" stroke-width="1.4"/><path d="M5 44.0 v-2.1 a7 2.6 0 0 0 14 0 v2.1 a7 2.6 0 0 1 -14 0Z" fill="#c98f22" stroke="#7a5310" stroke-width=".8"/><path d="M5 41.4 v-2.1 a7 2.6 0 0 0 14 0 v2.1 a7 2.6 0 0 1 -14 0Z" fill="#c98f22" stroke="#7a5310" stroke-width=".8"/><ellipse cx="12" cy="39.3" rx="7" ry="2.6" fill="#f3c94e" stroke="#7a5310" stroke-width=".8"/><ellipse cx="12" cy="39.3" rx="4.3" ry="1.6" fill="none" stroke="#b07a1a" stroke-width=".8"/><path d="M8.5 38.4 q2.1 -0.8 4.2 -0.5" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
-          <div class="posters-big tres">
       <article class="poster big" id="penguin-money" style="--bg:#14324a;--acc:#e8a33d;--ink:#eef5f8">
         <div class="poster-top"><span class="no">Nº 33 · Studio</span><span class="pill live" data-pt="Jogar agora" data-en="Play now">Jogar agora</span></div>
         <img class="art art-penguin-money" src="img/jogos/arte/penguin-money-gravura.svg" alt="" width="320" height="280" loading="lazy">
@@ -2087,61 +2181,10 @@
         </dl>
         <div class="poster-actions"><a class="cta" href="/centipede-chain/"><span data-pt="Jogar" data-en="Play">Jogar</span> <span aria-hidden="true">→</span></a><a class="cta ghost" href="https://github.com/YUCAVALCANTE/centipede-chain">GitHub</a></div>
       </article>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="faixa-px" aria-hidden="true"><canvas class="px"></canvas></div>
-  <section id="aberto" class="open" aria-labelledby="t-aberto">
-    <div class="wrap">
-      <p class="eyebrow" data-pt="Aberto" data-en="Open">Aberto</p>
-      <h2 id="t-aberto" class="display" data-pt="Feito às claras." data-en="Built in the open.">Feito às claras.</h2>
-      <p class="note" data-pt="Os documentos de concepção, os GDDs e o registro de decisões são públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos." data-en="The design documents, GDDs and decision log are public. Fixes, translations, exercise ideas and bug reports are welcome.">Os documentos de concepção, os GDDs e o registro de decisões são públicos. Correções, traduções, sugestões de exercícios e relatos de problemas são bem-vindos.</p>
-      <div class="docs">
-        <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/documento-mestre.md"><b data-pt="Documento mestre" data-en="Master document">Documento mestre</b><span data-pt="Visão, marca, filosofia e roadmap" data-en="Vision, brand, philosophy and roadmap">Visão, marca, filosofia e roadmap</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd"><b data-pt="Game Design Documents" data-en="Game Design Documents">Game Design Documents</b><span data-pt="Um por jogo" data-en="One per game">Um por jogo</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://github.com/YUCAVALCANTE/code-fauna/tree/main/decisoes"><b data-pt="Registro de decisões" data-en="Decision log">Registro de decisões</b><span data-pt="O que mudou e por quê" data-en="What changed and why">O que mudou e por quê</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="https://github.com/YUCAVALCANTE/code-fauna/issues"><b data-pt="Sugerir ou relatar" data-en="Suggest or report">Sugerir ou relatar</b><span data-pt="Issues da coleção no GitHub" data-en="Collection issues on GitHub">Issues da coleção no GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot-claim" lang="en">Different worlds.<br>Different languages.<br><em>One journey.</em></p>
-    <ul class="promises">
-      <li><b data-pt="Grátis, sem anúncios" data-en="Free, no ads">Grátis, sem anúncios</b><span data-pt="Todos os jogos são gratuitos e nenhum exibe propaganda." data-en="Every game is free and none shows ads.">Todos os jogos são gratuitos e nenhum exibe propaganda.</span></li>
-      <li><b data-pt="Errar faz parte" data-en="Mistakes are part of it">Errar faz parte</b><span data-pt="Não existem vidas para perder: o erro vira explicação e você tenta de novo." data-en="There are no lives to lose: a mistake becomes an explanation and you try again.">Não existem vidas para perder: o erro vira explicação e você tenta de novo.</span></li>
-      <li><b data-pt="No seu ritmo" data-en="At your own pace">No seu ritmo</b><span data-pt="Sem relógio e sem pressa. Você para e volta quando quiser." data-en="No timer, no rush. Stop and come back whenever you like.">Sem relógio e sem pressa. Você para e volta quando quiser.</span></li>
-    </ul>
-    <p class="foot-note foot-links"><a href="validar/"><span data-pt="Validar um certificado" data-en="Validate a certificate">Validar um certificado</span></a><a href="privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
-    <p class="foot-note" data-pt="Code Fauna é um projeto independente de Yury Cavalcante." data-en="Code Fauna is an independent project by Yury Cavalcante.">Code Fauna é um projeto independente de Yury Cavalcante.</p>
-    <p class="foot-note"><span data-pt="Tempo em São Paulo:" data-en="Weather in São Paulo:">Tempo em São Paulo:</span> <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
-  </div>
-  <div class="grama-fim" aria-hidden="true"><canvas class="px"></canvas></div>
-</footer>
+</div>
+<dialog id="janela" aria-label="Jogo"><button type="button" class="fecha" data-pt="Fechar" data-en="Close">Fechar</button><div class="cabe"></div></dialog>
 
 <script>
-  (function () {
-    var hs = document.querySelectorAll('.painel .grupo > .grupo-h');
-    if (hs.length) {
-      var abas = document.querySelector('.abas');
-      var tick = function () {
-        var lim = abas.getBoundingClientRect().bottom;
-        hs.forEach(function (h) {
-          var r = h.getBoundingClientRect();
-          var sai = lim - r.top;
-          var op = sai > 1 ? Math.max(0, 1 - sai / (r.height * .3)).toFixed(2) : '';
-          for (var i = 0; i < h.children.length; i++) h.children[i].style.opacity = op;
-          h.style.setProperty('--fx', op === '' ? 1 : op);
-        });
-      };
-      addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
-    }
-  })();
   (function () {
     var KEY = 'code-fauna-idioma';
     function set(lang) {
@@ -2155,46 +2198,6 @@
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
-    var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
-    var paineis = abas.map(function (a) { return document.getElementById(a.getAttribute('aria-controls')); });
-    function mostrar(i, foco) {
-      abas.forEach(function (a, k) {
-        var on = k === i;
-        a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1;
-        paineis[k].hidden = !on;
-      });
-      if (foco) abas[i].focus();
-    }
-    function painelDe(id) {
-      if (!id) return -1;
-      var el = document.getElementById(id); if (!el) return -1;
-      for (var k = 0; k < paineis.length; k++) if (paineis[k] === el || paineis[k].contains(el)) return k;
-      return -1;
-    }
-    function peloEndereco(rolar) {
-      var id = decodeURIComponent(location.hash.slice(1)), k = painelDe(id);
-      if (k < 0) return;
-      mostrar(k, false);
-      if (rolar) {
-        var alvo = (id === 'core' || id === 'studio') ? document.querySelector('.abas') : document.getElementById(id);
-        if (alvo) alvo.scrollIntoView({ block: 'start' });
-      }
-    }
-    if (abas.length) {
-      mostrar(0, false);
-      abas.forEach(function (a, i) {
-        a.addEventListener('click', function () { mostrar(i, false); if (history.replaceState) history.replaceState(null, '', '#' + paineis[i].id); });
-        a.addEventListener('keydown', function (e) {
-          var n = abas.length, j = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-          else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
-          if (j !== null) { e.preventDefault(); mostrar(j, true); if (history.replaceState) history.replaceState(null, '', '#' + paineis[j].id); }
-        });
-      });
-      peloEndereco(true);
-      window.addEventListener('hashchange', function () { peloEndereco(true); });
-    }
   })();
 </script>
 </body>
