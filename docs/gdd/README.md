@@ -48,3 +48,5 @@ Hedgehog.risk (Studio Experience, nº 48) entrou em 29/12/2026 com a [decisão 0
 Platypus.bio (Core Learning Game, nº 47) entrou em 29/12/2026 com a [decisão 0046](../../decisoes/0046-platypus-bio-47o-jogo.md) e já nasceu com o jogo completo.
 
 Cat.q (Core Learning Game, nº 45) entrou em 29/12/2026 com a [decisão 0047](../../decisoes/0047-cat-q-45o-jogo.md) e já nasceu com o jogo completo.
+
+Peacock.r (Core Learning Game, nº 49) entrou em 30/12/2026 com a [decisão 0050](../../decisoes/0050-peacock-r-49o-jogo.md) e já nasceu com o jogo completo.

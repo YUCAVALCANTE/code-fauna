@@ -171,6 +171,11 @@ GAMES = [
      "Prepare. Interfere. Measure.", "gata frajola", "tuxedo cat", "Op art", "Op art", "/cat-q/",
      "No Observatório Listrado, a gata Cat não aceita metáfora no lugar de conta. Com ela você monta circuitos, desenha o que espera, mede mil vezes e descobre que possibilidades podem se cancelar. Vai do primeiro qubit ao emaranhamento, a Grover, Shor, ruído e criptografia pós-quântica, com Qiskit no navegador. São 12 mundos, 36 missões e um projeto final. Basta porcentagem e um pouco de lógica.",
      "At the Striped Observatory, Cat the cat won't take a metaphor in place of a sum. With her you build circuits, draw what you expect, measure a thousand times and find out that possibilities can cancel out. It goes from the first qubit to entanglement, Grover, Shor, noise and post-quantum cryptography, with Qiskit in the browser. 12 worlds, 36 missions and a final project. All you need is percentages and a little logic."),
+    # nº 49 no portfólio oficial (decisão 0050); jogável com os 12 mundos desde 30/12/2026
+    ("peacock-r", "Peacock.r", "#14305c", "#e0b04a", "#f7efdc", "Linguagem R e análise de dados", "R language and data analysis",
+     "Load it. Tidy it. Tell it.", "pavão-azul", "Indian peafowl", "Papel marmorizado", "Marbled paper", "/peacock-r/",
+     "No Ateliê Ocelo, cada folha de papel sai diferente, e os cadernos de vendas também. Com o Peacock, um pavão, você abre arquivos com vírgula trocada e acento quebrado, arruma com dplyr e tidyr, junta tabelas sem inventar dinheiro, desenha gráficos honestos com ggplot2, compara grupos com cautela e entrega um relatório que outra pessoa consegue refazer. São 12 mundos, 36 missões com R de verdade no navegador e um projeto final com dados de pinguins. Não precisa saber programar.",
+     "At the Ocelo Workshop every sheet of paper comes out different, and so do the sales notebooks. With Peacock the peacock, you open files with swapped commas and broken accents, tidy them with dplyr and tidyr, join tables without inventing money, draw honest charts with ggplot2, compare groups with care and hand in a report someone else can redo. 12 worlds, 36 missions with real R in the browser and a final project with penguin data. No programming needed."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -317,9 +322,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -340,7 +345,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -402,9 +407,9 @@ TRACKS = [
      "Building together, and building well: collaboration, testing, architecture, continuous delivery and AI agents.",
      [["weaver-hub"], ["gecko-test"], ["heron-arch"], ["termite-cicd"], ["collie-dev"]], [], "", ""),
     ("04", "Dados", "Data",
-     "Perguntar, guardar, mover, mapear, governar, procurar por sentido e ler o DNA: dados para decidir com confiança.",
-     "Ask, store, move, map, govern, search by meaning and read DNA: data to decide with confidence.",
-     [["sepia-lab"], ["mole-sql"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"], ["starling-vec"], ["platypus-bio"]], [], "", ""),
+     "Perguntar, guardar, analisar, mover, mapear, governar, procurar por sentido e ler o DNA: dados para decidir com confiança.",
+     "Ask, store, analyse, move, map, govern, search by meaning and read DNA: data to decide with confidence.",
+     [["sepia-lab"], ["mole-sql"], ["peacock-r"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"], ["starling-vec"], ["platypus-bio"]], [], "", ""),
     ("05", "Inteligência artificial", "Artificial intelligence",
      "Do modelo clássico às redes neurais, à produção e a aplicações de IA que dá para confiar.",
      "From classic models to neural networks, production and AI applications you can trust.",
@@ -450,8 +455,8 @@ RESUMO = {
            "Working as a team on GitHub (issues, pull requests, review), testing and proving that a fix works, designing the architecture, automating delivery with CI/CD and coding with AI agents without losing control.",
            "A entregar software que dura: revisado, testado, bem desenhado e publicado sem susto.",
            "Shipping software that lasts: reviewed, tested, well designed and released without surprises."),
-    "04": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, montar pipelines confiáveis, analisar mapas com Python, governar a qualidade e a privacidade dos dados, abrir por dentro a busca em bancos vetoriais e analisar sequências de DNA.",
-           "Asking questions and reading data critically, querying databases with SQL, building reliable pipelines, analysing maps with Python, governing data quality and privacy, opening up how vector database search works and analysing DNA sequences.",
+    "04": ("Formular perguntas e ler dados com senso crítico, consultar bancos com SQL, analisar e apresentar dados com R, montar pipelines confiáveis, analisar mapas com Python, governar a qualidade e a privacidade dos dados, abrir por dentro a busca em bancos vetoriais e analisar sequências de DNA.",
+           "Asking questions and reading data critically, querying databases with SQL, analysing and presenting data with R, building reliable pipelines, analysing maps with Python, governing data quality and privacy, opening up how vector database search works and analysing DNA sequences.",
            "A transformar dados brutos em decisões que dá para defender.",
            "Turning raw data into decisions you can stand behind."),
     "05": ("Machine learning clássico e validação, redes neurais e transformers, levar modelos e LLMs à produção e construir assistentes com busca em documentos, ferramentas e agentes.",
@@ -699,11 +704,11 @@ page = f'''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/code-fauna.css?v=27">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
-<link rel="stylesheet" href="css/planeta.css?v=1">
+<link rel="stylesheet" href="css/planeta.css?v=2">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
 <script src="js/cara-pixel.js?v=10" defer></script>
-<script src="js/planeta.js?v=2" defer></script>
+<script src="js/planeta.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
