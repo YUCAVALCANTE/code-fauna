@@ -21,6 +21,7 @@ Foram feitos três protótipos: uma caminhada, um livro pop-up e um planeta. A c
 
 - **Biblioteca nova:** three.js r128 (MIT) em `js/vendor/three.min.js`, servida pelo próprio site e baixada só quando a pessoa chega perto da seção.
 - **Figuras:** `ferramentas/gerar_recortes.py` recorta o bicho do pôster para `img/planeta/`. É opcional: sem recorte, o planeta usa o ícone do jogo.
+- **Cenário:** `ferramentas/gerar_cenario.py` desenha nuvens, árvores e construções em gravura com borda de papel, no mesmo traço dos bichos (`img/planeta/cenario/`). A primeira versão usava formas 3D simples, e as nuvens pareciam bolas. Peça nova de cenário segue esta técnica, sem sólidos lisos, e nunca fica na frente de um bicho.
 - **Acessibilidade:** globo escondido do leitor de tela, que recebe a lista; botões para cada trilha, Esc para voltar, botão de pausa e respeito a "reduzir movimento".
 - **Testes:** `testes/planeta.mjs` confere, em oito tamanhos de tela, que todos os jogos de todas as trilhas estão à vista.
 - Os cenários e o caminho das decisões anteriores saem da página. A ordem e o conteúdo das trilhas não mudam.
