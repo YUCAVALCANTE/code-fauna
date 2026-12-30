@@ -1,4 +1,4 @@
-> **Nota (29/12/2026):** o jogo foi publicado completo, com os 12 mundos, 36 missões, a Bancada livre e o projeto final em três operações da Cooperativa Melia. A arte final é encáustica gráfica (decisão 0048). O texto abaixo é o conceito original.
+> **Nota (29/12/2026):** o jogo foi publicado completo, com os 12 mundos, 36 missões, a Bancada livre e o projeto final em três operações da Cooperativa Melia. Em 30/12/2026 a arte foi refeita seguindo este GDD: prancha técnica da colmeia, com hexágonos, fluxogramas, âmbar e grafite (decisão 0051). O texto abaixo é o conceito original.
 
 **Honeybee.auto**
 
