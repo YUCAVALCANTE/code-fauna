@@ -1,7 +1,7 @@
 # 0048 · Honeybee.auto no ar: encáustica gráfica e a jataí Jade
 
 - **Data:** 29/12/2026
-- **Situação:** desenvolvimento pedido por Yury Cavalcante em 29/12/2026
+- **Situação:** desenvolvimento pedido por Yury Cavalcante em 29/12/2026. A parte da arte foi substituída pela [decisão 0051](0051-honeybee-auto-prancha-tecnica.md) em 30/12/2026.
 - **Produtos afetados:** página da coleção (/code-fauna/), README, `docs/gdd/`, certificados
 
 ## Contexto
