@@ -527,7 +527,7 @@ let voltas=0;setInterval(()=>{if(document.hidden)return;const f=faseSP(),fe=fest
 marca();
 
 /* aparecer ao rolar, em cascata */
-const alvos='.manifesto .lede p, .manifesto .mvv li, .manifesto .engine li, .manifesto .sub-h, .manifesto .display, .tracks-sec .display, .tracks-sec .note, .games .display, .games .note, .abas, .grupo-h, .grupo li, .open .display, .open .wrap > *:not(.display):not(.eyebrow), .promises li, .foot-claim';
+const alvos='.manifesto .lede p, .manifesto .mvv li, .manifesto .engine li, .manifesto .sub-h, .manifesto .display, .mundos-h .display, .mundos-h p, .open .display, .open .wrap > *:not(.display):not(.eyebrow), .promises li, .foot-claim';
 const els=[...document.querySelectorAll(alvos)];
 const ior=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ior.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach((el,i)=>{el.classList.add('rv');const irm=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(irm,8)*70+'ms');ior.observe(el);});

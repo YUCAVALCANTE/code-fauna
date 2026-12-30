@@ -56,3 +56,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0049](0049-planeta-das-trilhas.md) | As trilhas viram um planeta 3D, com a lista completa dos jogos ao lado | Aprovada |
 | [0050](0050-peacock-r-49o-jogo.md) | Peacock.r: 49º jogo, na trilha Dados | Aprovada |
 | [0051](0051-honeybee-auto-prancha-tecnica.md) | Honeybee.auto: arte refeita na prancha técnica da colmeia, como no GDD | Aprovada |
+| [0052](0052-ilhas-na-pagina-inicial.md) | A página inicial mostra todos os jogos em dez ilhas, com o assunto primeiro | Aprovada |

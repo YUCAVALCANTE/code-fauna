@@ -36,8 +36,8 @@ const etiqueta=(t,i,classe)=>{const b=cria('button',classe),n=cria('i'),s=cria('
 const abas=T.map((t,i)=>{const b=etiqueta(t,i,'');nav.append(b);return b});
 const rotulos=T.map((t,i)=>{const b=etiqueta(t,i,'pl-rot some');b.tabIndex=-1;camada.append(b);return b});
 /* bordas em pixels: o verde da página se desfaz no azul do espaço, como nas outras seções */
-const borda=()=>{const c=cria('canvas','pl-borda'),g=c.getContext('2d'),r=rnd(12);c.setAttribute('aria-hidden','true');c.width=480;c.height=8;g.fillStyle=getComputedStyle(palco.parentElement).backgroundColor;for(let y=0;y<8;y++)for(let x=0;x<480;x++)if(r()>(y+.6)/8)g.fillRect(x,y,1,1);return c};
-const emcima=borda(),embaixo=borda();embaixo.classList.add('fim');
+const borda=cor=>{const c=cria('canvas','pl-borda'),g=c.getContext('2d'),r=rnd(12);c.setAttribute('aria-hidden','true');c.width=480;c.height=8;g.fillStyle=cor||getComputedStyle(palco.parentElement).backgroundColor;for(let y=0;y<8;y++)for(let x=0;x<480;x++)if(r()>(y+.6)/8)g.fillRect(x,y,1,1);return c};
+const emcima=borda(),embaixo=borda('#0b1b2e');embaixo.classList.add('fim');
 palco.prepend(tela3d,emcima,embaixo,camada,botoes,nav);palco.append(dica,aviso);
 
 let foco=-1,vivo=false,cena3d=null,parado=calmo,altura=100;
@@ -51,7 +51,10 @@ const pinta=()=>{const t=T[foco];palco.classList.toggle('foco',vivo&&!!t);volta.
  if(!t)return;const passa=()=>palco.clientWidth>700&&t.ul.scrollHeight>t.ul.clientHeight+1;
  t.ul.style.setProperty('--col',t.jogos.length>4&&t.jogos.every(j=>j.nome.length<16)?3:2);
  if(passa())t.li.classList.add('denso');if(passa())t.li.classList.add('semtexto');altura=t.ul.offsetHeight;palco.style.setProperty('--veu',t.h3.getBoundingClientRect().bottom-palco.getBoundingClientRect().top+'px')};
-const vai=(i,ja)=>{const mudou=i!==foco;foco=i;pinta();if(cena3d)cena3d.mira(ja);if(mudou&&vivo)aviso.textContent=i<0?capa.querySelector('h3').textContent:T[i].h3.textContent+'. '+T[i].li.querySelector('.tr-n').textContent};
+/* no celular o continente não abre por cima do globo: a página desce até a ilha dele, com os jogos (js/ilhas.js) */
+const naIlha=()=>innerWidth<=700;
+const vai=(i,ja)=>{if(i>=0&&vivo&&naIlha()){const h=document.getElementById('ti-'+T[i].n);h.focus({preventScroll:true});h.closest('.ilha').scrollIntoView({behavior:calmo||ja?'instant':'smooth'});return}
+ const mudou=i!==foco;foco=i;pinta();if(cena3d)cena3d.mira(ja);if(mudou&&vivo)aviso.textContent=i<0?capa.querySelector('h2').textContent:T[i].h3.textContent+'. '+T[i].li.querySelector('.tr-n').textContent};
 volta.addEventListener('click',()=>{const i=foco;vai(-1);abas[i].focus({preventScroll:true})});
 pausa.addEventListener('click',()=>{parado=!parado;pausa.classList.toggle('parada',parado);rotula(pausa,parado?'Animar':'Pausar',parado?'Play':'Pause')});
 troca.addEventListener('click',()=>{modo(!vivo);if(vivo)chega();palco.scrollIntoView({block:'start'})});
@@ -59,7 +62,7 @@ palco.addEventListener('keydown',e=>{if(e.key==='Escape'&&vivo&&foco>=0){const t
 T.forEach(t=>t.mais.addEventListener('toggle',()=>{const a=t.mais.open;t.li.classList.toggle('lendo',a);if(vivo&&t===T[foco])altura=a?Math.min(185,t.mais.lastElementChild.offsetHeight):t.ul.offsetHeight}));
 /* #trilha-04 no endereço ou num atalho da página pousa no continente */
 let chegando=true;
-const doEndereco=()=>{const m=/^#trilha-(\d\d)$/.exec(location.hash),i=m?T.findIndex(t=>t.n===m[1]):-1;if(i<0||!vivo)return;vai(i);palco.scrollIntoView({block:'start',behavior:chegando?'instant':'auto'})};
+const doEndereco=()=>{const m=/^#trilha-(\d\d)$/.exec(location.hash),i=m?T.findIndex(t=>t.n===m[1]):-1;if(i<0||!vivo)return;vai(i,chegando);if(!naIlha())palco.scrollIntoView({block:'start',behavior:chegando?'instant':'auto'})};
 addEventListener('hashchange',doEndereco);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#trilha-"]');if(a&&vivo&&a.hash===location.hash){e.preventDefault();doEndereco()}});
 

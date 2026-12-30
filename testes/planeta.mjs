@@ -28,7 +28,12 @@ const audita = async (p, nome) => {
 const tamanho = async (w, h, locale) => {
   const nome = `${w}x${h} ${locale}`, p = await abre(w, h, locale); await chega(p);
   await audita(p, nome + ' planeta');
-  const r = await p.evaluate(() => {
+  const r = w <= 700 ? await p.evaluate(async () => {
+    /* no celular, cada trilha leva à ilha dela, com o foco no título */
+    const falta = [], abas = [...document.querySelectorAll('#planeta .pl-abas button')];
+    for (const [i, bt] of abas.entries()) { bt.click(); await new Promise((ok) => setTimeout(ok, 60)); const id = String(i + 1).padStart(2, '0'), topo = document.getElementById('ilha-' + id).getBoundingClientRect().top; if (Math.abs(topo) > innerHeight / 2 || document.activeElement.id !== 'ti-' + id) falta.push('trilha ' + id + ' não leva à ilha'); }
+    return { falta, lateral: document.documentElement.scrollWidth - innerWidth, trilhas: abas.length };
+  }) : await p.evaluate(() => {
     const P = document.getElementById('planeta'), pal = P.getBoundingClientRect(), falta = [];
     P.querySelectorAll('.pl-abas button').forEach((bt) => {
       bt.click(); const li = P.querySelector('.track.on'), ul = li.querySelector('.tr-jogos'), R = ul.getBoundingClientRect();
@@ -41,10 +46,12 @@ const tamanho = async (w, h, locale) => {
     return { falta, lateral: document.documentElement.scrollWidth - innerWidth, trilhas: P.querySelectorAll('.pl-abas button').length };
   });
   certo(r.trilhas === 10, `${nome}: ${r.trilhas} trilhas`); certo(!r.falta.length, `${nome}: ${r.falta.join('; ')}`); certo(r.lateral <= 0, `${nome}: rolagem lateral de ${r.lateral}px`);
-  await p.click('.pl-abas button:nth-child(4)'); await audita(p, nome + ' trilha');
-  await p.click('.track.on summary'); await audita(p, nome + ' o que você aprende');
-  await p.keyboard.press('Escape'); certo(!(await p.evaluate(() => document.querySelector('.track.on details').open)), nome + ': Esc não fecha o texto');
-  await p.keyboard.press('Escape'); certo(!(await p.$('.track.on')), nome + ': Esc não volta ao planeta');
+  if (w > 700) {
+    await p.click('.pl-abas button:nth-child(4)'); await audita(p, nome + ' trilha');
+    await p.click('.track.on summary'); await audita(p, nome + ' o que você aprende');
+    await p.keyboard.press('Escape'); certo(!(await p.evaluate(() => document.querySelector('.track.on details').open)), nome + ': Esc não fecha o texto');
+    await p.keyboard.press('Escape'); certo(!(await p.$('.track.on')), nome + ': Esc não volta ao planeta');
+  }
   await p.click('.pl-troca'); await audita(p, nome + ' lista');
   certo(await p.evaluate(() => [...document.querySelectorAll('.tr-jogos a')].every((a) => a.offsetHeight >= 44)), nome + ': lista incompleta');
   await p.close();

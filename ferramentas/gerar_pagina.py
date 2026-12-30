@@ -363,7 +363,7 @@ STUDIO_GRADE = sorted(STUDIO, key=lambda g: NUM[g[0]]) + FUT_STUDIO
 # Coleção: jogos das trilhas que ainda não são jogáveis, todos com site da ementa, em pôster grande, dois por linha
 EMENTA_GRADE = sorted([g for g in GAMES if not g[12]] + FUT_CORE, key=lambda g: NUM[g[0]])  # jogos jogáveis: pôsteres grandes; com número ímpar, o último ocupa a linha toda
 
-def poster(i, g, big=False, wide=False, no=None):
+def poster(g):
     slug, name, bg, acc, ink, apt, aen, slogan, mpt, men, artpt, arten, href, dpt, den = g
     live = href is not None
     site = (EMENTA.get(slug) or (f"/{slug}/" if slug in SITE_PROPRIO else None)) if not live else None
@@ -375,11 +375,10 @@ def poster(i, g, big=False, wide=False, no=None):
            f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if live else (
            (f'<a class="cta" href="{site}">' + T("Ver ementa", "See syllabus", "span") + ' <span aria-hidden="true">→</span></a>'
             f'<a class="cta ghost" href="https://github.com/YUCAVALCANTE/{slug}">GitHub</a>') if site else "")
-    cls = ("poster big wide" if wide else "poster big") if big else "poster"
     aw, ah = ART_TAM.get(slug, (400, 420))
     art = f'\n        <img class="art art-{slug}" src="{ART[slug]}" alt="" width="{aw}" height="{ah}" loading="lazy">' if slug in ART else ""
-    return f'''      <article class="{cls}" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
-        <div class="poster-top"><span class="no">{no or f"Nº {i:02d}"}</span>{status}</div>{art}
+    return f'''      <article class="poster big" id="{slug}" style="--bg:{bg};--acc:{acc};--ink:{ink}">
+        <div class="poster-top"><span class="no">{f"Nº {NUM[slug]:02d}" + (" · Studio" if slug in STUDIO_ALL else "")}</span>{status}</div>{art}
         <img class="icon" src="{icone(slug)}" alt="" width="64" height="64" loading="lazy">
         <h3>{name.replace(".", ".<wbr>")}</h3>
         <p class="slogan" lang="en">{slogan}</p>
@@ -470,70 +469,6 @@ RESUMO = {
 }
 # números por extenso para as contagens calculadas a partir dos dados (até os 30 jogos das trilhas)
 
-import random as _r
-LIVRO = [("c", "2.500"), ("d", "1.200"), ("c", "2.230"), ("d", "980"), ("d", "1.300")]
-def _livro():
-    rr = _r.Random(5)
-    pauta = "".join(f'<path d="M560 {y} H1040"/>' for y in range(230, 348, 13))
-    cols = '<path d="M880 212 V350 M960 212 V350"/><path d="M560 212 H1040" stroke-width="2"/>'
-    lanc = []
-    for k, (tp, val) in enumerate(LIVRO):
-        y = 241 + k * 13
-        x_ = 610 + rr.randint(0, 10)
-        for _ in range(rr.randint(2, 3)):
-            ln = rr.randint(26, 70); lanc.append(f'<path d="M{x_} {y - 4} h{ln}" class="desc"/>'); x_ += ln + rr.randint(6, 10)
-        xv = 950 if tp == "d" else 1030
-        lanc.append(f'<text x="{xv}" y="{y}" text-anchor="end" class="{"deb" if tp == "d" else "cred"}">{val}</text>')
-    return pauta, cols, "".join(lanc)
-_pauta, _cols, _lanc = _livro()
-def _moedas(x, y, n, rx=15, ry=5):
-    """Pilha de moedas douradas: borda escura, face clara no topo e um brilho."""
-    p_ = "".join(f'<path d="M{x - rx} {y - k * ry:.1f} v{-ry * .8:.1f} a{rx} {ry} 0 0 0 {2 * rx} 0 v{ry * .8:.1f} a{rx} {ry} 0 0 1 {-2 * rx} 0Z" fill="#c98f22" stroke="#7a5310" stroke-width=".8"/>' for k in range(n))
-    t = y - (n - 1) * ry - ry * .8
-    return (p_ + f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx}" ry="{ry}" fill="#f3c94e" stroke="#7a5310" stroke-width=".8"/>'
-            f'<ellipse cx="{x}" cy="{t:.1f}" rx="{rx * .62:.1f}" ry="{ry * .6:.1f}" fill="none" stroke="#b07a1a" stroke-width=".8"/>'
-            f'<path d="M{x - rx * .5:.1f} {t - ry * .35:.1f} q{rx * .3:.1f} -{ry * .3:.1f} {rx * .6:.1f} -{ry * .2:.1f}" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round"/>')
-import random as _r
-_r.seed(7)
-
-# Cenários das trilhas Studio (decisão 0034)
-def _predios(n, x0, x1, hmin, hmax, cor, janelas, seed):
-    rr = _r.Random(seed); x = x0; out = []; jan = []
-    while x < x1:
-        w = rr.choice([34, 42, 50, 58]); h = rr.uniform(hmin, hmax); y = 300 - h
-        out.append(f'<rect x="{x}" y="{y:.0f}" width="{w}" height="{h:.0f}"/>')
-        if rr.random() < .3: out.append(f'<rect x="{x + w / 2 - 2:.0f}" y="{y - 14:.0f}" width="4" height="14"/>')
-        if janelas:
-            for jy in range(int(y) + 10, 286, 16):
-                for jx in range(x + 7, x + w - 9, 12):
-                    if rr.random() < .2:
-                        tela = rr.random() < .7
-                        jan.append(f'<rect class="{"tela" if tela else "luz"}" x="{jx}" y="{jy}" width="6" height="7" style="--wd:{-rr.uniform(0, 9):.1f}s;--wt:{rr.uniform(5, 11):.1f}s"/>')
-        if janelas and w >= 42 and h > 50 and rr.random() < .55:
-            mx, my = x + 8, int(y) + 12
-            jan.append(f'<g class="monitor"><rect x="{mx - 1}" y="{my - 1}" width="22" height="16" rx="2" fill="#e8f6ff"/><rect x="{mx + 1}" y="{my + 3}" width="18" height="10" fill="#4fb3f0"/><path d="M{mx + 3} {my + 6} h7 M{mx + 3} {my + 9} h11" stroke="#e8f6ff" stroke-width="1.3"/><circle cx="{mx + 17}" cy="{my + 1}" r=".9" fill="#ff8a6a"/></g>')
-        x += w + rr.choice([0, 2, 4])
-    return "".join(out), "".join(jan)
-_far, _ = _predios(0, 540, 1200, 50, 120, "", False, 3)
-_near, _jan = _predios(0, 560, 1200, 30, 92, "", True, 11)
-_cel_p, _cel_j = _predios(0, 520, 690, 14, 34, "", True, 21)
-def _folha_bananeira(x, y, comp, ang, cor, nerv):
-    """Folha longa de bananeira, com nervura central e rasgos laterais."""
-    import math
-    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    def pt(u, v): return f"{x + u * c - v * s_:.1f} {y - (u * s_ + v * c):.1f}"
-    w = comp * .2
-    d = f"M{pt(0, 0)} C{pt(comp * .3, w)} {pt(comp * .75, w * 1.05)} {pt(comp, 0)} C{pt(comp * .75, -w * 1.05)} {pt(comp * .3, -w)} {pt(0, 0)}Z"
-    rasgos = "".join(f'<path d="M{pt(comp * t, 0)} L{pt(comp * (t + .07), w * k * .95)}"/>' for t, k in ((.3, 1), (.48, -1), (.62, 1), (.74, -1)))
-    return f'<path d="{d}" fill="{cor}"/><g stroke="{nerv}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M{pt(0, 0)} L{pt(comp * .96, 0)}"/>{rasgos}</g>'
-def _hibisco(x, y, r, cor="#e8453c"):
-    """Flor de hibisco: cinco pétalas largas e o estame amarelo saindo do centro."""
-    pet = "".join(f'<ellipse cx="{x}" cy="{y - r * .55:.1f}" rx="{r * .48:.1f}" ry="{r * .62:.1f}" transform="rotate({k * 72} {x} {y})"/>' for k in range(5))
-    return f'<g fill="{cor}">{pet}</g><circle cx="{x}" cy="{y}" r="{r * .22:.1f}" fill="#7a1a1a"/><path d="M{x} {y} l{r * .5:.1f} {-r * .7:.1f}" stroke="#ffd25a" stroke-width="{max(1, r * .12):.1f}" stroke-linecap="round"/>'
-def _planta(x, y, n, alt, cor, nerv, seed):
-    """Planta em etapas (muda, broto, touceira): n folhas de bananeira abrindo em leque."""
-    rr = _r.Random(seed); angs = [90] if n == 1 else [60 + 60 * k / (n - 1) for k in range(n)]
-    return "".join(_folha_bananeira(x + rr.uniform(-3, 3), y, alt * rr.uniform(.85, 1.05), a_ + rr.uniform(-6, 6), cor, nerv) for a_ in angs)
 RESUMO.update({
     "07": ("Usar o computador e a internet com segurança, organizar arquivos e contas, usar IA no trabalho com bons pedidos e conferência, e automatizar tarefas repetidas sem programar.",
            "Using the computer and the internet safely, organising files and accounts, using AI at work with good prompts and checking, and automating repeated tasks without coding.",
@@ -554,37 +489,6 @@ RESUMO.update({
 })
 THEME = {"01": ("ceu", "Céu noturno", "Night sky"), "02": ("floresta", "Floresta", "Forest"), "03": ("savana", "Savana dourada", "Golden savanna"), "04": ("oceano", "Oceano", "Ocean"), "05": ("circuito", "Clareira de Lúmen", "Lúmen glade"), "06": ("campo", "Campo ao entardecer", "Meadow at dusk"), "07": ("cidade", "Cidade amanhecendo", "City at dawn"), "08": ("outono", "Bosque de outono", "Autumn woods"), "09": ("jardim", "Estufa tropical", "Tropical greenhouse"), "10": ("grafico", "Livro-caixa", "Ledger")}
 
-POR_SLUG = {g[0]: g for g in LIVE + EMENTA_GRADE + STUDIO_GRADE}
-
-def _motivo(th):
-    """Pequeno motivo do cenário da trilha, para o cabeçalho do grupo na coleção."""
-    m = {
-        "ceu": '<g fill="#fff"><circle cx="20" cy="12" r="1.6"/><circle cx="48" cy="26" r="1.2"/><circle cx="80" cy="10" r="1.8"/><circle cx="104" cy="30" r="1.2"/><circle cx="126" cy="16" r="1.5"/></g><path d="M20 12 L48 26 L80 10" stroke="#fff" stroke-opacity=".4" fill="none"/>',
-        "floresta": '<g fill="#2f5a3a">' + "".join(f'<path d="M{x} 44 l10 -{h} l10 {h}Z"/>' for x, h in ((10, 26), (34, 34), (60, 22), (84, 30), (110, 24))) + '</g>',
-        "savana": '<path d="M30 44 V26 M30 26 q-24 -4 -26 -8 h52 q-2 4 -26 8" stroke="#4e3714" stroke-width="3" fill="#6b4c1e"/><circle cx="112" cy="16" r="9" fill="#f2c14e"/>',
-        "oceano": '<g fill="none" stroke="#7fd0e6" stroke-width="2" stroke-linecap="round"><path d="M4 22 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0"/><path d="M4 34 q14 -8 28 0 t28 0 t28 0 t28 0 t28 0" stroke-opacity=".5"/></g>',
-        "circuito": '<g fill="#d8ff8a">' + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" opacity="{o}"/>' for x, y, o in ((16, 20, .9), (40, 34, .6), (66, 14, .8), (92, 30, .5), (118, 18, .9))) + '</g>',
-        "campo": '<g stroke="#c98a7a" stroke-width="2" stroke-linecap="round">' + "".join(f'<path d="M{x} 44 q2 -10 {(-1) ** x * 4} -{14 + x % 9}"/>' for x in range(8, 136, 9)) + '</g>',
-        "cidade": '<circle cx="94" cy="30" r="10" fill="#ffd9a0"/><g fill="#33284a">' + "".join(f'<rect x="{x}" y="{44 - h}" width="{w}" height="{h}"/>' for x, w, h in ((8, 18, 18), (28, 14, 28), (44, 20, 22), (66, 16, 34), (84, 22, 20), (108, 18, 28))) + '</g><g fill="#9fd8ff"><rect x="70" y="16" width="3" height="3"/><rect x="48" y="28" width="3" height="3"/><rect x="112" y="22" width="3" height="3"/></g><path d="M74 10 v-6" stroke="#33284a" stroke-width="2"/>',
-        "outono": '<g fill="#3a1e0c"><path d="M18 44 V30" stroke="#3a1e0c" stroke-width="3"/></g><g fill="#e0782e"><circle cx="12" cy="24" r="8"/><circle cx="24" cy="22" r="9"/><circle cx="18" cy="14" r="8" fill="#e9a23b"/></g>' + "".join(f'<path d="M{42 + k * 22} 44 V{44 - h + 4} q8 -8 16 0 V44Z" fill="{c}"/>' for k, (h, c) in enumerate(((12, "#c9531f"), (24, "#e0782e"), (34, "#e9a23b"), (18, "#d8662a")))) + '<path d="M36 8 V45 H132" stroke="#f6d39a" stroke-width="1.6" fill="none"/>',
-        "jardim": '<path d="M14 40 V24 Q70 -2 126 24 V40" fill="#d8fff0" fill-opacity=".1" stroke="#d8f5e4" stroke-opacity=".7" stroke-width="1.6"/><path d="M14 24 H126 M42 40 V12 M70 40 V8 M98 40 V12" stroke="#d8f5e4" stroke-opacity=".35"/><rect x="8" y="38" width="124" height="8" fill="#4a2e1c"/>' + _planta(40, 39, 2, 12, "#a6ecbc", "#4fb377", 1) + _planta(70, 39, 3, 18, "#5fc488", "#2f7a50", 2) + _planta(102, 39, 4, 26, "#3aa86a", "#246240", 3) + _hibisco(112, 18, 4),
-        "grafico": f'<rect x="6" y="4" width="128" height="40" rx="3" fill="#f3ead2"/><path d="M22 4 V44" stroke="#d6483a" stroke-width="1.4"/><g stroke="#9cb4d6"><path d="M6 16 H134 M6 26 H134 M6 36 H134"/></g><path d="M30 21 h40" stroke="#7d8aa3" stroke-width="2"/><path d="M96 21 h16" stroke="#c23a2c" stroke-width="2"/><path d="M30 31 h30" stroke="#7d8aa3" stroke-width="2"/><path d="M112 31 h16" stroke="#1f8a52" stroke-width="2"/><ellipse cx="116" cy="40" rx="14" ry="4" fill="none" stroke="#d6483a" stroke-width="1.4"/>{_moedas(12, 44, 2, 7, 2.6)}',
-    }[th]
-    return f'<svg class="grupo-motivo" viewBox="0 0 140 48" aria-hidden="true">{m}</svg>'
-
-def grupo_core(t):
-    gs = [POR_SLUG[sl[0]] for sl in t[5]]
-    nl = sum(1 for g in gs if g[12])
-    n = len(gs); jp, je = (f"{n} jogos", f"{n} games") if n > 1 else ("1 jogo", "1 game")
-    st = (f"{jp} · {nl} no ar", f"{je} · {nl} live") if nl else (f"{jp} · ementas no ar", f"{je} · syllabi online")
-    studio = t in TRACKS_STUDIO
-    cards = chr(10).join(poster(NUM[g[0]], g, True, wide=(not studio and len(gs) % 2 == 1 and g is gs[-1]), no=f"Nº {NUM[g[0]]:02d} · Studio" if studio else None) for g in gs)
-    return f'''        <div class="grupo grupo-{THEME[t[0]][0]}" id="grupo-{t[0]}" style="--tc:{TAG[THEME[t[0]][0]]}">
-          <div class="grupo-h"><span class="grupo-n">{t[0]}</span><div>{T(t[1], t[2], "h3")}{T(st[0], st[1], "p")}</div>{_motivo(THEME[t[0]][0])}</div>
-          <div class="posters-big{' tres' if studio and len(gs) % 3 == 0 else ''}">
-{cards}
-          </div>
-        </div>'''
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def parada(sl):
@@ -669,6 +573,106 @@ LD = _json.dumps({
          "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": _jogo_ld(g)} for i, g in enumerate(GAMES + STUDIO)]},
     ]}, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
+# ---------- as ilhas (decisão 0052): uma por trilha, com todos os jogos à vista e o assunto escrito antes do nome ----------
+# assunto na placa do jogo, em poucas palavras de quem ainda não conhece a área; jogo sem linha aqui usa a área dele
+ASSUNTO = {
+    "coral-py": ("Python", "Python"),
+    "silk-web": ("Criar sites", "Build websites"),
+    "koala-app": ("Criar apps", "Build apps"),
+    "armadillo-ts": ("TypeScript e React", "TypeScript and React"),
+    "ant-api": ("Back‑end e APIs", "Back end and APIs"),
+    "hermit-rs": ("Rust", "Rust"),
+    "capybara-digital": ("Informática básica", "Computer basics"),
+    "lynx-ai": ("Usar IA com critério", "Using AI wisely"),
+    "honeybee-auto": ("Automação", "Automation"),
+    "squirrel-sheet": ("Excel e planilhas", "Excel and spreadsheets"),
+    "bowerbird-viz": ("Gráficos", "Charts"),
+    "owl-bi": ("BI e painéis", "BI and dashboards"),
+    "penguin-money": ("Educação financeira", "Personal finance"),
+    "sloth-invest": ("Investimentos", "Investing"),
+    "hedgehog-risk": ("Seguros e golpes", "Insurance and scams"),
+    "bear-price": ("Formar preços", "Setting prices"),
+    "fox-fin": ("Modelos financeiros", "Financial models"),
+    "centipede-chain": ("Blockchain", "Blockchain"),
+    "octopus-alg": ("Algoritmos", "Algorithms"),
+    "nautilus-math": ("Matemática", "Math"),
+    "finch-stat": ("Estatística", "Statistics"),
+    "bison-sys": ("Computador por dentro", "Inside the computer"),
+    "cat-q": ("Computação quântica", "Quantum computing"),
+    "sepia-lab": ("Lógica e dados", "Logic and data"),
+    "mole-sql": ("SQL", "SQL"),
+    "beaver-flow": ("Engenharia de dados", "Data engineering"),
+    "turtle-geo": ("Mapas com Python", "Maps with Python"),
+    "elephant-gov": ("Governança de dados", "Data governance"),
+    "starling-vec": ("Bancos vetoriais", "Vector databases"),
+    "platypus-bio": ("DNA no computador", "DNA by computer"),
+    "raccoon-ml": ("Machine learning", "Machine learning"),
+    "axolotl-dl": ("Redes neurais", "Neural networks"),
+    "meerkat-bot": ("Criar agentes de IA", "Build AI agents"),
+    "orca-ml": ("IA em produção", "AI in production"),
+    "weaver-hub": ("GitHub", "GitHub"),
+    "collie-dev": ("Programar com IA", "Coding with AI"),
+    "gecko-test": ("Testes", "Testing"),
+    "heron-arch": ("Arquitetura", "Architecture"),
+    "termite-cicd": ("DevOps", "DevOps"),
+    "morpho-ux": ("UX e design de telas", "UX and screen design"),
+    "chameleon-product": ("Gestão de produto", "Product management"),
+    "otter-ops": ("Gestão de projetos", "Project management"),
+    "mantis-sec": ("Segurança digital", "Digital security"),
+    "tern-net": ("Redes", "Networks"),
+    "raven-sh": ("Linux", "Linux"),
+    "falcon-cloud": ("Nuvem", "Cloud"),
+    "firefly-ino": ("Arduino", "Arduino"),
+    "eel-grid": ("Energia elétrica", "Electric power"),
+    "peacock-r": ("R para dados", "R for data"),
+}
+# por trilha: frase curta pt/en e o cenário no alto da ilha (img/planeta/cenario/)
+ILHA = {
+    "01": ("Como o computador pensa", "How computers think", "montanha-1 observatorio-1 montanha-2"),
+    "02": ("Criar sites, apps e programas", "Build sites, apps and programs", "pinheiro-1 pinheiro-2 pinheiro-1 pinheiro-2"),
+    "03": ("Trabalhar com código em equipe", "Work with code as a team", "acacia-1 cupim-1 acacia-2"),
+    "04": ("Guardar, buscar e entender dados", "Store, search and understand data", "palmeira-1 palmeira-2 palmeira-1"),
+    "05": ("Como a IA funciona e como construir uma", "How AI works and how to build it", "selva-1 selva-2 selva-1"),
+    "06": ("Internet, nuvem, segurança e eletrônica", "Internet, cloud, security and electronics", "turbina-1 torre-1 turbina-2"),
+    "07": ("Para começar do zero", "Start from zero", "predio-1 predio-3 predio-2"),
+    "08": ("Planilhas, gráficos e painéis", "Spreadsheets, charts and dashboards", "outono-1 outono-2 outono-1"),
+    "09": ("Telas, produtos e projetos", "Screens, products and projects", "palmeira-1 estufa-1 palmeira-2"),
+    "10": ("Dinheiro, preços e investimentos", "Money, prices and investing", "moedas-1 banco-1 pinheiro-1"),
+}
+# recorte de traço muito fino: o contorno de papel fica mais leve
+FINO = {"lynx-ai", "otter-ops", "starling-vec"}
+_vistos = []
+
+def ilha(t):
+    num = t[0]
+    cpt, cen = CURTO.get(num, (t[1], t[2]))
+    fpt, fen, cenario = ILHA[num]
+    slugs = [sl for r in t[5] for sl in r if G[sl][12]]
+    _vistos.extend(slugs)
+    lis = ""
+    for sl in slugs:
+        g = G[sl]
+        apt, aen = ASSUNTO.get(sl, (g[5].split(":")[0], g[6].split(":")[0]))
+        recorte = f"img/planeta/{sl}.webp"
+        fig = recorte if os.path.exists(os.path.join(RAIZ, recorte)) else icone(sl)
+        lis += f'''
+          <li><a href="{g[12]}" data-jogo="{sl}"{' class="fino"' if sl in FINO else ""}><img src="{fig}" alt="" loading="lazy" decoding="async"><span class="placa">{T(apt, aen, "b")}<small>{g[1]}</small></span></a></li>'''
+    breve = [f for f in PROXIMOS if f[0] == num]
+    em = (f'''\n        <p class="ilha-breve">{T("Em breve:", "Coming soon:", "span")} '''
+          + ", ".join(f'<a href="/{f[1]}/">{T(G[f[1]][5].split(":")[0], G[f[1]][6].split(":")[0], "span")}</a>' for f in breve) + "</p>") if breve else ""
+    figuras = "".join(f'<img src="img/planeta/cenario/{c}.webp" alt="" loading="lazy" decoding="async">' for c in cenario.split())
+    return f'''      <section class="ilha" id="ilha-{num}" data-n="{num}" data-q="{len(slugs)}" aria-labelledby="ti-{num}">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ilha-t"><h3 id="ti-{num}" tabindex="-1"><i aria-hidden="true">{int(num)}</i>{T(cpt, cen, "span")}</h3>{T(fpt, fen)}</div>
+        <div class="ilha-c" aria-hidden="true">{figuras}</div>
+        <ul>{lis}
+        </ul>{em}
+      </section>'''
+
+ILHAS = "\n".join(ilha(t) for t in TODAS)
+CARTAZES = "\n".join(poster(G[sl]) for sl in _vistos)
+assert sorted(_vistos) == sorted(g[0] for g in LIVE + LIVE_STUDIO), "jogo no ar fora das trilhas (ou repetido)"
+
 page = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -702,16 +706,18 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/code-fauna.css?v=27">
+<link rel="stylesheet" href="css/code-fauna.css?v=28">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
-<link rel="stylesheet" href="css/planeta.css?v=2">
+<link rel="stylesheet" href="css/planeta.css?v=3">
+<link rel="stylesheet" href="css/ilhas.css?v=1">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
-<script src="js/cara-pixel.js?v=10" defer></script>
-<script src="js/planeta.js?v=3" defer></script>
+<script src="js/cara-pixel.js?v=11" defer></script>
+<script src="js/planeta.js?v=4" defer></script>
+<script src="js/ilhas.js?v=1" defer></script>
 </head>
 <body>
-<a class="skip" href="#trilhas" data-pt="Pular para as trilhas" data-en="Skip to the tracks">Pular para as trilhas</a>
+<a class="skip" href="#mundos" data-pt="Pular para os jogos" data-en="Skip to the games">Pular para os jogos</a>
 
 <header class="hero">
   <canvas class="px cena-capa" aria-hidden="true"></canvas>
@@ -721,10 +727,9 @@ page = f'''<!doctype html>
   <nav class="top" aria-label="Code Fauna">
     <a class="back" href="/">← yucavalcante.com</a>
     <div class="links">
+      <a href="#trilhas" data-pt="Planeta" data-en="Planet">Planeta</a>
+      <a href="#mundos" data-pt="Jogos" data-en="Games">Jogos</a>
       <a href="#manifesto" data-pt="Manifesto" data-en="Manifesto">Manifesto</a>
-      <a href="#trilhas" data-pt="Trilhas" data-en="Tracks">Trilhas</a>
-      <a href="#core" data-pt="Cursos" data-en="Courses">Cursos</a>
-      <a href="#studio" data-pt="Studio" data-en="Studio">Studio</a>
       <a href="#aberto" data-pt="Aberto" data-en="Open">Aberto</a>
     </div>
     <div class="ctl">
@@ -740,8 +745,8 @@ page = f'''<!doctype html>
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T(f"{N_TOTAL} jogos gratuitos e open source para aprender tecnologia jogando, em dez trilhas: {N_CORE} cursos profissionais e {N_STUDIO} experiências Studio. Cada um é um mundo com mascote, arte e história próprios.", f"{N_TOTAL} free, open source games to learn tech by playing, in ten tracks: {N_CORE} professional courses and {N_STUDIO} Studio experiences. Each one is a world with its own mascot, art and story.", "p", "sub")}
-    <div class="hero-actions"><a class="btn primary" href="#trilhas" data-pt="Escolher uma trilha" data-en="Choose a track">Escolher uma trilha</a><a class="btn" href="#jogos" data-pt="Ver os jogos" data-en="See the games">Ver os jogos</a></div>
+    {T(f"{N_TOTAL} jogos grátis para aprender tecnologia, direto no navegador. Sem cadastro e sem instalar nada.", f"{N_TOTAL} free games to learn tech, right in your browser. No sign-up, nothing to install.", "p", "sub")}
+    <div class="hero-actions"><a class="btn primary" href="#mundos">{T(f"Ver os {N_TOTAL} jogos", f"See the {N_TOTAL} games", "span")}</a><a class="btn" href="#trilhas" data-pt="Girar o planeta" data-en="Spin the planet">Girar o planeta</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>
       <div class="modo" role="group" aria-label="Estação do ano / Season" data-aria-pt="Estação do ano" data-aria-en="Season"><button type="button" data-estacao="primavera" aria-pressed="false" data-pt="Primavera" data-en="Spring">Primavera</button><button type="button" data-estacao="verao" aria-pressed="false" data-pt="Verão" data-en="Summer">Verão</button><button type="button" data-estacao="outono" aria-pressed="false" data-pt="Outono" data-en="Autumn">Outono</button><button type="button" data-estacao="inverno" aria-pressed="false" data-pt="Inverno" data-en="Winter">Inverno</button></div>
@@ -752,6 +757,28 @@ page = f'''<!doctype html>
 </header>
 
 <main>
+  <section id="trilhas" class="tracks-sec" aria-labelledby="t-planeta">
+    <div id="planeta" class="planeta">
+      <div class="pl-painel">
+        <div class="pl-capa"><h2 id="t-planeta" data-pt="Um planeta, dez trilhas" data-en="One planet, ten tracks">Um planeta, dez trilhas</h2>{T("Cada bicho é um jogo. Toque num continente para ver o que dá para aprender ali.", "Each animal is a game. Tap a continent to see what you can learn there.")}</div>
+        <ol class="tracks">
+{chr(10).join(track(t) for t in TODAS)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="mundos" class="mundos" aria-labelledby="t-mundos">
+    <div class="mundos-h">
+      <h2 id="t-mundos" class="display" data-pt="Os {N_TOTAL} jogos, por assunto." data-en="All {N_TOTAL} games, by subject.">Os {N_TOTAL} jogos, por assunto.</h2>
+      {T("Toque num bicho para conhecer o jogo e começar.", "Tap an animal to meet the game and start.")}
+    </div>
+    <div class="arq">
+{ILHAS}
+    </div>
+  </section>
+
+  <canvas class="px borda-px" data-de="#0b1b2e" data-para="#efe8d8" data-tipo="po" aria-hidden="true"></canvas>
   <section id="manifesto" class="manifesto" aria-labelledby="t-manifesto">
     <div class="wrap">
       {T("Manifesto", "Manifesto", "p", "eyebrow")}
@@ -773,49 +800,7 @@ page = f'''<!doctype html>
       </ul>
     </div>
   </section>
-
-
-  <canvas class="px borda-px" data-de="#efe8d8" data-para="#15231a" data-tipo="grama" aria-hidden="true"></canvas>
-  <section id="trilhas" class="tracks-sec" aria-labelledby="t-trilhas">
-    <div class="wrap">
-      {T("Trilhas", "Tracks", "p", "eyebrow")}
-      <h2 id="t-trilhas" class="display" data-pt="Escolha seu caminho." data-en="Choose your path.">Escolha seu caminho.</h2>
-      {T(f"Os {N_TOTAL} jogos estão em dez trilhas: seis de cursos profissionais e quatro de experiências Studio. A ordem é uma sugestão: cada jogo é uma porta de entrada independente e você pode começar por onde quiser. No fim de quatro trilhas já aparecem nove jogos da próxima leva, com a ementa aberta.", f"The {N_TOTAL} games sit in ten tracks: six of professional courses and four of Studio experiences. The order is a suggestion: each game is an independent way in, and you can start wherever you like. Nine games from the next batch already appear at the end of four tracks, with their syllabus open.", "p", "note")}
-    </div>
-    <div id="planeta" class="planeta">
-      <div class="pl-painel">
-        <div class="pl-capa"><h3 data-pt="Um planeta, dez trilhas" data-en="One planet, ten tracks">Um planeta, dez trilhas</h3>{T("Cada continente é uma trilha, e cada bicho que mora nele é um jogo. Gire o planeta e escolha onde pousar.", "Each continent is a track, and each animal living on it is a game. Spin the planet and choose where to land.", "p")}{T("De 1 a 6 ficam os cursos profissionais. De 7 a 10, as experiências Studio: mais curtas, sem pré-requisitos, para jogar antes, durante ou depois dos cursos.", "Tracks 1 to 6 are the professional courses. Tracks 7 to 10 are the Studio experiences: shorter, with no prerequisites, to play before, during or after the courses.", "p")}</div>
-        <ol class="tracks">
-{chr(10).join(track(t) for t in TODAS)}
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <canvas class="px borda-px" data-de="#15231a" data-para="#0d1611" data-tipo="po" aria-hidden="true"></canvas>
-  <section id="jogos" class="games" aria-labelledby="t-jogos">
-    <div class="wrap">
-      {T("A coleção", "The collection", "p", "eyebrow")}
-      <h2 id="t-jogos" class="display" data-pt="{N_TOTAL} jogos, dois jeitos de aprender." data-en="{N_TOTAL} games, two ways to learn.">{N_TOTAL} jogos, dois jeitos de aprender.</h2>
-      {T(f"São {N_CORE} cursos profissionais de tecnologia, em seis trilhas, e {N_STUDIO} experiências Studio, mais curtas e sem pré-requisitos, em quatro trilhas. Escolha um grupo para ver os jogos dele. Já estão no ar {len(LIVE)} cursos e {len(LIVE_STUDIO)} experiências; os demais já têm a ementa publicada ou o GDD.", f"There are {N_CORE} professional tech courses, in six tracks, and {N_STUDIO} Studio experiences, shorter and with no prerequisites, in four tracks. Pick a group to see its games. {len(LIVE)} courses and {len(LIVE_STUDIO)} experiences are already live; the rest have their syllabus or GDD online.", "p", "note")}
-      <div class="abas" role="tablist" aria-label="Grupos de jogos" data-aria-pt="Grupos de jogos" data-aria-en="Game groups">
-        <button type="button" class="aba" role="tab" id="aba-core" aria-controls="core" aria-selected="true"><span class="aba-n">{N_CORE}</span><span class="aba-txt"><b data-pt="Cursos profissionais" data-en="Professional courses">Cursos profissionais</b><small data-pt="Programação, dados, infraestrutura e eletrônica, nas seis trilhas" data-en="Programming, data, infrastructure and electronics, in the six tracks">Programação, dados, infraestrutura e eletrônica, nas seis trilhas</small></span></button>
-        <button type="button" class="aba" role="tab" id="aba-studio" aria-controls="studio" aria-selected="false" tabindex="-1"><span class="aba-n">{N_STUDIO}</span><span class="aba-txt"><b data-pt="Experiências Studio" data-en="Studio experiences">Experiências Studio</b><small data-pt="Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio" data-en="Digital work, analysis, product and finance, in the four Studio tracks">Trabalho digital, análise, produto e finanças, nas quatro trilhas Studio</small></span></button>
-      </div>
-      <div class="painel" role="tabpanel" id="core" aria-labelledby="aba-core">
-        <span id="o-que-vem" class="ancora" aria-hidden="true"></span>
-        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track">{"".join(f'<a href="#grupo-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><b>{t[0]}</b>{T(t[1], t[2], "span")}</a>' for t in TRACKS)}</nav>
-{chr(10).join(grupo_core(t) for t in TRACKS)}
-      </div>
-      <div class="painel" role="tabpanel" id="studio" aria-labelledby="aba-studio">
-        <div class="grupo-h">
-          <div>{T("Experiências Studio", "Studio Experiences", "h3")}{T(f"Quatro trilhas próprias, sem pré-requisitos, para jogar antes, durante ou depois dos cursos. {len(LIVE_STUDIO)} de {N_STUDIO} no ar.", f"Four tracks of their own, with no prerequisites, to play before, during or after the courses. {len(LIVE_STUDIO)} of {N_STUDIO} live.", "p")}</div>
-        </div>
-        <nav class="ir-trilha" aria-label="Ir para a trilha" data-aria-pt="Ir para a trilha" data-aria-en="Go to track">{"".join(f'<a href="#grupo-{t[0]}" style="--c:{TAG[THEME[t[0]][0]]}"><b>{t[0]}</b>{T(t[1], t[2], "span")}</a>' for t in TRACKS_STUDIO)}</nav>
-{chr(10).join(grupo_core(t) for t in TRACKS_STUDIO)}
-      </div>
-    </div>
-  </section>
+  <canvas class="px borda-px" data-de="#efe8d8" data-para="#0d1611" data-tipo="grama" aria-hidden="true"></canvas>
 
   <div class="faixa-px" aria-hidden="true"><canvas class="px"></canvas></div>
   <section id="aberto" class="open" aria-labelledby="t-aberto">
@@ -845,24 +830,13 @@ page = f'''<!doctype html>
   <div class="grama-fim" aria-hidden="true"><canvas class="px"></canvas></div>
 </footer>
 
+<!-- o cartaz de cada jogo: js/ilhas.js abre o do bicho tocado na janela; sem JavaScript, o bicho leva direto ao jogo -->
+<div id="cartazes" hidden>
+{CARTAZES}
+</div>
+<dialog id="janela" aria-label="Jogo"><button type="button" class="fecha" data-pt="Fechar" data-en="Close">Fechar</button><div class="cabe"></div></dialog>
+
 <script>
-  (function () {{
-    var hs = document.querySelectorAll('.painel .grupo > .grupo-h');
-    if (hs.length) {{
-      var abas = document.querySelector('.abas');
-      var tick = function () {{
-        var lim = abas.getBoundingClientRect().bottom;
-        hs.forEach(function (h) {{
-          var r = h.getBoundingClientRect();
-          var sai = lim - r.top;
-          var op = sai > 1 ? Math.max(0, 1 - sai / (r.height * .3)).toFixed(2) : '';
-          for (var i = 0; i < h.children.length; i++) h.children[i].style.opacity = op;
-          h.style.setProperty('--fx', op === '' ? 1 : op);
-        }});
-      }};
-      addEventListener('scroll', tick, {{ passive: true }}); addEventListener('resize', tick); tick();
-    }}
-  }})();
   (function () {{
     var KEY = 'code-fauna-idioma';
     function set(lang) {{
@@ -876,46 +850,6 @@ page = f'''<!doctype html>
     var saved = null; try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
     var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
     if (lang !== 'pt') set(lang);
-    var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
-    var paineis = abas.map(function (a) {{ return document.getElementById(a.getAttribute('aria-controls')); }});
-    function mostrar(i, foco) {{
-      abas.forEach(function (a, k) {{
-        var on = k === i;
-        a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1;
-        paineis[k].hidden = !on;
-      }});
-      if (foco) abas[i].focus();
-    }}
-    function painelDe(id) {{
-      if (!id) return -1;
-      var el = document.getElementById(id); if (!el) return -1;
-      for (var k = 0; k < paineis.length; k++) if (paineis[k] === el || paineis[k].contains(el)) return k;
-      return -1;
-    }}
-    function peloEndereco(rolar) {{
-      var id = decodeURIComponent(location.hash.slice(1)), k = painelDe(id);
-      if (k < 0) return;
-      mostrar(k, false);
-      if (rolar) {{
-        var alvo = (id === 'core' || id === 'studio') ? document.querySelector('.abas') : document.getElementById(id);
-        if (alvo) alvo.scrollIntoView({{ block: 'start' }});
-      }}
-    }}
-    if (abas.length) {{
-      mostrar(0, false);
-      abas.forEach(function (a, i) {{
-        a.addEventListener('click', function () {{ mostrar(i, false); if (history.replaceState) history.replaceState(null, '', '#' + paineis[i].id); }});
-        a.addEventListener('keydown', function (e) {{
-          var n = abas.length, j = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-          else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = n - 1;
-          if (j !== null) {{ e.preventDefault(); mostrar(j, true); if (history.replaceState) history.replaceState(null, '', '#' + paineis[j].id); }}
-        }});
-      }});
-      peloEndereco(true);
-      window.addEventListener('hashchange', function () {{ peloEndereco(true); }});
-    }}
   }})();
 </script>
 </body>

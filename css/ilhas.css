@@ -1,0 +1,89 @@
+/* Code Fauna · as ilhas da página inicial (decisão 0052): o planeta desenrolado, com todos os jogos à vista,
+   e a janela que abre o cartaz do jogo. O chão de cada ilha é desenhado por js/ilhas.js. */
+/* capa mais curta no celular, para o planeta aparecer logo */
+.hero .sub, .tracks-sec .note { text-wrap: balance; }
+.hero, .hero canvas.cena-capa { background: #15231a; }
+.tracks-sec { padding-top: 0; }
+@media (max-width: 700px) {
+  .hero { min-height: clamp(600px, calc(100svh - 34px), 760px); }
+  .hero-in { padding: 26px 22px 40px; flex: none; }
+  .hero .strip { display: none; }
+  .hero .mark { width: 52px; height: 52px; margin-bottom: 12px; }
+  .hero .claim { font-size: 1.12rem; margin: 16px 0 8px; text-wrap: balance; }
+  .hero .sub, .hero .claim { color: #fff8e8; }
+  .hero-actions { margin-top: 20px; }
+  .btn { padding: 12px 18px; }
+  .agora-sp span { display: inline-block; padding: 3px 12px; border-radius: 99px; background: rgba(13, 22, 17, .62); }
+}
+/* o arquipélago */
+.mundos { padding: 0; background: #0b1b2e; --papel: #fffaf0; --tinta: #23180d; }
+.mundos-h { max-width: 1200px; margin: 0 auto; padding: 72px 44px 26px; }
+.mundos-h .display { margin: 0 0 10px; max-width: none; }
+.mundos-h p { margin: 0; color: #d5e3ea; }
+.arq { max-width: 1200px; margin: 0 auto; padding-bottom: 56px; }
+.ilha { position: relative; padding: 22px 0 66px; isolation: isolate; }
+.ilha:has(.ilha-breve) { padding-bottom: 104px; }
+.ilha > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+.ilha-t { padding: 0 44px; }
+.ilha-t h3 { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 clamp(1.8rem, 3vw, 2.5rem)/1.05 var(--serif); letter-spacing: -.02em; color: var(--papel); }
+.ilha-t h3:focus { outline: none; }
+.ilha-t h3:focus-visible { outline: 3px solid #f2c76b; outline-offset: 4px; border-radius: 4px; }
+.ilha-t i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ci, #f2c76b); color: #14110d; display: grid; place-items: center; font: 600 1rem/1 var(--sans); }
+.ilha-t p { margin: 4px 0 0; color: #d5e3ea; }
+/* cenário no alto da ilha */
+.ilha-c { display: flex; justify-content: space-around; align-items: flex-end; height: 118px; padding: 0 9%; margin-top: 6px; pointer-events: none; }
+.ilha-c img { height: 100px; width: auto; max-width: 30%; object-fit: contain; object-position: 50% 100%; }
+.ilha-c img:nth-child(even) { height: 84px; margin-bottom: 9px; }
+.ilha-c img:first-child { transform: translate(-14px, 9px); }
+.ilha-c img:last-child { transform: translate(10px, 4px); }
+/* bichos: --col (colunas) vem do js; sem ele, três */
+.ilha ul { list-style: none; margin: 0; padding: 8px 56px 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 8px; }
+.ilha li { width: calc((100% - 8px * (var(--col, 3) - 1)) / var(--col, 3)); max-width: 210px; }
+.ilha li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; border-radius: 6px; }
+.ilha li:nth-child(even) a { transform: translateY(16px); }
+.ilha li a:focus-visible { outline: 3px solid var(--papel); outline-offset: 3px; box-shadow: 0 0 0 3px #14110d; }
+.ilha li img { width: 100%; max-width: 138px; height: 104px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(0 1.5px 0 #fffaf0) drop-shadow(0 -1.5px 0 #fffaf0) drop-shadow(0 5px 3px rgba(10, 20, 20, .35)); transition: transform .25s; }
+.ilha .fino img { filter: drop-shadow(0 0 1px #fffaf0) drop-shadow(0 5px 3px rgba(10, 20, 20, .35)); }
+.ilha li a:hover img, .ilha li a:focus-visible img { transform: translateY(-7px); }
+.placa { margin-top: 7px; max-width: 100%; background: var(--papel); color: var(--tinta); border-radius: 5px; padding: 6px 9px 7px; text-align: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.placa b { display: block; font: 600 1.06rem/1.12 var(--serif); text-wrap: balance; }
+.placa small { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.15; color: #5d4e3a; }
+.ilha-breve { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; padding: 0 20px; text-align: center; font-size: .88rem; line-height: 1.3; color: var(--papel); }
+.ilha-breve a { color: inherit; text-underline-offset: 3px; }
+@media (min-width: 701px) { .ilha:nth-child(even) .ilha-c { flex-direction: row-reverse; } }
+@media (min-width: 1001px) {
+  .arq { display: grid; grid-template-columns: 1fr 1fr; }
+  .ilha { grid-column: 1 / -1; }
+  .ilha.meia { grid-column: auto; }
+  .ilha.meia ul { padding-inline: 44px; }
+  .ilha.meia li { max-width: 205px; }
+}
+@media (max-width: 700px) {
+  .mundos-h { padding: 46px 22px 14px; }
+  .ilha { padding: 16px 0 58px; }
+  .ilha-t { padding: 0 22px; }
+  .ilha-t i { width: 28px; height: 28px; font-size: .9rem; }
+  .ilha-c { height: 84px; padding: 0 10%; }
+  .ilha-c img { height: 74px; }
+  .ilha-c img:nth-child(even) { height: 62px; }
+  .ilha ul { padding: 4px 20px 14px; gap: 14px 5px; }
+  .ilha li:nth-child(even) a { transform: translateY(12px); }
+  .ilha li img { max-width: 94px; height: 72px; }
+  .placa { padding: 5px 6px 6px; margin-top: 5px; }
+  .placa b { font-size: .92rem; letter-spacing: -.015em; }
+  .placa small { font-size: .76rem; letter-spacing: -.025em; }
+}
+/* a janela com o cartaz do jogo */
+#janela { border: 0; padding: 0; background: none; color: inherit; width: min(560px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; border-radius: 22px; }
+#janela::backdrop { background: rgba(5, 12, 20, .72); }
+#janela .fecha { position: sticky; top: 14px; float: right; margin: 14px 14px -58px 0; z-index: 3; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: rgba(8, 14, 12, .86); color: #fff; font: 600 .9rem var(--sans); cursor: pointer; }
+#janela .fecha:focus-visible { outline: 3px solid #f2c76b; outline-offset: 2px; }
+#janela .poster.big { min-height: 0; transform: none; border-radius: 22px; }
+#janela .poster .pill { display: none; }
+#janela .poster.big h3 { max-width: 100%; padding-top: 14px; font-size: clamp(2.1rem, 9vw, 2.9rem); }
+#janela .poster.big .art { max-height: 150px; width: auto; max-width: 42%; top: 70px; }
+#janela .assunto { margin: 0; font: 600 1.15rem/1.2 var(--sans); }
+#janela .poster-actions { margin-bottom: 8px; }
+#janela .poster-actions .cta:first-child { flex: 1; text-align: center; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .ilha li img { transition: none; } }
+@media (forced-colors: active) { .placa, #janela .fecha { border: 1px solid; } }
