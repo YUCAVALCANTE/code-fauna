@@ -528,7 +528,7 @@ ENGINE = [
     ("Código de verdade", "Real code", "Python e JavaScript rodam no próprio navegador, sem instalar nada.", "Python and JavaScript run right in your browser, nothing to install."),
     ("Erro vira explicação", "Mistakes become lessons", "Pistas em três níveis e feedback que mostra o porquê, sem vidas e sem relógio.", "Three levels of hints and feedback that shows why, with no lives and no timer."),
     ("Revisão no momento certo", "Review at the right time", "Revisão espaçada traz de volta o que você já viu, antes de esquecer.", "Spaced review brings back what you've seen before you forget it."),
-    ("Seu ritmo, seu progresso", "Your pace, your progress", "Jogue sem conta ou entre para salvar na nuvem, com a mesma conta nos jogos. Funciona offline.", "Play without an account or sign in to save to the cloud, with one account across the games. Works offline."),
+    ("Seu ritmo, seu progresso", "Your pace, your progress", "A primeira missão é livre. Depois, entre com uma conta grátis, a mesma em todos os jogos, e continue em qualquer aparelho. Funciona offline.", "The first mission is open. After that, sign in with one free account for all games and continue on any device. Works offline."),
     ("Conteúdo testado", "Tested content", "Cada resposta dos exercícios é conferida automaticamente a cada mudança.", "Every exercise answer is checked automatically on every change."),
     ("Aberto de ponta a ponta", "Open end to end", "Código, lições e documentos de concepção ficam públicos para quem quiser ver ou ajudar.", "Code, lessons and design documents are public for anyone to read or help with."),
 ]
@@ -745,7 +745,7 @@ page = f'''<!doctype html>
     {MARK}
     <h1><span>Code</span> <em>Fauna</em></h1>
     <p class="claim" lang="en">Different worlds. Different languages. One journey.</p>
-    {T(f"{N_TOTAL} jogos grátis para aprender tecnologia, direto no navegador. Sem cadastro e sem instalar nada.", f"{N_TOTAL} free games to learn tech, right in your browser. No sign-up, nothing to install.", "p", "sub")}
+    {T(f"{N_TOTAL} jogos grátis para aprender tecnologia, direto no navegador. Sem instalar nada, e a primeira missão de cada jogo não pede conta.", f"{N_TOTAL} free games to learn tech, right in your browser. Nothing to install, and the first mission of each game needs no account.", "p", "sub")}
     <div class="hero-actions"><a class="btn primary" href="#mundos">{T(f"Ver os {N_TOTAL} jogos", f"See the {N_TOTAL} games", "span")}</a><a class="btn" href="#trilhas" data-pt="Girar o planeta" data-en="Spin the planet">Girar o planeta</a></div>
     <div class="cenario">
       <div class="modo" role="group" aria-label="Lugar / Place" data-aria-pt="Lugar" data-aria-en="Place"><button type="button" data-lugar="floresta" aria-pressed="false" data-pt="Floresta" data-en="Forest">Floresta</button><button type="button" data-lugar="oceano" aria-pressed="false" data-pt="Oceano" data-en="Ocean">Oceano</button></div>

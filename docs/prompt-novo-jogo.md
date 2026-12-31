@@ -266,7 +266,13 @@ Finch.stat ou do Mole.sql.
       usuário e o progresso vai junto).
 9.2 O progresso guarda as missões como objeto { id: { concluida: true, ... } } (é o que a regra
     do certificado lê). O gerador de missões confere no CI que minimo = nº de missões.
-9.3 Login Google/GitHub (esconder o botão de provedor desligado), redirectTo = location.origin
+9.3 A primeira missão é livre; para continuar, a pessoa entra (decisão 0054). O que ela fez sem conta
+    vai junto. Copie de um jogo recente o bloco "a primeira missão é livre" de js/jogo/conta.js (trocar LIVRE
+    pela primeira missão e a chave :pedida) e testes/porta.mjs, que roda no CI. Em localhost a porta fica
+    aberta. Aulas, ementa, mapa e certificado não pedem conta. Nenhum texto promete jogar sem conta.
+    A janela diz o que é guardado (nome, e-mail, foto do perfil e progresso), pede sempre a mesma conta e
+    explica quando o login volta com erro. Ícones de 22 px.
+    Login Google/GitHub/Microsoft, com escopo "email profile" na Microsoft (esconder o botão de provedor desligado), redirectTo = location.origin
     + caminho do jogo; sincroniza o localStorage com a conta.
     Nunca gravar na conta antes de uma leitura que deu certo: se a leitura falha ao abrir o jogo,
     não gravar nada e tentar ler de novo antes da próxima gravação. Sem isso, a gravação seguinte

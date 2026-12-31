@@ -58,3 +58,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0051](0051-honeybee-auto-prancha-tecnica.md) | Honeybee.auto: arte refeita na prancha técnica da colmeia, como no GDD | Aprovada |
 | [0052](0052-ilhas-na-pagina-inicial.md) | A página inicial mostra todos os jogos em dez ilhas, com o assunto primeiro | Aprovada |
 | [0053](0053-missoes-novas-no-meerkat-e-no-octopus.md) | Missões novas no Meerkat.bot (GraphRAG e graph engineering) e no Octopus.alg (percursos de matriz) | Aprovada |
+| [0054](0054-primeira-missao-livre.md) | Primeira missão livre e conta grátis para continuar | Aprovada |
