@@ -468,7 +468,7 @@ Os protótipos devem prever navegação por teclado, foco visível, alternativas
 
 ## Gamificação e autonomia
 
-XP, conquistas, mapas e revisão podem tornar o progresso perceptível, mas não devem substituir critérios de aprendizagem. Evitar perda de progresso como punição, mecanismos de pressão artificial e rankings obrigatórios. A possibilidade de jogar sem conta deve ser considerada como princípio de redução de barreiras, conforme a viabilidade de cada produto.
+XP, conquistas, mapas e revisão podem tornar o progresso perceptível, mas não devem substituir critérios de aprendizagem. Evitar perda de progresso como punição, mecanismos de pressão artificial e rankings obrigatórios. A primeira missão de cada jogo é livre, sem conta, para reduzir a barreira de entrada; a partir da segunda, a pessoa entra com uma conta grátis (decisão 0054).
 
 ## Comunidade e internacionalização
 
