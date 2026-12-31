@@ -17,6 +17,10 @@ Esta pasta guarda o Game Design Document (GDD) de cada jogo, em markdown, para l
 
 3. A mudança entra por um PR próprio, com a versão nova no título (por exemplo, "GDD do Octopus.alg v1.1").
 
+## Acréscimos depois do original
+
+Quando um jogo ganha conteúdo novo, o acréscimo entra direto no markdown, com uma nota no topo e uma decisão. O `.docx` em `originais/` continua como o autor enviou. Antes de gerar o markdown de novo a partir de um `.docx`, confira se a versão nova já traz os acréscimos, para não perdê-los. Estão nesse caso: Meerkat.bot, Octopus.alg e Honeybee.auto.
+
 ## Versões
 
 O histórico do Git é o registro das versões: cada atualização é um commit no mesmo arquivo, sem cópias como `v1`, `v2` na pasta. Para ver como um GDD era antes, abra o arquivo no GitHub e use **History**, ou rode `git log -p docs/gdd/<jogo>.md`. A versão escrita na capa do próprio GDD diz qual é a atual.

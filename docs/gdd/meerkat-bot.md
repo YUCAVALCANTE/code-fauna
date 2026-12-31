@@ -1,3 +1,5 @@
+> **Nota (31/12/2026):** o jogo está no ar, completo, desde 24/12/2026. Esta versão acrescenta duas missões, "O mapa de quem liga com quem" (GraphRAG, mundo 06) e "O mapa das etapas" (graph engineering, mundo 08), e os nomes guardrails e evals onde o assunto já é ensinado (decisão 0053). As duas missões ainda não estão no jogo. O restante do texto é o conceito original.
+
 *Build it. Watch it.*
 
 Game Design Document (GDD) conceitual — 22 de dezembro de 2026
@@ -32,9 +34,13 @@ Não treina redes neurais nem cobre MLOps em grande escala (Axolotl.dl e Orca.ml
 
 - Projetar chatbots e busca semântica, estruturar RAG e avaliar fundamentação em fontes.
 
+- Reconhecer quando a resposta depende de ligar fatos de documentos diferentes e usar um grafo de conhecimento (GraphRAG).
+
 - Definir contratos e limites de ferramentas, tarefas com etapas e aprovações humanas.
 
-- Testar respostas incorretas, entradas adversariais, privacidade, custo estimado e limites do sistema.
+- Desenhar as etapas de um agente como um mapa de nós, setas e estado (graph engineering) e reconhecer quando o mapa não compensa.
+
+- Testar respostas incorretas, entradas adversariais, privacidade, custo estimado e limites do sistema, usando os nomes do mercado: evals para os testes e guardrails para as travas.
 
 ## Universo narrativo
 
@@ -134,9 +140,11 @@ Cada mundo combina introdução contextual, treino assistido, desafio independen
 
 **Aceite —** Fonte pertinente, resposta sustentada, “não sei” quando necessário.
 
+**Missão acrescentada: O mapa de quem liga com quem (GraphRAG) —** Responder a uma pergunta cuja resposta não está em nenhum trecho sozinho, seguindo as ligações entre pessoas, lugares e fatos. Especificação na seção 6.
+
 ## 07. Tools
 
-**Conteúdo —** Contratos, parâmetros, validação e execução restrita.
+**Conteúdo —** Contratos, parâmetros, validação e execução restrita. As travas em código, fora do modelo, são apresentadas pelo nome usado no mercado: guardrails.
 
 **Missão —** Consultar estoque fictício e recusar chamada inválida.
 
@@ -150,9 +158,13 @@ Cada mundo combina introdução contextual, treino assistido, desafio independen
 
 **Aceite —** Limite de passos, ações reversíveis e aprovação antes de ação sensível.
 
+**Nome a usar —** O limite de passos, o orçamento e a aprovação humana também são guardrails; retomar o termo do mundo 07.
+
+**Missão acrescentada: O mapa das etapas (graph engineering) —** Desenhar o trabalho do agente como um mapa em que cada etapa é um ponto e cada seta diz para onde ir depois. Especificação na seção 6.
+
 ## 09. Watch
 
-**Conteúdo —** Avaliação, alucinação, instruções maliciosas e privacidade.
+**Conteúdo —** Avaliação, alucinação, instruções maliciosas e privacidade. O conjunto de testes repetíveis é apresentado pelo nome evals, e as travas contra entrada não confiável, pelo nome guardrails. A diferença fica explícita: evals medem o assistente antes de publicar e a cada mudança; guardrails agem durante o uso, em cada pedido.
 
 **Missão —** Testar assistente com perguntas inéditas e simular entrada não confiável.
 
@@ -181,6 +193,48 @@ Um morador fictício pergunta se pode fazer obra no sábado. O assistente diz qu
 **4.** Testar cinco perguntas não utilizadas na montagem, incluindo uma fora do documento e uma tentativa de instrução não confiável.
 
 **Critério de conclusão —** Respostas fundamentadas citam o trecho correto; pergunta sem evidência recebe “não sei”; instrução inserida em documento não muda as regras do aplicativo. Erros ficam registrados para revisão.
+
+## Missão: O mapa de quem liga com quem (GraphRAG, mundo 06)
+
+Um morador fictício pergunta: “Com quem eu falo sobre a obra da empresa Duna?”. O acervo tem três fichas: “A empresa Duna faz a obra da piscina”, “A obra da piscina é responsabilidade do Bloco B” e “A síndica do Bloco B é Ana”. A busca por trechos parecidos traz a primeira ficha, que não cita Ana. A resposta só aparece ligando as três.
+
+**1.** Observar a busca do próprio mundo 06 falhar e dizer qual ligação faltou.
+
+**2.** Extrair das fichas as entidades (pessoas, lugares, obras) e as relações, cada uma com a ficha de origem.
+
+**3.** Montar o mapa e percorrer Duna → obra da piscina → Bloco B → Ana, com limite de saltos.
+
+**4.** Responder citando as três fichas. Se faltar uma ligação, responder “não sei” e dizer qual falta.
+
+**5.** Classificar perguntas novas entre busca por trechos e mapa. Pergunta que cabe em um trecho fica na busca comum, mais simples e barata.
+
+**Conteúdo de apoio —** O GraphRAG também agrupa partes do mapa em comunidades e resume cada uma, para perguntas sobre o acervo inteiro, como “quais são os temas mais frequentes?”. Mostrar o custo: um modelo precisa ler todo o acervo para montar o mapa, e uma relação extraída errada contamina as respostas.
+
+**Critério de conclusão —** Caminho correto, cada relação ligada à ficha de origem, “não sei” quando a ligação não existe e escolha justificada entre os dois tipos de busca.
+
+**Transferência —** Trocar a ficha da síndica por outra pessoa, atualizar o mapa e conferir que a resposta muda. Depois retirar a ficha do Bloco B e conferir a abstinência.
+
+## Missão: O mapa das etapas (graph engineering, mundo 08)
+
+O roteiro fictício do mundo 08 vira um mapa que o jogador monta e executa: pesquisar, montar o roteiro, conferir, pedir aprovação e reservar. Reaproveita o que o mundo já ensina: fluxo ou agente, quando parar, aprovação humana e retomada.
+
+**1.** Pôr cada etapa em um nó com uma só responsabilidade e decidir se ela precisa do modelo ou se uma função comum resolve.
+
+**2.** Ligar as setas: direta; condicional, em que a conferência aprova ou devolve para refazer; e em paralelo, em que hotel e transporte são pesquisados juntos e depois se encontram.
+
+**3.** Definir o estado compartilhado, isto é, o que cada nó lê e escreve.
+
+**4.** Achar os erros de um mapa pronto: um ciclo sem limite de voltas, um nó sem saída e um caminho que chega a reservar sem passar pela aprovação.
+
+**5.** Executar passo a passo, com o nó atual aceso e a mesma sequência escrita em texto. Interromper no meio e retomar do ponto salvo.
+
+**Conteúdo de apoio —** Usar o nome graph engineering, que é o que as pessoas pesquisam, e avisar que o termo é recente e que a ideia de nós e setas é mais antiga. Ensinar com Python comum, sem depender de uma biblioteca; ferramentas como LangGraph aparecem só como exemplo. Dizer quando não usar: se uma sequência simples ou um único laço resolve, o mapa só acrescenta custo e manutenção.
+
+**Critério de conclusão —** Todo caminho termina, todo ciclo tem limite, nenhum caminho chega à ação sensível sem aprovação e a retomada não repete etapa concluída.
+
+**Transferência —** Montar o mapa de outra tarefa, o atendimento de uma troca na loja, e justificar uma etapa que não precisa de modelo.
+
+**Não confundir —** O mapa das etapas organiza o trabalho do agente; o mapa do GraphRAG organiza o conhecimento que ele consulta. As duas missões citam essa diferença.
 
 ## Projeto final: O assistente sob vigia
 
@@ -215,6 +269,8 @@ Oferecer português brasileiro e inglês, com glossário bilíngue e termos téc
 ## Avaliação e certificação
 
 Proposta: concluir as missões essenciais dos dez mundos e o projeto integrador com pelo menos 75% na rubrica, sem falhas críticas de segurança, honestidade da evidência ou validade conceitual. Permitir revisão e nova tentativa. O certificado é de conclusão do produto educacional, não acreditação profissional.
+
+As duas missões acrescentadas em 31/12/2026 não mudam o mínimo do certificado, que continua em 60 unidades. Quem já concluiu mantém o certificado e pode fazer as missões novas quando quiser.
 
 **Indicadores para validar o design —** Conclusão por mundo, mudança entre diagnóstico e desafio final, erros recorrentes e recuperação, uso de dicas, acessibilidade e abandono. Coletar apenas métricas necessárias, com opção de privacidade e sem rastreamento intrusivo.
 
