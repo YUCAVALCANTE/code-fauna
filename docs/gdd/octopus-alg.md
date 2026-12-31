@@ -1,4 +1,6 @@
-CONCEPÇÃO DE PRODUTO • VERSÃO 1.0 • DEZEMBRO DE 2026
+> **Nota (31/12/2026):** o jogo está no ar com os 12 mundos. A versão 1.1 acrescenta a missão "Quatro rotas pela mesma grade", sobre percorrer matrizes, ao mundo Arrays (decisão 0053). A missão ainda não está no jogo. O restante do texto é o conceito original.
+
+CONCEPÇÃO DE PRODUTO • VERSÃO 1.1 • DEZEMBRO DE 2026
 
 Octopus.alg
 
@@ -43,7 +45,7 @@ Sequência proposta de mundos; cada mundo inclui introdução, prática guiada, 
 |-----------------|--------------------------------------------|-----------------------------------------------------|
 | 01 · Steps      | Decomposição, invariantes, pseudocódigo    | Ordenar instruções e prever estados                 |
 | 02 · Cost       | Big O, tempo e espaço, melhor/pior caso    | Comparar contagem de operações para vários tamanhos |
-| 03 · Arrays     | Vetores, índices, listas encadeadas        | Inserir, acessar e remover registros                |
+| 03 · Arrays     | Vetores, matrizes, índices, listas encadeadas | Inserir, acessar e remover registros; percorrer uma grade em quatro ordens |
 | 04 · Stacks     | Pilhas, filas e deque                      | Organizar pedidos de passagem                       |
 | 05 · Lookup     | Hashing, colisões, conjuntos e mapas       | Escolher estratégia de consulta                     |
 | 06 · Search     | Busca linear e binária, pré-condições      | Localizar chaves em acervos                         |
@@ -81,6 +83,29 @@ Critério verificável: A–C–D–E custa 5; A–B–E custa 7. BFS sem pesos 
 
 Transferência: Alterar o custo C–D para 4 e reconstruir a rota, justificando o critério.
 
+## Missão — Quatro rotas pela mesma grade
+
+Uma parede do arquivo tem gavetas em linhas e colunas, e Octo precisa abrir todas, cada uma uma única vez. A ordem muda conforme o pedido. O jogador prevê a próxima gaveta, e a grade acende na ordem visitada, com a linha do pseudocódigo destacada ao lado.
+
+A grade de exemplo tem 3 linhas e 4 colunas, numeradas de 1 a 12 da esquerda para a direita e de cima para baixo:
+
+| **Percurso**     | **Regra**                                                                                   | **Ordem esperada**                   |
+|------------------|---------------------------------------------------------------------------------------------|--------------------------------------|
+| Linha a linha    | Cada linha da esquerda para a direita                                                       | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| Em cobra         | Uma linha para a direita, a seguinte para a esquerda                                        | 1, 2, 3, 4, 8, 7, 6, 5, 9, 10, 11, 12 |
+| Na diagonal      | Gavetas em que linha + coluna dá o mesmo valor, de cima para baixo                          | 1, 2, 5, 3, 6, 9, 4, 7, 10, 8, 11, 12 |
+| Em espiral       | Contorna a borda no sentido horário e encolhe os quatro limites a cada lado percorrido       | 1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7 |
+
+O jogador começa em linha a linha e em cobra, com apoio, e chega à diagonal e à espiral com menos pistas.
+
+Critério verificável: cada gaveta é visitada exatamente uma vez, nenhum índice sai da grade e a grade original não é alterada. Os quatro percursos fazem linhas × colunas visitas; o que muda é a ordem, não o custo em Big O.
+
+Erros a provocar: trocar linha por coluna, supor que a grade é sempre quadrada e, na espiral, repetir gavetas quando sobra uma única linha ou coluna.
+
+Transferência: refazer a espiral em uma grade de 1 linha e em outra de 4 linhas e 5 colunas, e dizer qual percurso serve para ler um texto e qual serve para um robô que não pode voltar ao início da linha. Citar que o tema é comum em entrevistas técnicas, sem prometer aprovação.
+
+Acessibilidade: a ordem também aparece em números e em texto, não só na luz; o jogador avança passo a passo pelo teclado, e com movimento reduzido a sequência é mostrada sem animação.
+
 ## Interface e feedback
 
 Tela de missão com contexto, área de trabalho, indicadores e diário de evidências. O painel distingue entrada, ação, resultado e explicação. Pistas em três níveis: pergunta orientadora, exemplo parcial e demonstração comentada. A solução completa não conta como domínio independente.
@@ -103,6 +128,8 @@ Projetar um indexador e planejador de rotas para um acervo; apresentar testes, c
 | Justificativa | 20%      | Comunica limites, escolhas e riscos. |
 
 Proposta de domínio: 80% ou mais na rubrica, com todos os critérios essenciais atendidos; erros críticos não podem ser compensados por XP ou outros acertos. Permitir refazer e exportar evidências de conclusão. Certificado de curso livre, sem equivalência acadêmica automática.
+
+A missão acrescentada na versão 1.1 não muda o mínimo do certificado, que continua em 60 unidades. Quem já concluiu mantém o certificado.
 
 ## MVP e evolução
 
