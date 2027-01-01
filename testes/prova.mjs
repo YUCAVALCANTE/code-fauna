@@ -43,7 +43,9 @@ ok((await p.locator('.cfp-conta').textContent()).includes('5 de 10'), 'recarrega
 await p.keyboard.press('Tab'); await p.keyboard.press('Space');
 ok((await p.locator('.cfp-conta').textContent()).includes('5 de 10') && await p.locator('.cfp-op input:checked').count() === 1, 'dá para responder pelo teclado');
 ok(await p.evaluate(() => { const d = document.querySelector('.cfp'); return d.scrollWidth <= d.clientWidth; }), 'sem rolagem lateral em 320 px');
-await bt('Revisar e entregar').click(); await p.evaluate(() => { window.srv.cair = true; }); await p.locator('.cfp button', { hasText: /^Entregar$/ }).click();
+await bt('Revisar e entregar').click(); await p.locator('.cfp button', { hasText: /^Entregar$/ }).click({ timeout: 400 });
+ok(await p.locator('.cfp-nums').count() === 1 && await p.evaluate(() => window.srv.entregues.length) === 0, 'duplo clique em Revisar não entrega');
+ await p.evaluate(() => { window.srv.cair = true; }); await p.waitForTimeout(550); await p.locator('.cfp button', { hasText: /^Entregar$/ }).click();
 await p.getByText('A conexão falhou').waitFor(); await p.evaluate(() => { window.srv.cair = false; }); await bt('Tentar de novo').click();
 await p.waitForSelector('.cfp-nota');
 ok(JSON.stringify(await p.evaluate(() => window.srv.entregues)) === JSON.stringify([[0, 1, 2, 3, 0, 1, 2, 3, 0, 1]]) || (await p.evaluate(() => window.srv.entregues[0].length)) === 10, 'depois da falha de rede, as 10 respostas chegam uma vez');
@@ -52,9 +54,11 @@ await bt('Fechar').click(); await p.waitForFunction(() => window.fim);
 ok((await p.evaluate(() => window.fim)).includes('A próxima prova abre'), 'o aviso do jogo diz quando abre a próxima');
 await p.evaluate(() => { window.estado = { espera: { espera_segundos: 1800, acertos: 6, total: 10, rever: [{ pt: 'Listas', en: 'Lists' }] } }; }); await abrir(); await p.getByText('Faltam 30 minutos').waitFor();
 ok(true, 'antes de uma hora, diz quanto falta'); await bt('Entendi').click(); await p.waitForFunction(() => window.fim);
+await p.evaluate(() => { window.estado.espera.espera_segundos = 0; }); await abrir(); await p.getByText('Última etapa').waitFor(); await bt('Agora não').click(); await p.waitForFunction(() => window.fim);
+ok((await p.evaluate(() => window.fim)).includes('falta passar na prova'), 'espera que acaba com a janela aberta: volta ao início e o aviso muda');
 await p.evaluate(() => { window.estado = {}; window.srv.acertos = 7; }); await abrir(); await bt('Começar').click(); await p.waitForSelector('.cfp-op');
 for (let i = 0; i < 10; i++) { await p.locator('.cfp-op').nth(1).click(); await bt(i === 9 ? /^Revisar$/ : 'Próxima').click(); }
-await p.locator('.cfp button', { hasText: /^Entregar$/ }).click(); await bt('Emitir o certificado').click(); await p.waitForFunction(() => window.fim);
+await p.waitForTimeout(550); await p.locator('.cfp button', { hasText: /^Entregar$/ }).click(); await bt('Emitir o certificado').click(); await p.waitForFunction(() => window.fim);
 ok(await p.evaluate(() => window.fim) === 'CF-X', 'passou: a emissão segue sozinha');
 await p.clock.install(); await p.evaluate(() => { const rpc = window.sb.rpc; window.sb.rpc = () => new Promise(() => {}); window.emitir(); window.voltar = () => { window.sb.rpc = rpc; }; });
 await p.clock.fastForward(21000); await p.waitForFunction(() => window.fim);

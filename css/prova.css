@@ -39,7 +39,7 @@ box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100d
 .cfp-nota{font:var(--p-tit)!important;color:var(--p-nota,var(--p-cor))}
 .cfp-nota.cfp-falta{color:var(--p-tinta)}
 .cfp-bicho{flex:none;width:96px}
-@media(max-width:480px){.cfp{padding:1rem}.cfp-topo{gap:.5rem}.cfp-mini{padding:.4rem .6rem;border-width:2px}.cfp-acoes{flex-wrap:wrap-reverse;gap:.5rem;bottom:-1rem;margin-bottom:-1rem;padding:.5rem 0 1rem}.cfp-acoes .cfp-b{flex:1 1 auto;padding-inline:.75rem}.cfp-nums{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){.cfp{padding:1rem}.cfp-codigo{padding-right:.5rem;padding-left:0}.cfp-topo{gap:.5rem}.cfp-mini{padding:.4rem .6rem;border-width:2px}.cfp-acoes{flex-wrap:wrap-reverse;gap:.5rem;bottom:-1rem;margin-bottom:-1rem;padding:.5rem 0 1rem}.cfp-acoes .cfp-b{flex:1 1 auto;padding-inline:.75rem}.cfp-nums{grid-template-columns:repeat(5,1fr)}}
 
 .cfp-confete{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cfp-confete i{position:absolute;top:-14px;width:10px;height:10px;background:var(--p-cor);animation:cfp-cai 1.8s steps(16) both}

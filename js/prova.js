@@ -110,9 +110,9 @@
     function espera(r) {
       clearTimeout(relogioEspera); relogioEspera = setTimeout(function () { falta = ''; aberta = false; inicio(); }, r.espera_segundos * 1000 + 1000); // deu a hora com a janela aberta
       dizerFalta(r);
-      var falta = duracao(r.espera_segundos);
+      var resta = duracao(r.espera_segundos);
       tela(cabeca('normal', L('A próxima prova ainda não abriu', 'Your next test is not open yet')),
-        h('p', {}, L((/^1 (hora|minuto)$/.test(falta) ? 'Falta ' : 'Faltam ') + falta + '. Volte ' + quando(r.espera_segundos) + ' ou depois.', falta + ' to go. Come back ' + quando(r.espera_segundos) + ' or later.')),
+        h('p', {}, L((/^1 (hora|minuto)$/.test(resta) ? 'Falta ' : 'Faltam ') + resta + '. Volte ' + quando(r.espera_segundos) + ' ou depois.', resta + ' to go. Come back ' + quando(r.espera_segundos) + ' or later.')),
         h('p', {}, L('Na última você acertou ' + r.acertos + ' de ' + r.total + '. Vale rever:', 'Last time you got ' + r.acertos + ' out of ' + r.total + '. Worth reviewing:')), assuntos(r),
         acoes(botao(L('Entendi', 'Got it'), function () { d.close(); }, licoes ? 'cfp-sec' : ''), rever()));
     }
@@ -130,7 +130,7 @@
     function linhas(codigo) {
       var l = codigo.split('\n');
       return l.map(function (x, i) {
-        var s = h('span', {}, i < l.length - 1 ? x + '\n' : x), recuo = x.search(/\S|$/) + 2; // a continuação fica além do recuo da linha
+        var s = h('span', {}, i < l.length - 1 ? x + '\n' : x), recuo = Math.min(x.search(/\S|$/) + 2, 6); // a continuação acompanha o recuo da linha, até onde cabe
         s.style.paddingLeft = 'calc(2.25em + ' + recuo + 'ch)'; s.style.textIndent = '-' + recuo + 'ch'; return s;
       });
     }
@@ -157,14 +157,14 @@
         acoes(atual ? botao(L('Voltar', 'Back'), function () { atual--; pergunta(); }, 'cfp-sec') : null, avancar));
     }
     function revisar() {
-      var faltam = resp.filter(function (x) { return x == null; }).length;
+      var faltam = resp.filter(function (x) { return x == null; }).length, abriu = Date.now();
       tela(titulo(faltam ? L('Ainda faltam respostas', 'Some answers are missing') : L('Tudo pronto para entregar?', 'Ready to hand it in?')),
         h('p', {}, faltam ? L(faltam === 1 ? 'Falta 1 resposta. Toque no número marcado.' : 'Faltam ' + faltam + ' respostas. Toque nos números marcados.', faltam === 1 ? '1 answer is missing. Tap the marked number.' : faltam + ' answers are missing. Tap the marked numbers.')
           : L('Todas respondidas. Depois de entregar, não dá para mudar.', 'All answered. Once you hand it in, you cannot change it.')),
         h('div', { class: 'cfp-nums' }, resp.map(function (x, i) {
           return h('button', { type: 'button', class: 'cfp-num' + (x == null ? ' falta' : ''), 'aria-label': L('Pergunta ', 'Question ') + (i + 1) + (x == null ? L(', sem resposta', ', not answered') : L(', respondida', ', answered')), onclick: function () { atual = i; pergunta(); } }, String(i + 1));
         })),
-        acoes(botao(L('Voltar', 'Back'), function () { pergunta(); }, 'cfp-sec'), faltam ? null : botao(L('Entregar', 'Hand in'), entregar)));
+        acoes(botao(L('Voltar', 'Back'), function () { pergunta(); }, 'cfp-sec'), faltam ? null : botao(L('Entregar', 'Hand in'), function () { if (Date.now() - abriu > 500) entregar(); }) /* o botão nasce onde estava Revisar: duplo clique não entrega */));
     }
     async function entregar() {
       tela(titulo(L('Corrigindo…', 'Marking…')));
