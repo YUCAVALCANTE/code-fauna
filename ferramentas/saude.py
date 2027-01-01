@@ -76,8 +76,20 @@ RUIDO = [
 EXTERNOS = [
     ("Pyodide (jsDelivr)", "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"),
 ]
+LIMITE_EVENTOS = 15000  # por dia; o banco para de aceitar em 20000 (supabase/protecao-eventos.sql)
+
+
 def ruido(erro):
     return any(re.search(p, erro, re.I) for p in RUIDO)
+
+
+def neutro(texto, limite=160):
+    """Texto que veio de fora (qualquer visitante grava um evento de erro): vira texto puro, numa linha só,
+    sem link, menção, imagem ou HTML, antes de ir para o log e para a issue de status."""
+    s = re.sub(r"[^\w\s.,:;'\"=+/-]", " ", str(texto)).replace("://", ": ").replace("_", " ")
+    s = re.sub(r"\bwww\.", "www ", s, flags=re.I)
+    s = re.sub(r":{2,}", ":", re.sub(r"\s+", " ", s)).strip()
+    return s[:limite] + ("…" if len(s) > limite else "")
 
 
 resultados = []  # (grupo, nome, ok, detalhe)
@@ -271,7 +283,9 @@ def main():
             r = json.loads(txt)
             erros = r.get("erros_24h", 0)
             recentes = r.get("erros_recentes", [])
-            reais = [e for e in recentes if not ruido(e)]
+            # o filtro usa o texto original; daqui para a frente só circula o texto neutro
+            reais = [neutro(e) for e in recentes if not ruido(e)]
+            recentes = [neutro(e) for e in recentes]
             ignorados = len(recentes) - len(reais)
             # a função lista no máximo 5 erros diferentes; com 5 listados pode haver outros não vistos
             ok = erros == 0 or (not reais and len(recentes) < 5)
@@ -282,6 +296,9 @@ def main():
             else:
                 det = f"{erros} erro(s): " + "; ".join(reais or recentes) + (f" (+{ignorados} do navegador, ignorado(s))" if reais and ignorados else "")
             anotar("Banco", "Erros dos jogos nas últimas 24 h", ok, det)
+            # volume fora do comum: alguém enchendo a tabela de métricas de propósito, ou um jogo gravando em laço
+            n = r.get("eventos_24h", 0)
+            anotar("Banco", "Volume de métricas nas últimas 24 h", n < LIMITE_EVENTOS, f"{n} eventos (aviso a partir de {LIMITE_EVENTOS})")
         st, txt = baixar(sb + "/rest/v1/certificado_cursos?select=jogo&ativo=eq.true", "GET", None, cab)
         ok = st == 200 and txt.strip().startswith("[") and len(json.loads(txt)) > 0
         anotar("Banco", "Cursos com certificado", ok, (f"{len(json.loads(txt))} cursos" if ok else f"respondeu {st or 'erro de rede'}"))

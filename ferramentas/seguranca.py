@@ -11,6 +11,11 @@ e barra o PR quando encontra:
    nenhuma tabela pode dar update, delete ou all ao anon, nem ter política de update/delete com using (true).
 3. Página HTML sem CSP (Content-Security-Policy), ou com CSP frouxa ('unsafe-eval', script-src *).
    Ficam de fora ferramentas/ e testes/, que não são publicadas como páginas do jogo.
+   Também barra 'unsafe-inline' em script-src (só vale em página isolada, com default-src 'none') e CDN que
+   hospeda pacote de qualquer pessoa (jsDelivr, unpkg, cdnjs...) liberada inteira, sem o caminho da biblioteca.
+4. Workflow do GitHub perigoso: gatilho que roda código de fora com permissão de escrita
+   (pull_request_target, workflow_run), permissão write-all ou não declarada, ação de terceiros sem o
+   código completo do commit, texto de PR ou issue usado direto num comando.
 
 Uso: python3 seguranca.py [pasta do repositório]   (padrão: pasta atual)
 Guia: docs/seguranca.md no hub.
@@ -99,6 +104,27 @@ def conferir_sql(textos):
             problemas.append(f"{rel(caminho)}:{linha_de(limpo, m.start())}: política de {m.group(1)} com using (true) libera tudo")
 
 
+CDN_ABERTA = r"(?:https://)?(?:cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|esm\.sh|cdn\.skypack\.dev|raw\.githubusercontent\.com)/?(?=\s|$)"
+
+
+def conferir_workflow(caminho, texto):
+    r = rel(caminho)
+    limpo = re.sub(r"(^|\s)#[^\n]*", r"\1", texto)
+    for m in re.finditer(r"\b(pull_request_target|workflow_run)\b", limpo):
+        problemas.append(f"{r}:{linha_de(limpo, m.start())}: gatilho {m.group(1)} roda com permissão de escrita em pedido de fora")
+    if re.search(r"permissions:\s*write-all", limpo):
+        problemas.append(f"{r}: permissions: write-all (declare só o que o workflow usa)")
+    if not re.search(r"^permissions:", limpo, re.M):
+        problemas.append(f"{r}: sem 'permissions:' no topo (use contents: read)")
+    for m in re.finditer(r"uses:\s*['\"]?([\w.-]+)/([\w./-]+)@([\w./-]+)", limpo):
+        if m.group(1).lower() not in ("actions", "github", "yucavalcante") and not re.fullmatch(r"[0-9a-f]{40}", m.group(3)):
+            problemas.append(f"{r}:{linha_de(limpo, m.start())}: ação de terceiros {m.group(1)}/{m.group(2)} sem o código completo do commit")
+    # texto escrito por qualquer pessoa só pode entrar num comando por variável de ambiente (env:)
+    for m in re.finditer(r"^[^\n]*\$\{\{[^}]*(?:github\.head_ref|github\.event\.[\w.]*\b(?:title|body|ref|label|message|name|email))\b[^}]*\}\}", limpo, re.M):
+        if not re.match(r"\s*(?:-\s*)?[A-Za-z_][\w-]*:\s*['\"]?\$\{\{", m.group(0)) or re.match(r"\s*(?:-\s*)?run:", m.group(0)):
+            problemas.append(f"{r}:{linha_de(limpo, m.start())}: texto de fora direto no comando (passe por env:)")
+
+
 def conferir_csp(caminho, texto):
     r = rel(caminho)
     if any(r.startswith(p) or f"/{p}" in r for p in PULAR_HTML):
@@ -115,6 +141,11 @@ def conferir_csp(caminho, texto):
     sc = re.search(r"script-src([^;]*)", csp)
     if sc and re.search(r"(^|\s)(\*|https:|http:)(\s|$)", sc.group(1)):
         problemas.append(f"{r}: CSP com script-src aberto demais ({sc.group(1).strip()})")
+    fonte_js = sc.group(1) if sc else ""
+    if "'unsafe-inline'" in fonte_js and not re.search(r"default-src\s+'none'", csp):
+        problemas.append(f"{r}: CSP com 'unsafe-inline' em script-src (use hash, ou isole a página com default-src 'none')")
+    if re.search(CDN_ABERTA, fonte_js):
+        problemas.append(f"{r}: CSP libera uma CDN inteira em script-src (sirva do próprio site ou ponha o caminho da biblioteca)")
     if not sc and not re.search(r"default-src", csp):
         problemas.append(f"{r}: CSP sem script-src nem default-src")
     # Script em linha só roda se o hash dele estiver na CSP: confere que nenhum ficou de fora
@@ -142,6 +173,8 @@ def main():
             continue
         n += 1
         conferir_segredos(f, texto)
+        if re.match(r"\.github/workflows/.+\.ya?ml$", rel(f)):
+            conferir_workflow(f, texto)
         if f.endswith(".sql"):
             sqls[f] = texto
         if f.endswith(".html"):
