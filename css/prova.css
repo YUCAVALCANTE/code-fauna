@@ -1,0 +1,56 @@
+/* Prova do certificado (js/prova.js). Cada jogo muda só as variáveis e, se quiser, as fontes: [data-jogo=...]. */
+.cfp{--p-fundo:#fffdf7;--p-tinta:#1c2a27;--p-suave:#51625d;--p-linha:#a9b8b2;--p-cor:#1f5c4d;--p-sobre:#fff;--p-marca:#e3f0ea;--p-alerta:#9a3412;--p-cod:#14211e;--p-codtx:#eaf5f0;
+--p-tit:700 1.35rem/1.3 system-ui,sans-serif;--p-txt:400 1.0625rem/1.5 system-ui,sans-serif;--p-bot:600 1rem/1.2 system-ui,sans-serif;--p-mono:400 1rem/1.45 ui-monospace,Consolas,Menlo,monospace;--p-canto:10px;--p-borda:2px;
+box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);margin:auto;padding:1.25rem;overflow:auto;border:var(--p-borda) solid var(--p-cor);border-radius:var(--p-canto);background:var(--p-fundo);color:var(--p-tinta);font:var(--p-txt);text-align:left}
+.cfp::backdrop{background:rgba(5,8,10,.72)}
+.cfp *{box-sizing:border-box}
+.cfp-corpo{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.cfp h2{margin:0;font:var(--p-tit);color:inherit;outline:none;text-wrap:pretty}
+.cfp p,.cfp ul{margin:0;font:inherit}
+.cfp ul{padding-left:1.3em;display:grid;gap:.4rem}
+.cfp-topo{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cfp-cabeca{display:flex;align-items:center;gap:1rem}
+.cfp-cabeca h2{min-width:0}
+.cfp-conta{white-space:nowrap;color:var(--p-suave)}
+.cfp-barra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.cfp-barra i{height:10px;background:var(--p-marca);border:1px solid var(--p-linha)}
+.cfp-barra i.feita{background:var(--p-cor);border-color:var(--p-cor)}
+.cfp-barra i.atual{outline:2px solid var(--p-tinta);outline-offset:1px}
+.cfp-codigo{margin:0;padding:.85rem 1rem;overflow-x:auto;background:var(--p-cod);color:var(--p-codtx);font:var(--p-mono);font-variant-ligatures:none;white-space:pre;border-radius:calc(var(--p-canto)/2)}
+.cfp-opcoes{display:grid;gap:.6rem}
+.cfp-op{display:flex;align-items:center;gap:.75rem;min-height:52px;padding:.6rem .9rem;border:var(--p-borda) solid var(--p-linha);border-radius:calc(var(--p-canto)/2);cursor:pointer;overflow-wrap:anywhere}
+.cfp-op:hover{border-color:var(--p-cor)}
+.cfp-op input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--p-cor)}
+.cfp-op span{font:var(--p-mono);font-variant-ligatures:none;min-width:0;white-space:pre-wrap}
+.cfp-op:has(:checked){border-color:var(--p-cor);background:var(--p-marca)}
+.cfp-op:has(:focus-visible),.cfp button:focus-visible,.cfp-codigo:focus-visible{outline:3px solid var(--p-foco,var(--p-tinta));outline-offset:2px}
+.cfp-acoes{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:flex-end}
+.cfp-b{min-height:48px;padding:.6rem 1.25rem;border:var(--p-borda) solid var(--p-cor);border-radius:calc(var(--p-canto)/2);background:var(--p-cor);color:var(--p-sobre);font:var(--p-bot);cursor:pointer}
+.cfp-sec{background:transparent;color:var(--p-tinta);border-color:var(--p-linha)}
+.cfp-mini{min-height:44px;padding:.4rem .9rem}
+.cfp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:.5rem}
+.cfp-num{min-height:48px;border:var(--p-borda) solid var(--p-cor);border-radius:calc(var(--p-canto)/2);background:var(--p-marca);color:var(--p-tinta);font:var(--p-bot);cursor:pointer}
+.cfp-num.falta{background:transparent;border:var(--p-borda) dashed var(--p-alerta);color:var(--p-alerta)}
+.cfp-nota{font:var(--p-tit)!important;color:var(--p-nota,var(--p-cor))}
+.cfp-nota.cfp-falta{color:var(--p-tinta)}
+.cfp-bicho{flex:none;width:96px}
+@media(max-width:480px){.cfp{padding:1rem}.cfp-acoes .cfp-b{flex:1 1 auto}}
+
+/* Coral.py: o cartucho de 8 bits. Mesmas cores, fontes e cantos recortados do jogo. */
+.cfp[data-jogo=py]{--p-fundo:#22163f;--p-tinta:#f6f0ff;--p-suave:#b8acd9;--p-linha:#4b3680;--p-cor:#ffd43b;--p-sobre:#140c28;--p-marca:#1d2f5c;--p-alerta:#ff8fa3;--p-cod:#0b0620;--p-codtx:#ece4ff;--p-foco:#4aa3ff;--p-nota:#5ee06a;
+--p-tit:400 15px/1.55 "Press Start 2P",ui-monospace,monospace;--p-txt:400 22px/1.25 VT323,ui-monospace,monospace;--p-bot:400 12px/1.4 "Press Start 2P",ui-monospace,monospace;--p-mono:400 23px/1.2 VT323,ui-monospace,monospace;--p-canto:0px;--p-borda:4px;color-scheme:dark}
+.cfp[data-jogo=py]::backdrop{background:rgba(7,4,15,.82)}
+.cfp[data-jogo=py] h2{color:#ffd43b}
+.cfp[data-jogo=py] .cfp-b,.cfp[data-jogo=py] .cfp-op,.cfp[data-jogo=py] .cfp-codigo,.cfp[data-jogo=py] .cfp-num{clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.cfp[data-jogo=py] .cfp-b{background:#4aa3ff;border-color:#07040f;color:#07040f;box-shadow:inset -5px -5px 0 rgba(0,0,0,.3),inset 5px 5px 0 rgba(255,255,255,.35)}
+.cfp[data-jogo=py] .cfp-b.cfp-sec{background:#2c1d52;color:#f6f0ff}
+.cfp[data-jogo=py] .cfp-codigo{border:4px solid #4b3680}
+.cfp[data-jogo=py] .cfp-op{background:#140c28}
+.cfp[data-jogo=py] .cfp-op:has(:checked){border-color:#4aa3ff;background:#1d2f5c}
+.cfp[data-jogo=py] .cfp-op input{accent-color:#4aa3ff}
+.cfp[data-jogo=py] .cfp-op:has(:focus-visible),.cfp[data-jogo=py] button:focus-visible{outline-offset:-8px}
+.cfp[data-jogo=py] .cfp-op:has(:focus-visible),.cfp[data-jogo=py] .cfp-num:focus-visible,.cfp[data-jogo=py] .cfp-sec:focus-visible{outline-color:#ffd43b}
+.cfp[data-jogo=py] .cfp-b:not(.cfp-sec):focus-visible{outline-color:#07040f}
+.cfp[data-jogo=py] .cfp-barra i{height:12px;border:0;background:#4b3680}
+.cfp[data-jogo=py] .cfp-barra i.feita{background:#5ee06a}
+.cfp[data-jogo=py] .cfp-barra i.atual{outline-color:#ffd43b}

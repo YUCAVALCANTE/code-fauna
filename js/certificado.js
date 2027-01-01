@@ -60,17 +60,39 @@
   // Emite (ou recupera) o certificado da conta logada para o jogo.
   // Resolve com { codigo, nome, jogo, curso_pt, curso_en, emitido_em, url }.
   // Rejeita com um Error cujo .motivo é: precisa_entrar | curso_incompleto | nome_invalido |
-  // curso_sem_certificado | tempo_minimo | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
+  // curso_sem_certificado | tempo_minimo | prova_pendente | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
   // Em tempo_minimo, .minutos é o mínimo do curso, .falta são os segundos que faltam e .texto é a explicação pronta;
   // este ajudante já a mostra numa janela, igual em todos os jogos.
-  async function emitir(sb, jogo, nome) {
+  // Se o curso tiver prova (decisão 0056) e a pessoa ainda não passou, a prova abre aqui; passando, a emissão segue sozinha.
+  // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova.
+  async function emitir(sb, jogo, nome, opcoes) {
+    try { return await pedir(sb, jogo, nome); }
+    catch (e) {
+      if (e.motivo !== 'prova_pendente') throw e;
+      try { await carregarProva(); } catch (x) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+      if (await window.CodeFaunaProva.abrir(sb, jogo, opcoes)) return pedir(sb, jogo, nome);
+      e.texto = emIngles() ? 'To get the certificate, you still need to pass the test. Press the button again whenever you are ready.' : 'Para o certificado sair, falta passar na prova. Aperte o botão de novo quando quiser.';
+      throw e;
+    }
+  }
+  var MINHA_URL = document.currentScript && document.currentScript.src, prova = null;
+  function carregarProva() {
+    if (window.CodeFaunaProva) return Promise.resolve();
+    return (prova = prova || new Promise(function (ok, falha) {
+      var s = document.createElement('script');
+      s.src = new URL('prova.js', MINHA_URL).href; s.onload = ok;
+      s.onerror = function () { prova = null; falha(new Error('prova.js')); };
+      document.head.append(s);
+    }));
+  }
+  async function pedir(sb, jogo, nome) {
     if (!sb) throw Object.assign(new Error('sem cliente Supabase'), { motivo: 'precisa_entrar' });
     var r;
     try { r = await sb.rpc('emitir_certificado', { p_jogo: jogo, p_nome: nome }); }
     catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
     if (r.error) {
       var msg = String(r.error.message || '');
-      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
+      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo', 'prova_pendente'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
       var err = Object.assign(new Error(msg), { motivo: motivo });
       if (motivo === 'curso_incompleto') {
         try { var d = JSON.parse(r.error.details); err.feitos = d.feitos; err.minimo = d.minimo; } catch (e) {}

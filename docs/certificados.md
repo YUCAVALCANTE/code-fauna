@@ -36,6 +36,7 @@ Cada curso tem uma linha em `certificado_cursos`. Ela diz onde está o progresso
 | `chave` | campo do JSON `dados` com os itens concluídos, como um objeto `{ id: {...} }` |
 | `campo_ok` | se preenchido, só conta itens com esse campo `true` (ex.: `concluida`); vazio conta todas as chaves |
 | `minimo` | quantos itens fecham o curso |
+| `prova_minimo` | acertos para passar na prova, de 10; 0 = sem prova |
 | `minutos_minimos` | tempo mínimo até a emissão, em minutos corridos (sem valor próprio: 120) |
 
 Já cadastrados:
@@ -173,6 +174,20 @@ O que isso não resolve: quem forjar o progresso e esperar o tempo passar ainda 
 Ao mudar a carga horária, mude também os minutos em `supabase/certificados.sql`. `python3 ferramentas/script_tempo_minimo.py` confere os dois e gera o script para o SQL Editor. O teste é `testes/tempo-minimo.sql`, no CI.
 
 Não rode no banco scripts antigos que recriam `emitir_certificado` (como o `code-fauna-tudo.sql` de dezembro): eles desfazem esta regra. Se acontecer, rode o script do tempo mínimo de novo.
+
+## Prova curta
+
+Curso com `prova_minimo` maior que zero em `certificado_cursos` só emite para quem passou na prova (decisão 0056). Piloto: Coral.py, 7 de 10.
+
+- O banco sorteia uma pergunta de cada um de 10 assuntos, embaralha as opções e corrige. O navegador nunca recebe o gabarito: depois da entrega, vêm só a nota e os assuntos a rever.
+- `js/certificado.js` abre a prova (`js/prova.js`, `css/prova.css`) quando o banco responde `prova_pendente`. Passando, a emissão segue sozinha. O jogo só precisa mostrar `e.texto` no erro e, se quiser, passar o bicho: `C.emitir(sb, jogo, nome, { mascote: estado => html })`.
+- A cara da prova vem das variáveis em `css/prova.css`, por jogo: `[data-jogo=py]`.
+- Sem passar, a próxima prova abre uma hora depois, sem repetir perguntas da anterior enquanto houver outras. Uma prova aberta vale 24 horas.
+- Quem já tem certificado não faz prova.
+
+**As perguntas não entram em repositório público.** Ficam na tabela `certificado_perguntas` (fechada para todos) e no script que o dono do projeto roda no Supabase. Formato de `dados`: `{ tema: {pt, en}, pergunta: {pt, en}, codigo, opcoes: [{pt, en} × 4], certa: 0 }`.
+
+Testes, com perguntas inventadas: `testes/prova.sql` (servidor) e `testes/prova.mjs` (tela).
 
 ## Carga horária
 
