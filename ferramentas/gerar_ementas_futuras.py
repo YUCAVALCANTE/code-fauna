@@ -226,7 +226,7 @@ def redireciona(f):
 
 def indice(futuros):
     """ementa/index.html: lista das ementas dos jogos que vêm aí: os do portfólio ainda sem jogo (FUTUROS)
-    e a próxima leva (PROXIMOS, decisões 0041 e 0043), que tem só a ementa em yucavalcante.com/<slug>/, sem número."""
+    e a próxima leva (PROXIMOS, decisões 0041, 0043 e 0057), que tem só a ementa em yucavalcante.com/<slug>/, sem número."""
     itens = []
     for f in sorted(futuros, key=lambda f: NUM[f[0]]):
         slug, nome, bg, acc, ink, apt, aen, slogan = f[:8]
@@ -238,7 +238,7 @@ def indice(futuros):
     t_pt, t_en = "Ementas dos cursos que vêm aí · Code Fauna", "Syllabi of the upcoming courses · Code Fauna"
     n = len(futuros) + len(proximos)
     # no singular quando sobra um curso só
-    desc_pt = (f"Ementas dos {n} próximos cursos grátis da Code Fauna, que ainda não têm jogo: Java, NoSQL, séries temporais, NLP, recomendação, aprendizado por reforço, visão computacional, acessibilidade e mais." if n != 1 else
+    desc_pt = (f"Ementas dos {n} próximos cursos grátis da Code Fauna, que ainda não têm jogo: Java, NoSQL, séries temporais, NLP, recomendação, aprendizado por reforço, visão computacional, acessibilidade, C#, Go, Kotlin, gêmeos digitais e mais." if n != 1 else
                f"Ementa do próximo curso grátis da Code Fauna, que ainda não tem jogo.")
     lead_pt = (f"Estes {n} cursos ainda não têm jogo. Cada um tem o próprio site de ementa" if n != 1 else
                "Este curso ainda não tem jogo. Ele tem o próprio site de ementa")
