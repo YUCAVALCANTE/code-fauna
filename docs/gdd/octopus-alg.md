@@ -1,4 +1,4 @@
-> **Nota (31/12/2026):** o jogo está no ar com os 12 mundos. A versão 1.1 acrescenta a missão "Quatro rotas pela mesma grade", sobre percorrer matrizes, ao mundo Arrays (decisão 0053). A missão ainda não está no jogo. O restante do texto é o conceito original.
+> **Nota (31/12/2026):** o jogo está no ar com os 12 mundos. A versão 1.1 acrescenta a missão "Quatro rotas pela mesma grade", sobre percorrer matrizes, ao mundo Arrays (decisão 0053). A missão está no jogo desde 01/01/2027, como missão extra: conta no progresso, mas não é exigida para o certificado. O restante do texto é o conceito original.
 
 CONCEPÇÃO DE PRODUTO • VERSÃO 1.1 • DEZEMBRO DE 2026
 
