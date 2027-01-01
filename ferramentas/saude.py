@@ -140,6 +140,7 @@ IMPORTS = [
 ]
 SRC = [
     r"""\bsrc\s*[:=]\s*['"]([^'"\s]+\.m?js)['"]""",
+    r"""\bLIB\s*=\s*['"]([^'"\s]+\.m?js)['"]""",  # o Hermit guarda o endereço numa constante
     r"""['"](/code-fauna/js/[^'"\s]+\.js)['"]""",
 ]
 INTEGRIDADE = r"""integrity\s*[:=]\s*['"]sha384-([A-Za-z0-9+/=]+)['"]"""
