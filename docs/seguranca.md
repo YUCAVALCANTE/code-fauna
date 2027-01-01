@@ -6,7 +6,7 @@ Guia curto do que protege os jogos e do que o CI confere. Vale para todos os rep
 
 Os jogos são sites estáticos no GitHub Pages. Não há servidor nosso, senha, pagamento nem upload.
 O único dado de pessoas fica no Supabase (projeto `mssudkzjvzbbdnlwnxso`): progresso de quem
-entrou com Google ou GitHub, certificados e eventos anônimos de uso. Quase todo o risco está em
+entrou com Google, GitHub ou Microsoft, certificados e eventos anônimos de uso. Quase todo o risco está em
 três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece na tela.
 
 ## Regras
@@ -22,6 +22,8 @@ três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece 
      permissão automática a tabela nova). Nada de update, delete ou all para `anon`.
    - Funções `security definer` com `set search_path = ''` e `revoke all ... from public, anon`
      quando forem só para quem entrou.
+   - Tabela em que visitante sem conta pode gravar (hoje só `eventos`) precisa de teto de gravação:
+     `supabase/protecao-eventos.sql`. O que sai dela é texto de fora: nunca vai cru para issue, log ou tela.
 3. **Certificados.** Só a função `emitir_certificado` grava em `certificados`; ela confere o
    progresso salvo no banco e o tempo mínimo, pelo relógio do servidor (decisão 0055). Ninguém tem
    insert ou update em `certificados` nem em `certificado_relogio`. Limite conhecido: o progresso é
@@ -39,14 +41,20 @@ três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece 
    ```
 
    Script em linha entra pelo hash (`'sha256-...'`), calculado pelo gerador quando o HTML é gerado.
+   `'unsafe-inline'` em `script-src` só vale numa página isolada que roda o código da pessoa (iframe com
+   `sandbox` sem `allow-same-origin` e `default-src 'none'`; modelos: `previa.html` do Silk.web e do Armadillo.ts).
+   CDN nunca entra inteira em `script-src`: sirva do próprio site. Worker que baixa o Pyodide não precisa dela na página.
+   Todos os jogos e o site dividem o mesmo endereço e a mesma conta: uma página sem CSP enfraquece todas.
    WebAssembly usa `'wasm-unsafe-eval'`; `'unsafe-eval'` não é aceito. Ao mudar a CSP, abra a
    página e confira no console que não aparece "Refused to ..." / "violates the following
    Content Security Policy".
 6. **Login.** Redirect URLs do Supabase só com `https://yucavalcante.com/<repo>/**`. Provedores
-   ligados: Google e GitHub (e-mail desligado).
+   ligados: Google, GitHub e Microsoft (e-mail desligado). No aplicativo da Microsoft, a declaração opcional
+   `xms_edov` confirma que o e-mail da conta foi verificado. O segredo dela vence em dezembro de 2028.
 7. **GitHub.** Secret scanning, push protection e Dependabot alerts ligados na conta
    (Settings → Code security). Cada repositório tem `.github/dependabot.yml` para as ações do CI.
-   Workflows com `permissions:` mínimas e sem `pull_request_target`.
+   Workflows com `permissions:` mínimas e sem `pull_request_target`; ação de terceiros só pelo código
+   completo do commit, conferido no repositório original.
 
 ## O que o CI confere
 
@@ -54,7 +62,8 @@ três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece 
   `seguranca-comum.yml` deste repositório, que roda `ferramentas/seguranca.py`. Ele barra o PR
   com chave secreta, tabela sem RLS ou sem política, grant perigoso para `anon`, política de
   update/delete com `using (true)`, página sem CSP, CSP com `'unsafe-eval'` ou script em linha
-  cujo hash não está na CSP (o navegador bloquearia).
+  cujo hash não está na CSP (o navegador bloquearia). Também barra script em linha liberado, CDN inteira
+  liberada e workflow perigoso. O próprio verificador é testado por `testes/seguranca_teste.py`.
   Rodar local: `python3 ferramentas/seguranca.py ../<repo>`.
 - **Duas vezes por dia:** a "Saúde da coleção" (`ferramentas/saude.py`) tenta ler todas as
   tabelas de progresso, `certificados` e `eventos` como visitante anônimo, gravar um certificado
