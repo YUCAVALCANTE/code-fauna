@@ -13,3 +13,5 @@ jobs:
       - uses: actions/checkout@v7
       - name: Conferir segurança
         run: python3 ferramentas/seguranca.py .
+      - name: Testar o verificador
+        run: python3 testes/seguranca_teste.py
