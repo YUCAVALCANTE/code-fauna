@@ -92,9 +92,12 @@
   }
   async function pedir(sb, jogo, nome) {
     if (!sb) throw Object.assign(new Error('sem cliente Supabase'), { motivo: 'precisa_entrar' });
-    var r;
-    try { r = await sb.rpc('emitir_certificado', { p_jogo: jogo, p_nome: nome }); }
-    catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+    // Sem resposta em 20 s, conta como falha de rede. Repetir é seguro: o banco devolve sempre o mesmo certificado.
+    var r, relogio;
+    try {
+      r = await Promise.race([sb.rpc('emitir_certificado', { p_jogo: jogo, p_nome: nome }), new Promise(function (_, falha) { relogio = setTimeout(falha, 20000, new Error('sem resposta')); })]);
+    } catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+    finally { clearTimeout(relogio); }
     if (r.error) {
       var msg = String(r.error.message || '');
       var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo', 'prova_pendente'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';

@@ -53,5 +53,10 @@ await p.evaluate(() => { window.srv.espera = false; window.srv.acertos = 7; }); 
 for (let i = 0; i < 10; i++) { await p.locator('.cfp-op').nth(1).click(); await bt(i === 9 ? 'Revisar' : 'Próxima').click(); }
 await p.locator('.cfp button', { hasText: /^Entregar$/ }).click(); await bt('Emitir o certificado').click(); await p.waitForFunction(() => window.fim);
 ok(await p.evaluate(() => window.fim) === 'CF-X', 'passou: a emissão segue sozinha');
+await p.clock.install(); await p.evaluate(() => { const rpc = window.sb.rpc; window.sb.rpc = () => new Promise(() => {}); window.emitir(); window.voltar = () => { window.sb.rpc = rpc; }; });
+await p.clock.fastForward(21000); await p.waitForFunction(() => window.fim);
+ok((await p.evaluate(() => window.fim)).startsWith('rede'), 'servidor mudo: depois de 20 s conta como falha de rede');
+await p.evaluate(() => { window.voltar(); window.emitir(); }); await p.waitForFunction(() => window.fim === 'CF-X');
+ok(true, 'e dá para pedir de novo');
 ok(!erros.length, 'sem erros na página ' + erros.join(' | '));
 await b.close(); console.log(falhas ? `${falhas} falhas` : 'Tela da prova: tudo certo.'); process.exit(falhas ? 1 : 0);

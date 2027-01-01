@@ -36,6 +36,7 @@
     var d = new Date(Math.ceil((Date.now() + seg * 1000) / 60000) * 60000), hoje = d.toDateString() === new Date().toDateString();
     return (hoje ? L('hoje às ', 'today at ') : L('amanhã às ', 'tomorrow at ')) + d.toLocaleTimeString(en() ? 'en-GB' : 'pt-BR', { hour: '2-digit', minute: '2-digit' });
   }
+  var SEM_ACESSO = /precisa_entrar|curso_|tempo_minimo|prova_nao_encontrada|JWT|permission denied/;
   var LIMITE = 20000; // sem resposta do servidor em 20 s, oferece tentar de novo; repetir é seguro nas duas funções
 
   async function abrir(sb, jogo, opcoes) {
@@ -87,7 +88,7 @@
       if (r.error) {
         var ultima = null; try { ultima = JSON.parse(r.error.details); } catch (e) {}
         if (/prova_espera/.test(r.error.message) && ultima) espera(ultima);
-        else if (/precisa_entrar|curso_|tempo_minimo|JWT|permission denied/.test(r.error.message)) semProva();
+        else if (SEM_ACESSO.test(r.error.message)) semProva();
         else semRede(comecar);
         return;
       }
@@ -102,7 +103,7 @@
     function assuntos(r) { return h('ul', { class: 'cfp-rever' }, r.rever.map(function (t) { return h('li', {}, tx(t)); })); }
     function espera(r) {
       var falta = duracao(r.espera_segundos);
-      tela(cabeca('normal', L('A próxima prova abre logo', 'Your next test opens soon')),
+      tela(cabeca('normal', L('A próxima prova ainda não abriu', 'Your next test is not open yet')),
         h('p', {}, L((/^1 (hora|minuto)$/.test(falta) ? 'Falta ' : 'Faltam ') + falta + '. Volte ' + quando(r.espera_segundos) + ' ou depois.', falta + ' to go. Come back ' + quando(r.espera_segundos) + ' or later.')),
         h('p', {}, L('Na última você acertou ' + r.acertos + ' de ' + r.total + '. Vale rever:', 'Last time you got ' + r.acertos + ' out of ' + r.total + '. Worth reviewing:')), assuntos(r),
         acoes(botao(L('Entendi', 'Got it'), function () { d.close(); })));
@@ -140,7 +141,7 @@
     }
     function revisar() {
       var faltam = resp.filter(function (x) { return x == null; }).length;
-      tela(titulo(L('Tudo pronto para entregar?', 'Ready to hand it in?')),
+      tela(titulo(faltam ? L('Ainda faltam respostas', 'Some answers are missing') : L('Tudo pronto para entregar?', 'Ready to hand it in?')),
         h('p', {}, faltam ? L(faltam === 1 ? 'Falta 1 resposta. Toque no número marcado.' : 'Faltam ' + faltam + ' respostas. Toque nos números marcados.', faltam === 1 ? '1 answer is missing. Tap the marked number.' : faltam + ' answers are missing. Tap the marked numbers.')
           : L('Todas respondidas. Depois de entregar, não dá para mudar.', 'All answered. Once you hand it in, you cannot change it.')),
         h('div', { class: 'cfp-nums' }, resp.map(function (x, i) {
@@ -152,11 +153,12 @@
       tela(titulo(L('Corrigindo…', 'Marking…')));
       var r = await chamar('entregar_prova', { p_prova: prova.prova, p_respostas: resp });
       if (r.error) {
-        if (/prova_vencida|prova_nao_encontrada/.test(r.error.message)) {
+        if (/prova_vencida/.test(r.error.message)) {
           esquecer();
           tela(titulo(L('Esta prova venceu', 'This test has expired')), h('p', {}, L('Ela ficou aberta por mais de um dia. É só começar outra.', 'It stayed open for more than a day. Just start a new one.')),
             acoes(botao(L('Começar outra', 'Start a new one'), comecar)));
-        } else semRede(entregar);
+        } else if (SEM_ACESSO.test(r.error.message)) semProva();
+        else semRede(entregar);
         return;
       }
       esquecer(); resultado(r.data);
