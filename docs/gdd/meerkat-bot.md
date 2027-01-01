@@ -1,4 +1,4 @@
-> **Nota (31/12/2026):** o jogo está no ar, completo, desde 24/12/2026. Esta versão acrescenta duas missões, "O mapa de quem liga com quem" (GraphRAG, mundo 06) e "O mapa das etapas" (graph engineering, mundo 08), e os nomes guardrails e evals onde o assunto já é ensinado (decisão 0053). As duas missões ainda não estão no jogo. O restante do texto é o conceito original.
+> **Nota (31/12/2026):** o jogo está no ar, completo, desde 24/12/2026. Esta versão acrescenta duas missões, "O mapa de quem liga com quem" (GraphRAG, mundo 06) e "O mapa das etapas" (graph engineering, mundo 08), e os nomes guardrails e evals onde o assunto já é ensinado (decisão 0053). O restante do texto é o conceito original. **01/01/2027:** as duas missões estão no ar, com os nomes guardrails e evals nas lições, e o certificado continua em 60 itens.
 
 *Build it. Watch it.*
 
