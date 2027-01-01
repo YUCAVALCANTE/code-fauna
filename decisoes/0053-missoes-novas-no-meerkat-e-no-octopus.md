@@ -21,3 +21,7 @@ Três publicações que o dono do projeto trouxe foram comparadas com os cursos.
 - Os GDDs trazem a especificação de cada missão. O desenvolvimento nos jogos vem depois, em PRs próprios.
 - Os títulos das missões são provisórios.
 - Com as missões novas, o Meerkat.bot passa de 60 para 62 unidades e o Octopus.alg de 60 para 61. Será possível tirar o certificado sem fazer todas.
+
+## Atualização · 01/01/2027: a missão do Octopus.alg no ar
+
+A missão "Quatro rotas pela mesma grade" entrou no mundo 03 do Octopus.alg (octopus-alg PR 22), aprovada pelo crítico, pelo QA e pelo gamer. Ela entrou como **missão extra**: conta no progresso e aparece depois de "Listas encadeadas", mas não tranca o desafio do mundo nem desfaz mundos concluídos. O certificado exige as 60 unidades originais, e o mínimo no banco continua 60. Quem já tinha o curso completo vê um aviso de missão nova na tela inicial. A aula aberta `/octopus-alg/aulas/percorrer-matriz/` entrou no sitemap do site.
