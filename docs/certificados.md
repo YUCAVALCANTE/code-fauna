@@ -5,6 +5,7 @@ Qualquer pessoa confere o código em **[yucavalcante.com/code-fauna/validar/](ht
 
 - Só emite quem está **logado** na conta Code Fauna e **concluiu o curso**. Jogos sem login precisam ganhar login para emitir.
 - Quem decide se o curso foi concluído é o **banco**, lendo o progresso salvo na conta. O navegador não consegue gravar um certificado direto.
+- O certificado só sai depois de um **tempo mínimo** entre a primeira gravação do jogo na conta e a emissão, contado pelo relógio do servidor (veja a seção Tempo mínimo).
 - O validador mostra só **nome, curso, carga horária e data**. Nada de e-mail ou outros dados da conta.
 - Uma conta tem **um certificado por curso**. Emitir de novo devolve o mesmo código. Se o nome mudou, o nome é corrigido e o código continua o mesmo.
 - Quem apaga a conta apaga também os certificados. Depois disso, o código deixa de validar.
@@ -35,6 +36,7 @@ Cada curso tem uma linha em `certificado_cursos`. Ela diz onde está o progresso
 | `chave` | campo do JSON `dados` com os itens concluídos, como um objeto `{ id: {...} }` |
 | `campo_ok` | se preenchido, só conta itens com esse campo `true` (ex.: `concluida`); vazio conta todas as chaves |
 | `minimo` | quantos itens fecham o curso |
+| `minutos_minimos` | tempo mínimo até a emissão, em minutos corridos (sem valor próprio: 120) |
 
 Já cadastrados:
 
@@ -125,7 +127,7 @@ try {
   el.querySelector('.cert-qr').innerHTML = C.qrSvg(cert.codigo);
   el.querySelector('.cert-link').href = cert.url;
 } catch (e) {
-  // e.motivo: precisa_entrar | curso_incompleto (e.feitos, e.minimo) | nome_invalido | curso_sem_certificado | rede
+  // e.motivo: precisa_entrar | curso_incompleto (e.feitos, e.minimo) | nome_invalido | curso_sem_certificado | tempo_minimo (e.texto) | rede
 }
 ```
 
@@ -134,6 +136,7 @@ O que mostrar em cada caso:
 - `precisa_entrar`: "Entre com a sua conta Code Fauna para emitir o certificado com código de validação." e o botão de login.
 - `curso_incompleto`: quanto falta (`e.minimo - e.feitos`). Lembre que o banco lê o progresso **salvo na conta**: espere o envio do progresso terminar antes de emitir.
 - `nome_invalido`: o nome precisa ter de 2 a 80 caracteres.
+- `tempo_minimo`: o próprio ajudante abre uma janela que diz quanto falta e a partir de que hora voltar. O texto também vem em `e.texto`; mostre-o no lugar da mensagem de `rede`.
 - `rede` ou `curso_sem_certificado`: "Não deu para emitir agora. Tente de novo em instantes."
 
 ### 4. O que vai no certificado impresso
@@ -153,6 +156,23 @@ Sem login ou sem curso completo, o jogo ainda pode mostrar o certificado local q
 3. Emita de novo: o código é o mesmo.
 4. Com outra conta, sem concluir: recebe `curso_incompleto`.
 5. Deslogado: recebe `precisa_entrar`.
+
+## Tempo mínimo
+
+O progresso é gravado pelo navegador, então quem sabe mexer consegue forjar a conclusão. O relógio do servidor, não. Por isso o banco anota a hora da primeira gravação de cada conta em cada jogo (`certificado_relogio`) e só emite depois de `minutos_minimos` (decisão 0055).
+
+- **Valor:** um quarto da carga horária. Coral.py, 12 horas de carga: 3 horas. São minutos corridos, com ou sem o jogo aberto.
+- **Quem já tem certificado** reemite sempre, sem nenhuma conferência nova.
+- **Quem já tinha o curso completo na conta** quando a regra entrou não espera.
+- **Quem jogou sem conta até 31/12/2026** e só agora entrou: até 31/03/2027, o relógio começa no primeiro dia de estudo registrado no aparelho. Essas datas vêm do navegador e podem ser forjadas; por isso a tolerância tem prazo.
+- **Apagar o progresso** não zera o relógio. Apagar a conta apaga a linha.
+- **Curso novo** ganha o relógio sozinho ao entrar em `certificado_cursos`. Crie a tabela de progresso antes do `insert`.
+
+O que isso não resolve: quem forjar o progresso e esperar o tempo passar ainda emite.
+
+Ao mudar a carga horária, mude também os minutos em `supabase/certificados.sql`. `python3 ferramentas/script_tempo_minimo.py` confere os dois e gera o script para o SQL Editor. O teste é `testes/tempo-minimo.sql`, no CI.
+
+Não rode no banco scripts antigos que recriam `emitir_certificado` (como o `code-fauna-tudo.sql` de dezembro): eles desfazem esta regra. Se acontecer, rode o script do tempo mínimo de novo.
 
 ## Carga horária
 

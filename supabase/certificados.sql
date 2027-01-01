@@ -149,7 +149,131 @@ begin
 end $$;
 revoke all on function public._codigo_certificado(text) from public, anon, authenticated;
 
--- ---------- Emitir (só quem está logado e concluiu) ----------
+-- >>> TEMPO MÍNIMO (decisão 0055). O trecho entre os marcadores é também o script avulso para bancos que já têm
+-- >>> os certificados: ferramentas/script_tempo_minimo.py o copia para um arquivo só.
+-- ---------- Tempo mínimo de cada curso, contado pelo relógio do servidor ----------
+-- O progresso é gravado pelo navegador, então dá para forjá-lo. O que o navegador não controla é a hora do servidor:
+-- na primeira vez que uma conta grava progresso num jogo, um gatilho anota a hora em certificado_relogio. O certificado
+-- só sai depois de minutos_minimos desde essa hora. São minutos corridos, com ou sem o jogo aberto.
+-- Regra dos valores: um quarto da carga horária (js/certificado.js), em minutos. Curso novo sem valor próprio: 2 horas.
+alter table public.certificado_cursos add column if not exists minutos_minimos int not null default 120;
+alter table public.certificado_cursos drop constraint if exists certificado_cursos_minutos_check;
+alter table public.certificado_cursos add constraint certificado_cursos_minutos_check check (minutos_minimos between 0 and 1440);
+update public.certificado_cursos c set minutos_minimos = v.minutos
+from (values
+  ('py', 180), ('web', 315), ('lab', 45), ('rs', 150), ('ux', 45), ('sql', 120), ('math', 180), ('stat', 180),
+  ('sys', 270), ('alg', 240), ('money', 240), ('fin', 225), ('sheet', 240), ('bi', 150), ('sh', 150), ('flow', 75),
+  ('sec', 105), ('net', 120), ('cicd', 150), ('chain', 90), ('gov', 120), ('geo', 165), ('cloud', 135), ('ino', 150),
+  ('ml', 210), ('dl', 105), ('bot', 210), ('ts', 195), ('hub', 180), ('arch', 195), ('app', 330), ('test', 135),
+  ('api', 300), ('mlops', 225), ('digital', 180), ('product', 240), ('ai', 240), ('ops', 270), ('price', 225), ('dev', 210),
+  ('grid', 240), ('vec', 240), ('viz', 210), ('invest', 240), ('risk', 210), ('bio', 240), ('q', 240), ('r', 240),
+  ('auto', 210)
+) as v(jogo, minutos) where v.jogo = c.jogo;
+
+-- Uma linha por conta e por tabela de progresso. Ninguém grava aqui pelo navegador: só o gatilho e emitir_certificado.
+-- Apagar o progresso não zera o relógio; apagar a conta apaga a linha.
+create table if not exists public.certificado_relogio (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  tabela  text not null,
+  inicio  timestamptz not null default now(),
+  primary key (user_id, tabela)
+);
+alter table public.certificado_relogio enable row level security;
+revoke all on public.certificado_relogio from anon, authenticated;
+drop policy if exists "ler o proprio relogio" on public.certificado_relogio;
+create policy "ler o proprio relogio" on public.certificado_relogio for select to authenticated using (auth.uid() = user_id);
+grant select on public.certificado_relogio to authenticated;
+
+-- Quantos itens do curso estão concluídos num progresso.
+create or replace function public._itens_feitos(p_dados jsonb, p_chave text, p_campo_ok text)
+returns int language sql immutable set search_path = '' as $$
+  select count(*)::int
+    from jsonb_each(case when jsonb_typeof(p_dados -> p_chave) = 'object' then p_dados -> p_chave else '{}'::jsonb end) e
+   where p_campo_ok is null or lower(e.value ->> p_campo_ok) in ('true', '1')
+$$;
+revoke all on function public._itens_feitos(jsonb, text, text) from public, anon, authenticated;
+
+-- Quem jogou antes de 2027: até 31/12/2026 dava para fazer o curso inteiro sem conta, e o progresso do aparelho sobe de
+-- uma vez quando a pessoa entra. Esta função acha o primeiro dia de estudo de dezembro de 2026 registrado no progresso
+-- (data das missões, dias de estudo ou último dia), ou nulo se não houver.
+create or replace function public._estudo_antes_de_2027(p_dados jsonb)
+returns timestamptz language sql immutable set search_path = '' as $$
+  with d as (select case when jsonb_typeof(p_dados) = 'object' then p_dados else '{}'::jsonb end as j),
+  textos as (
+    select e.value ->> 'concluidaEm' as x from d, unnest(array['missoes', 'licoes']) k,
+      jsonb_each(case when jsonb_typeof(j -> k) = 'object' then j -> k else '{}'::jsonb end) e
+    union all select e.value from d, jsonb_each_text(case when jsonb_typeof(j -> 'quando') = 'object' then j -> 'quando' else '{}'::jsonb end) e
+    union all select e.value from d, jsonb_array_elements_text(case when jsonb_typeof(j -> 'dias') = 'array' then j -> 'dias' else '[]'::jsonb end) e
+    union all select e.key from d, jsonb_each(case when jsonb_typeof(j -> 'dias') = 'object' then j -> 'dias' else '{}'::jsonb end) e
+    union all select j ->> 'last' from d
+  ),
+  horas as (
+    select case
+      when x ~ '^[0-9]{13}(\.[0-9]+)?$' then to_timestamp(x::numeric / 1000)                            -- milissegundos
+      when x ~ '^[0-9]{5}$' then to_timestamp(x::numeric * 86400)                                       -- dias desde 1970
+      when x ~ '^2026-12-(0?[1-9]|[12][0-9]|3[01])$' then timestamptz '2026-12-01 00:00+00' + (split_part(x, '-', 3)::int - 1) * interval '1 day'
+    end as t from textos
+  )
+  select min(t) from horas where t >= timestamptz '2026-12-09 00:00+00' and t < timestamptz '2027-01-01 00:00+00'
+$$;
+revoke all on function public._estudo_antes_de_2027(jsonb) from public, anon, authenticated;
+
+-- Hora em que o relógio começa para um progresso que chega agora: a do servidor. Até 31/03/2027, quem traz estudo de
+-- antes de 2027 começa no dia desse estudo. Essas datas vêm do navegador, por isso a tolerância tem prazo para acabar.
+create or replace function public._inicio_do_relogio(p_dados jsonb)
+returns timestamptz language sql stable set search_path = '' as $$
+  select case when now() < timestamptz '2027-04-01 03:00+00'
+    then least(now(), coalesce(public._estudo_antes_de_2027(p_dados), now())) else now() end
+$$;
+revoke all on function public._inicio_do_relogio(jsonb) from public, anon, authenticated;
+
+create or replace function public._marcar_relogio()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  -- Enquanto vale a tolerância, olha também as gravações seguintes: o aparelho com o estudo antigo pode entrar depois.
+  if now() < timestamptz '2027-04-01 03:00+00'
+     or not exists (select from public.certificado_relogio r where r.user_id = new.user_id and r.tabela = tg_table_name) then
+    insert into public.certificado_relogio as r (user_id, tabela, inicio)
+    values (new.user_id, tg_table_name, public._inicio_do_relogio(new.dados))
+    on conflict (user_id, tabela) do update set inicio = excluded.inicio where excluded.inicio < r.inicio;
+  end if;
+  return null;
+exception when others then
+  return null; -- o relógio nunca pode impedir alguém de salvar o progresso
+end $$;
+revoke all on function public._marcar_relogio() from public, anon, authenticated;
+
+-- Liga o gatilho na tabela de um curso. Curso novo ganha o relógio sozinho, ao entrar em certificado_cursos.
+create or replace function public._ligar_relogio()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if to_regclass('public.' || quote_ident(new.tabela)) is not null then
+    execute format('create or replace trigger certificado_relogio after insert or update on public.%I
+                    for each row execute function public._marcar_relogio()', new.tabela);
+  end if;
+  return null;
+end $$;
+revoke all on function public._ligar_relogio() from public, anon, authenticated;
+create or replace trigger ligar_relogio after insert or update of tabela on public.certificado_cursos
+  for each row execute function public._ligar_relogio();
+update public.certificado_cursos set tabela = tabela; -- liga nos cursos que já existem
+
+-- Quem já tem progresso na conta quando a regra entra: curso completo não espera nada; curso pela metade conta desde a
+-- criação da conta ou desde o primeiro estudo registrado, o que vier antes.
+do $$
+declare c record;
+begin
+  for c in select * from public.certificado_cursos where to_regclass('public.' || quote_ident(tabela)) is not null loop
+    execute format(
+      'insert into public.certificado_relogio (user_id, tabela, inicio)
+       select p.user_id, %L, case when public._itens_feitos(p.dados, %L, %L) >= %s then timestamptz ''2026-12-09 00:00+00''
+                                  else least(now(), u.created_at, public._estudo_antes_de_2027(p.dados)) end
+         from public.%I p join auth.users u on u.id = p.user_id
+       on conflict do nothing', c.tabela, c.chave, c.campo_ok, c.minimo, c.tabela);
+  end loop;
+end $$;
+
+-- ---------- Emitir (só quem está logado, concluiu e cumpriu o tempo mínimo) ----------
 create or replace function public.emitir_certificado(p_jogo text, p_nome text)
 returns json language plpgsql security definer set search_path = '' as $$
 declare
@@ -157,6 +281,8 @@ declare
   c public.certificado_cursos;
   nome_limpo text := btrim(regexp_replace(coalesce(p_nome, ''), '\s+', ' ', 'g'));
   feitos int := 0;
+  comeco timestamptz;
+  libera timestamptz;
   cert public.certificados;
   tentativa int := 0;
 begin
@@ -171,24 +297,30 @@ begin
     raise exception 'nome_invalido' using hint = 'O nome precisa ter entre 2 e 80 caracteres.';
   end if;
 
-  -- Conta os itens concluídos no progresso salvo na conta (nunca no que o navegador mandar agora).
-  execute format(
-    'select count(*) from public.%I p, jsonb_each(coalesce(p.dados -> %L, ''{}''::jsonb)) e
-      where p.user_id = $1 and jsonb_typeof(p.dados -> %L) = ''object'' %s',
-    c.tabela, c.chave, c.chave,
-    case when c.campo_ok is null then '' else format('and (e.value ->> %L)::boolean is true', c.campo_ok) end)
-  into feitos using uid;
-
-  if feitos < c.minimo then
-    raise exception 'curso_incompleto' using detail = json_build_object('feitos', feitos, 'minimo', c.minimo)::text;
-  end if;
-
+  -- Quem já tem o certificado não passa pelas conferências de novo: recebe o mesmo código, com o nome corrigido se mudou.
   select * into cert from public.certificados where user_id = uid and jogo = c.jogo;
   if found then
     if cert.nome is distinct from nome_limpo then
       update public.certificados set nome = nome_limpo, atualizado = now() where codigo = cert.codigo returning * into cert;
     end if;
   else
+    -- Conta os itens concluídos no progresso salvo na conta (nunca no que o navegador mandar agora).
+    execute format('select public._itens_feitos(p.dados, $2, $3) from public.%I p where p.user_id = $1', c.tabela)
+      into feitos using uid, c.chave, c.campo_ok;
+    feitos := coalesce(feitos, 0);
+    if feitos < c.minimo then
+      raise exception 'curso_incompleto' using detail = json_build_object('feitos', feitos, 'minimo', c.minimo)::text;
+    end if;
+
+    -- Tempo mínimo desde a primeira gravação nesta conta, pela hora do servidor.
+    select r.inicio into comeco from public.certificado_relogio r where r.user_id = uid and r.tabela = c.tabela;
+    libera := comeco + make_interval(mins => c.minutos_minimos);
+    if comeco is null or now() < libera then
+      raise exception 'tempo_minimo' using detail = json_build_object(
+        'minutos', c.minutos_minimos,
+        'falta_segundos', ceil(extract(epoch from coalesce(libera - now(), make_interval(mins => c.minutos_minimos))))::int)::text;
+    end if;
+
     loop
       tentativa := tentativa + 1;
       begin
@@ -210,6 +342,7 @@ begin
 end $$;
 revoke all on function public.emitir_certificado(text, text) from public, anon;
 grant execute on function public.emitir_certificado(text, text) to authenticated;
+-- <<< TEMPO MÍNIMO
 
 -- ---------- Validar (público, por código; mostra só nome, curso e data) ----------
 create or replace function public.validar_certificado(p_codigo text)

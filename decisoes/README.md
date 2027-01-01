@@ -59,3 +59,4 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0052](0052-ilhas-na-pagina-inicial.md) | A página inicial mostra todos os jogos em dez ilhas, com o assunto primeiro | Aprovada |
 | [0053](0053-missoes-novas-no-meerkat-e-no-octopus.md) | Missões novas no Meerkat.bot (GraphRAG e graph engineering) e no Octopus.alg (percursos de matriz) | Aprovada |
 | [0054](0054-primeira-missao-livre.md) | Primeira missão livre e conta grátis para continuar | Aprovada |
+| [0055](0055-tempo-minimo-do-certificado.md) | Tempo mínimo para emitir o certificado, contado pelo servidor | Aprovada |

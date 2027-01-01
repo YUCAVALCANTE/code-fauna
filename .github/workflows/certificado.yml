@@ -1,0 +1,29 @@
+# Instala supabase/certificados.sql num Postgres limpo e confere as regras de emissão, com o tempo mínimo (decisão 0055).
+name: Certificado
+on:
+  pull_request:
+    paths: [supabase/**, js/certificado.js, testes/tempo-minimo.sql, ferramentas/script_tempo_minimo.py, .github/workflows/certificado.yml]
+permissions:
+  contents: read
+jobs:
+  regras:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: teste
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: teste
+    steps:
+      - uses: actions/checkout@v4
+      - name: Minutos mínimos iguais a um quarto da carga horária
+        run: python3 ferramentas/script_tempo_minimo.py > /tmp/avulso.sql
+      - name: Regras de emissão
+        run: psql -q -f testes/tempo-minimo.sql
+      - name: O script avulso roda por cima
+        run: psql -q -v ON_ERROR_STOP=1 -f /tmp/avulso.sql
