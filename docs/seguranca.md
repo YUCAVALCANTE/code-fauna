@@ -23,8 +23,9 @@ três lugares: a chave do banco, as regras do banco (RLS) e o texto que aparece 
    - Funções `security definer` com `set search_path = ''` e `revoke all ... from public, anon`
      quando forem só para quem entrou.
 3. **Certificados.** Só a função `emitir_certificado` grava em `certificados`; ela confere o
-   progresso salvo no banco. Ninguém tem insert ou update na tabela. Limite conhecido: o progresso
-   é gravado pelo navegador, então quem souber mexer consegue forjar a conclusão.
+   progresso salvo no banco e o tempo mínimo, pelo relógio do servidor (decisão 0055). Ninguém tem
+   insert ou update em `certificados` nem em `certificado_relogio`. Limite conhecido: o progresso é
+   gravado pelo navegador, então quem souber mexer e esperar o tempo passar consegue forjar a conclusão.
 4. **Texto na tela (XSS).** Nome da conta, nome do certificado, código e respostas digitadas entram
    por `textContent`, pelo `h()` dos jogos (que cria nós de texto) ou passam por `esc()` antes de
    `innerHTML`. Nunca montar HTML com texto que veio do usuário ou da URL sem escapar.

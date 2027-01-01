@@ -16,10 +16,53 @@
 
   function urlValidacao(codigo) { return VALIDAR + '?c=' + encodeURIComponent(codigo); }
 
+  // ---------- tempo mínimo (decisão 0055) ----------
+  function emIngles() { return /^en/i.test(document.documentElement.lang || ''); }
+  function duracao(min, en) {
+    var h = Math.floor(min / 60), m = min % 60, p = [];
+    if (h) p.push(h + (en ? (h === 1 ? ' hour' : ' hours') : (h === 1 ? ' hora' : ' horas')));
+    if (m || !h) p.push(m + (en ? (m === 1 ? ' minute' : ' minutes') : (m === 1 ? ' minuto' : ' minutos')));
+    return p.join(en ? ' and ' : ' e ');
+  }
+  function textoEspera(minutos, falta) {
+    var en = emIngles();
+    if (!minutos || !falta) return en ? 'You finished the course, but the minimum time for the certificate has not passed yet. Your progress is saved. Try again later.'
+      : 'Você concluiu o curso, mas o tempo mínimo para o certificado ainda não passou. O seu progresso está salvo. Tente de novo mais tarde.';
+    var quando = new Date(Math.ceil((Date.now() + falta * 1000) / 60000) * 60000), lugar = en ? 'en-GB' : 'pt-BR';
+    var hora = quando.toLocaleTimeString(lugar, { hour: '2-digit', minute: '2-digit' });
+    var hoje = quando.toDateString() === new Date().toDateString();
+    var dia = quando.toLocaleDateString(lugar, { day: 'numeric', month: 'long' });
+    var resta = Math.ceil(falta / 60);
+    return en
+      ? 'You finished the course. This certificate needs at least ' + duracao(minutos, en) + ' between the first time your account saved this game and the moment it is issued. Time left: ' + duracao(resta, en) + '. Come back ' + (hoje ? 'today' : 'on ' + dia) + ' from ' + hora + '. Your progress is saved, and you do not need to keep the game open.'
+      : 'Você concluiu o curso. Este certificado pede pelo menos ' + duracao(minutos, en) + ' entre a primeira vez que a sua conta salvou este jogo e a emissão. Tempo que falta: ' + duracao(resta, en) + '. Volte ' + (hoje ? 'hoje' : 'em ' + dia) + ' a partir das ' + hora + '. O seu progresso está salvo, e não é preciso deixar o jogo aberto.';
+  }
+  // Estilo por propriedade (não por atributo nem <style>), para funcionar com a CSP de todos os jogos.
+  function mostrarEspera(texto) {
+    if (typeof HTMLDialogElement !== 'function' || document.getElementById('cf-espera')) return;
+    var en = emIngles(), foco = document.activeElement;
+    var d = document.createElement('dialog'), t = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('button');
+    d.id = 'cf-espera'; t.id = 'cf-espera-t'; p.id = 'cf-espera-x'; b.type = 'button';
+    d.setAttribute('aria-labelledby', t.id); d.setAttribute('aria-describedby', p.id);
+    t.textContent = en ? 'Your certificate is almost ready' : 'Falta pouco para o certificado';
+    p.textContent = texto; b.textContent = en ? 'Got it' : 'Entendi';
+    Object.assign(d.style, { boxSizing: 'border-box', width: 'min(30rem, calc(100vw - 2rem))', maxHeight: 'calc(100vh - 2rem)', overflow: 'auto', margin: 'auto', padding: '1.5rem', border: '2px solid #1f3a34', borderRadius: '12px', background: '#fffdf7', color: '#1c2a27', font: '400 1.0625rem/1.55 system-ui, sans-serif', textAlign: 'left' });
+    Object.assign(t.style, { margin: '0 0 .75rem', font: '700 1.3rem/1.3 system-ui, sans-serif', color: '#1c2a27' });
+    Object.assign(p.style, { margin: '0 0 1.25rem', font: 'inherit', color: '#1c2a27' });
+    Object.assign(b.style, { minHeight: '44px', padding: '.6rem 1.4rem', border: '0', borderRadius: '8px', background: '#1f5c4d', color: '#fff', font: '600 1rem/1.2 system-ui, sans-serif', cursor: 'pointer' });
+    b.addEventListener('click', function () { d.close(); });
+    // Alguns jogos tratam o teclado no documento inteiro: aqui dentro, as teclas são só desta janela.
+    d.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); d.close(); } });
+    d.addEventListener('close', function () { d.remove(); if (foco && foco.isConnected) foco.focus(); });
+    d.append(t, p, b); document.body.append(d); d.showModal(); b.focus();
+  }
+
   // Emite (ou recupera) o certificado da conta logada para o jogo.
   // Resolve com { codigo, nome, jogo, curso_pt, curso_en, emitido_em, url }.
   // Rejeita com um Error cujo .motivo é: precisa_entrar | curso_incompleto | nome_invalido |
-  // curso_sem_certificado | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
+  // curso_sem_certificado | tempo_minimo | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
+  // Em tempo_minimo, .minutos é o mínimo do curso, .falta são os segundos que faltam e .texto é a explicação pronta;
+  // este ajudante já a mostra numa janela, igual em todos os jogos.
   async function emitir(sb, jogo, nome) {
     if (!sb) throw Object.assign(new Error('sem cliente Supabase'), { motivo: 'precisa_entrar' });
     var r;
@@ -27,10 +70,15 @@
     catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
     if (r.error) {
       var msg = String(r.error.message || '');
-      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
+      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
       var err = Object.assign(new Error(msg), { motivo: motivo });
       if (motivo === 'curso_incompleto') {
         try { var d = JSON.parse(r.error.details); err.feitos = d.feitos; err.minimo = d.minimo; } catch (e) {}
+      }
+      if (motivo === 'tempo_minimo') {
+        try { var q = JSON.parse(r.error.details); err.minutos = q.minutos; err.falta = q.falta_segundos; } catch (e) {}
+        err.texto = textoEspera(err.minutos, err.falta);
+        mostrarEspera(err.texto);
       }
       throw err;
     }

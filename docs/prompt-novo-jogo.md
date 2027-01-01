@@ -281,9 +281,13 @@ Finch.stat ou do Mole.sql.
 9.5 Certificado: carregar /code-fauna/js/vendor/qrcode.js e /code-fauna/js/certificado.js;
     emitir só logado e com o curso concluído; mostrar nome, curso, carga horária, código
     CF-<SIGLA>-XXXX-XXXX e QR do validador; sem login, certificado local sem código, com aviso.
+    Se ainda não passou o tempo mínimo, o ajudante do hub abre uma janela que diz quanto falta; mostre
+    também e.texto no lugar da mensagem de rede (motivo tempo_minimo, decisão 0055).
     Teste com Supabase falso no CI.
 9.6 No hub: CARGA['<x>'] em js/certificado.js (≈30 min por missão ou 2 min por lição +
     1 por cartão + 2 por exercício) e linha na tabela de docs/certificados.md.
+    Minutos mínimos em supabase/certificados.sql = carga em horas × 15 (ferramentas/script_tempo_minimo.py
+    confere). No esquema do jogo, a tabela vem antes do insert em certificado_cursos: é ele que liga o relógio.
 9.7 Atualizar /mnt/project-files/code-fauna-hub/supabase/code-fauna-tudo.sql (tabela, checks,
     insert do certificado) e testar num Postgres limpo.
 9.8 No Supabase (pelo Chrome, se liberado; senão me passe o passo a passo): rodar
