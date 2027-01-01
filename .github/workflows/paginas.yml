@@ -11,6 +11,6 @@ jobs:
   lista-de-jogos:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Conferir lista de jogos na privacidade e nos termos
         run: python3 ferramentas/gerar_privacidade.py --conferir

@@ -20,7 +20,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: teste
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Minutos mínimos iguais a um quarto da carga horária
         run: python3 ferramentas/script_tempo_minimo.py > /tmp/avulso.sql
       - name: Regras de emissão
@@ -32,7 +32,7 @@ jobs:
   tela:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: code-fauna
       - uses: actions/setup-node@v7
