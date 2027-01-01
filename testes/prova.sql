@@ -53,7 +53,8 @@ select teste.confere('6 acertos não passam, com 4 assuntos a rever', :'r'::json
 select teste.confere('o resultado não traz respostas', :'r' !~ 'CERTA');
 select teste.confere('entregar de novo não muda a nota', teste.entregar(30, :'p'::json, 10) ->> 'acertos' = '6');
 select teste.confere('reprovada, continua sem certificado', teste.emitir(30, 'r') like 'prova_pendente%');
-select teste.confere('a próxima abre em uma hora', e ->> 'erro' = 'prova_espera' and (regexp_match(e ->> 'detalhe', '(\d+)'))[1]::int between 3500 and 3600, e::text) from teste.comecar(30) e;
+select teste.confere('a próxima abre em uma hora, e a espera mostra a nota e os assuntos', e ->> 'erro' = 'prova_espera' and (e ->> 'detalhe')::json ->> 'acertos' = '6'
+  and json_array_length((e ->> 'detalhe')::json -> 'rever') = 4 and ((e ->> 'detalhe')::json ->> 'espera_segundos')::int between 3500 and 3600, e::text) from teste.comecar(30) e;
 select teste.volta_no_tempo(30, interval '61 minutes') \g /dev/null
 select teste.comecar(30) as p2 \gset
 select teste.confere('depois de uma hora, vem outra prova', :'p2'::json ->> 'prova' <> :'p'::json ->> 'prova');
@@ -72,5 +73,22 @@ select teste.comecar(33) as p4 \gset
 select teste.volta_no_tempo(33, interval '25 hours') \g /dev/null
 select teste.confere('prova de ontem não pode mais ser entregue', teste.entregar(33, :'p4'::json, 10) ->> 'erro' = 'prova_vencida');
 select teste.confere('e dá lugar a outra', teste.comecar(33) ->> 'prova' <> :'p4'::json ->> 'prova');
+-- a espera cresce: 1, 4 e 24 horas
+select teste.comecar(31) as q1 \gset
+select teste.confere('1ª reprovação: 1 hora', teste.entregar(31, :'q1'::json, 0) ->> 'espera_segundos' = '3600');
+select teste.volta_no_tempo(31, interval '61 minutes') \g /dev/null
+select teste.comecar(31) as q2 \gset
+select teste.confere('2ª: 4 horas', teste.entregar(31, :'q2'::json, 0) ->> 'espera_segundos' = '14400');
+select teste.volta_no_tempo(31, interval '241 minutes') \g /dev/null
+select teste.comecar(31) as q3 \gset
+-- mexer no banco com a prova aberta não muda a prova: o mínimo e as perguntas são os do sorteio
+reset role;
+update public.certificado_cursos set prova_minimo = 0 where jogo = 'r';
+delete from public.certificado_perguntas where jogo = 'r' and grupo = 1;
+update public.certificado_perguntas set dados = jsonb_set(dados, '{certa}', '2') where jogo = 'r';
+set role authenticated;
+select teste.entregar(31, :'q3'::json, 6) as r3 \gset
+select teste.confere('prova aberta guarda as perguntas e o mínimo do sorteio', :'r3'::json ->> 'acertos' = '6' and :'r3'::json ->> 'aprovada' = 'false', :'r3');
+select teste.confere('3ª: 24 horas', :'r3'::json ->> 'espera_segundos' = '86400');
 reset role;
 \echo Prova: tudo certo.

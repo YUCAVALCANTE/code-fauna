@@ -65,12 +65,17 @@
   // este ajudante já a mostra numa janela, igual em todos os jogos.
   // Se o curso tiver prova (decisão 0056) e a pessoa ainda não passou, a prova abre aqui; passando, a emissão segue sozinha.
   // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova.
-  async function emitir(sb, jogo, nome, opcoes) {
+  // Dois pedidos ao mesmo tempo (Enter duas vezes, duplo clique) viram um só.
+  var emAndamento = {};
+  function emitir(sb, jogo, nome, opcoes) {
+    return emAndamento[jogo] = emAndamento[jogo] || emitirUm(sb, jogo, nome, opcoes).finally(function () { delete emAndamento[jogo]; });
+  }
+  async function emitirUm(sb, jogo, nome, opcoes) {
     try { return await pedir(sb, jogo, nome); }
     catch (e) {
       if (e.motivo !== 'prova_pendente') throw e;
       try { await carregarProva(); } catch (x) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
-      if (await window.CodeFaunaProva.abrir(sb, jogo, opcoes)) return pedir(sb, jogo, nome);
+      if (await window.CodeFaunaProva.abrir(sb, jogo, Object.assign({}, opcoes, { minimo: e.minimo }))) return pedir(sb, jogo, nome);
       e.texto = emIngles() ? 'To get the certificate, you still need to pass the test. Press the button again whenever you are ready.' : 'Para o certificado sair, falta passar na prova. Aperte o botão de novo quando quiser.';
       throw e;
     }
@@ -81,7 +86,7 @@
     return (prova = prova || new Promise(function (ok, falha) {
       var s = document.createElement('script');
       s.src = new URL('prova.js', MINHA_URL).href; s.onload = ok;
-      s.onerror = function () { prova = null; falha(new Error('prova.js')); };
+      s.onerror = function () { prova = null; s.remove(); falha(new Error('prova.js')); };
       document.head.append(s);
     }));
   }
@@ -97,6 +102,7 @@
       if (motivo === 'curso_incompleto') {
         try { var d = JSON.parse(r.error.details); err.feitos = d.feitos; err.minimo = d.minimo; } catch (e) {}
       }
+      if (motivo === 'prova_pendente') { try { err.minimo = JSON.parse(r.error.details).minimo; } catch (e) {} }
       if (motivo === 'tempo_minimo') {
         try { var q = JSON.parse(r.error.details); err.minutos = q.minutos; err.falta = q.falta_segundos; } catch (e) {}
         err.texto = textoEspera(err.minutos, err.falta);

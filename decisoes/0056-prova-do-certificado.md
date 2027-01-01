@@ -12,7 +12,7 @@ O tempo mínimo (decisão 0055) atrasa quem forja o progresso, mas não impede. 
 
 - Antes do primeiro certificado do Coral.py, a pessoa responde a 10 perguntas, uma de cada assunto do curso, e passa com 7.
 - As perguntas e as respostas ficam só no banco. O servidor sorteia, embaralha e corrige.
-- Sem cronômetro. Quem não passa vê a nota e os assuntos a rever, e tenta de novo uma hora depois.
+- Sem cronômetro. Quem não passa vê a nota e os assuntos a rever, e tenta de novo depois de 1 hora. Na segunda vez a espera é de 4 horas e, daí em diante, de 24, para que repetir a prova não revele as respostas aos poucos.
 - Quem já tem certificado não faz prova.
 
 ## Alternativas

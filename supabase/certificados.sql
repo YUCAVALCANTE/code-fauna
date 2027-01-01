@@ -294,12 +294,15 @@ revoke all on public.certificado_perguntas from anon, authenticated;
 drop policy if exists "ninguem le as perguntas" on public.certificado_perguntas;
 create policy "ninguem le as perguntas" on public.certificado_perguntas for select to authenticated using (false);
 
--- perguntas: [{ id, ordem: [posições das opções na ordem em que apareceram] }]
+-- perguntas: [{ id, ordem: [posições das opções na ordem em que apareceram], dados: cópia da pergunta }]. A cópia, feita no
+-- sorteio, permite editar ou apagar uma pergunta sem estragar as provas abertas; como ela tem o gabarito, ninguém lê a tabela.
+-- minimo: os acertos exigidos quando a prova foi sorteada.
 create table if not exists public.certificado_provas (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null references auth.users(id) on delete cascade,
   jogo       text not null references public.certificado_cursos(jogo),
   perguntas  jsonb not null,
+  minimo     int not null check (minimo between 1 and 10),
   criada_em  timestamptz not null default now(),
   enviada_em timestamptz,
   acertos    int,
@@ -309,8 +312,8 @@ create table if not exists public.certificado_provas (
 create index if not exists certificado_provas_da_pessoa on public.certificado_provas (user_id, jogo, criada_em desc);
 alter table public.certificado_provas enable row level security;
 revoke all on public.certificado_provas from anon, authenticated;
-drop policy if exists "ler as proprias provas" on public.certificado_provas;
-create policy "ler as proprias provas" on public.certificado_provas for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "ninguem le as provas" on public.certificado_provas;
+create policy "ninguem le as provas" on public.certificado_provas for select to authenticated using (false);
 
 -- Curso completo e tempo mínimo: a mesma conferência para começar a prova e para emitir. Dá erro se faltar algo.
 create or replace function public._conferir_curso(p_uid uuid, c public.certificado_cursos)
@@ -340,19 +343,36 @@ end $$;
 revoke all on function public._conferir_curso(uuid, public.certificado_cursos) from public, anon, authenticated;
 
 -- Uma prova como o navegador a vê: sem dizer qual opção é a certa.
-create or replace function public._prova_aberta(p public.certificado_provas, p_minimo int)
+create or replace function public._prova_aberta(p public.certificado_provas)
 returns json language sql stable set search_path = '' as $$
-  select json_build_object('prova', p.id, 'minimo', p_minimo, 'total', jsonb_array_length(p.perguntas), 'perguntas', json_agg(
-           json_build_object('codigo', q.dados ->> 'codigo', 'pergunta', q.dados -> 'pergunta',
-             'opcoes', (select json_agg(q.dados -> 'opcoes' -> o.i::int order by o.n) from jsonb_array_elements_text(s.item -> 'ordem') with ordinality o(i, n)))
+  select json_build_object('prova', p.id, 'minimo', p.minimo, 'total', jsonb_array_length(p.perguntas), 'perguntas', json_agg(
+           json_build_object('codigo', s.item -> 'dados' ->> 'codigo', 'pergunta', s.item -> 'dados' -> 'pergunta',
+             'opcoes', (select json_agg(s.item -> 'dados' -> 'opcoes' -> o.i::int order by o.n) from jsonb_array_elements_text(s.item -> 'ordem') with ordinality o(i, n)))
            order by s.n))
     from jsonb_array_elements(p.perguntas) with ordinality s(item, n)
-    join public.certificado_perguntas q on q.id = s.item ->> 'id'
 $$;
-revoke all on function public._prova_aberta(public.certificado_provas, int) from public, anon, authenticated;
+revoke all on function public._prova_aberta(public.certificado_provas) from public, anon, authenticated;
+
+-- Espera depois de uma prova sem aprovação: 1 hora na primeira vez, 4 na segunda e 24 daí em diante. Sem isso, repetir a
+-- prova muitas vezes no mesmo dia revelaria as respostas aos poucos.
+create or replace function public._prova_libera(p public.certificado_provas)
+returns timestamptz language sql stable set search_path = '' as $$
+  select p.enviada_em + case count(*) when 0 then interval '1 hour' when 1 then interval '4 hours' else interval '24 hours' end
+    from public.certificado_provas a
+   where a.user_id = p.user_id and a.jogo = p.jogo and a.enviada_em < p.enviada_em
+$$;
+revoke all on function public._prova_libera(public.certificado_provas) from public, anon, authenticated;
+
+-- O resultado como o navegador o vê: nota, assuntos a rever e quando abre a próxima. Nunca as respostas certas.
+create or replace function public._prova_resultado(p public.certificado_provas)
+returns json language sql stable set search_path = '' as $$
+  select json_build_object('aprovada', p.aprovada, 'acertos', p.acertos, 'total', jsonb_array_length(p.perguntas), 'minimo', p.minimo, 'rever', p.rever,
+    'espera_segundos', case when p.aprovada then 0 else greatest(0, ceil(extract(epoch from public._prova_libera(p) - now())))::int end)
+$$;
+revoke all on function public._prova_resultado(public.certificado_provas) from public, anon, authenticated;
 
 -- Começar: devolve a prova aberta, se houver uma das últimas 24 horas (recarregar a página não troca as perguntas), ou
--- sorteia outra. Depois de uma prova sem aprovação, a próxima só abre uma hora depois da entrega.
+-- sorteia outra. Depois de uma prova sem aprovação, a próxima só abre passada a espera (_prova_libera).
 create or replace function public.comecar_prova(p_jogo text)
 returns json language plpgsql security definer set search_path = '' as $$
 declare
@@ -372,15 +392,14 @@ begin
   end if;
   select * into ultima from public.certificado_provas where user_id = uid and jogo = c.jogo order by criada_em desc limit 1;
   if ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours' then
-    return public._prova_aberta(ultima, c.prova_minimo);
+    return public._prova_aberta(ultima);
   end if;
-  if ultima.enviada_em > now() - interval '1 hour' then
-    raise exception 'prova_espera' using detail = json_build_object('falta_segundos',
-      ceil(extract(epoch from ultima.enviada_em + interval '1 hour' - now()))::int)::text;
+  if ultima.enviada_em is not null and public._prova_libera(ultima) > now() then
+    raise exception 'prova_espera' using detail = public._prova_resultado(ultima)::text;
   end if;
 
   -- Uma pergunta por grupo, evitando as da prova anterior, com as opções embaralhadas.
-  select jsonb_agg(jsonb_build_object('id', s.id, 'ordem', (
+  select jsonb_agg(jsonb_build_object('id', s.id, 'dados', s.dados, 'ordem', (
            select jsonb_agg(i order by random()) from generate_series(0, jsonb_array_length(s.dados -> 'opcoes') - 1) i
             where s.id is not null)) order by s.grupo)
     into sorteio
@@ -388,8 +407,8 @@ begin
            where q.jogo = c.jogo and q.ativa
            order by q.grupo, coalesce(ultima.perguntas @> jsonb_build_array(jsonb_build_object('id', q.id)), false), random()) s;
   if coalesce(jsonb_array_length(sorteio), 0) < 10 then raise exception 'curso_sem_prova'; end if;
-  insert into public.certificado_provas (user_id, jogo, perguntas) values (uid, c.jogo, sorteio) returning * into ultima;
-  return public._prova_aberta(ultima, c.prova_minimo);
+  insert into public.certificado_provas (user_id, jogo, perguntas, minimo) values (uid, c.jogo, sorteio, c.prova_minimo) returning * into ultima;
+  return public._prova_aberta(ultima);
 end $$;
 revoke all on function public.comecar_prova(text) from public, anon;
 grant execute on function public.comecar_prova(text) to authenticated;
@@ -399,26 +418,22 @@ create or replace function public.entregar_prova(p_prova uuid, p_respostas int[]
 returns json language plpgsql security definer set search_path = '' as $$
 declare
   p public.certificado_provas;
-  exigido int;
 begin
   select * into p from public.certificado_provas where id = p_prova and user_id = auth.uid() for update;
   if not found then raise exception 'prova_nao_encontrada'; end if;
-  select prova_minimo into exigido from public.certificado_cursos where jogo = p.jogo;
   if p.enviada_em is null then
     if p.criada_em <= now() - interval '24 hours' then raise exception 'prova_vencida'; end if;
     if cardinality(p_respostas) is distinct from jsonb_array_length(p.perguntas) then raise exception 'prova_incompleta'; end if;
     select count(*) filter (where certo), coalesce(jsonb_agg(tema order by n) filter (where not certo), '[]'::jsonb)
       into p.acertos, p.rever
-      from (select s.n, q.dados -> 'tema' as tema,
-              coalesce((s.item -> 'ordem' ->> p_respostas[s.n::int])::int = (q.dados ->> 'certa')::int and p_respostas[s.n::int] >= 0, false) as certo
-              from jsonb_array_elements(p.perguntas) with ordinality s(item, n)
-              join public.certificado_perguntas q on q.id = s.item ->> 'id') x;
-    p.aprovada := p.acertos >= greatest(exigido, 1);
+      from (select s.n, s.item -> 'dados' -> 'tema' as tema,
+              coalesce((s.item -> 'ordem' ->> p_respostas[s.n::int])::int = (s.item -> 'dados' ->> 'certa')::int and p_respostas[s.n::int] >= 0, false) as certo
+              from jsonb_array_elements(p.perguntas) with ordinality s(item, n)) x;
+    p.aprovada := p.acertos >= p.minimo;
     update public.certificado_provas set enviada_em = now(), acertos = p.acertos, aprovada = p.aprovada, rever = p.rever where id = p.id;
     p.enviada_em := now();
   end if;
-  return json_build_object('aprovada', p.aprovada, 'acertos', p.acertos, 'total', jsonb_array_length(p.perguntas), 'minimo', exigido, 'rever', p.rever,
-    'espera_segundos', case when p.aprovada then 0 else greatest(0, ceil(extract(epoch from p.enviada_em + interval '1 hour' - now())))::int end);
+  return public._prova_resultado(p);
 end $$;
 revoke all on function public.entregar_prova(uuid, int[]) from public, anon;
 grant execute on function public.entregar_prova(uuid, int[]) to authenticated;
@@ -453,7 +468,7 @@ begin
   else
     perform public._conferir_curso(uid, c);
     if c.prova_minimo > 0 and not exists (select from public.certificado_provas where user_id = uid and jogo = c.jogo and aprovada) then
-      raise exception 'prova_pendente';
+      raise exception 'prova_pendente' using detail = json_build_object('minimo', c.prova_minimo)::text;
     end if;
 
     loop

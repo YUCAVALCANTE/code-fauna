@@ -5,7 +5,7 @@ box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100d
 .cfp::backdrop{background:rgba(5,8,10,.72)}
 .cfp *{box-sizing:border-box}
 .cfp-corpo{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
-.cfp h2{margin:0;font:var(--p-tit);color:inherit;outline:none;text-wrap:pretty}
+.cfp h2{margin:0;font:var(--p-tit);color:inherit;outline:none;text-wrap:pretty;overflow-wrap:anywhere}
 .cfp p,.cfp ul{margin:0;font:inherit}
 .cfp ul{padding-left:1.3em;display:grid;gap:.4rem}
 .cfp-topo{display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -35,7 +35,7 @@ box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100d
 .cfp-nota{font:var(--p-tit)!important;color:var(--p-nota,var(--p-cor))}
 .cfp-nota.cfp-falta{color:var(--p-tinta)}
 .cfp-bicho{flex:none;width:96px}
-@media(max-width:480px){.cfp{padding:1rem}.cfp-acoes .cfp-b{flex:1 1 auto}}
+@media(max-width:480px){.cfp{padding:1rem}.cfp-topo{gap:.5rem}.cfp-mini{padding:.4rem .6rem;border-width:2px}.cfp-acoes{flex-wrap:wrap-reverse}.cfp-acoes .cfp-b{flex:1 1 auto}.cfp-nums{grid-template-columns:repeat(5,1fr)}}
 
 /* Coral.py: o cartucho de 8 bits. Mesmas cores, fontes e cantos recortados do jogo. */
 .cfp[data-jogo=py]{--p-fundo:#22163f;--p-tinta:#f6f0ff;--p-suave:#b8acd9;--p-linha:#4b3680;--p-cor:#ffd43b;--p-sobre:#140c28;--p-marca:#1d2f5c;--p-alerta:#ff8fa3;--p-cod:#0b0620;--p-codtx:#ece4ff;--p-foco:#4aa3ff;--p-nota:#5ee06a;
@@ -48,7 +48,10 @@ box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100d
 .cfp[data-jogo=py] .cfp-codigo{border:4px solid #4b3680}
 .cfp[data-jogo=py] .cfp-op{background:#140c28}
 .cfp[data-jogo=py] .cfp-op:has(:checked){border-color:#4aa3ff;background:#1d2f5c}
-.cfp[data-jogo=py] .cfp-op input{accent-color:#4aa3ff}
+.cfp[data-jogo=py] .cfp-op input{appearance:none;border-radius:0;background:#4b3680;border:4px solid #4b3680}
+.cfp[data-jogo=py] .cfp-op input:checked{background:#ffd43b;border-color:#4aa3ff}
+.cfp[data-jogo=py] h2.cfp-longo{font:400 25px/1.25 VT323,ui-monospace,monospace;color:#f6f0ff}
+@media(prefers-reduced-motion:no-preference){.cfp[data-jogo=py] .cfp-festa{animation:hop .6s steps(4) 2}}
 .cfp[data-jogo=py] .cfp-op:has(:focus-visible),.cfp[data-jogo=py] button:focus-visible{outline-offset:-8px}
 .cfp[data-jogo=py] .cfp-op:has(:focus-visible),.cfp[data-jogo=py] .cfp-num:focus-visible,.cfp[data-jogo=py] .cfp-sec:focus-visible{outline-color:#ffd43b}
 .cfp[data-jogo=py] .cfp-b:not(.cfp-sec):focus-visible{outline-color:#07040f}

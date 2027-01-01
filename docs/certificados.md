@@ -182,7 +182,7 @@ Curso com `prova_minimo` maior que zero em `certificado_cursos` só emite para q
 - O banco sorteia uma pergunta de cada um de 10 assuntos, embaralha as opções e corrige. O navegador nunca recebe o gabarito: depois da entrega, vêm só a nota e os assuntos a rever.
 - `js/certificado.js` abre a prova (`js/prova.js`, `css/prova.css`) quando o banco responde `prova_pendente`. Passando, a emissão segue sozinha. O jogo só precisa mostrar `e.texto` no erro e, se quiser, passar o bicho: `C.emitir(sb, jogo, nome, { mascote: estado => html })`.
 - A cara da prova vem das variáveis em `css/prova.css`, por jogo: `[data-jogo=py]`.
-- Sem passar, a próxima prova abre uma hora depois, sem repetir perguntas da anterior enquanto houver outras. Uma prova aberta vale 24 horas.
+- Sem passar, a próxima prova abre depois de 1 hora; na segunda vez, 4 horas; daí em diante, 24 horas. Ela não repete perguntas da anterior enquanto houver outras. Uma prova aberta vale 24 horas e guarda uma cópia das perguntas, então o banco de perguntas pode ser editado a qualquer hora.
 - Quem já tem certificado não faz prova.
 
 **As perguntas não entram em repositório público.** Ficam na tabela `certificado_perguntas` (fechada para todos) e no script que o dono do projeto roda no Supabase. Formato de `dados`: `{ tema: {pt, en}, pergunta: {pt, en}, codigo, opcoes: [{pt, en} × 4], certa: 0 }`.
