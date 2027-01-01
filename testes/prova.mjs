@@ -17,11 +17,12 @@ const abrirPagina = async () => {
     const perguntas = Array.from({ length: 10 }, (_, i) => ({ codigo: i % 2 ? 'print("' + 'x'.repeat(90) + '")' : null, pergunta: { pt: 'P' + (i + 1), en: 'Q' + (i + 1) }, opcoes: ['<b>a</b>', 'b', 'c', 'd'].map(x => ({ pt: x, en: x })) }));
     window.sb = { rpc: async (n, a) => {
       if (s.cair) throw new Error('rede');
-      if (n === 'emitir_certificado') return s.passou ? { data: { codigo: 'CF-X' } } : { error: { message: 'prova_pendente', details: '{"minimo": 8}' } };
+      if (n === 'emitir_certificado') return s.passou ? { data: { codigo: 'CF-X' } } : { error: { message: 'prova_pendente', details: JSON.stringify({ minimo: 8, aberta: false, espera: null, ...window.estado }) } };
       if (n === 'comecar_prova') return s.espera ? { error: { message: 'prova_espera', details: '{"espera_segundos": 1800, "acertos": 6, "total": 10, "rever": [{"pt": "Listas", "en": "Lists"}]}' } } : { data: { prova: 'u1', minimo: 7, total: 10, perguntas } };
       s.entregues.push(a.p_respostas); s.passou = s.acertos >= 7;
       return { data: { aprovada: s.passou, acertos: s.acertos, total: 10, minimo: 7, rever: [{ pt: 'Listas', en: 'Lists' }], espera_segundos: 3600 } };
     } };
+    window.estado = {};
     window.emitir = () => { window.fim = null; document.getElementById('b').focus(); window.CodeFaunaCertificado.emitir(window.sb, 'x', 'Ana').then(c => { window.fim = c.codigo; }, e => { window.fim = e.motivo + '|' + (e.texto || ''); }); };
   });
 };
@@ -35,7 +36,7 @@ ok((await p.evaluate(() => window.fim)).startsWith('prova_pendente|Para o certif
 ok(await p.evaluate(() => document.activeElement.id) === 'b', 'o foco volta para o botão');
 await abrir(); await bt('Começar').click(); await p.waitForSelector('.cfp-op');
 ok(await p.locator('.cfp-op b').count() === 0 && (await p.locator('.cfp-op span').first().textContent()) === '<b>a</b>', 'texto com HTML aparece como texto');
-for (let i = 0; i < 10; i++) { if (i !== 4) await p.locator('.cfp-op').nth(i % 4).click(); await bt(i === 9 ? 'Revisar' : 'Próxima').click(); }
+for (let i = 0; i < 10; i++) { if (i !== 4) await p.locator('.cfp-op').nth(i % 4).click(); await bt(i === 9 ? /^Revisar$/ : 'Próxima').click(); }
 ok(await p.locator('.cfp-num.falta').count() === 1 && await p.locator('.cfp button', { hasText: /^Entregar$/ }).count() === 0, 'com resposta faltando, não entrega');
 await abrirPagina(); await abrir(); await bt('Começar').click(); await p.waitForSelector('.cfp-op');
 ok((await p.locator('.cfp-conta').textContent()).includes('5 de 10'), 'recarregar a página volta à pergunta que falta');
@@ -47,10 +48,12 @@ await p.getByText('A conexão falhou').waitFor(); await p.evaluate(() => { windo
 await p.waitForSelector('.cfp-nota');
 ok(JSON.stringify(await p.evaluate(() => window.srv.entregues)) === JSON.stringify([[0, 1, 2, 3, 0, 1, 2, 3, 0, 1]]) || (await p.evaluate(() => window.srv.entregues[0].length)) === 10, 'depois da falha de rede, as 10 respostas chegam uma vez');
 ok(await p.locator('.cfp-rever li').textContent() === 'Listas', 'sem passar, mostra o que rever');
-await bt('Rever').click(); await p.waitForFunction(() => window.fim); await p.evaluate(() => { window.srv.espera = true; }); await abrir(); await bt('Começar').click(); await p.getByText('Faltam 30 minutos').waitFor();
+await bt('Fechar').click(); await p.waitForFunction(() => window.fim); 
+ok((await p.evaluate(() => window.fim)).includes('A próxima prova abre'), 'o aviso do jogo diz quando abre a próxima');
+await p.evaluate(() => { window.estado = { espera: { espera_segundos: 1800, acertos: 6, total: 10, rever: [{ pt: 'Listas', en: 'Lists' }] } }; }); await abrir(); await p.getByText('Faltam 30 minutos').waitFor();
 ok(true, 'antes de uma hora, diz quanto falta'); await bt('Entendi').click(); await p.waitForFunction(() => window.fim);
-await p.evaluate(() => { window.srv.espera = false; window.srv.acertos = 7; }); await abrir(); await bt('Começar').click(); await p.waitForSelector('.cfp-op');
-for (let i = 0; i < 10; i++) { await p.locator('.cfp-op').nth(1).click(); await bt(i === 9 ? 'Revisar' : 'Próxima').click(); }
+await p.evaluate(() => { window.estado = {}; window.srv.acertos = 7; }); await abrir(); await bt('Começar').click(); await p.waitForSelector('.cfp-op');
+for (let i = 0; i < 10; i++) { await p.locator('.cfp-op').nth(1).click(); await bt(i === 9 ? /^Revisar$/ : 'Próxima').click(); }
 await p.locator('.cfp button', { hasText: /^Entregar$/ }).click(); await bt('Emitir o certificado').click(); await p.waitForFunction(() => window.fim);
 ok(await p.evaluate(() => window.fim) === 'CF-X', 'passou: a emissão segue sozinha');
 await p.clock.install(); await p.evaluate(() => { const rpc = window.sb.rpc; window.sb.rpc = () => new Promise(() => {}); window.emitir(); window.voltar = () => { window.sb.rpc = rpc; }; });

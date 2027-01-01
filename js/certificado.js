@@ -64,7 +64,8 @@
   // Em tempo_minimo, .minutos é o mínimo do curso, .falta são os segundos que faltam e .texto é a explicação pronta;
   // este ajudante já a mostra numa janela, igual em todos os jogos.
   // Se o curso tiver prova (decisão 0056) e a pessoa ainda não passou, a prova abre aqui; passando, a emissão segue sozinha.
-  // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova.
+  // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova;
+  // opcoes.licoes(), opcional, leva às lições quando a pessoa não passa.
   // Dois pedidos ao mesmo tempo (Enter duas vezes, duplo clique) viram um só.
   var emAndamento = {};
   function emitir(sb, jogo, nome, opcoes) {
@@ -75,8 +76,9 @@
     catch (e) {
       if (e.motivo !== 'prova_pendente') throw e;
       try { await carregarProva(); } catch (x) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
-      if (await window.CodeFaunaProva.abrir(sb, jogo, Object.assign({}, opcoes, { minimo: e.minimo }))) return pedir(sb, jogo, nome);
-      e.texto = emIngles() ? 'To get the certificate, you still need to pass the test. Press the button again whenever you are ready.' : 'Para o certificado sair, falta passar na prova. Aperte o botão de novo quando quiser.';
+      var fim = await window.CodeFaunaProva.abrir(sb, jogo, Object.assign({}, opcoes, e.estado));
+      if (fim.passou) return pedir(sb, jogo, nome);
+      e.texto = fim.texto || (emIngles() ? 'To get the certificate, you still need to pass the test. Press the button again whenever you are ready.' : 'Para o certificado sair, falta passar na prova. Aperte o botão de novo quando quiser.');
       throw e;
     }
   }
@@ -105,7 +107,7 @@
       if (motivo === 'curso_incompleto') {
         try { var d = JSON.parse(r.error.details); err.feitos = d.feitos; err.minimo = d.minimo; } catch (e) {}
       }
-      if (motivo === 'prova_pendente') { try { err.minimo = JSON.parse(r.error.details).minimo; } catch (e) {} }
+      if (motivo === 'prova_pendente') { try { err.estado = JSON.parse(r.error.details); } catch (e) {} }
       if (motivo === 'tempo_minimo') {
         try { var q = JSON.parse(r.error.details); err.minutos = q.minutos; err.falta = q.falta_segundos; } catch (e) {}
         err.texto = textoEspera(err.minutos, err.falta);
@@ -114,6 +116,12 @@
       throw err;
     }
     return r.data;
+  }
+
+  // O curso pede prova no primeiro certificado? Para o jogo avisar antes do clique. Na dúvida, responde que não.
+  async function temProva(sb, jogo) {
+    try { var r = await sb.from('certificado_cursos').select('prova_minimo').eq('jogo', jogo).maybeSingle(); return !!(r.data && r.data.prova_minimo > 0); }
+    catch (e) { return false; }
   }
 
   // Certificados da própria conta (para uma tela "meus certificados").
@@ -136,5 +144,5 @@
     return svg;
   }
 
-  window.CodeFaunaCertificado = { cargaHoraria: cargaHoraria, CARGA: CARGA, emitir: emitir, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
+  window.CodeFaunaCertificado = { cargaHoraria: cargaHoraria, CARGA: CARGA, emitir: emitir, temProva: temProva, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
 })();

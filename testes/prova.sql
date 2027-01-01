@@ -53,6 +53,7 @@ select teste.confere('6 acertos não passam, com 4 assuntos a rever', :'r'::json
 select teste.confere('o resultado não traz respostas', :'r' !~ 'CERTA');
 select teste.confere('entregar de novo não muda a nota', teste.entregar(30, :'p'::json, 10) ->> 'acertos' = '6');
 select teste.confere('reprovada, continua sem certificado', teste.emitir(30, 'r') like 'prova_pendente%');
+select teste.confere('o pedido do certificado já diz que há espera', e like 'prova_pendente%', e) from teste.emitir(30, 'r') e;
 select teste.confere('a próxima abre em uma hora, e a espera mostra a nota e os assuntos', e ->> 'erro' = 'prova_espera' and (e ->> 'detalhe')::json ->> 'acertos' = '6'
   and json_array_length((e ->> 'detalhe')::json -> 'rever') = 4 and ((e ->> 'detalhe')::json ->> 'espera_segundos')::int between 3500 and 3600, e::text) from teste.comecar(30) e;
 select teste.volta_no_tempo(30, interval '61 minutes') \g /dev/null
@@ -91,4 +92,6 @@ select teste.entregar(31, :'q3'::json, 6) as r3 \gset
 select teste.confere('prova aberta guarda as perguntas e o mínimo do sorteio', :'r3'::json ->> 'acertos' = '6' and :'r3'::json ->> 'aprovada' = 'false', :'r3');
 select teste.confere('3ª: 24 horas', :'r3'::json ->> 'espera_segundos' = '86400');
 reset role;
+select teste.confere('estado: espera, aberta e sem prova', (public._prova_estado(teste.pessoa(31), c) -> 'espera' ->> 'acertos') = '6' and public._prova_estado(teste.pessoa(33), c) ->> 'aberta' = 'true'
+  and public._prova_estado(teste.pessoa(1), c)::text like '%"aberta" : false, "espera" : null%', public._prova_estado(teste.pessoa(1), c)::text) from public.certificado_cursos c where jogo = 'r';
 \echo Prova: tudo certo.

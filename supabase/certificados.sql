@@ -371,6 +371,18 @@ returns json language sql stable set search_path = '' as $$
 $$;
 revoke all on function public._prova_resultado(public.certificado_provas) from public, anon, authenticated;
 
+-- Em que ponto a pessoa está: { minimo, aberta: há prova começada, espera: o último resultado, se a próxima ainda não abriu }.
+create or replace function public._prova_estado(p_uid uuid, c public.certificado_cursos)
+returns json language plpgsql stable set search_path = '' as $$
+declare ultima public.certificado_provas;
+begin
+  select * into ultima from public.certificado_provas where user_id = p_uid and jogo = c.jogo order by criada_em desc limit 1;
+  return json_build_object('minimo', case when ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours' then ultima.minimo else c.prova_minimo end,
+    'aberta', coalesce(ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours', false),
+    'espera', case when ultima.enviada_em is not null and public._prova_libera(ultima) > now() then public._prova_resultado(ultima) end);
+end $$;
+revoke all on function public._prova_estado(uuid, public.certificado_cursos) from public, anon, authenticated;
+
 -- Começar: devolve a prova aberta, se houver uma das últimas 24 horas (recarregar a página não troca as perguntas), ou
 -- sorteia outra. Depois de uma prova sem aprovação, a próxima só abre passada a espera (_prova_libera).
 create or replace function public.comecar_prova(p_jogo text)
@@ -468,7 +480,7 @@ begin
   else
     perform public._conferir_curso(uid, c);
     if c.prova_minimo > 0 and not exists (select from public.certificado_provas where user_id = uid and jogo = c.jogo and aprovada) then
-      raise exception 'prova_pendente' using detail = json_build_object('minimo', c.prova_minimo)::text;
+      raise exception 'prova_pendente' using detail = public._prova_estado(uid, c)::text;
     end if;
 
     loop

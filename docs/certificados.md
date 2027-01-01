@@ -180,7 +180,7 @@ Não rode no banco scripts antigos que recriam `emitir_certificado` (como o `cod
 Curso com `prova_minimo` maior que zero em `certificado_cursos` só emite para quem passou na prova (decisão 0056). Piloto: Coral.py, 7 de 10.
 
 - O banco sorteia uma pergunta de cada um de 10 assuntos, embaralha as opções e corrige. O navegador nunca recebe o gabarito: depois da entrega, vêm só a nota e os assuntos a rever.
-- `js/certificado.js` abre a prova (`js/prova.js`, `css/prova.css`) quando o banco responde `prova_pendente`. Passando, a emissão segue sozinha. O jogo só precisa mostrar `e.texto` no erro e, se quiser, passar o bicho: `C.emitir(sb, jogo, nome, { mascote: estado => html })`.
+- `js/certificado.js` abre a prova (`js/prova.js`, `css/prova.css`) quando o banco responde `prova_pendente`. Passando, a emissão segue sozinha. O jogo só precisa mostrar `e.texto` no erro e, se quiser, passar o bicho: `C.emitir(sb, jogo, nome, { mascote: estado => html, licoes: () => abrirAsLicoes() })`. Para avisar antes do clique que existe prova: `C.temProva(sb, jogo)`.
 - A cara da prova vem das variáveis em `css/prova.css`, por jogo: `[data-jogo=py]`.
 - Sem passar, a próxima prova abre depois de 1 hora; na segunda vez, 4 horas; daí em diante, 24 horas. Ela não repete perguntas da anterior enquanto houver outras. Uma prova aberta vale 24 horas e guarda uma cópia das perguntas, então o banco de perguntas pode ser editado a qualquer hora.
 - Quem já tem certificado não faz prova.

@@ -1,6 +1,7 @@
 // Code Fauna · prova curta do certificado (decisão 0056).
 // Carregado por js/certificado.js só quando o banco pede a prova. O sorteio e a correção são do servidor: aqui não há gabarito.
-// abrir(sb, jogo, { mascote, minimo }) resolve com true quando a pessoa passa e com false quando fecha sem passar.
+// abrir(sb, jogo, { mascote, licoes, minimo, aberta, espera }) resolve, ao fechar, com { passou, texto }; texto: o que falta, se houver espera.
+// minimo, aberta e espera vêm do banco, no detalhe de prova_pendente. licoes(), opcional, leva às lições do jogo.
 // mascote(estado), opcional: HTML do bicho do jogo para 'normal', 'festa' e 'triste'. Vem do código do jogo, nunca de dados.
 (function () {
   'use strict';
@@ -41,12 +42,15 @@
 
   async function abrir(sb, jogo, opcoes) {
     await carregarEstilo();
-    var mascote = opcoes && opcoes.mascote, minimo = opcoes && opcoes.minimo || 7, foco = document.activeElement, passou = false, prova = null, guardou = true, resp = [], atual = 0, ocupado = false;
+    var mascote = opcoes && opcoes.mascote, licoes = opcoes && opcoes.licoes, aberta = opcoes && opcoes.aberta, relogioEspera, minimo = opcoes && opcoes.minimo || 7, foco = document.activeElement, passou = false, falta = '', prova = null, guardou = true, resp = [], atual = 0, ocupado = false;
     var corpo = h('div', { class: 'cfp-corpo' });
     var d = h('dialog', { class: 'cfp', 'data-jogo': jogo, 'aria-labelledby': 'cfp-t' }, corpo);
     d.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); if (!ocupado) d.close(); } });
     d.addEventListener('cancel', function (e) { e.preventDefault(); if (!ocupado) d.close(); }); // voltar do Android
     document.body.append(d); d.showModal();
+    // Sinal de que há mais conteúdo atrás do rodapé preso.
+    function medir() { d.classList.toggle('cfp-mais', d.scrollHeight - d.scrollTop - d.clientHeight > 12); }
+    d.addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir);
 
     function bicho(estado) {
       if (!mascote) return null;
@@ -54,7 +58,7 @@
     }
     function tela() {
       corpo.replaceChildren.apply(corpo, Array.prototype.slice.call(arguments).flat().filter(Boolean));
-      d.scrollTop = 0; var t = corpo.querySelector('#cfp-t'); if (t) t.focus({ preventScroll: true });
+      d.scrollTop = 0; medir(); var t = corpo.querySelector('#cfp-t'); if (t) t.focus({ preventScroll: true });
     }
     function cabeca(estado, t) { return h('div', { class: 'cfp-cabeca' }, bicho(estado), titulo(t)); }
     function titulo(t, classe) { return h('h2', { id: 'cfp-t', tabindex: '-1', class: classe, 'aria-describedby': classe == null ? null : 'cfp-conta' }, t); }
@@ -75,15 +79,15 @@
 
     function inicio() {
       tela(cabeca('normal', L('Última etapa: a prova', 'Last step: the test')),
-        h('p', {}, L('Você terminou o curso! Para o certificado sair, responda a 10 perguntas curtas sobre o que você aprendeu.', 'You finished the course! To get the certificate, answer 10 short questions about what you learned.')),
+        aberta ? h('p', {}, L('A sua prova já está aberta. As respostas marcadas ficam guardadas no aparelho em que você começou.', 'Your test is already open. The answers you marked are saved on the device where you started.')) : h('p', {}, L('Você terminou o curso! Para o certificado sair, responda a 10 perguntas curtas sobre o que você aprendeu.', 'You finished the course! To get the certificate, answer 10 short questions about what you learned.')),
         h('ul', { class: 'cfp-regras' },
           h('li', {}, L('Com ' + minimo + ' acertos, o certificado é seu.', 'Get ' + minimo + ' right and the certificate is yours.')),
           h('li', {}, L('Sem pressa: a prova fica aberta por 24 horas. Dá para voltar e trocar respostas antes de entregar.', 'No rush: the test stays open for 24 hours. You can go back and change answers before handing it in.')),
           h('li', {}, L('Não passou? Uma hora depois você tenta de novo, com outras perguntas. Da segunda vez em diante, a espera é maior.', "Didn't pass? You can try again one hour later, with different questions. From the second time on, the wait is longer."))),
-        acoes(botao(L('Agora não', 'Not now'), function () { d.close(); }, 'cfp-sec'), botao(L('Começar', 'Start'), comecar)));
+        acoes(botao(L('Agora não', 'Not now'), function () { d.close(); }, 'cfp-sec'), botao(aberta ? L('Continuar', 'Continue') : L('Começar', 'Start'), comecar)));
     }
     async function comecar() {
-      tela(titulo(L('Sorteando as perguntas…', 'Drawing your questions…')));
+      tela(titulo(aberta ? L('Abrindo a sua prova…', 'Opening your test…') : L('Sorteando as perguntas…', 'Drawing your questions…')));
       var r = await chamar('comecar_prova', { p_jogo: jogo });
       if (r.error) {
         var ultima = null; try { ultima = JSON.parse(r.error.details); } catch (e) {}
@@ -101,12 +105,16 @@
       atual = Math.max(0, resp.indexOf(null)); pergunta();
     }
     function assuntos(r) { return h('ul', { class: 'cfp-rever' }, r.rever.map(function (t) { return h('li', {}, tx(t)); })); }
+    function dizerFalta(r) { falta = L('A próxima prova abre ', 'The next test opens ') + quando(r.espera_segundos) + '.'; }
+    function rever() { return licoes ? botao(L('Rever as lições', 'Review the lessons'), function () { d.close(); licoes(); }) : null; }
     function espera(r) {
+      clearTimeout(relogioEspera); relogioEspera = setTimeout(function () { falta = ''; aberta = false; inicio(); }, r.espera_segundos * 1000 + 1000); // deu a hora com a janela aberta
+      dizerFalta(r);
       var falta = duracao(r.espera_segundos);
       tela(cabeca('normal', L('A próxima prova ainda não abriu', 'Your next test is not open yet')),
         h('p', {}, L((/^1 (hora|minuto)$/.test(falta) ? 'Falta ' : 'Faltam ') + falta + '. Volte ' + quando(r.espera_segundos) + ' ou depois.', falta + ' to go. Come back ' + quando(r.espera_segundos) + ' or later.')),
         h('p', {}, L('Na última você acertou ' + r.acertos + ' de ' + r.total + '. Vale rever:', 'Last time you got ' + r.acertos + ' out of ' + r.total + '. Worth reviewing:')), assuntos(r),
-        acoes(botao(L('Entendi', 'Got it'), function () { d.close(); })));
+        acoes(botao(L('Entendi', 'Got it'), function () { d.close(); }, licoes ? 'cfp-sec' : ''), rever()));
     }
     function semProva() {
       tela(titulo(L('Não deu para abrir a prova', 'The test could not be opened')),
@@ -118,26 +126,35 @@
         h('p', {}, L('Não deu para falar com o servidor. Confira a internet e tente de novo.', 'Could not reach the server. Check your connection and try again.') + (prova && guardou ? L(' As suas respostas continuam guardadas neste aparelho.', ' Your answers are still saved on this device.') : '')),
         acoes(botao(L('Fechar', 'Close'), function () { d.close(); }, 'cfp-sec'), botao(L('Tentar de novo', 'Try again'), denovo)));
     }
+    // Uma linha do código por bloco: no celular, a linha comprida quebra, e o número ao lado (no CSS) mostra onde cada uma começa.
+    function linhas(codigo) {
+      var l = codigo.split('\n');
+      return l.map(function (x, i) {
+        var s = h('span', {}, i < l.length - 1 ? x + '\n' : x), recuo = x.search(/\S|$/) + 2; // a continuação fica além do recuo da linha
+        s.style.paddingLeft = 'calc(2.25em + ' + recuo + 'ch)'; s.style.textIndent = '-' + recuo + 'ch'; return s;
+      });
+    }
     function pergunta() {
       var q = prova.perguntas[atual], n = prova.perguntas.length, ultima = atual === n - 1;
       // Atalho para entregar, quando já não falta nenhuma resposta.
       var atalho = ultima ? null : botao(L('Revisar e entregar', 'Review and hand in'), revisar, 'cfp-sec');
       function completar() { if (atalho) atalho.hidden = resp.indexOf(null) !== -1; }
       completar();
-      var avancar = botao(ultima ? L('Revisar e entregar', 'Review and hand in') : L('Próxima', 'Next'), function () { if (ultima) revisar(); else { atual++; pergunta(); } });
+      var avancar = botao(ultima ? L('Revisar', 'Review') : L('Próxima', 'Next'), function () { if (ultima) revisar(); else { atual++; pergunta(); } });
       tela(
         h('div', { class: 'cfp-topo' },
           h('span', { class: 'cfp-conta', id: 'cfp-conta' }, L('Pergunta ', 'Question ') + (atual + 1) + L(' de ', ' of ') + n),
-          botao(L('Sair', 'Leave'), function () { d.close(); }, 'cfp-sec cfp-mini')),
+          botao(L('Pausar', 'Pause'), function () { d.close(); }, 'cfp-sec cfp-mini')),
         h('div', { class: 'cfp-barra', 'aria-hidden': 'true' }, prova.perguntas.map(function (_, i) { return h('i', { class: (resp[i] != null ? 'feita' : '') + (i === atual ? ' atual' : '') }); })),
         titulo(tx(q.pergunta), tx(q.pergunta).length > 60 ? 'cfp-longo' : ''),
-        q.codigo ? h('pre', { class: 'cfp-codigo', tabindex: '0', 'aria-label': L('Código', 'Code') }, q.codigo) : null,
+        q.codigo ? h('pre', { class: 'cfp-codigo', role: 'group', tabindex: '0', 'aria-label': L('Código', 'Code') }, linhas(q.codigo)) : null,
         h('div', { class: 'cfp-opcoes', role: 'radiogroup', 'aria-labelledby': 'cfp-t' }, q.opcoes.map(function (o, i) {
           return h('label', { class: 'cfp-op' },
-            h('input', { type: 'radio', name: 'cfp-r', value: i, checked: resp[atual] === i, onchange: function () { resp[atual] = i; guardar(); corpo.querySelectorAll('.cfp-barra i')[atual].classList.add('feita'); completar(); } }),
+            h('input', { type: 'radio', name: 'cfp-r', value: i, checked: resp[atual] === i, onchange: function () { resp[atual] = i; guardar(); corpo.querySelectorAll('.cfp-barra i')[atual].classList.add('feita'); completar(); medir(); } }),
             h('span', {}, tx(o)));
         })),
-        acoes(atual ? botao(L('Voltar', 'Back'), function () { atual--; pergunta(); }, 'cfp-sec') : null, avancar, atalho));
+        atalho,
+        acoes(atual ? botao(L('Voltar', 'Back'), function () { atual--; pergunta(); }, 'cfp-sec') : null, avancar));
     }
     function revisar() {
       var faltam = resp.filter(function (x) { return x == null; }).length;
@@ -163,23 +180,30 @@
       }
       esquecer(); resultado(r.data);
     }
+    function confete() {
+      return h('div', { class: 'cfp-confete', 'aria-hidden': 'true' }, Array.from({ length: 28 }, function (_, i) {
+        var c = h('i', { class: 'c' + i % 4 });
+        c.style.left = (i * 37 % 100) + '%'; c.style.animationDelay = (i * 53 % 90) / 100 + 's'; return c;
+      }));
+    }
     function resultado(r) {
       if (r.aprovada) {
         passou = true;
-        tela(cabeca('festa', L('Você passou!', 'You passed!')), h('p', { class: 'cfp-nota' }, r.acertos + L(' de ', ' out of ') + r.total),
+        tela(confete(), cabeca('festa', r.acertos === r.total ? L('Nota máxima!', 'Perfect score!') : L('Você passou!', 'You passed!')), h('p', { class: 'cfp-nota' }, r.acertos + L(' de ', ' out of ') + r.total),
           h('p', {}, L('O certificado é seu, e foi você que conquistou.', 'The certificate is yours, and you earned it.')),
           acoes(botao(L('Emitir o certificado', 'Issue the certificate'), function () { d.close(); })));
         return;
       }
+      dizerFalta(r);
       tela(cabeca('triste', L('Ainda não foi desta vez', 'Not quite yet')), h('p', { class: 'cfp-nota cfp-falta' }, r.acertos + L(' de ', ' out of ') + r.total),
         h('p', {}, L('Para passar, são precisos ' + r.minimo + ' acertos. Vale rever:', 'You need ' + r.minimo + ' to pass. Worth reviewing:')), assuntos(r),
         h('p', {}, L('A próxima prova abre ' + quando(r.espera_segundos) + ', com outras perguntas. As lições continuam abertas.', 'The next test opens ' + quando(r.espera_segundos) + ', with different questions. The lessons are still open.')),
-        acoes(botao(L('Rever as lições', 'Review the lessons'), function () { d.close(); })));
+        acoes(botao(L('Fechar', 'Close'), function () { d.close(); }, licoes ? 'cfp-sec' : ''), rever()));
     }
 
-    inicio();
+    if (opcoes && opcoes.espera) espera(opcoes.espera); else inicio();
     return new Promise(function (ok) {
-      d.addEventListener('close', function () { d.remove(); if (foco && foco.isConnected) foco.focus(); ok(passou); });
+      d.addEventListener('close', function () { clearTimeout(relogioEspera); removeEventListener('resize', medir); d.remove(); if (foco && foco.isConnected) foco.focus(); ok({ passou: passou, texto: falta }); });
     });
   }
   window.CodeFaunaProva = { abrir: abrir };
