@@ -273,12 +273,18 @@ ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
 }
 
-# Próxima leva (decisões 0041 e 0043): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
+# Próxima leva (decisões 0041, 0043 e 0056): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
 # Aparecem no fim da trilha indicada, com "em breve" e link para a ementa; não têm pôster.
 # trilha, slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en
 PROXIMOS = [
     ("02", "rhino-class", "Rhino.class", "#1f2f5a", "#e0a93f", "#f5ecd7", "Java e orientação a objetos", "Java and object-oriented programming",
      "Stamp it. Dye it. Ship it.", "rinoceronte-de-java", "Javan rhinoceros"),
+    ("02", "tamarin-cs", "Tamarin.cs", "#3d1a16", "#f0902f", "#fff6e0", "C# e criação de jogos", "C# and game making",
+     "Cast it. Move it. Play it.", "mico-leão-dourado", "golden lion tamarin"),
+    ("02", "cheetah-go", "Cheetah.go", "#14525e", "#eea93a", "#fffaf0", "Go (Golang) e concorrência", "Go (Golang) and concurrency",
+     "Start small. Run many. Finish clean.", "guepardo", "cheetah"),
+    ("02", "frog-kt", "Frog.kt", "#3a2247", "#f4cf70", "#fffaf0", "Kotlin e Android com Jetpack Compose", "Kotlin and Android with Jetpack Compose",
+     "Sketch it. Tap it. Keep it.", "perereca-de-olhos-vermelhos", "red-eyed tree frog"),
     ("04", "pangolin-db", "Pangolin.db", "#1f4a44", "#e0a074", "#faf8f2", "Bancos NoSQL", "NoSQL databases",
      "Shape it. Spread it. Trust it.", "pangolim", "pangolin"),
     ("04", "groundhog-cast", "Groundhog.cast", "#23395d", "#f2c14b", "#fcfaf3", "Séries temporais: Holt-Winters, ARIMA e Prophet", "Time series: Holt-Winters, ARIMA and Prophet",
@@ -291,6 +297,8 @@ PROXIMOS = [
      "Try. Fail. Try better.", "rato", "rat"),
     ("05", "dragonfly-cv", "Dragonfly.cv", "#1c5a6b", "#f0bd3c", "#f6ead0", "Visão computacional e robótica: OpenCV, YOLO, PID e SLAM", "Computer vision and robotics: OpenCV, YOLO, PID and SLAM",
      "See it. Judge it. Steer it.", "libélula", "dragonfly"),
+    ("06", "dolphin-xr", "Dolphin.xr", "#0c5f6b", "#f2b8a8", "#fdf8ea", "Gêmeos digitais, RA e RV: Three.js e WebXR", "Digital twins, AR and VR: Three.js and WebXR",
+     "Mirror it. Layer it. Step in.", "golfinho-rotador", "spinner dolphin"),
     ("09", "bat-a11y", "Bat.a11y", "#22324f", "#e3a084", "#fdfaf2", "Acessibilidade digital", "Digital accessibility",
      "Listen. Feel. Open the way.", "morcega frugívora", "fruit-eating bat"),
     ("09", "parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela (UX writing)", "Interface text (UX writing)",
