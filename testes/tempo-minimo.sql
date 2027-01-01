@@ -8,20 +8,27 @@ do $$ begin
   if not exists (select from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
 end $$;
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key, email text, created_at timestamptz default now());
 create or replace function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth, public to anon, authenticated;
+set search_path = auth;
+create table if not exists users (id uuid primary key, email text, created_at timestamptz default now());
+alter table users enable row level security;
+create policy so_a_propria on users for select to authenticated using (auth.uid() = id);
+reset search_path;
 
 -- Três formatos de progresso: missoes (quase todos), done (Coral.py) e feitas (Hermit.rs)
-do $$ declare t text; begin
-  foreach t in array array['progresso_r', 'progresso', 'progresso_rs'] loop
-    execute format('create table if not exists public.%I (user_id uuid primary key references auth.users(id) on delete cascade, dados jsonb not null default ''{}'', atualizado timestamptz default now())', t);
-    execute format('alter table public.%I enable row level security', t);
-    execute format('drop policy if exists t on public.%I', t);
-    execute format('create policy t on public.%I for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id)', t);
-    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
-  end loop;
-end $$;
+create table public.progresso_r (user_id uuid primary key references auth.users(id) on delete cascade, dados jsonb not null default '{}', atualizado timestamptz default now());
+alter table public.progresso_r enable row level security;
+create policy so_a_propria on public.progresso_r for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.progresso_r to authenticated;
+create table public.progresso (user_id uuid primary key references auth.users(id) on delete cascade, dados jsonb not null default '{}', atualizado timestamptz default now());
+alter table public.progresso enable row level security;
+create policy so_a_propria on public.progresso for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.progresso to authenticated;
+create table public.progresso_rs (user_id uuid primary key references auth.users(id) on delete cascade, dados jsonb not null default '{}', atualizado timestamptz default now());
+alter table public.progresso_rs enable row level security;
+create policy so_a_propria on public.progresso_rs for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.progresso_rs to authenticated;
 
 create schema if not exists teste;
 grant usage on schema teste to authenticated;
@@ -124,6 +131,8 @@ update public.certificado_relogio set inicio = now() - interval '240 minutes' wh
 select teste.confere('com 240 minutos emite', teste.emitir(4, 'r') like 'CF-PCK-%');
 -- 11. Curso novo ganha o relógio sozinho
 create table if not exists public.progresso_novo (user_id uuid primary key references auth.users(id) on delete cascade, dados jsonb not null default '{}');
+alter table public.progresso_novo enable row level security;
+create policy t on public.progresso_novo for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 alter table public.certificado_cursos drop constraint certificado_cursos_tabela_check;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo) values ('novo', 'NOV', 'Novo', 'New', 'progresso_novo', 'missoes', 'concluida', 2)
   on conflict (jogo) do update set tabela = excluded.tabela;
