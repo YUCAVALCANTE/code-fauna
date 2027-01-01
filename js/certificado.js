@@ -60,21 +60,54 @@
   // Emite (ou recupera) o certificado da conta logada para o jogo.
   // Resolve com { codigo, nome, jogo, curso_pt, curso_en, emitido_em, url }.
   // Rejeita com um Error cujo .motivo é: precisa_entrar | curso_incompleto | nome_invalido |
-  // curso_sem_certificado | tempo_minimo | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
+  // curso_sem_certificado | tempo_minimo | prova_pendente | rede. Em curso_incompleto, .feitos e .minimo dizem quanto falta.
   // Em tempo_minimo, .minutos é o mínimo do curso, .falta são os segundos que faltam e .texto é a explicação pronta;
   // este ajudante já a mostra numa janela, igual em todos os jogos.
-  async function emitir(sb, jogo, nome) {
+  // Se o curso tiver prova (decisão 0056) e a pessoa ainda não passou, a prova abre aqui; passando, a emissão segue sozinha.
+  // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova;
+  // opcoes.licoes(), opcional, leva às lições quando a pessoa não passa.
+  // Dois pedidos ao mesmo tempo (Enter duas vezes, duplo clique) viram um só.
+  var emAndamento = {};
+  function emitir(sb, jogo, nome, opcoes) {
+    return emAndamento[jogo] = emAndamento[jogo] || emitirUm(sb, jogo, nome, opcoes).finally(function () { delete emAndamento[jogo]; });
+  }
+  async function emitirUm(sb, jogo, nome, opcoes) {
+    try { return await pedir(sb, jogo, nome); }
+    catch (e) {
+      if (e.motivo !== 'prova_pendente') throw e;
+      try { await carregarProva(); } catch (x) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+      var fim = await window.CodeFaunaProva.abrir(sb, jogo, Object.assign({}, opcoes, e.estado));
+      if (fim.passou) return pedir(sb, jogo, nome);
+      e.texto = fim.texto || (emIngles() ? 'To get the certificate, you still need to pass the test. Press the button again whenever you are ready.' : 'Para o certificado sair, falta passar na prova. Aperte o botão de novo quando quiser.');
+      throw e;
+    }
+  }
+  var MINHA_URL = document.currentScript && document.currentScript.src, prova = null;
+  function carregarProva() {
+    if (window.CodeFaunaProva) return Promise.resolve();
+    return (prova = prova || new Promise(function (ok, falha) {
+      var s = document.createElement('script');
+      s.src = new URL('prova.js', MINHA_URL).href; s.onload = ok;
+      s.onerror = function () { prova = null; s.remove(); falha(new Error('prova.js')); };
+      document.head.append(s);
+    }));
+  }
+  async function pedir(sb, jogo, nome) {
     if (!sb) throw Object.assign(new Error('sem cliente Supabase'), { motivo: 'precisa_entrar' });
-    var r;
-    try { r = await sb.rpc('emitir_certificado', { p_jogo: jogo, p_nome: nome }); }
-    catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+    // Sem resposta em 20 s, conta como falha de rede. Repetir é seguro: o banco devolve sempre o mesmo certificado.
+    var r, relogio;
+    try {
+      r = await Promise.race([sb.rpc('emitir_certificado', { p_jogo: jogo, p_nome: nome }), new Promise(function (_, falha) { relogio = setTimeout(falha, 20000, new Error('sem resposta')); })]);
+    } catch (e) { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+    finally { clearTimeout(relogio); }
     if (r.error) {
       var msg = String(r.error.message || '');
-      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
+      var motivo = ['precisa_entrar', 'curso_incompleto', 'nome_invalido', 'curso_sem_certificado', 'tempo_minimo', 'prova_pendente'].find(function (m) { return msg.indexOf(m) !== -1; }) || 'rede';
       var err = Object.assign(new Error(msg), { motivo: motivo });
       if (motivo === 'curso_incompleto') {
         try { var d = JSON.parse(r.error.details); err.feitos = d.feitos; err.minimo = d.minimo; } catch (e) {}
       }
+      if (motivo === 'prova_pendente') { try { err.estado = JSON.parse(r.error.details); } catch (e) {} }
       if (motivo === 'tempo_minimo') {
         try { var q = JSON.parse(r.error.details); err.minutos = q.minutos; err.falta = q.falta_segundos; } catch (e) {}
         err.texto = textoEspera(err.minutos, err.falta);
@@ -83,6 +116,12 @@
       throw err;
     }
     return r.data;
+  }
+
+  // O curso pede prova no primeiro certificado? Para o jogo avisar antes do clique. Na dúvida, responde que não.
+  async function temProva(sb, jogo) {
+    try { var r = await sb.from('certificado_cursos').select('prova_minimo').eq('jogo', jogo).maybeSingle(); return !!(r.data && r.data.prova_minimo > 0); }
+    catch (e) { return false; }
   }
 
   // Certificados da própria conta (para uma tela "meus certificados").
@@ -105,5 +144,5 @@
     return svg;
   }
 
-  window.CodeFaunaCertificado = { cargaHoraria: cargaHoraria, CARGA: CARGA, emitir: emitir, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
+  window.CodeFaunaCertificado = { cargaHoraria: cargaHoraria, CARGA: CARGA, emitir: emitir, temProva: temProva, meus: meus, qrSvg: qrSvg, urlValidacao: urlValidacao, VALIDAR: VALIDAR };
 })();
