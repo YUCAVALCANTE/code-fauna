@@ -26,6 +26,7 @@ box-sizing:border-box;width:min(40rem,calc(100vw - 1.5rem));max-height:calc(100d
 .cfp-op:has(:focus-visible),.cfp button:focus-visible,.cfp-codigo:focus-visible{outline:3px solid var(--p-foco,var(--p-tinta));outline-offset:2px}
 .cfp-acoes{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:flex-end}
 .cfp-b{min-height:48px;padding:.6rem 1.25rem;border:var(--p-borda) solid var(--p-cor);border-radius:calc(var(--p-canto)/2);background:var(--p-cor);color:var(--p-sobre);font:var(--p-bot);cursor:pointer}
+.cfp-b[hidden]{display:none}
 .cfp-sec{background:transparent;color:var(--p-tinta);border-color:var(--p-linha)}
 .cfp-mini{min-height:44px;padding:.4rem .9rem}
 .cfp-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:.5rem}

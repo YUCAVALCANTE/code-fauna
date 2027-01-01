@@ -96,7 +96,10 @@
     }
     function pergunta() {
       var q = prova.perguntas[atual], n = prova.perguntas.length, ultima = atual === n - 1;
-      var feitas = resp.filter(function (x) { return x != null; }).length;
+      // Atalho para entregar, quando já não falta nenhuma resposta.
+      var atalho = ultima ? null : botao(L('Revisar e entregar', 'Review and hand in'), revisar, 'cfp-sec');
+      function completar() { if (atalho) atalho.hidden = resp.indexOf(null) !== -1; }
+      completar();
       var avancar = botao(ultima ? L('Revisar e entregar', 'Review and hand in') : L('Próxima', 'Next'), function () { if (ultima) revisar(); else { atual++; pergunta(); } });
       tela(
         h('div', { class: 'cfp-topo' },
@@ -107,11 +110,10 @@
         q.codigo ? h('pre', { class: 'cfp-codigo', tabindex: '0', 'aria-label': L('Código', 'Code') }, q.codigo) : null,
         h('div', { class: 'cfp-opcoes', role: 'radiogroup', 'aria-labelledby': 'cfp-t' }, q.opcoes.map(function (o, i) {
           return h('label', { class: 'cfp-op' },
-            h('input', { type: 'radio', name: 'cfp-r', value: i, checked: resp[atual] === i, onchange: function () { resp[atual] = i; guardar(); corpo.querySelectorAll('.cfp-barra i')[atual].classList.add('feita'); } }),
+            h('input', { type: 'radio', name: 'cfp-r', value: i, checked: resp[atual] === i, onchange: function () { resp[atual] = i; guardar(); corpo.querySelectorAll('.cfp-barra i')[atual].classList.add('feita'); completar(); } }),
             h('span', {}, tx(o)));
         })),
-        acoes(atual ? botao(L('Voltar', 'Back'), function () { atual--; pergunta(); }, 'cfp-sec') : null, avancar,
-          !ultima && feitas === n ? botao(L('Revisar e entregar', 'Review and hand in'), revisar, 'cfp-sec') : null));
+        acoes(atual ? botao(L('Voltar', 'Back'), function () { atual--; pergunta(); }, 'cfp-sec') : null, avancar, atalho));
     }
     function revisar() {
       var faltam = resp.filter(function (x) { return x == null; }).length;
