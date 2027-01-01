@@ -112,7 +112,7 @@ Experiências especiais da Code Fauna, sem pré-requisitos. Dá para jogar antes
 
 ### Próxima leva
 
-Treze jogos com a ementa publicada, ainda sem número e fora da contagem dos 49 (decisões [0041](decisoes/0041-proxima-leva-nas-trilhas.md), [0043](decisoes/0043-proxima-leva-ia-e-dados.md) e [0056](decisoes/0056-proxima-leva-linguagens-e-gemeos-digitais.md)). Na página da coleção, aparecem no fim da trilha do assunto.
+Treze jogos com a ementa publicada, ainda sem número e fora da contagem dos 49 (decisões [0041](decisoes/0041-proxima-leva-nas-trilhas.md), [0043](decisoes/0043-proxima-leva-ia-e-dados.md) e [0057](decisoes/0057-proxima-leva-linguagens-e-gemeos-digitais.md)). Na página da coleção, aparecem no fim da trilha do assunto.
 
 - **Trilha 02 · Programação:** [Rhino.class](https://yucavalcante.com/rhino-class/) (Java), [Tamarin.cs](https://yucavalcante.com/tamarin-cs/) (C# e criação de jogos), [Cheetah.go](https://yucavalcante.com/cheetah-go/) (Go e concorrência) e [Frog.kt](https://yucavalcante.com/frog-kt/) (Kotlin e Android com Jetpack Compose).
 - **Trilha 04 · Dados:** [Pangolin.db](https://yucavalcante.com/pangolin-db/) (NoSQL) e [Groundhog.cast](https://yucavalcante.com/groundhog-cast/) (séries temporais com Holt-Winters, ARIMA e Prophet). O Starling.vec, que estava aqui, virou jogo completo e entrou como o 44º ([decisão 0042](decisoes/0042-starling-vec-44o-jogo.md)).

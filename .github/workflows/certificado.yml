@@ -1,8 +1,8 @@
-# Instala supabase/certificados.sql num Postgres limpo e confere as regras de emissão, com o tempo mínimo (decisão 0055).
+# Instala supabase/certificados.sql num Postgres limpo e confere as regras de emissão, com o tempo mínimo e a prova (decisões 0055 e 0056).
 name: Certificado
 on:
   pull_request:
-    paths: [supabase/**, js/certificado.js, testes/tempo-minimo.sql, ferramentas/script_tempo_minimo.py, .github/workflows/certificado.yml]
+    paths: [supabase/**, js/certificado.js, js/prova.js, css/prova.css, testes/prova.mjs, testes/tempo-minimo.sql, testes/prova.sql, ferramentas/script_tempo_minimo.py, .github/workflows/certificado.yml]
 permissions:
   contents: read
 jobs:
@@ -25,5 +25,26 @@ jobs:
         run: python3 ferramentas/script_tempo_minimo.py > /tmp/avulso.sql
       - name: Regras de emissão
         run: psql -q -f testes/tempo-minimo.sql
+      - name: Regras da prova
+        run: psql -q -f testes/prova.sql
       - name: O script avulso roda por cima
         run: psql -q -v ON_ERROR_STOP=1 -f /tmp/avulso.sql
+  tela:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code-fauna
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Instalar Playwright
+        working-directory: code-fauna
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Tela da prova
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node code-fauna/testes/prova.mjs http://localhost:8765/

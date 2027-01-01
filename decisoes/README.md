@@ -60,4 +60,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0053](0053-missoes-novas-no-meerkat-e-no-octopus.md) | Missões novas no Meerkat.bot (GraphRAG e graph engineering) e no Octopus.alg (percursos de matriz) | Aprovada |
 | [0054](0054-primeira-missao-livre.md) | Primeira missão livre e conta grátis para continuar | Aprovada |
 | [0055](0055-tempo-minimo-do-certificado.md) | Tempo mínimo para emitir o certificado, contado pelo servidor | Aprovada |
-| [0056](0056-proxima-leva-linguagens-e-gemeos-digitais.md) | Próxima leva: Tamarin.cs, Cheetah.go, Frog.kt e Dolphin.xr com ementa nas trilhas 02 e 06 | Aprovada |
+| [0056](0056-prova-do-certificado.md) | Prova curta antes do certificado, corrigida no servidor: piloto no Coral.py | Piloto aprovado |
+| [0057](0057-proxima-leva-linguagens-e-gemeos-digitais.md) | Próxima leva: Tamarin.cs, Cheetah.go, Frog.kt e Dolphin.xr com ementa nas trilhas 02 e 06 | Aprovada |

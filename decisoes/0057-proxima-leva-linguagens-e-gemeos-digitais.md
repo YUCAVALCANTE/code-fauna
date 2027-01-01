@@ -1,4 +1,4 @@
-# 0056 · Próxima leva: mais quatro jogos com ementa nas trilhas 02 e 06
+# 0057 · Próxima leva: mais quatro jogos com ementa nas trilhas 02 e 06
 
 - **Data:** 01/01/2027
 - **Situação:** ementas pedidas por Yury Cavalcante; ordem dentro da trilha proposta na entrega

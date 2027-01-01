@@ -273,7 +273,7 @@ ESTILO_FUT = {
     "owl-bi": ("Infografia editorial", "Editorial infographics"),
 }
 
-# Próxima leva (decisões 0041, 0043 e 0056): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
+# Próxima leva (decisões 0041, 0043 e 0057): só a ementa publicada em yucavalcante.com/<slug>/, sem número e fora da contagem da coleção.
 # Aparecem no fim da trilha indicada, com "em breve" e link para a ementa; não têm pôster.
 # trilha, slug, nome, cor de fundo, cor de destaque, cor do texto, área pt/en, slogan, mascote pt/en
 PROXIMOS = [

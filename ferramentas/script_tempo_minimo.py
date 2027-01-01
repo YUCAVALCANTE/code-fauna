@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Gera o script avulso do tempo mínimo do certificado (decisão 0055), para colar no SQL Editor do Supabase.
+"""Gera o script avulso do tempo mínimo e da prova do certificado (decisões 0055 e 0056), para colar no SQL Editor do Supabase.
 
 Copia o trecho entre os marcadores de supabase/certificados.sql, para existir uma fonte só.
-Uso: python3 ferramentas/script_tempo_minimo.py > code-fauna-tempo-minimo.sql
+Uso: python3 ferramentas/script_tempo_minimo.py > code-fauna-certificado.sql
+As perguntas da prova não ficam no repositório: entram num script à parte, que também liga a prova do curso.
 Antes, confere que os minutos de cada curso são um quarto da carga horária de js/certificado.js.
 """
 import re
@@ -20,7 +21,7 @@ if carga != minutos:
     sys.exit(f'Minutos diferentes de um quarto da carga horária: {sorted(set(carga.items()) ^ set(minutos.items()))}')
 
 print(f"""-- =====================================================================
--- Code Fauna · Tempo mínimo do certificado
+-- Code Fauna · Tempo mínimo e prova do certificado
 -- Cole tudo no SQL Editor do Supabase e clique em Run. Pode rodar mais de uma vez.
 -- Não apaga progresso nem certificado. Precisa dos certificados já instalados.
 -- =====================================================================

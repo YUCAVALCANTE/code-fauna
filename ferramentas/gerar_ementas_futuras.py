@@ -226,7 +226,7 @@ def redireciona(f):
 
 def indice(futuros):
     """ementa/index.html: lista das ementas dos jogos que vêm aí: os do portfólio ainda sem jogo (FUTUROS)
-    e a próxima leva (PROXIMOS, decisões 0041, 0043 e 0056), que tem só a ementa em yucavalcante.com/<slug>/, sem número."""
+    e a próxima leva (PROXIMOS, decisões 0041, 0043 e 0057), que tem só a ementa em yucavalcante.com/<slug>/, sem número."""
     itens = []
     for f in sorted(futuros, key=lambda f: NUM[f[0]]):
         slug, nome, bg, acc, ink, apt, aen, slogan = f[:8]

@@ -273,16 +273,190 @@ begin
   end loop;
 end $$;
 
--- ---------- Emitir (só quem está logado, concluiu e cumpriu o tempo mínimo) ----------
+-- ---------- Prova curta, sorteada e corrigida no servidor (decisão 0056) ----------
+-- As perguntas ficam só no banco: nem o repositório nem o navegador têm o gabarito. O navegador recebe o enunciado e as
+-- opções embaralhadas e manda de volta as escolhas. Curso com prova_minimo = 0 não tem prova.
+alter table public.certificado_cursos add column if not exists prova_minimo int not null default 0;
+alter table public.certificado_cursos drop constraint if exists certificado_cursos_prova_check;
+alter table public.certificado_cursos add constraint certificado_cursos_prova_check check (prova_minimo between 0 and 10);
+
+-- grupo: assunto de 1 a 10. A prova sorteia uma pergunta de cada grupo.
+-- dados: { tema, pergunta: {pt, en}, codigo ou null, opcoes: [{pt, en} x 4], certa: posição da opção certa, contando do zero }
+create table if not exists public.certificado_perguntas (
+  id    text primary key,
+  jogo  text not null references public.certificado_cursos(jogo),
+  grupo int  not null check (grupo between 1 and 10),
+  dados jsonb not null,
+  ativa boolean not null default true
+);
+alter table public.certificado_perguntas enable row level security;
+revoke all on public.certificado_perguntas from anon, authenticated;
+drop policy if exists "ninguem le as perguntas" on public.certificado_perguntas;
+create policy "ninguem le as perguntas" on public.certificado_perguntas for select to authenticated using (false);
+
+-- perguntas: [{ id, ordem: [posições das opções na ordem em que apareceram], dados: cópia da pergunta }]. A cópia, feita no
+-- sorteio, permite editar ou apagar uma pergunta sem estragar as provas abertas; como ela tem o gabarito, ninguém lê a tabela.
+-- minimo: os acertos exigidos quando a prova foi sorteada.
+create table if not exists public.certificado_provas (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  jogo       text not null references public.certificado_cursos(jogo),
+  perguntas  jsonb not null,
+  minimo     int not null check (minimo between 1 and 10),
+  criada_em  timestamptz not null default now(),
+  enviada_em timestamptz,
+  acertos    int,
+  aprovada   boolean not null default false,
+  rever      jsonb
+);
+create index if not exists certificado_provas_da_pessoa on public.certificado_provas (user_id, jogo, criada_em desc);
+alter table public.certificado_provas enable row level security;
+revoke all on public.certificado_provas from anon, authenticated;
+drop policy if exists "ninguem le as provas" on public.certificado_provas;
+create policy "ninguem le as provas" on public.certificado_provas for select to authenticated using (false);
+
+-- Curso completo e tempo mínimo: a mesma conferência para começar a prova e para emitir. Dá erro se faltar algo.
+create or replace function public._conferir_curso(p_uid uuid, c public.certificado_cursos)
+returns void language plpgsql set search_path = '' as $$
+declare
+  feitos int := 0;
+  comeco timestamptz;
+  libera timestamptz;
+begin
+  -- Conta os itens concluídos no progresso salvo na conta (nunca no que o navegador mandar agora).
+  execute format('select public._itens_feitos(p.dados, $2, $3) from public.%I p where p.user_id = $1', c.tabela)
+    into feitos using p_uid, c.chave, c.campo_ok;
+  feitos := coalesce(feitos, 0);
+  if feitos < c.minimo then
+    raise exception 'curso_incompleto' using detail = json_build_object('feitos', feitos, 'minimo', c.minimo)::text;
+  end if;
+
+  -- Tempo mínimo desde a primeira gravação nesta conta, pela hora do servidor.
+  select r.inicio into comeco from public.certificado_relogio r where r.user_id = p_uid and r.tabela = c.tabela;
+  libera := comeco + make_interval(mins => c.minutos_minimos);
+  if comeco is null or now() < libera then
+    raise exception 'tempo_minimo' using detail = json_build_object(
+      'minutos', c.minutos_minimos,
+      'falta_segundos', ceil(extract(epoch from coalesce(libera - now(), make_interval(mins => c.minutos_minimos))))::int)::text;
+  end if;
+end $$;
+revoke all on function public._conferir_curso(uuid, public.certificado_cursos) from public, anon, authenticated;
+
+-- Uma prova como o navegador a vê: sem dizer qual opção é a certa.
+create or replace function public._prova_aberta(p public.certificado_provas)
+returns json language sql stable set search_path = '' as $$
+  select json_build_object('prova', p.id, 'minimo', p.minimo, 'total', jsonb_array_length(p.perguntas), 'perguntas', json_agg(
+           json_build_object('codigo', s.item -> 'dados' ->> 'codigo', 'pergunta', s.item -> 'dados' -> 'pergunta',
+             'opcoes', (select json_agg(s.item -> 'dados' -> 'opcoes' -> o.i::int order by o.n) from jsonb_array_elements_text(s.item -> 'ordem') with ordinality o(i, n)))
+           order by s.n))
+    from jsonb_array_elements(p.perguntas) with ordinality s(item, n)
+$$;
+revoke all on function public._prova_aberta(public.certificado_provas) from public, anon, authenticated;
+
+-- Espera depois de uma prova sem aprovação: 1 hora na primeira vez, 4 na segunda e 24 daí em diante. Sem isso, repetir a
+-- prova muitas vezes no mesmo dia revelaria as respostas aos poucos.
+create or replace function public._prova_libera(p public.certificado_provas)
+returns timestamptz language sql stable set search_path = '' as $$
+  select p.enviada_em + case count(*) when 0 then interval '1 hour' when 1 then interval '4 hours' else interval '24 hours' end
+    from public.certificado_provas a
+   where a.user_id = p.user_id and a.jogo = p.jogo and a.enviada_em < p.enviada_em
+$$;
+revoke all on function public._prova_libera(public.certificado_provas) from public, anon, authenticated;
+
+-- O resultado como o navegador o vê: nota, assuntos a rever e quando abre a próxima. Nunca as respostas certas.
+create or replace function public._prova_resultado(p public.certificado_provas)
+returns json language sql stable set search_path = '' as $$
+  select json_build_object('aprovada', p.aprovada, 'acertos', p.acertos, 'total', jsonb_array_length(p.perguntas), 'minimo', p.minimo, 'rever', p.rever,
+    'espera_segundos', case when p.aprovada then 0 else greatest(0, ceil(extract(epoch from public._prova_libera(p) - now())))::int end)
+$$;
+revoke all on function public._prova_resultado(public.certificado_provas) from public, anon, authenticated;
+
+-- Em que ponto a pessoa está: { minimo, aberta: há prova começada, espera: o último resultado, se a próxima ainda não abriu }.
+create or replace function public._prova_estado(p_uid uuid, c public.certificado_cursos)
+returns json language plpgsql stable set search_path = '' as $$
+declare ultima public.certificado_provas;
+begin
+  select * into ultima from public.certificado_provas where user_id = p_uid and jogo = c.jogo order by criada_em desc limit 1;
+  return json_build_object('minimo', case when ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours' then ultima.minimo else c.prova_minimo end,
+    'aberta', coalesce(ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours', false),
+    'espera', case when ultima.enviada_em is not null and public._prova_libera(ultima) > now() then public._prova_resultado(ultima) end);
+end $$;
+revoke all on function public._prova_estado(uuid, public.certificado_cursos) from public, anon, authenticated;
+
+-- Começar: devolve a prova aberta, se houver uma das últimas 24 horas (recarregar a página não troca as perguntas), ou
+-- sorteia outra. Depois de uma prova sem aprovação, a próxima só abre passada a espera (_prova_libera).
+create or replace function public.comecar_prova(p_jogo text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  c public.certificado_cursos;
+  ultima public.certificado_provas;
+  sorteio jsonb;
+begin
+  if uid is null then raise exception 'precisa_entrar'; end if;
+  select * into c from public.certificado_cursos where jogo = p_jogo and ativo and prova_minimo > 0;
+  if not found then raise exception 'curso_sem_prova'; end if;
+  perform public._conferir_curso(uid, c);
+  perform pg_advisory_xact_lock(hashtextextended(uid::text || c.jogo, 0)); -- duas abas não abrem duas provas
+
+  if exists (select from public.certificado_provas where user_id = uid and jogo = c.jogo and aprovada) then
+    return json_build_object('aprovada', true);
+  end if;
+  select * into ultima from public.certificado_provas where user_id = uid and jogo = c.jogo order by criada_em desc limit 1;
+  if ultima.enviada_em is null and ultima.criada_em > now() - interval '24 hours' then
+    return public._prova_aberta(ultima);
+  end if;
+  if ultima.enviada_em is not null and public._prova_libera(ultima) > now() then
+    raise exception 'prova_espera' using detail = public._prova_resultado(ultima)::text;
+  end if;
+
+  -- Uma pergunta por grupo, evitando as da prova anterior, com as opções embaralhadas.
+  select jsonb_agg(jsonb_build_object('id', s.id, 'dados', s.dados, 'ordem', (
+           select jsonb_agg(i order by random()) from generate_series(0, jsonb_array_length(s.dados -> 'opcoes') - 1) i
+            where s.id is not null)) order by s.grupo)
+    into sorteio
+    from (select distinct on (q.grupo) q.id, q.grupo, q.dados from public.certificado_perguntas q
+           where q.jogo = c.jogo and q.ativa
+           order by q.grupo, coalesce(ultima.perguntas @> jsonb_build_array(jsonb_build_object('id', q.id)), false), random()) s;
+  if coalesce(jsonb_array_length(sorteio), 0) < 10 then raise exception 'curso_sem_prova'; end if;
+  insert into public.certificado_provas (user_id, jogo, perguntas, minimo) values (uid, c.jogo, sorteio, c.prova_minimo) returning * into ultima;
+  return public._prova_aberta(ultima);
+end $$;
+revoke all on function public.comecar_prova(text) from public, anon;
+grant execute on function public.comecar_prova(text) to authenticated;
+
+-- Entregar: corrige uma vez só. Devolve o número de acertos e os assuntos a rever, nunca as respostas certas.
+create or replace function public.entregar_prova(p_prova uuid, p_respostas int[])
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  p public.certificado_provas;
+begin
+  select * into p from public.certificado_provas where id = p_prova and user_id = auth.uid() for update;
+  if not found then raise exception 'prova_nao_encontrada'; end if;
+  if p.enviada_em is null then
+    if p.criada_em <= now() - interval '24 hours' then raise exception 'prova_vencida'; end if;
+    if cardinality(p_respostas) is distinct from jsonb_array_length(p.perguntas) then raise exception 'prova_incompleta'; end if;
+    select count(*) filter (where certo), coalesce(jsonb_agg(tema order by n) filter (where not certo), '[]'::jsonb)
+      into p.acertos, p.rever
+      from (select s.n, s.item -> 'dados' -> 'tema' as tema,
+              coalesce((s.item -> 'ordem' ->> p_respostas[s.n::int])::int = (s.item -> 'dados' ->> 'certa')::int and p_respostas[s.n::int] >= 0, false) as certo
+              from jsonb_array_elements(p.perguntas) with ordinality s(item, n)) x;
+    p.aprovada := p.acertos >= p.minimo;
+    update public.certificado_provas set enviada_em = now(), acertos = p.acertos, aprovada = p.aprovada, rever = p.rever where id = p.id;
+    p.enviada_em := now();
+  end if;
+  return public._prova_resultado(p);
+end $$;
+revoke all on function public.entregar_prova(uuid, int[]) from public, anon;
+grant execute on function public.entregar_prova(uuid, int[]) to authenticated;
+
+-- ---------- Emitir (só quem está logado, concluiu, cumpriu o tempo mínimo e passou na prova, se o curso tiver) ----------
 create or replace function public.emitir_certificado(p_jogo text, p_nome text)
 returns json language plpgsql security definer set search_path = '' as $$
 declare
   uid uuid := auth.uid();
   c public.certificado_cursos;
   nome_limpo text := btrim(regexp_replace(coalesce(p_nome, ''), '\s+', ' ', 'g'));
-  feitos int := 0;
-  comeco timestamptz;
-  libera timestamptz;
   cert public.certificados;
   tentativa int := 0;
 begin
@@ -304,21 +478,9 @@ begin
       update public.certificados set nome = nome_limpo, atualizado = now() where codigo = cert.codigo returning * into cert;
     end if;
   else
-    -- Conta os itens concluídos no progresso salvo na conta (nunca no que o navegador mandar agora).
-    execute format('select public._itens_feitos(p.dados, $2, $3) from public.%I p where p.user_id = $1', c.tabela)
-      into feitos using uid, c.chave, c.campo_ok;
-    feitos := coalesce(feitos, 0);
-    if feitos < c.minimo then
-      raise exception 'curso_incompleto' using detail = json_build_object('feitos', feitos, 'minimo', c.minimo)::text;
-    end if;
-
-    -- Tempo mínimo desde a primeira gravação nesta conta, pela hora do servidor.
-    select r.inicio into comeco from public.certificado_relogio r where r.user_id = uid and r.tabela = c.tabela;
-    libera := comeco + make_interval(mins => c.minutos_minimos);
-    if comeco is null or now() < libera then
-      raise exception 'tempo_minimo' using detail = json_build_object(
-        'minutos', c.minutos_minimos,
-        'falta_segundos', ceil(extract(epoch from coalesce(libera - now(), make_interval(mins => c.minutos_minimos))))::int)::text;
+    perform public._conferir_curso(uid, c);
+    if c.prova_minimo > 0 and not exists (select from public.certificado_provas where user_id = uid and jogo = c.jogo and aprovada) then
+      raise exception 'prova_pendente' using detail = public._prova_estado(uid, c)::text;
     end if;
 
     loop
