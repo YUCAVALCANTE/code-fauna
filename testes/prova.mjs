@@ -60,6 +60,9 @@ await p.evaluate(() => { window.estado = {}; window.srv.acertos = 7; }); await a
 for (let i = 0; i < 10; i++) { await p.locator('.cfp-op').nth(1).click(); await bt(i === 9 ? /^Revisar$/ : 'Próxima').click(); }
 await p.waitForTimeout(550); await p.locator('.cfp button', { hasText: /^Entregar$/ }).click(); await bt('Emitir o certificado').click(); await p.waitForFunction(() => window.fim);
 ok(await p.evaluate(() => window.fim) === 'CF-X', 'passou: a emissão segue sozinha');
+await p.evaluate(() => { const rpc = window.sb.rpc; window.sb.rpc = async () => ({ data: { codigo: 'CF-X', nome: 'Ana <b>Um</b>', nome_mantido: true } }); window.emitir(); window.sb.rpc2 = rpc; });
+await p.waitForFunction(() => window.fim); ok((await p.locator('#cf-espera').textContent()).includes('continua como: Ana <b>Um</b>.'), 'nome que não pode mais mudar: a pessoa é avisada');
+await p.keyboard.press('Escape'); await p.evaluate(() => { window.sb.rpc = window.sb.rpc2; });
 await p.clock.install(); await p.evaluate(() => { const rpc = window.sb.rpc; window.sb.rpc = () => new Promise(() => {}); window.emitir(); window.voltar = () => { window.sb.rpc = rpc; }; });
 await p.clock.fastForward(21000); await p.waitForFunction(() => window.fim);
 ok((await p.evaluate(() => window.fim)).startsWith('rede'), 'servidor mudo: depois de 20 s conta como falha de rede');

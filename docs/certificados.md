@@ -7,7 +7,7 @@ Qualquer pessoa confere o código em **[yucavalcante.com/code-fauna/validar/](ht
 - Quem decide se o curso foi concluído é o **banco**, lendo o progresso salvo na conta. O navegador não consegue gravar um certificado direto.
 - O certificado só sai depois de um **tempo mínimo** entre a primeira gravação do jogo na conta e a emissão, contado pelo relógio do servidor (veja a seção Tempo mínimo).
 - O validador mostra só **nome, curso, carga horária e data**. Nada de e-mail ou outros dados da conta.
-- Uma conta tem **um certificado por curso**. Emitir de novo devolve o mesmo código. Se o nome mudou, o nome é corrigido e o código continua o mesmo.
+- Uma conta tem **um certificado por curso**. Emitir de novo devolve o mesmo código. O nome pode ser corrigido 2 vezes, até 7 dias depois da emissão, e o código continua o mesmo. Depois disso, o banco mantém o nome e devolve `nome_mantido: true`; o ajudante avisa a pessoa, e o jogo desenha `cert.nome`.
 - Quem apaga a conta apaga também os certificados. Depois disso, o código deixa de validar.
 
 Formato do código: `CF-<SIGLA>-XXXX-XXXX` (ex.: `CF-HRS-7K3Q-92XM`). O alfabeto não tem I, L, O nem U, para ninguém confundir 1/I, 0/O. O validador aceita o código com ou sem traços, em maiúsculas ou minúsculas.
