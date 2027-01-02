@@ -31,7 +31,7 @@ create table if not exists public.certificado_cursos (
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
                                             'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov',
                                             'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp', 'progresso_rec', 'progresso_nosql', 'progresso_a11y', 'progresso_cast')),
+                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp', 'progresso_rec', 'progresso_nosql', 'progresso_rl', 'progresso_a11y', 'progresso_cast')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -50,7 +50,7 @@ begin
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
                         'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp', 'progresso_rec', 'progresso_nosql', 'progresso_a11y', 'progresso_cast']) as t
+                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp', 'progresso_rec', 'progresso_nosql', 'progresso_rl', 'progresso_a11y', 'progresso_cast']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -99,6 +99,7 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('digital', 'CAP', 'Capybara.digital · Informática básica e vida digital segura', 'Capybara.digital · Basic computer skills and safe digital life', 'progresso_digital', 'missoes', 'concluida', 37),
   ('product', 'CHM', 'Chameleon.product · Gestão de produtos digitais', 'Chameleon.product · Digital product management', 'progresso_product', 'missoes', 'concluida', 37),
   ('ai', 'LNX', 'Lynx.ai · Uso crítico de IA no trabalho', 'Lynx.ai · Critical use of AI at work', 'progresso_ai', 'missoes', 'concluida', 37),
+  ('rl', 'RAT', 'Rat.rl · Aprendizado por reforço', 'Rat.rl · Reinforcement learning', 'progresso_rl', 'missoes', 'concluida', 37),
   ('a11y', 'BAT', 'Bat.a11y · Acessibilidade digital', 'Bat.a11y · Digital accessibility', 'progresso_a11y', 'missoes', 'concluida', 37),
   ('ops', 'OTR', 'Otter.ops · Gestão de projetos e processos', 'Otter.ops · Project and process management', 'progresso_ops', 'missoes', 'concluida', 37),
   ('price', 'BRP', 'Bear.price · Precificação', 'Bear.price · Pricing', 'progresso_price', 'missoes', 'concluida', 31),
@@ -172,7 +173,7 @@ from (values
   ('ml', 210), ('dl', 105), ('bot', 210), ('ts', 195), ('hub', 180), ('arch', 195), ('app', 330), ('test', 135),
   ('api', 300), ('mlops', 225), ('digital', 180), ('product', 240), ('ai', 240), ('ops', 270), ('price', 225), ('dev', 210),
   ('grid', 240), ('vec', 240), ('viz', 210), ('invest', 240), ('risk', 210), ('bio', 240), ('q', 240), ('r', 240),
-  ('auto', 210), ('nlp', 240), ('rec', 240), ('nosql', 240), ('a11y', 240), ('cast', 240)
+  ('auto', 210), ('nlp', 240), ('rec', 240), ('nosql', 240), ('rl', 240), ('a11y', 240), ('cast', 240)
 ) as v(jogo, minutos) where v.jogo = c.jogo;
 
 -- Uma linha por conta e por tabela de progresso. Ninguém grava aqui pelo navegador: só o gatilho e emitir_certificado.

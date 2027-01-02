@@ -63,4 +63,6 @@ Lyrebird.nlp (Core Learning Game, nº 52) entrou em 02/01/2027 com a [decisão 0
 
 Magpie.rec (Core Learning Game, nº 54) entrou em 02/01/2027 com a [decisão 0062](../../decisoes/0062-magpie-rec-54o-jogo.md) e já nasceu com o jogo completo.
 
+Rat.rl (Core Learning Game, nº 55) entrou em 02/01/2027 com a [decisão 0063](../../decisoes/0063-rat-rl-55o-jogo.md) e já nasceu com o jogo completo.
+
 Bat.a11y (Studio Experience, nº 56) entrou em 02/01/2027 com a [decisão 0064](../../decisoes/0064-bat-a11y-56o-jogo.md) e já nasceu com o jogo completo.
