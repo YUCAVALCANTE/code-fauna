@@ -238,7 +238,7 @@ def indice(futuros):
     t_pt, t_en = "Ementas dos cursos que vêm aí · Code Fauna", "Syllabi of the upcoming courses · Code Fauna"
     n = len(futuros) + len(proximos)
     # no singular quando sobra um curso só
-    desc_pt = (f"Ementas dos {n} próximos cursos grátis da Code Fauna, que ainda não têm jogo: Java, recomendação, aprendizado por reforço, visão computacional, acessibilidade, C#, Go, Kotlin, gêmeos digitais e mais." if n != 1 else
+    desc_pt = (f"Ementas dos {n} próximos cursos grátis da Code Fauna, que ainda não têm jogo: Java, recomendação, aprendizado por reforço, visão computacional, C#, Go, Kotlin, gêmeos digitais e mais." if n != 1 else
                f"Ementa do próximo curso grátis da Code Fauna, que ainda não tem jogo.")
     lead_pt = (f"Estes {n} cursos ainda não têm jogo. Cada um tem o próprio site de ementa" if n != 1 else
                "Este curso ainda não tem jogo. Ele tem o próprio site de ementa")

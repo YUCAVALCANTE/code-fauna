@@ -60,3 +60,5 @@ Pangolin.db (Core Learning Game, nº 50) entrou em 02/01/2027 com a [decisão 00
 Groundhog.cast (Core Learning Game, nº 51) entrou em 02/01/2027 com a [decisão 0059](../../decisoes/0059-groundhog-cast-51o-jogo.md) e já nasceu com o jogo completo.
 
 Lyrebird.nlp (Core Learning Game, nº 52) entrou em 02/01/2027 com a [decisão 0060](../../decisoes/0060-lyrebird-nlp-52o-jogo.md) e já nasceu com o jogo completo.
+
+Bat.a11y (Studio Experience, nº 56) entrou em 02/01/2027 com a [decisão 0064](../../decisoes/0064-bat-a11y-56o-jogo.md) e já nasceu com o jogo completo.
