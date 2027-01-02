@@ -55,4 +55,6 @@ Cat.q (Core Learning Game, nº 45) entrou em 29/12/2026 com a [decisão 0047](..
 
 Peacock.r (Core Learning Game, nº 49) entrou em 30/12/2026 com a [decisão 0050](../../decisoes/0050-peacock-r-49o-jogo.md) e já nasceu com o jogo completo.
 
+Pangolin.db (Core Learning Game, nº 50) entrou em 02/01/2027 com a [decisão 0058](../../decisoes/0058-pangolin-db-50o-jogo.md) e já nasceu com o jogo completo.
+
 Lyrebird.nlp (Core Learning Game, nº 52) entrou em 02/01/2027 com a [decisão 0060](../../decisoes/0060-lyrebird-nlp-52o-jogo.md) e já nasceu com o jogo completo.
