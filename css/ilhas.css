@@ -69,7 +69,7 @@
   .ilha ul { padding: 4px 20px 14px; gap: 14px 5px; }
   .ilha li:nth-child(even) a { transform: translateY(12px); }
   .ilha li img { max-width: 94px; height: 72px; }
-  .placa { padding: 5px 6px 6px; margin-top: 5px; }
+  .placa { padding: 5px 3px 6px; margin-top: 5px; }
   .placa b { font-size: .92rem; letter-spacing: -.015em; }
   .placa small { font-size: .76rem; letter-spacing: -.025em; }
 }
@@ -86,6 +86,7 @@
 #janela .poster.big .art-lyrebird-nlp { right: 26px; top: 80px; }
 #janela .poster.big .art-pangolin-db { right: 24px; top: 78px; }
 #janela .poster.big .art-groundhog-cast { right: 12px; top: 84px; width: 176px; height: auto; }
+#janela .poster.big .art-rat-rl { right: 14px; top: 84px; width: 176px; height: auto; }
 #janela .poster.big .art-bat-a11y { right: 14px; top: 84px; width: 176px; height: auto; }
 #janela .assunto { margin: 0; font: 600 1.15rem/1.2 var(--sans); }
 #janela .poster-actions { margin-bottom: 8px; }
