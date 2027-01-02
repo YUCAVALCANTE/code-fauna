@@ -1,3 +1,5 @@
+> **Nota (02/01/2027):** entrou a lição extra "Camada semântica: a conta feita uma vez só" (mundo 11, Governança). Ela não conta para o certificado nem tranca o caminho. O texto abaixo é a concepção original.
+
 CONCEPÇÃO DE PRODUTO • VERSÃO 1.0 • DEZEMBRO DE 2026
 
 Owl.bi

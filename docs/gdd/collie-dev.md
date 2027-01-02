@@ -1,4 +1,4 @@
-> **Nota (29/12/2026):** o jogo foi publicado completo, com os 12 mundos, e entrou no portfólio oficial como o nº 42, na trilha Engenharia de software. Veja a [decisão 0039](../../decisoes/0039-collie-dev-42o-jogo.md). O que o texto abaixo descreve como proposta ou em aberto é o registro da concepção.
+> **Nota (29/12/2026):** o jogo foi publicado completo, com os 12 mundos, e entrou no portfólio oficial como o nº 42, na trilha Engenharia de software. Veja a [decisão 0039](../../decisoes/0039-collie-dev-42o-jogo.md). O que o texto abaixo descreve como proposta ou em aberto é o registro da concepção. **02/01/2027:** entrou a missão extra "Boa especificação" (mundo 03), que não conta para o certificado.
 
 # Collie.dev
 

@@ -1,3 +1,5 @@
+> **Nota (02/01/2027):** entrou a missão extra "OpenTelemetry: o caminho da resposta" (convés 11, Avaliação), sobre rastros, métricas e custo por resposta. Ela não conta para o certificado nem tranca o caminho. O texto abaixo é a concepção original.
+
 CONCEPÇÃO DE PRODUTO • VERSÃO 1.0 • DEZEMBRO DE 2026
 
 Orca.ml
