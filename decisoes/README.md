@@ -62,4 +62,5 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0055](0055-tempo-minimo-do-certificado.md) | Tempo mínimo para emitir o certificado, contado pelo servidor | Aprovada |
 | [0056](0056-prova-do-certificado.md) | Prova curta antes do certificado, corrigida no servidor: piloto no Coral.py | Piloto aprovado |
 | [0057](0057-proxima-leva-linguagens-e-gemeos-digitais.md) | Próxima leva: Tamarin.cs, Cheetah.go, Frog.kt e Dolphin.xr com ementa nas trilhas 02 e 06 | Aprovada |
+| [0058](0058-pangolin-db-50o-jogo.md) | Pangolin.db: 50º jogo, na trilha Dados | Aprovada |
 | [0060](0060-lyrebird-nlp-52o-jogo.md) | Lyrebird.nlp: 52º jogo, na trilha Inteligência artificial | Aprovada |
