@@ -176,6 +176,11 @@ GAMES = [
      "Load it. Tidy it. Tell it.", "pavão-azul", "Indian peafowl", "Papel marmorizado", "Marbled paper", "/peacock-r/",
      "No Ateliê Ocelo, cada folha de papel sai diferente, e os cadernos de vendas também. Com o Peacock, um pavão, você abre arquivos com vírgula trocada e acento quebrado, arruma com dplyr e tidyr, junta tabelas sem inventar dinheiro, desenha gráficos honestos com ggplot2, compara grupos com cautela e entrega um relatório que outra pessoa consegue refazer. São 12 mundos, 36 missões com R de verdade no navegador e um projeto final com dados de pinguins. Não precisa saber programar.",
      "At the Ocelo Workshop every sheet of paper comes out different, and so do the sales notebooks. With Peacock the peacock, you open files with swapped commas and broken accents, tidy them with dplyr and tidyr, join tables without inventing money, draw honest charts with ggplot2, compare groups with care and hand in a report someone else can redo. 12 worlds, 36 missions with real R in the browser and a final project with penguin data. No programming needed."),
+    # nº 52 no portfólio oficial (decisão 0060); jogável com os 12 mundos desde 02/01/2027
+    ("lyrebird-nlp", "Lyrebird.nlp", "#3a2415", "#d9a05a", "#f5ecd9", "NLP e text mining: TF-IDF, sentimento, Word2Vec e BERT", "NLP and text mining: TF-IDF, sentiment, Word2Vec and BERT",
+     "Hear it. Count it. Mean it.", "ave-lira", "lyrebird", "Tipos móveis", "Movable type", "/lyrebird-nlp/",
+     "A Tipografia Eco recebe mais cartas do que alguém consegue ler. A Lyrebird, uma ave-lira, imita qualquer frase sem entender nenhuma, e quer mudar isso. Com ela você corta textos em pedaços, escreve expressões regulares, pesa palavras com TF-IDF, separa elogio de reclamação, encontra nomes e esconde os que são segredo, descobre temas e chega ao Word2Vec e ao BERT, sempre abrindo a gaveta dos erros. São 12 mundos, 36 missões com Python de verdade no navegador e um projeto final. Basta Python básico.",
+     "The Eco Print Shop gets more letters than anyone can read. Lyrebird the lyrebird can imitate any sentence without understanding a single one, and wants to change that. Together you cut texts into pieces, write regular expressions, weigh words with TF-IDF, tell praise from complaint, find names and hide the private ones, uncover topics and reach Word2Vec and BERT, always opening the drawer of errors. 12 worlds, 36 missions with real Python in the browser and a final project. Basic Python is enough."),
 ]
 # Studio Experiences: experiências especiais, fora das trilhas e da numeração dos jogos da coleção (decisão 0008)
 STUDIO = [
@@ -289,8 +294,6 @@ PROXIMOS = [
      "Shape it. Spread it. Trust it.", "pangolim", "pangolin"),
     ("04", "groundhog-cast", "Groundhog.cast", "#23395d", "#f2c14b", "#fcfaf3", "Séries temporais: Holt-Winters, ARIMA e Prophet", "Time series: Holt-Winters, ARIMA and Prophet",
      "Look back. Look ahead. Own the error.", "marmota", "groundhog"),
-    ("05", "lyrebird-nlp", "Lyrebird.nlp", "#3a2415", "#d9a05a", "#f5ecd9", "NLP e text mining: TF-IDF, sentimento, Word2Vec e BERT", "NLP and text mining: TF-IDF, sentiment, Word2Vec and BERT",
-     "Hear it. Count it. Mean it.", "ave-lira", "lyrebird"),
     ("05", "magpie-rec", "Magpie.rec", "#2b2226", "#f2b62c", "#fffaf0", "Recomendação: Apriori, filtragem colaborativa, SVD e ALS", "Recommendation: Apriori, collaborative filtering, SVD and ALS",
      "Listen. Suggest. Leave room.", "pega", "magpie"),
     ("05", "rat-rl", "Rat.rl", "#4a0f1d", "#f7c43a", "#fbeed0", "Aprendizado por reforço: Q-learning, SARSA, DQN e PPO", "Reinforcement learning: Q-learning, SARSA, DQN and PPO",
@@ -330,9 +333,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r", "lyrebird-nlp"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49, "lyrebird-nlp": 52}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -353,7 +356,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "lyrebird-nlp": (340, 240), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -418,9 +421,9 @@ TRACKS = [
      "Ask, store, analyse, move, map, govern, search by meaning and read DNA: data to decide with confidence.",
      [["sepia-lab"], ["mole-sql"], ["peacock-r"], ["beaver-flow"], ["turtle-geo"], ["elephant-gov"], ["starling-vec"], ["platypus-bio"]], [], "", ""),
     ("05", "Inteligência artificial", "Artificial intelligence",
-     "Do modelo clássico às redes neurais, à produção e a aplicações de IA que dá para confiar.",
-     "From classic models to neural networks, production and AI applications you can trust.",
-     [["raccoon-ml"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"]], [], "", ""),
+     "Do modelo clássico à leitura de textos, às redes neurais, à produção e a aplicações de IA que dá para confiar.",
+     "From classic models to reading text, neural networks, production and AI applications you can trust.",
+     [["raccoon-ml"], ["lyrebird-nlp"], ["axolotl-dl"], ["orca-ml"], ["meerkat-bot"]], [], "", ""),
     ("06", "Infraestrutura, segurança e dispositivos", "Infrastructure, security and devices",
      "Do terminal à nuvem, do circuito à rede elétrica: sistemas, redes, defesa, objetos conectados e energia.",
      "From the terminal to the cloud, from the circuit board to the power grid: systems, networks, defense, connected things and energy.",
@@ -466,8 +469,8 @@ RESUMO = {
            "Asking questions and reading data critically, querying databases with SQL, analysing and presenting data with R, building reliable pipelines, analysing maps with Python, governing data quality and privacy, opening up how vector database search works and analysing DNA sequences.",
            "A transformar dados brutos em decisões que dá para defender.",
            "Turning raw data into decisions you can stand behind."),
-    "05": ("Machine learning clássico e validação, redes neurais e transformers, levar modelos e LLMs à produção e construir assistentes com busca em documentos, ferramentas e agentes.",
-           "Classic machine learning and validation, neural networks and transformers, taking models and LLMs to production and building assistants with document search, tools and agents.",
+    "05": ("Machine learning clássico e validação, análise de textos com TF-IDF, sentimento e BERT, redes neurais e transformers, levar modelos e LLMs à produção e construir assistentes com busca em documentos, ferramentas e agentes.",
+           "Classic machine learning and validation, text analysis with TF-IDF, sentiment and BERT, neural networks and transformers, taking models and LLMs to production and building assistants with document search, tools and agents.",
            "A criar IA que funciona fora do laboratório, medindo quando ela acerta e quando não dá para confiar.",
            "Building AI that works outside the lab, measuring when it is right and when it can't be trusted."),
     "06": ("Terminal Linux e Git, como as redes levam cada mensagem, defesa contra ataques e resposta a incidentes, nuvem e sistemas distribuídos, circuitos, sensores e IoT com Arduino e ESP32, e energia elétrica, da conta de luz à microrrede.",
@@ -633,6 +636,7 @@ ASSUNTO = {
     "firefly-ino": ("Arduino", "Arduino"),
     "eel-grid": ("Energia elétrica", "Electric power"),
     "peacock-r": ("R para dados", "R for data"),
+    "lyrebird-nlp": ("NLP e textos", "NLP and text"),
 }
 # por trilha: frase curta pt/en e o cenário no alto da ilha (img/planeta/cenario/)
 ILHA = {
@@ -717,7 +721,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="css/code-fauna.css?v=28">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <link rel="stylesheet" href="css/planeta.css?v=3">
-<link rel="stylesheet" href="css/ilhas.css?v=1">
+<link rel="stylesheet" href="css/ilhas.css?v=2">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
 <script src="js/cara-pixel.js?v=11" defer></script>
