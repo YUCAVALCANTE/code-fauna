@@ -31,7 +31,7 @@ create table if not exists public.certificado_cursos (
                                             'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin',
                                             'progresso_sheet', 'progresso_bi', 'progresso_cicd', 'progresso_gov',
                                             'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r')),
+                                            'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp')),
   chave     text not null check (chave ~ '^[a-zA-Z_]+$'),
   campo_ok  text check (campo_ok ~ '^[a-zA-Z_]+$'),
   minimo    int  not null check (minimo > 0),
@@ -50,7 +50,7 @@ begin
                         'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                         'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet', 'progresso_bi',
                         'progresso_cicd', 'progresso_gov', 'progresso_geo', 'progresso_cloud', 'progresso_ino', 'progresso_chain',
-                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r']) as t
+                        'progresso_ml', 'progresso_dl', 'progresso_bot', 'progresso_ts', 'progresso_hub', 'progresso_arch', 'progresso_app', 'progresso_test', 'progresso_api', 'progresso_mlops', 'progresso_digital', 'progresso_product', 'progresso_ai', 'progresso_ops', 'progresso_price', 'progresso_dev', 'progresso_grid', 'progresso_vec', 'progresso_viz', 'progresso_invest', 'progresso_risk', 'progresso_bio', 'progresso_q', 'progresso_auto', 'progresso_r', 'progresso_nlp']) as t
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
@@ -107,6 +107,7 @@ insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, 
   ('bio', 'PLT', 'Platypus.bio · Bioinformática e DNA', 'Platypus.bio · Bioinformatics and DNA', 'progresso_bio', 'missoes', 'concluida', 37),
   ('q', 'CTQ', 'Cat.q · Computação quântica', 'Cat.q · Quantum computing', 'progresso_q', 'missoes', 'concluida', 37),
   ('r', 'PCK', 'Peacock.r · Linguagem R e análise de dados', 'Peacock.r · R language and data analysis', 'progresso_r', 'missoes', 'concluida', 37),
+  ('nlp', 'LYR', 'Lyrebird.nlp · Processamento de linguagem natural', 'Lyrebird.nlp · Natural language processing', 'progresso_nlp', 'missoes', 'concluida', 37),
   ('auto', 'HNY', 'Honeybee.auto · Automação de processos', 'Honeybee.auto · Process automation', 'progresso_auto', 'missoes', 'concluida', 37),
   ('viz', 'BWB', 'Bowerbird.viz · Visualização de dados sem programar', 'Bowerbird.viz · Data visualization with no coding', 'progresso_viz', 'missoes', 'concluida', 31),
   ('invest', 'SLT', 'Sloth.invest · Investimentos para iniciantes', 'Sloth.invest · Investing for beginners', 'progresso_invest', 'missoes', 'concluida', 37),
@@ -167,7 +168,7 @@ from (values
   ('ml', 210), ('dl', 105), ('bot', 210), ('ts', 195), ('hub', 180), ('arch', 195), ('app', 330), ('test', 135),
   ('api', 300), ('mlops', 225), ('digital', 180), ('product', 240), ('ai', 240), ('ops', 270), ('price', 225), ('dev', 210),
   ('grid', 240), ('vec', 240), ('viz', 210), ('invest', 240), ('risk', 210), ('bio', 240), ('q', 240), ('r', 240),
-  ('auto', 210)
+  ('auto', 210), ('nlp', 240)
 ) as v(jogo, minutos) where v.jogo = c.jogo;
 
 -- Uma linha por conta e por tabela de progresso. Ninguém grava aqui pelo navegador: só o gatilho e emitir_certificado.

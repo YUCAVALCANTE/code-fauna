@@ -43,6 +43,7 @@
 | [GDD Cat.q](gdd/cat-q.md) | Computação quântica · Gata frajola · no ar, completo |
 | [GDD Platypus.bio](gdd/platypus-bio.md) | Bioinformática e DNA · Ornitorrinco · no ar, completo |
 | [GDD Peacock.r](gdd/peacock-r.md) | Linguagem R e análise de dados · Pavão-azul · no ar, completo |
+| [GDD Lyrebird.nlp](gdd/lyrebird-nlp.md) | NLP e text mining · Ave-lira · no ar, completo |
 | [GDD Penguin.money](gdd/penguin-money.md) | Educação financeira · Pinguim · no ar (mundos 01 a 04) |
 | [GDD Squirrel.sheet](gdd/squirrel-sheet.md) | Planilhas · Esquilo · no ar ([repositório](https://github.com/YUCAVALCANTE/squirrel-sheet), mundos detalhados na [ementa](https://yucavalcante.com/squirrel-sheet/ementa/)) |
 | [GDD Fox.fin](gdd/fox-fin.md) | Modelagem financeira e valuation · Raposa · ainda sem desenvolvimento |
@@ -58,7 +59,7 @@ O GDD do Finch.stat (versão 1.0, dezembro de 2026) chegou depois da v2.0 do mes
 
 O Morpho.ux não é um dos jogos da coleção principal: é a primeira Studio Experience, um projeto especial fora das trilhas e do roadmap (veja a [decisão 0008](../decisoes/0008-morpho-ux-studio-experiences.md)). Seu GDD é a versão 1.0, de dezembro de 2026.
 
-A coleção tem 49 jogos (34 Core Learning Games e 15 Studio Experiences; os dezesseis últimos entraram com as decisões [0031](../decisoes/0031-colecao-com-39-jogos.md), [0032](../decisoes/0032-colecao-com-40-jogos.md), [0038](../decisoes/0038-bear-price-41o-jogo.md), [0039](../decisoes/0039-collie-dev-42o-jogo.md), [0040](../decisoes/0040-eel-grid-43o-jogo.md), [0042](../decisoes/0042-starling-vec-44o-jogo.md), [0044](../decisoes/0044-sloth-invest-46o-jogo.md), [0045](../decisoes/0045-hedgehog-risk-48o-jogo.md), [0046](../decisoes/0046-platypus-bio-47o-jogo.md), [0047](../decisoes/0047-cat-q-45o-jogo.md) e [0050](../decisoes/0050-peacock-r-49o-jogo.md)). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
+A coleção tem 50 jogos (35 Core Learning Games e 15 Studio Experiences; os dezessete últimos entraram com as decisões [0031](../decisoes/0031-colecao-com-39-jogos.md), [0032](../decisoes/0032-colecao-com-40-jogos.md), [0038](../decisoes/0038-bear-price-41o-jogo.md), [0039](../decisoes/0039-collie-dev-42o-jogo.md), [0040](../decisoes/0040-eel-grid-43o-jogo.md), [0042](../decisoes/0042-starling-vec-44o-jogo.md), [0044](../decisoes/0044-sloth-invest-46o-jogo.md), [0045](../decisoes/0045-hedgehog-risk-48o-jogo.md), [0046](../decisoes/0046-platypus-bio-47o-jogo.md), [0047](../decisoes/0047-cat-q-45o-jogo.md), [0050](../decisoes/0050-peacock-r-49o-jogo.md) e [0060](../decisoes/0060-lyrebird-nlp-52o-jogo.md)). Os 21 GDDs dos jogos ainda não desenvolvidos (versão 1.0, dezembro de 2026) estão guardados, mas esses jogos ainda não serão desenvolvidos nem têm página própria; na página da coleção aparecem como cartões pequenos em "O que vem aí" ([decisão 0012](../decisoes/0012-colecao-planejada-com-31-jogos.md)). Como os GDDs são atualizados e versionados: [gdd/README.md](gdd/README.md).
 
 ## Histórico
 

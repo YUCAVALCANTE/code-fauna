@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTE, SAIDA = os.path.join(RAIZ, "img/jogos/arte"), os.path.join(RAIZ, "img/planeta")
 # Gravuras em que o bicho tem partes translúcidas (asas, nadadeiras, chão): o corte aceita opacidade menor.
 SOLTO = {"capybara-digital", "otter-ops", "platypus-bio", "meerkat-bot", "weaver-hub", "lynx-ai", "axolotl-dl",
-         "sepia-lab", "termite-cicd", "honeybee-auto", "collie-dev"}
+         "sepia-lab", "termite-cicd", "honeybee-auto", "collie-dev", "lyrebird-nlp"}
 # Restos de desenho de apoio que encostam no bicho: retângulos apagados, em fração da figura (x0, y0, x1, y1).
 APAGA = {"termite-cicd": [(.53, 0, .65, .12)], "lynx-ai": [(.57, 0, 1, .37)], "capybara-digital": [(.69, 0, .8, .27)],
          "honeybee-auto": [(.46, 0, .68, .155), (.7, 0, 1, .5)]}
