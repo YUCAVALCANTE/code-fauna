@@ -31,7 +31,7 @@ Passou pelas três aprovações: crítico de arte, QA e um jogador que foi do co
 
 - **Jogo:** nasce completo, com 12 mundos, 36 missões, projeto final, oficina livre, ementa, aulas, dois cadernos do Colab e certificado (código `rl`, sigla `RAT`, 37 itens, 16 horas).
 - **Página da coleção:** pôster com gravura e entrada na trilha 05.
-- **Próxima leva:** fica com oito jogos.
+- **Próxima leva:** fica com sete jogos.
 - **GDD:** cópia em [docs/gdd/rat-rl.md](../docs/gdd/rat-rl.md), com uma nota no topo.
 - **Certificados:** `supabase/certificados.sql` ganha a linha do jogo.
 - **Conteúdo:** a leitura por uma pessoa da área ainda não foi feita. As missões de DQN e PPO mostram só as curvas; mostrar a bola jogando com a rede boa e com a ruim fica para depois do lançamento.

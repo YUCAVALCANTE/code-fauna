@@ -65,5 +65,6 @@ Formato: produto afetado, situação anterior, proposta, alternativas, justifica
 | [0058](0058-pangolin-db-50o-jogo.md) | Pangolin.db: 50º jogo, na trilha Dados | Aprovada |
 | [0059](0059-groundhog-cast-51o-jogo.md) | Groundhog.cast: 51º jogo, na trilha Dados | Aprovada |
 | [0060](0060-lyrebird-nlp-52o-jogo.md) | Lyrebird.nlp: 52º jogo, na trilha Inteligência artificial | Aprovada |
+| [0062](0062-magpie-rec-54o-jogo.md) | Magpie.rec: 54º jogo, na trilha Inteligência artificial | Aprovada |
 | [0063](0063-rat-rl-55o-jogo.md) | Rat.rl: 55º jogo, na trilha Inteligência artificial | Aprovada |
 | [0064](0064-bat-a11y-56o-jogo.md) | Bat.a11y: 56º jogo, na trilha Produto e design | Aprovada |

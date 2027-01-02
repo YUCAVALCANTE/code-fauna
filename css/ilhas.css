@@ -70,8 +70,9 @@
   .ilha li:nth-child(even) a { transform: translateY(12px); }
   .ilha li img { max-width: 94px; height: 72px; }
   .placa { padding: 5px 3px 6px; margin-top: 5px; }
-  .placa b { font-size: .92rem; letter-spacing: -.015em; }
+  .placa b { font-size: clamp(.84rem, 3.7vw, .92rem); letter-spacing: -.015em; }
   .placa small { font-size: .76rem; letter-spacing: -.025em; }
+  a[data-jogo="magpie-rec"] .placa b { font-size: .84rem; }
 }
 /* a janela com o cartaz do jogo */
 #janela { border: 0; padding: 0; background: none; color: inherit; width: min(560px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; border-radius: 22px; }
@@ -86,6 +87,7 @@
 #janela .poster.big .art-lyrebird-nlp { right: 26px; top: 80px; }
 #janela .poster.big .art-pangolin-db { right: 24px; top: 78px; }
 #janela .poster.big .art-groundhog-cast { right: 12px; top: 84px; width: 176px; height: auto; }
+#janela .poster.big .art-magpie-rec { right: 10px; top: 82px; width: 184px; height: auto; }
 #janela .poster.big .art-rat-rl { right: 14px; top: 84px; width: 176px; height: auto; }
 #janela .poster.big .art-bat-a11y { right: 14px; top: 84px; width: 176px; height: auto; }
 #janela .assunto { margin: 0; font: 600 1.15rem/1.2 var(--sans); }

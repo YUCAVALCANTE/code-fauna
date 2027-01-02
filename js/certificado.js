@@ -11,7 +11,7 @@
   // Carga horária de cada curso, em horas (número fixo por curso; não fica no banco).
   // Estimada pelo conteúdo de cada jogo e arredondada para a hora mais próxima (docs/certificados.md).
   // Quando o conteúdo de um curso crescer, atualize aqui na mesma entrega.
-  var CARGA = { py: 12, web: 21, lab: 3, rs: 10, ux: 3, sql: 8, math: 12, stat: 12, sys: 18, alg: 16, money: 16, fin: 15, sheet: 16, bi: 10, sh: 10, flow: 5, sec: 7, net: 8, cicd: 10, chain: 6, gov: 8, geo: 11, cloud: 9, ino: 10, ml: 14, dl: 7, bot: 14, ts: 13, hub: 12, arch: 13, app: 22, test: 9, api: 20, mlops: 15, digital: 12, product: 16, ai: 16, ops: 18, price: 15, dev: 14, grid: 16, vec: 16, viz: 14, invest: 16, risk: 14, bio: 16, q: 16, r: 16, nlp: 16, nosql: 16, cast: 16, rl: 16, a11y: 16, auto: 14 };
+  var CARGA = { py: 12, web: 21, lab: 3, rs: 10, ux: 3, sql: 8, math: 12, stat: 12, sys: 18, alg: 16, money: 16, fin: 15, sheet: 16, bi: 10, sh: 10, flow: 5, sec: 7, net: 8, cicd: 10, chain: 6, gov: 8, geo: 11, cloud: 9, ino: 10, ml: 14, dl: 7, bot: 14, ts: 13, hub: 12, arch: 13, app: 22, test: 9, api: 20, mlops: 15, digital: 12, product: 16, ai: 16, ops: 18, price: 15, dev: 14, grid: 16, vec: 16, viz: 14, invest: 16, risk: 14, bio: 16, q: 16, r: 16, nlp: 16, rec: 16, nosql: 16, cast: 16, rl: 16, a11y: 16, auto: 14 };
   function cargaHoraria(jogo) { return CARGA[jogo] || null; }
 
   function urlValidacao(codigo) { return VALIDAR + '?c=' + encodeURIComponent(codigo); }
