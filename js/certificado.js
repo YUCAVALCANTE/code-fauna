@@ -38,9 +38,10 @@
       : 'Você concluiu o curso. Este certificado pede pelo menos ' + duracao(minutos, en) + ' entre a primeira vez que a sua conta salvou este jogo e a emissão. Tempo que falta: ' + duracao(resta, en) + '. Volte ' + (hoje ? 'hoje' : 'em ' + dia) + ' a partir das ' + hora + '. O seu progresso está salvo, e não é preciso deixar o jogo aberto.';
   }
   // Estilo por propriedade (não por atributo nem <style>), para funcionar com a CSP de todos os jogos.
-  function mostrarAviso(titulo, texto) {
-    if (typeof HTMLDialogElement !== 'function' || document.getElementById('cf-espera')) return;
-    var en = emIngles(), foco = document.activeElement;
+  // Resolve quando a pessoa fecha a janela: só então o jogo redesenha a tela dele.
+  function mostrarAviso(titulo, texto) { return new Promise(function (fim) {
+    if (typeof HTMLDialogElement !== 'function' || document.getElementById('cf-espera')) return fim();
+    var en = emIngles();
     var d = document.createElement('dialog'), t = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('button');
     d.id = 'cf-espera'; t.id = 'cf-espera-t'; p.id = 'cf-espera-x'; b.type = 'button';
     d.setAttribute('aria-labelledby', t.id); d.setAttribute('aria-describedby', p.id);
@@ -48,14 +49,14 @@
     p.textContent = texto; b.textContent = en ? 'Got it' : 'Entendi';
     Object.assign(d.style, { boxSizing: 'border-box', width: 'min(30rem, calc(100vw - 2rem))', maxHeight: 'calc(100vh - 2rem)', overflow: 'auto', margin: 'auto', padding: '1.5rem', border: '2px solid #1f3a34', borderRadius: '12px', background: '#fffdf7', color: '#1c2a27', font: '400 1.0625rem/1.55 system-ui, sans-serif', textAlign: 'left' });
     Object.assign(t.style, { margin: '0 0 .75rem', font: '700 1.3rem/1.3 system-ui, sans-serif', color: '#1c2a27' });
-    Object.assign(p.style, { margin: '0 0 1.25rem', font: 'inherit', color: '#1c2a27' });
+    Object.assign(p.style, { margin: '0 0 1.25rem', font: 'inherit', color: '#1c2a27', overflowWrap: 'anywhere' });
     Object.assign(b.style, { minHeight: '44px', padding: '.6rem 1.4rem', border: '0', borderRadius: '8px', background: '#1f5c4d', color: '#fff', font: '600 1rem/1.2 system-ui, sans-serif', cursor: 'pointer' });
     b.addEventListener('click', function () { d.close(); });
     // Alguns jogos tratam o teclado no documento inteiro: aqui dentro, as teclas são só desta janela.
     d.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); d.close(); } });
-    d.addEventListener('close', function () { d.remove(); if (foco && foco.isConnected) foco.focus(); });
+    d.addEventListener('close', function () { d.remove(); fim(); });
     d.append(t, p, b); document.body.append(d); d.showModal(); b.focus();
-  }
+  }); }
 
   // Emite (ou recupera) o certificado da conta logada para o jogo.
   // Resolve com { codigo, nome, jogo, curso_pt, curso_en, emitido_em, url, nome_mantido }. Desenhe sempre o nome que voltou,
@@ -68,9 +69,19 @@
   // Fechar a prova sem passar rejeita com .motivo prova_pendente e .texto. opcoes.mascote(estado) põe o bicho do jogo na prova;
   // opcoes.licoes(), opcional, leva às lições quando a pessoa não passa.
   // Dois pedidos ao mesmo tempo (Enter duas vezes, duplo clique) viram um só.
-  var emAndamento = {};
+  // Os jogos desligam ou redesenham o botão enquanto emitem, e o foco do teclado se perde: no fim, ele volta para onde estava
+  // ou, se o botão sumiu, para o primeiro botão da janela aberta.
+  var ultimoFoco = null, emAndamento = {};
+  document.addEventListener('focusin', function (e) { if (!e.target.closest('#cf-espera, .cfp')) ultimoFoco = e.target; });
+  function devolverFoco() {
+    setTimeout(function () {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      var alvo = ultimoFoco && ultimoFoco.isConnected && !ultimoFoco.disabled ? ultimoFoco : document.querySelector('[role=dialog] button:not(:disabled), dialog[open] button:not(:disabled)');
+      if (alvo) alvo.focus();
+    }, 50);
+  }
   function emitir(sb, jogo, nome, opcoes) {
-    return emAndamento[jogo] = emAndamento[jogo] || emitirUm(sb, jogo, nome, opcoes).finally(function () { delete emAndamento[jogo]; });
+    return emAndamento[jogo] = emAndamento[jogo] || emitirUm(sb, jogo, nome, opcoes).finally(function () { delete emAndamento[jogo]; devolverFoco(); });
   }
   async function emitirUm(sb, jogo, nome, opcoes) {
     try { return await pedir(sb, jogo, nome); }
@@ -112,12 +123,12 @@
       if (motivo === 'tempo_minimo') {
         try { var q = JSON.parse(r.error.details); err.minutos = q.minutos; err.falta = q.falta_segundos; } catch (e) {}
         err.texto = textoEspera(err.minutos, err.falta);
-        mostrarAviso(emIngles() ? 'Your certificate is almost ready' : 'Falta pouco para o certificado', err.texto);
+        await mostrarAviso(emIngles() ? 'Your certificate is almost ready' : 'Falta pouco para o certificado', err.texto);
       }
       throw err;
     }
     // O nome pode ser corrigido 2 vezes, até 7 dias depois da emissão. Passou disso, o banco mantém o nome e avisa.
-    if (r.data && r.data.nome_mantido) mostrarAviso(emIngles() ? 'The name stayed the same' : 'O nome continua o mesmo', emIngles()
+    if (r.data && r.data.nome_mantido) await mostrarAviso(emIngles() ? 'The name stayed the same' : 'O nome continua o mesmo', emIngles()
       ? 'The name on a certificate can be corrected twice, up to 7 days after it is issued. This one stays as: ' + r.data.nome + '. If it is wrong, write to contato@yucavalcante.com.'
       : 'O nome do certificado pode ser corrigido 2 vezes, até 7 dias depois da emissão. Este continua como: ' + r.data.nome + '. Se estiver errado, escreva para contato@yucavalcante.com.');
     return r.data;
