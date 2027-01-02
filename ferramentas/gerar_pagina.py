@@ -234,6 +234,11 @@ STUDIO = [
      "Na vila de Igará, a capivara Capybara ajuda o Seu Tonho a perder o medo do computador e do celular: arquivos, internet, e-mail, documentos, planilhas, nuvem, senhas, serviços públicos, golpes, checagem de notícias e IA, em aparelhos simulados. São 12 mundos, 36 missões e um projeto final, do zero.",
      "In the village of Igará, Capybara the capybara helps Seu Tonho lose his fear of computers and phones: files, the internet, email, documents, spreadsheets, the cloud, passwords, public services, scams, fact-checking and AI, on simulated devices. 12 worlds, 36 missions and a final project, from zero."),
     # nº 32 no portfólio oficial; jogável com os 12 mundos desde 26/12/2026
+    # nº 56 no portfólio oficial (decisão 0064); jogável com os 12 mundos desde 02/01/2027
+    ("bat-a11y", "Bat.a11y", "#22324f", "#e3a084", "#fdfaf2", "Acessibilidade digital: HTML, teclado, ARIA e WCAG 2.2", "Digital accessibility: HTML, keyboard, ARIA and WCAG 2.2",
+     "Listen. Feel. Open the way.", "morcega frugívora", "fruit-eating bat", "Papel com relevo", "Embossed paper", "/bat-a11y/",
+     "Na Gruta, cinco moradores tentam comprar o mesmo ingresso, e nem todos conseguem terminar. Com a Bat, uma morcega que se guia pelo eco, você acha a barreira e conserta a página de verdade: HTML semântico, contraste, teclado, textos alternativos, formulários, ARIA, legendas e linguagem simples. Cada conserto passa por quatro provas: ver, usar só o teclado, ouvir a leitura e ampliar a tela. São 12 mundos, 36 missões, com ou sem código, uma oficina para testar a sua própria página e um projeto final.",
+     "In the Cave, five residents try to buy the same ticket, and some of them can't finish. With Bat, who finds her way by echo, you track down the barrier and fix a real page: semantic HTML, contrast, keyboard, alt text, forms, ARIA, captions and plain language. Each fix goes through four passages: see it, use only the keyboard, hear it read and zoom in. 12 worlds, 36 missions, with or without code, a workshop to test your own page and a final project."),
     ("otter-ops", "Otter.ops", "#163a5c", "#f5c842", "#eef4fa", "Gestão de projetos e operações", "Project and operations management",
      "Plan. Improve. Deliver.", "lontra", "otter", "Diorama de papel sobre carta náutica", "Paper diorama on a nautical chart", "/otter-ops/",
      "No porto de Luma, a lontra Otter pergunta “o que acontece se isso atrasar?”, mas o plano é seu. Com o Davi e a Mestra Iara, você reforma o Cais 3 e depois melhora o balcão de cargas e passageiros: escopo, EAP, caminho crítico, recursos, riscos, Scrum, Kanban, processos, Lean, qualidade, gargalos e indicadores. São 12 mundos, 36 missões com dez aparelhos de gestão simulados e um projeto final, do zero.",
@@ -308,8 +313,6 @@ PROXIMOS = [
      "See it. Judge it. Steer it.", "libélula", "dragonfly"),
     ("06", "dolphin-xr", "Dolphin.xr", "#0c5f6b", "#f2b8a8", "#fdf8ea", "Gêmeos digitais, RA e RV: Three.js e WebXR", "Digital twins, AR and VR: Three.js and WebXR",
      "Mirror it. Layer it. Step in.", "golfinho-rotador", "spinner dolphin"),
-    ("09", "bat-a11y", "Bat.a11y", "#22324f", "#e3a084", "#fdfaf2", "Acessibilidade digital", "Digital accessibility",
-     "Listen. Feel. Open the way.", "morcega frugívora", "fruit-eating bat"),
     ("09", "parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela (UX writing)", "Interface text (UX writing)",
      "Say it. Cut it. Test it.", "papagaio-verdadeiro", "turquoise-fronted amazon"),
 ]
@@ -339,9 +342,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r", "pangolin-db", "groundhog-cast", "lyrebird-nlp"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r", "pangolin-db", "groundhog-cast", "lyrebird-nlp", "bat-a11y"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49, "pangolin-db": 50, "groundhog-cast": 51, "lyrebird-nlp": 52}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49, "pangolin-db": 50, "groundhog-cast": 51, "lyrebird-nlp": 52, "bat-a11y": 56}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -362,7 +365,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "pangolin-db": (340, 240), "groundhog-cast": (340, 240), "lyrebird-nlp": (340, 240), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "pangolin-db": (340, 240), "groundhog-cast": (340, 240), "lyrebird-nlp": (340, 240), "bat-a11y": (340, 240), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -447,9 +450,9 @@ TRACKS_STUDIO = [
      "From spreadsheet to dashboard: organise numbers, show what they say and track what matters.",
      [["squirrel-sheet"], ["bowerbird-viz"], ["owl-bi"]], [], "", ""),
     ("09", "Produto e design", "Product and design",
-     "Da tela ao lançamento: desenhar para pessoas, decidir o que construir e levar o projeto até o fim.",
-     "From screen to launch: design for people, decide what to build and see the project through.",
-     [["morpho-ux"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
+     "Da tela ao lançamento: desenhar para pessoas, abrir a porta para todo mundo, decidir o que construir e levar o projeto até o fim.",
+     "From screen to launch: design for people, open the door to everyone, decide what to build and see the project through.",
+     [["morpho-ux"], ["bat-a11y"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
     ("10", "Finanças", "Finance",
      "Do seu dinheiro ao preço do que você vende, aos investimentos, à proteção contra riscos e golpes, às contas das empresas e às novas formas de registrar valor.",
      "From your own money to pricing what you sell, investing, guarding against risks and scams, company finance and new ways of recording value.",
@@ -495,8 +498,8 @@ RESUMO.update({
            "Building spreadsheets that don't break, choosing the chart that tells the right story without misleading, and modelling data and indicators in BI dashboards.",
            "A transformar números soltos em respostas que outras pessoas entendem e usam.",
            "Turning loose numbers into answers other people understand and use."),
-    "09": ("Pesquisar pessoas e desenhar interfaces, testar protótipos, priorizar o que construir com métricas de produto, e planejar e acompanhar projetos com prazos e riscos.",
-           "Researching people and designing interfaces, testing prototypes, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
+    "09": ("Pesquisar pessoas e desenhar interfaces, testar protótipos, tornar páginas acessíveis segundo a WCAG 2.2, priorizar o que construir com métricas de produto, e planejar e acompanhar projetos com prazos e riscos.",
+           "Researching people and designing interfaces, testing prototypes, making pages accessible under WCAG 2.2, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
            "A levar uma ideia do rascunho à entrega, com usuário no centro e projeto sob controle.",
            "Taking an idea from sketch to delivery, with the user at the centre and the project under control."),
     "10": ("Orçamento, juros e crédito; investir com calma, comparando risco, taxa e imposto; riscos do dia a dia, seguros e defesa contra golpes; custo, margem e preço de venda; demonstrações financeiras, fluxo de caixa e valuation; e o que uma blockchain garante e o que não garante.",
@@ -633,6 +636,7 @@ ASSUNTO = {
     "heron-arch": ("Arquitetura", "Architecture"),
     "termite-cicd": ("DevOps", "DevOps"),
     "morpho-ux": ("UX e design de telas", "UX and screen design"),
+    "bat-a11y": ("Acessibilidade digital", "Digital accessibility"),
     "chameleon-product": ("Gestão de produto", "Product management"),
     "otter-ops": ("Gestão de projetos", "Project management"),
     "mantis-sec": ("Segurança digital", "Digital security"),
@@ -729,7 +733,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="css/code-fauna.css?v=28">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <link rel="stylesheet" href="css/planeta.css?v=3">
-<link rel="stylesheet" href="css/ilhas.css?v=4">
+<link rel="stylesheet" href="css/ilhas.css?v=5">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
 <script src="js/cara-pixel.js?v=11" defer></script>
