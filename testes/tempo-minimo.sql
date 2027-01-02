@@ -141,4 +141,14 @@ select teste.confere('curso novo já nasce com 2 horas de mínimo', teste.emitir
 -- 12. Apagar a conta apaga o relógio
 delete from auth.users where id = teste.pessoa(4);
 select teste.confere('apagar a conta apaga o relógio', count(*) = 0) from public.certificado_relogio where user_id = teste.pessoa(4);
+-- 13. O nome do certificado: 2 correções, até 7 dias depois da emissão
+insert into auth.users (id) values (teste.pessoa(21)), (teste.pessoa(22));
+insert into public.certificados (codigo, user_id, jogo, nome, emitido_em) values (public._codigo_certificado('PCK'), teste.pessoa(21), 'r', 'Ana Um', now()), (public._codigo_certificado('PCK'), teste.pessoa(22), 'r', 'Bia Um', now() - interval '8 days');
+create or replace function teste.nome(n int, nome text) returns text language plpgsql as $$
+declare r json; begin perform set_config('request.jwt.claim.sub', teste.pessoa(n)::text, true); r := public.emitir_certificado('r', nome); return (r ->> 'nome') || '|' || (r ->> 'nome_mantido'); end $$;
+select teste.confere('mesmo nome não gasta correção', teste.nome(21, 'Ana Um') = 'Ana Um|false');
+select teste.confere('1ª correção vale', teste.nome(21, 'Ana Dois') = 'Ana Dois|false');
+select teste.confere('2ª correção vale', teste.nome(21, 'Ana Tres') = 'Ana Tres|false');
+select teste.confere('a 3ª mantém o nome e avisa', teste.nome(21, 'Outra Pessoa') = 'Ana Tres|true');
+select teste.confere('depois de 7 dias não muda mais', teste.nome(22, 'Outra Pessoa') = 'Bia Um|true');
 \echo Tudo certo.

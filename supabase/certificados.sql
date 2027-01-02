@@ -450,6 +450,9 @@ end $$;
 revoke all on function public.entregar_prova(uuid, int[]) from public, anon;
 grant execute on function public.entregar_prova(uuid, int[]) to authenticated;
 
+-- O nome do certificado pode ser corrigido duas vezes, até 7 dias depois da emissão. Depois disso, fica o que está.
+alter table public.certificados add column if not exists trocas_de_nome int not null default 0;
+
 -- ---------- Emitir (só quem está logado, concluiu, cumpriu o tempo mínimo e passou na prova, se o curso tiver) ----------
 create or replace function public.emitir_certificado(p_jogo text, p_nome text)
 returns json language plpgsql security definer set search_path = '' as $$
@@ -471,11 +474,13 @@ begin
     raise exception 'nome_invalido' using hint = 'O nome precisa ter entre 2 e 80 caracteres.';
   end if;
 
-  -- Quem já tem o certificado não passa pelas conferências de novo: recebe o mesmo código, com o nome corrigido se mudou.
+  -- Quem já tem o certificado não passa pelas conferências de novo: recebe o mesmo código, com o nome corrigido se ainda puder.
   select * into cert from public.certificados where user_id = uid and jogo = c.jogo;
   if found then
-    if cert.nome is distinct from nome_limpo then
-      update public.certificados set nome = nome_limpo, atualizado = now() where codigo = cert.codigo returning * into cert;
+    if cert.nome is distinct from nome_limpo and cert.emitido_em > now() - interval '7 days' then
+      update public.certificados set nome = nome_limpo, atualizado = now(), trocas_de_nome = trocas_de_nome + 1
+       where codigo = cert.codigo and trocas_de_nome < 2 and nome is distinct from nome_limpo;
+      select * into cert from public.certificados where codigo = cert.codigo;
     end if;
   else
     perform public._conferir_curso(uid, c);
@@ -499,7 +504,7 @@ begin
   end if;
 
   return json_build_object('codigo', cert.codigo, 'nome', cert.nome, 'jogo', cert.jogo,
-    'curso_pt', c.curso_pt, 'curso_en', c.curso_en, 'emitido_em', cert.emitido_em,
+    'curso_pt', c.curso_pt, 'curso_en', c.curso_en, 'emitido_em', cert.emitido_em, 'nome_mantido', cert.nome is distinct from nome_limpo,
     'url', 'https://yucavalcante.com/code-fauna/validar/?c=' || cert.codigo);
 end $$;
 revoke all on function public.emitir_certificado(text, text) from public, anon;
