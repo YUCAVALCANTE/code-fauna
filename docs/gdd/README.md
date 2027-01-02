@@ -61,6 +61,8 @@ Groundhog.cast (Core Learning Game, nº 51) entrou em 02/01/2027 com a [decisão
 
 Lyrebird.nlp (Core Learning Game, nº 52) entrou em 02/01/2027 com a [decisão 0060](../../decisoes/0060-lyrebird-nlp-52o-jogo.md) e já nasceu com o jogo completo.
 
+Parrot.copy (Studio Experience, nº 53) entrou em 02/01/2027 com a [decisão 0061](../../decisoes/0061-parrot-copy-53o-jogo.md) e já nasceu com o jogo completo.
+
 Magpie.rec (Core Learning Game, nº 54) entrou em 02/01/2027 com a [decisão 0062](../../decisoes/0062-magpie-rec-54o-jogo.md) e já nasceu com o jogo completo.
 
 Rat.rl (Core Learning Game, nº 55) entrou em 02/01/2027 com a [decisão 0063](../../decisoes/0063-rat-rl-55o-jogo.md) e já nasceu com o jogo completo.

@@ -191,6 +191,11 @@ GAMES = [
      "Hear it. Count it. Mean it.", "ave-lira", "lyrebird", "Tipos móveis", "Movable type", "/lyrebird-nlp/",
      "A Tipografia Eco recebe mais cartas do que alguém consegue ler. A Lyrebird, uma ave-lira, imita qualquer frase sem entender nenhuma, e quer mudar isso. Com ela você corta textos em pedaços, escreve expressões regulares, pesa palavras com TF-IDF, separa elogio de reclamação, encontra nomes e esconde os que são segredo, descobre temas e chega ao Word2Vec e ao BERT, sempre abrindo a gaveta dos erros. São 12 mundos, 36 missões com Python de verdade no navegador e um projeto final. Basta Python básico.",
      "The Eco Print Shop gets more letters than anyone can read. Lyrebird the lyrebird can imitate any sentence without understanding a single one, and wants to change that. Together you cut texts into pieces, write regular expressions, weigh words with TF-IDF, tell praise from complaint, find names and hide the private ones, uncover topics and reach Word2Vec and BERT, always opening the drawer of errors. 12 worlds, 36 missions with real Python in the browser and a final project. Basic Python is enough."),
+    # nº 53 no portfólio oficial (decisão 0061); jogável com os 10 mundos desde 02/01/2027
+    ("parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela: botões, erros, formulários e voz", "UX writing: buttons, errors, forms and voice",
+     "Say it. Cut it. Test it.", "papagaio-verdadeiro", "turquoise-fronted amazon", "História em quadrinhos", "Printed comic strip", "/parrot-copy/",
+     "Na Cidade Balão, todo botão diz “OK” e ninguém sabe se pagou ou se apagou. Com o Parrot, um papagaio que cansou de repetir sem explicar, você reescreve botões, avisos, formulários, mensagens de erro e más notícias. Cada texto roda numa tirinha: se ficou ambíguo, a história dá errado na sua frente. São 10 mundos e 30 missões para dizer, cortar e testar, uma oficina para os textos do seu próprio trabalho e um projeto final em que a regra do serviço muda no meio. Não precisa saber desenhar nem programar.",
+     "In Balloon City every button says “OK”, and nobody knows whether they paid or deleted. With Parrot, who got tired of repeating without explaining, you rewrite buttons, notices, forms, error messages and bad news. Each text runs in a comic strip: if it's ambiguous, the story goes wrong right in front of you. 10 worlds and 30 missions to say it, cut it and test it, a workshop for the copy in your own work and a final project where the service's rule changes halfway. No drawing or coding needed."),
     # nº 54 no portfólio oficial (decisão 0062); jogável com os 12 mundos desde 02/01/2027
     ("magpie-rec", "Magpie.rec", "#2b2226", "#f2b62c", "#fffaf0", "Sistemas de recomendação: Apriori, filtragem colaborativa, SVD e ALS", "Recommender systems: Apriori, collaborative filtering, SVD and ALS",
      "Listen. Suggest. Leave room.", "pega-rabuda", "Eurasian magpie", "Capas de disco de vinil", "Vinyl record sleeves", "/magpie-rec/",
@@ -319,8 +324,6 @@ PROXIMOS = [
      "See it. Judge it. Steer it.", "libélula", "dragonfly"),
     ("06", "dolphin-xr", "Dolphin.xr", "#0c5f6b", "#f2b8a8", "#fdf8ea", "Gêmeos digitais, RA e RV: Three.js e WebXR", "Digital twins, AR and VR: Three.js and WebXR",
      "Mirror it. Layer it. Step in.", "golfinho-rotador", "spinner dolphin"),
-    ("09", "parrot-copy", "Parrot.copy", "#173f6b", "#fbcf3f", "#fffaf0", "Textos de tela (UX writing)", "Interface text (UX writing)",
-     "Say it. Cut it. Test it.", "papagaio-verdadeiro", "turquoise-fronted amazon"),
 ]
 
 def pfut(f):
@@ -348,9 +351,9 @@ PORTFOLIO = ["octopus-alg", "nautilus-math", "finch-stat", "bison-sys",
              "morpho-ux", "owl-bi", "chameleon-product", "fox-fin", "lynx-ai", "squirrel-sheet", "honeybee-auto", "capybara-digital", "otter-ops", "penguin-money",
              "weaver-hub", "armadillo-ts", "turtle-geo", "meerkat-bot",
              "bowerbird-viz", "centipede-chain", "termite-cicd",
-             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r", "pangolin-db", "groundhog-cast", "lyrebird-nlp", "magpie-rec", "rat-rl", "bat-a11y"]
+             "bear-price", "collie-dev", "eel-grid", "starling-vec", "sloth-invest", "hedgehog-risk", "platypus-bio", "cat-q", "peacock-r", "pangolin-db", "groundhog-cast", "lyrebird-nlp", "parrot-copy", "magpie-rec", "rat-rl", "bat-a11y"]
 # Números já combinados para jogos que chegam em paralelo: valem mesmo que um número anterior ainda não esteja na página (decisão 0044)
-NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49, "pangolin-db": 50, "groundhog-cast": 51, "lyrebird-nlp": 52, "magpie-rec": 54, "rat-rl": 55, "bat-a11y": 56}
+NUM_FIXO = {"sloth-invest": 46, "hedgehog-risk": 48, "platypus-bio": 47, "cat-q": 45, "peacock-r": 49, "pangolin-db": 50, "groundhog-cast": 51, "lyrebird-nlp": 52, "parrot-copy": 53, "magpie-rec": 54, "rat-rl": 55, "bat-a11y": 56}
 NUM = {sl: NUM_FIXO.get(sl, k + 1) for k, sl in enumerate(PORTFOLIO)}
 STUDIO_ALL = [sl for sl in PORTFOLIO if sl in {g[0] for g in STUDIO} | FUTUROS_STUDIO]
 # As contagens dos textos da página saem daqui: jogo novo não pede mais trocar número à mão.
@@ -371,7 +374,7 @@ for _s, _t in {"mole-sql": (340, 210), "beaver-flow": (340, 240), "raven-sh": (3
                "falcon-cloud": (330, 250), "firefly-ino": (330, 240), "owl-bi": (320, 250), "chameleon-product": (340, 240),
                "lynx-ai": (320, 250), "honeybee-auto": (330, 240), "capybara-digital": (340, 230), "otter-ops": (340, 230),
                "weaver-hub": (340, 258), "armadillo-ts": (340, 230), "turtle-geo": (350, 230), "meerkat-bot": (320, 250),
-               "bowerbird-viz": (340, 230), "rat-rl": (340, 240), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "pangolin-db": (340, 240), "groundhog-cast": (340, 240), "lyrebird-nlp": (340, 240), "magpie-rec": (340, 240), "bat-a11y": (340, 240), "hedgehog-risk": (340, 240)}.items():
+               "bowerbird-viz": (340, 230), "rat-rl": (340, 240), "centipede-chain": (340, 230), "termite-cicd": (340, 240), "bear-price": (340, 250), "collie-dev": (340, 250), "eel-grid": (340, 240), "starling-vec": (340, 240), "sloth-invest": (340, 250), "platypus-bio": (340, 240), "cat-q": (340, 250), "peacock-r": (340, 240), "pangolin-db": (340, 240), "groundhog-cast": (340, 240), "lyrebird-nlp": (340, 240), "parrot-copy": (340, 240), "magpie-rec": (340, 240), "bat-a11y": (340, 240), "hedgehog-risk": (340, 240)}.items():
     ART[_s] = f"img/jogos/arte/{_s}-gravura.svg"
     ART_TAM[_s] = _t
 
@@ -456,9 +459,9 @@ TRACKS_STUDIO = [
      "From spreadsheet to dashboard: organise numbers, show what they say and track what matters.",
      [["squirrel-sheet"], ["bowerbird-viz"], ["owl-bi"]], [], "", ""),
     ("09", "Produto e design", "Product and design",
-     "Da tela ao lançamento: desenhar para pessoas, abrir a porta para todo mundo, decidir o que construir e levar o projeto até o fim.",
-     "From screen to launch: design for people, open the door to everyone, decide what to build and see the project through.",
-     [["morpho-ux"], ["bat-a11y"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
+     "Da tela ao lançamento: desenhar para pessoas, escolher as palavras, abrir a porta para todo mundo, decidir o que construir e levar o projeto até o fim.",
+     "From screen to launch: design for people, choose the words, open the door to everyone, decide what to build and see the project through.",
+     [["morpho-ux"], ["parrot-copy"], ["bat-a11y"], ["chameleon-product"], ["otter-ops"]], [], "", ""),
     ("10", "Finanças", "Finance",
      "Do seu dinheiro ao preço do que você vende, aos investimentos, à proteção contra riscos e golpes, às contas das empresas e às novas formas de registrar valor.",
      "From your own money to pricing what you sell, investing, guarding against risks and scams, company finance and new ways of recording value.",
@@ -504,8 +507,8 @@ RESUMO.update({
            "Building spreadsheets that don't break, choosing the chart that tells the right story without misleading, and modelling data and indicators in BI dashboards.",
            "A transformar números soltos em respostas que outras pessoas entendem e usam.",
            "Turning loose numbers into answers other people understand and use."),
-    "09": ("Pesquisar pessoas e desenhar interfaces, testar protótipos, tornar páginas acessíveis segundo a WCAG 2.2, priorizar o que construir com métricas de produto, e planejar e acompanhar projetos com prazos e riscos.",
-           "Researching people and designing interfaces, testing prototypes, making pages accessible under WCAG 2.2, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
+    "09": ("Pesquisar pessoas e desenhar interfaces, testar protótipos, escrever textos de tela claros e testá-los com leitores, tornar páginas acessíveis segundo a WCAG 2.2, priorizar o que construir com métricas de produto, e planejar e acompanhar projetos com prazos e riscos.",
+           "Researching people and designing interfaces, testing prototypes, writing clear interface copy and testing it with readers, making pages accessible under WCAG 2.2, prioritising what to build with product metrics, and planning and tracking projects with deadlines and risks.",
            "A levar uma ideia do rascunho à entrega, com usuário no centro e projeto sob controle.",
            "Taking an idea from sketch to delivery, with the user at the centre and the project under control."),
     "10": ("Orçamento, juros e crédito; investir com calma, comparando risco, taxa e imposto; riscos do dia a dia, seguros e defesa contra golpes; custo, margem e preço de venda; demonstrações financeiras, fluxo de caixa e valuation; e o que uma blockchain garante e o que não garante.",
@@ -642,6 +645,7 @@ ASSUNTO = {
     "heron-arch": ("Arquitetura", "Architecture"),
     "termite-cicd": ("DevOps", "DevOps"),
     "morpho-ux": ("UX e design de telas", "UX and screen design"),
+    "parrot-copy": ("Textos de tela (UX writing)", "UX writing"),
     "bat-a11y": ("Acessibilidade digital", "Digital accessibility"),
     "chameleon-product": ("Gestão de produto", "Product management"),
     "otter-ops": ("Gestão de projetos", "Project management"),
@@ -741,7 +745,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="css/code-fauna.css?v=28">
 <link rel="stylesheet" href="css/cara-pixel.css?v=7">
 <link rel="stylesheet" href="css/planeta.css?v=3">
-<link rel="stylesheet" href="css/ilhas.css?v=7">
+<link rel="stylesheet" href="css/ilhas.css?v=8">
 <script src="/code-fauna/js/medicao.js" defer></script>
 <script src="js/bichos-pixel.js?v=2" defer></script>
 <script src="js/cara-pixel.js?v=11" defer></script>
